@@ -6470,6 +6470,65 @@
       "youtubeVideoId": null,
       "youtubeUrl": null,
       "uploadedAt": "2026-11-27T14:49:39.619Z"
+    },
+    {
+      "slug": "china-vs-us-gdp",
+      "title": "China vs US GDP",
+      "entityA": "China GDP",
+      "entityB": "US GDP",
+      "category": "economy",
+      "renderer": "v3",
+      "asOf": "November 2026",
+      "videoFile": "china-vs-us-gdp.mp4",
+      "durationSeconds": 40,
+      "transcript": "China GDP or US GDP? The numbers settle it. Five categories. One winner. Here is how they actually compare. US GDP takes nominal gdp. China GDP takes gdp (ppp). US GDP takes gdp per capita. China GDP takes gdp growth rate. China GDP takes debt-to-gdp. China GDP wins it 3 to 2.",
+      "chapters": [
+        {
+          "name": "China GDP vs US GDP",
+          "startOffset": 0,
+          "endOffset": 5
+        },
+        {
+          "name": "Tale of the tape",
+          "startOffset": 5,
+          "endOffset": 11
+        },
+        {
+          "name": "Round 1: Nominal GDP",
+          "startOffset": 11,
+          "endOffset": 16
+        },
+        {
+          "name": "Round 2: GDP (PPP)",
+          "startOffset": 16,
+          "endOffset": 21
+        },
+        {
+          "name": "Round 3: GDP Per Capita",
+          "startOffset": 21,
+          "endOffset": 26
+        },
+        {
+          "name": "Round 4: GDP Growth Rate",
+          "startOffset": 26,
+          "endOffset": 31
+        },
+        {
+          "name": "Round 5: Debt-to-GDP",
+          "startOffset": 31,
+          "endOffset": 36
+        },
+        {
+          "name": "The verdict",
+          "startOffset": 36,
+          "endOffset": 42
+        }
+      ],
+      "youtubeTitle": "China GDP vs US GDP: Full Comparison",
+      "youtubeDescription": "The US has the world's largest nominal GDP at $28.8 trillion vs China's $19.5 trillion. However, by purchasing power parity (PPP), China has already surpassed the US at $35.3 trillion. The US leads in GDP per capita ($84,000 vs $13,800) while China grows faster (4.5% vs 2.4%).\n\nFigures accurate as of November 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/china-vs-us-gdp\n\nImage credits:\nImage B by Pedro Lastra (CC0) — https://commons.wikimedia.org/wiki/File:Lights_of_Rockefeller_Center_during_sunset.jpg\n\nFull comparison: https://www.aversusb.net/compare/china-vs-us-gdp",
+      "youtubeVideoId": null,
+      "youtubeUrl": null,
+      "uploadedAt": "2026-11-28T14:02:37.646Z"
     }
   ]
 }
