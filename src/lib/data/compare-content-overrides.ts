@@ -15,6 +15,7 @@
 // own pricing pages.
 
 import type { ComparisonPageData as Comparison, FAQData, KeyDifference } from "@/types";
+import { FACT_FIXES_2026_11 } from "@/lib/data/compare-fact-fixes-2026-11";
 
 interface AttributeValueOverride {
   valueText: string;
@@ -37,9 +38,12 @@ export interface CompareContentOverride {
   shortAnswer?: string;
   /** Replaces a stored verdict that states wrong facts. */
   verdict?: string;
+  /** Where each corrected claim was checked. Documentation only; not rendered. */
+  sources?: { claim: string; url: string }[];
 }
 
 export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> = {
+  ...FACT_FIXES_2026_11,
   // GSC Aug–Nov 2026: 264 impressions from 10+-word prompts, avg position ~5.
   // The stored row treated the $24K+ Terminal as Bloomberg's only option and
   // said there was no personal or student plan — Bloomberg.com sells both.
