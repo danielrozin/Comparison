@@ -13,7 +13,8 @@ import { humanizeEntityName } from "@/lib/utils/humanize";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { breadcrumbSchema, faqSchema, socialSameAs, howToSchemaFromBlog, entityWikipediaSameAs } from "@/lib/seo/schema";
 import { getBlogSchemaExtras } from "@/lib/data/blog-schema-extras";
-import { applyBlogFanout } from "@/lib/data/blog-fanout-qa";
+import { applyBlogFanout, blogExcerptFix } from "@/lib/data/blog-fanout-qa";
+import { BLOG_FIXES_2026_11_META } from "@/lib/data/blog-fact-fixes-2026-11";
 import { blogAuthorName, blogOgAuthors, blogReviewFields, editorialTeamAuthorNode, isHumanReviewedBlogSlug, stripUnreviewedBodyByline } from "@/lib/editorial/blog-authorship";
 import { filterLiveCompareSlugs, resolveCompareLinksInHtml } from "@/lib/seo/resolve-internal-links";
 import { resolveBlogRelatedCompareSlugs } from "@/lib/data/blog-related-compares";
@@ -58,6 +59,7 @@ import { buildPageTitle } from "@/lib/seo/metadata";
 // Nov 2026 GSC audit: hand-written titles/metas for posts ranking 4–20 whose
 // stored metaTitle was truncated, double-branded or buried the answer.
 const BLOG_META_OVERRIDES: Record<string, { title: string; description: string }> = {
+  ...BLOG_FIXES_2026_11_META,
   "is-wayfair-furniture-better-than-ikea-honest-comparison": {
     title: "Wayfair vs IKEA: Which Furniture Lasts Longer?",
     description:
@@ -341,10 +343,11 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getBlogBySlug(slug);
-  if (!article) {
+  const stored = await getBlogBySlug(slug);
+  if (!stored) {
     return { title: "Article Not Found" };
   }
+  const article = { ...stored, excerpt: blogExcerptFix(slug) ?? stored.excerpt };
   const ogImage = `${SITE_URL}/api/og?title=${encodeURIComponent(article.title)}&type=blog&cat=${encodeURIComponent(article.category || "")}`;
   return {
     // Absolute + buildPageTitle: stored metaTitles sometimes already end in a
@@ -534,6 +537,7 @@ export default async function BlogPostPage({
     ...rawArticle,
     // Nov 2026: fan-out Quick answers + hand-checked corrections (blog-fanout-qa.ts).
     content: applyBlogFanout(slug, stripUnreviewedBodyByline(rawArticle.content, slug)),
+    excerpt: blogExcerptFix(slug) ?? rawArticle.excerpt,
     relatedComparisonSlugs: await resolveBlogRelatedCompareSlugs(
       slug,
       rawArticle.relatedComparisonSlugs ?? []

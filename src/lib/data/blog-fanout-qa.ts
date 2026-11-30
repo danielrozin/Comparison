@@ -6,12 +6,17 @@
 // blog-schema-extras.ts, so markup always mirrors visible text.
 
 import type { BlogFaq } from "@/lib/data/blog-schema-extras";
+import { BLOG_FIXES_2026_11 } from "@/lib/data/blog-fact-fixes-2026-11";
 
 export interface BlogFanout {
   heading: string;
   faqs: BlogFaq[];
   /** Exact substring of the stored markdown → replacement. Skipped if absent. */
   corrections?: [string, string][];
+  /** Replaces a stored excerpt (header TL;DR, meta description, JSON-LD abstract) that states wrong facts. */
+  excerpt?: string;
+  /** Where each corrected claim was checked. Documentation only; not rendered. */
+  sources?: { claim: string; url: string }[];
 }
 
 export const IKEA_WAYFAIR_SLUG = "is-wayfair-furniture-better-than-ikea-honest-comparison";
@@ -55,6 +60,7 @@ The shows most worth watching on ESPN Select:
 - **Live events**: thousands of college games, plus UFC, NHL, MLB and international soccer`;
 
 export const BLOG_FANOUT: Record<string, BlogFanout> = {
+  ...BLOG_FIXES_2026_11,
   // GSC Oct–Nov 2026: "is capital one part of chase" and close variants rank
   // 4–7. The stored post still called the Discover deal pending.
   [CHASE_CAPITAL_ONE_SLUG]: {
@@ -208,6 +214,11 @@ export const BLOG_FANOUT: Record<string, BlogFanout> = {
 export function fanoutMarkdown(f: BlogFanout): string {
   const body = f.faqs.map((q) => `### ${q.question}\n\n${q.answer}`).join("\n\n");
   return `## ${f.heading}\n\n${body}\n\n`;
+}
+
+/** Corrected excerpt for a post, if one was hand-checked. */
+export function blogExcerptFix(slug: string): string | undefined {
+  return BLOG_FANOUT[slug]?.excerpt;
 }
 
 /** Applies corrections and inserts the Quick answers section before the first H2. */
