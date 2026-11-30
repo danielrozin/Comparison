@@ -304,7 +304,7 @@ export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> =
       {
         question: "Is EA Play or Steam better?",
         answer:
-          "They do different jobs: Steam is a store and launcher with 38,000+ games, while EA Play is a $5.99-a-month subscription to EA's game vault and trials. You can use EA Play inside Steam.",
+          "Steam and EA Play do different jobs: Steam is a store with 38,000+ games, and EA Play is a $5.99-a-month EA game subscription. You can use EA Play inside Steam.",
       },
     ],
   },
