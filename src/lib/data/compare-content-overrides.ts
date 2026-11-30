@@ -33,6 +33,10 @@ export interface CompareContentOverride {
   faqAnswers?: Record<string, string>;
   /** Fan-out Q&A shown first in the FAQ block (and FAQPage JSON-LD). */
   fanoutFaqs?: FAQData[];
+  /** Replaces a stored short answer that states wrong facts. */
+  shortAnswer?: string;
+  /** Replaces a stored verdict that states wrong facts. */
+  verdict?: string;
 }
 
 export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> = {
@@ -104,6 +108,206 @@ export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> =
       },
     ],
   },
+  // GSC Nov 2026: the site's top page by impressions (3.8K in 14 days, avg
+  // position 8.7). The stored row swapped values between the two services
+  // (YouTube Music shown with Amazon's Prime discount and lossless audio) and
+  // used pre-2026 prices. Prices: YouTube Music Premium $11.99 (raised April
+  // 2026), YouTube Premium $15.99; Amazon Music Unlimited $11.99 with Prime,
+  // $12.99 without (raised March 2026). Third-party trackers, hence "about".
+  "youtube-music-vs-amazon-music": {
+    shortAnswer:
+      "Amazon Music Unlimited and YouTube Music Premium both cost about $11.99 a month (Amazon is about $12.99 without Prime). Amazon includes lossless and Dolby Atmos audio; YouTube Music streams at up to 256 kbps but adds music videos, live versions and covers. Pick Amazon for sound quality and Alexa, YouTube Music for video and discovery.",
+    verdict:
+      "Choose Amazon Music Unlimited if sound quality matters: lossless HD, Ultra HD and Dolby Atmos are included, and it is built into Alexa and Echo speakers. Choose YouTube Music if you watch music videos, live performances and covers, or already pay for YouTube Premium, which includes YouTube Music Premium. At about $11.99 a month each, price is not the deciding factor; audio quality versus video is.",
+    keyDifferences: {
+      "Pricing for Prime/YouTube Members": {
+        entityAValue: "About $11.99/month (included in YouTube Premium, about $15.99)",
+        entityBValue: "About $11.99/month with Prime, about $12.99 without",
+        winner: "tie",
+      },
+      "Maximum Audio Bitrate": {
+        entityAValue: "Up to 256 kbps AAC (no lossless)",
+        entityBValue: "Lossless HD and Ultra HD (up to 24-bit/192 kHz)",
+        winner: "b",
+      },
+      "Free Tier Availability": {
+        entityAValue: "Free with ads (no background play or downloads)",
+        entityBValue: "Free with ads; Prime members also get Amazon Music Prime",
+        winner: "tie",
+      },
+      "Echo Device Compatibility": {
+        entityAValue: "Not a built-in Alexa music service; best on Google and Nest speakers",
+        entityBValue: "Built into Alexa and Echo devices",
+        winner: "b",
+      },
+    },
+    attributes: {
+      "scorecard-audio-bitrate-maximum": {
+        "YouTube Music": { valueText: "Up to 256 kbps AAC (no lossless)", winner: false },
+        "Amazon Music Unlimited": { valueText: "Lossless HD and Ultra HD (up to 24-bit/192 kHz)", winner: true },
+      },
+      "scorecard-availability-free-tier": {
+        "YouTube Music": { valueText: "Free with ads (no background play or downloads)", winner: false },
+        "Amazon Music Unlimited": { valueText: "Free with ads; Prime members also get Amazon Music Prime", winner: false },
+      },
+      "maximum-audio-quality": {
+        "YouTube Music": { valueText: "Up to 256 kbps AAC" },
+      },
+      "monthly-subscription-cost-premium-": {
+        "YouTube Music": { valueText: "About $11.99/month", valueNumber: 11.99 },
+      },
+    },
+    prosCons: {
+      "YouTube Music": {
+        "256 kbps AAC codec streaming quality": "Official videos, live versions and covers alongside studio tracks",
+        "$8.99/month for YouTube Premium members (includes ad-free YouTube)":
+          "Included in YouTube Premium (about $15.99/month), which also removes ads on YouTube",
+        "Requires YouTube Premium subscription for full features ($14.99/month standalone)":
+          "Music Premium alone costs about $11.99/month; ad-free YouTube needs full Premium",
+      },
+      "Amazon Music Unlimited": {
+        "256 kbps streaming standard with lossless upgrade available": "Lossless and Dolby Atmos included at no extra cost",
+        "$8.99/month for Prime members (vs $11.99 for non-Prime)":
+          "About $11.99/month for Prime members (about $12.99 without Prime)",
+        "$14.99/month for non-Prime members (more expensive than YouTube Music Premium)":
+          "About $12.99/month without Prime, $1 more than YouTube Music Premium",
+      },
+    },
+    fanoutFaqs: [
+      {
+        question: "Is Amazon Music Unlimited cheaper than YouTube Music?",
+        answer:
+          "For Prime members they cost the same, about $11.99 a month. Without Prime, Amazon Music Unlimited is about $12.99, so YouTube Music Premium is $1 cheaper.",
+      },
+      {
+        question: "Which sounds better, Amazon Music or YouTube Music?",
+        answer:
+          "Amazon Music Unlimited sounds better: it streams lossless HD and Ultra HD plus Dolby Atmos. YouTube Music tops out at 256 kbps AAC and has no lossless option.",
+      },
+      {
+        question: "Is YouTube Music included with YouTube Premium?",
+        answer:
+          "Yes. YouTube Premium (about $15.99 a month) includes YouTube Music Premium, so Premium subscribers should not pay for both.",
+      },
+    ],
+  },
+  // GSC Nov 2026: 2.2K impressions in 14 days at position ~11. The stored row
+  // mixed launch prices ($699 vs $499) with 2026 prices in the FAQ. Current US
+  // list prices: PS5 Pro $899.99 from April 2 2026 (PlayStation Blog); Xbox
+  // Series X disc $799.99 from August 2026 (press reports); Game Pass Ultimate
+  // $22.99 from April 21 2026 (Xbox Wire). The PS5 Pro has no disc drive.
+  "ps5-pro-vs-xbox-series-x": {
+    shortAnswer:
+      "The PS5 Pro has the stronger GPU (16.7 TFLOPS, marketed as 33.5 with dual-issue, vs 12 TFLOPS) and PSSR upscaling, so it wins on graphics and PlayStation exclusives. The Xbox Series X costs about $100 less in the US ($799.99 vs $899.99 after 2026 price rises), includes a disc drive, and works with Game Pass.",
+    verdict:
+      "PS5 Pro is more powerful on specs: a stronger GPU, better ray tracing and PSSR AI upscaling give it a clear technical edge, and PlayStation exclusives (Spider-Man 2, God of War, Gran Turismo 7) stay on PlayStation. The Xbox Series X costs about $100 less ($799.99 vs $899.99 in the US after 2026 price rises), includes a disc drive the PS5 Pro lacks, and Game Pass Ultimate ($22.99/month) adds day-one first-party games. Buy the PS5 Pro for the best graphics and PlayStation exclusives; buy the Xbox Series X for value, a built-in disc drive and Game Pass.",
+    keyDifferences: {
+      "Launch Price": {
+        entityAValue: "$899.99 now ($699.99 at launch); no disc drive",
+        entityBValue: "$799.99 now ($499 at launch); disc drive included",
+        winner: "b",
+      },
+      "Game Subscription Included": {
+        entityBValue: "Xbox Game Pass: hundreds of games, Ultimate $22.99/month",
+      },
+      "GPU Performance (TFLOPS)": {
+        entityAValue: "16.7 TFLOPS (33.5 counting dual-issue)",
+      },
+    },
+    attributes: {
+      "price-usd": {
+        "PS5 Pro": { valueText: "$899.99 (from April 2026, no disc drive)", valueNumber: 899.99, winner: false },
+        "Xbox Series X": { valueText: "$799.99 (disc model, from August 2026)", valueNumber: 799.99, winner: true },
+      },
+      "launch-price": {
+        "PS5 Pro": { valueText: "$699.99 (November 2024)", valueNumber: 699.99 },
+      },
+      "launch-price-msrp-": {
+        "PS5 Pro": { valueText: "$699.99", valueNumber: 699.99 },
+      },
+    },
+    prosCons: {
+      "PS5 Pro": {
+        "Costs $699 — $200 more than Xbox Series X ($499)":
+          "Costs $899.99, about $100 more than Xbox Series X, and the disc drive is extra",
+      },
+      "Xbox Series X": {
+        "Better value at $499 — $200 cheaper than PS5 Pro": "About $100 cheaper than PS5 Pro ($799.99) with a disc drive included",
+        "Xbox Game Pass Ultimate: 500+ games included for ~$15/month (PC + console)":
+          "Xbox Game Pass Ultimate ($22.99/month) adds day-one first-party games on console and PC",
+      },
+    },
+    faqAnswers: {
+      "How much does the PS5 Pro cost?":
+        "The PS5 Pro costs $899.99 in the United States since April 2, 2026, when Sony raised prices; it launched at $699.99 in November 2024. It has a 2TB SSD but no disc drive, which is sold separately. The Xbox Series X disc model is $799.99, about $100 less.",
+      "Is PS5 Pro worth it over Xbox Series X?":
+        "The PS5 Pro is worth it if you want the best graphics and PlayStation exclusives: it has the stronger GPU (16.7 vs 12.15 TFLOPS), PSSR upscaling and a 2TB SSD. At $899.99 it costs about $100 more than the $799.99 Xbox Series X, which includes a disc drive and supports Game Pass Ultimate ($22.99/month). If value, Game Pass or Windows cross-buy matter more, the Xbox Series X is the better buy.",
+      "Which has better exclusive games — PS5 or Xbox?":
+        "PlayStation 5 has the stronger exclusive library in 2026, including God of War Ragnarök, Spider-Man 2, Horizon Forbidden West, Gran Turismo 7, Demon's Souls and Ratchet & Clank: Rift Apart. Microsoft has released several former Xbox exclusives on PlayStation. Xbox's main draw is Game Pass Ultimate ($22.99/month), with day-one access to first-party games such as Forza and Halo.",
+    },
+  },
+  // Same 2026 console prices as ps5-pro-vs-xbox-series-x. The stored row still
+  // listed the Xbox Series X at its 2020 launch price.
+  "ps6-vs-xbox-series-x": {
+    keyDifferences: {
+      "Price Point": { entityBValue: "$799.99 (disc model, US, from August 2026)" },
+    },
+    attributes: {
+      "current-retail-price": {
+        "Xbox Series X": { valueText: "$799.99 (disc model, from August 2026)", valueNumber: 799.99 },
+      },
+      "current-market-price": {
+        "Xbox Series X": { valueText: "Varies by retailer; $799.99 list", valueNumber: null },
+      },
+    },
+    faqAnswers: {
+      "Is PS6 out yet?":
+        "No. As of November 2026 Sony has not released or officially announced the PlayStation 6, its specs, price or release date. Sony's current flagship is the PS5 Pro, which costs $899.99 in the US since April 2026.",
+      "Is Xbox Series X worth buying before PS6?":
+        "Yes, if you want to play now. The Xbox Series X ($799.99 for the disc model in the US) works with Game Pass Ultimate ($22.99/month) for day-one first-party games, hundreds of backward-compatible titles and cloud streaming. If you mainly want PlayStation exclusives, waiting for PS6 news or buying a PS5 makes more sense.",
+      "How much will PS6 cost?":
+        "Sony has not announced PS6 pricing. Console prices rose in 2026 (the PS5 Pro is $899.99 and the Xbox Series X $799.99 in the US), so treat any PS6 price estimate as a guess until Sony confirms it.",
+    },
+  },
+  // GSC Nov 2026: 527 impressions for "ea play vs steam" at position ~8.6,
+  // 0 clicks. Stored row gave the EA app a 60-day/10-hour refund window and
+  // old EA Play prices. EA refund policy: within 24 hours of first launch or
+  // 14 days from purchase, whichever comes first (help.ea.com). EA Play on
+  // Steam: $5.99/month or $39.99/year (Steam store, Nov 2026).
+  "steam-vs-ea-app": {
+    verdict:
+      "Choose Steam if you want a versatile gaming platform with the largest library, a simple refund policy (14 days, under 2 hours played), better community tools and reliability across thousands of titles. Choose the EA app only if you mostly play Electronic Arts games or want EA Play Pro, which is PC-only through the EA app. Many EA games bought on Steam still open the EA app to launch, and EA Play itself is sold on Steam, so Steam is the more practical choice for most players.",
+    keyDifferences: {
+      "Refund Policy Window": {
+        entityBValue: "24 hours after first launch or 14 days from purchase, whichever comes first",
+        winner: "a",
+      },
+    },
+    prosCons: {
+      "EA App": {
+        "60-day refund window (longest in industry) with 10-hour playtime allowance":
+          "EA refund policy: 24 hours after first launch or 14 days from purchase",
+        "Direct connection to EA Play subscription service with 700+ games included":
+          "Home of EA Play Pro (new EA games at launch on PC)",
+      },
+    },
+    faqAnswers: {
+      "Is EA Play worth it?":
+        "EA Play ($5.99 a month or $39.99 a year) is good value if you play several EA games: you get trials of new releases, 10% off EA purchases, and a vault of older EA games. EA Play Pro (about $16.99 a month, PC only through the EA app) adds new EA games at launch.",
+    },
+    fanoutFaqs: [
+      {
+        question: "Can you get EA Play on Steam?",
+        answer:
+          "Yes. EA Play is sold on Steam for $5.99 a month or $39.99 a year. EA Play Pro is not on Steam; it is PC-only through the EA app.",
+      },
+      {
+        question: "Is EA Play or Steam better?",
+        answer:
+          "Steam and EA Play do different jobs: Steam is a store with 38,000+ games, and EA Play is a $5.99-a-month EA game subscription. You can use EA Play inside Steam.",
+      },
+    ],
+  },
 };
 
 function patchList(list: string[], map: Record<string, string>): string[] {
@@ -147,5 +351,13 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
   const fanoutQs = new Set(fanout.map((f) => f.question.toLowerCase()));
   const faqs = [...fanout, ...existing.filter((f) => !fanoutQs.has(f.question.toLowerCase()))];
 
-  return { ...comparison, keyDifferences, attributes, entities, faqs };
+  return {
+    ...comparison,
+    ...(o.shortAnswer ? { shortAnswer: o.shortAnswer } : {}),
+    ...(o.verdict ? { verdict: o.verdict } : {}),
+    keyDifferences,
+    attributes,
+    entities,
+    faqs,
+  };
 }

@@ -301,6 +301,30 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
     description:
       "Is UFC more popular than boxing? Compare viewership, PPV buys, fighter pay and revenue with data. See which sport is winning in 2026.",
   },
+  // Nov 30 2026 GSC audit: top impression pages with no hand-written title yet.
+  "youtube-music-vs-amazon-music": {
+    title: "Amazon Music vs YouTube Music: Price, Lossless & Verdict",
+    description:
+      "Amazon Music Unlimited or YouTube Music Premium? Both cost about $11.99 a month, but only Amazon streams lossless. Compare sound, video and Alexa support.",
+  },
+  "steam-vs-ea-app": {
+    title: "Steam vs EA App (and EA Play): Which Should You Use?",
+    description:
+      "Steam or the EA app? Compare library size, refund rules and launch issues, plus whether EA Play on Steam ($5.99/month) is worth it. See the verdict.",
+  },
+  "playstation-plus-vs-steam": {
+    title: "Steam vs PlayStation Plus: Price, Library & Exclusives",
+  },
+  "ps5-pro-vs-xbox-series-x": {
+    title: "PS5 Pro vs Xbox Series X: Specs, Power & Price Compared (2026)",
+    description:
+      "PS5 Pro or Xbox Series X? Compare GPU power (16.7 vs 12 TFLOPS), 2026 US prices ($899.99 vs $799.99), disc drives, exclusives and Game Pass.",
+  },
+  "ps6-vs-xbox-series-x": {
+    title: "PS6 vs Xbox Series X: Is the PS6 Out Yet?",
+    description:
+      "Is the PS6 out? Sony has not released or confirmed PS6 specs. See what the 12-TFLOPS Xbox Series X offers today and whether to wait.",
+  },
   "bloomberg-vs-the-wall-street-journal": {
     title: "Bloomberg vs WSJ: Which Is Worth Paying For?",
     description:
