@@ -104,5 +104,9 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
 };
 
 export function getBlogSchemaExtras(slug: string): BlogSchemaExtras | null {
-  return BLOG_SCHEMA_EXTRAS[slug] ?? null;
+  const extras = BLOG_SCHEMA_EXTRAS[slug];
+  if (extras) return extras;
+  // Any other post with a "Quick answers" section gets matching FAQPage markup.
+  const fanout = BLOG_FANOUT[slug];
+  return fanout ? { faqs: fanout.faqs } : null;
 }

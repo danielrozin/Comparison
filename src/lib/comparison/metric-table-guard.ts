@@ -623,9 +623,13 @@ function prepare(page: ComparisonPageData): Prepared {
  * One row per metric, consistent with the scorecard, with copied cells removed.
  * Returns the original array when nothing changes.
  */
-export function guardComparisonAttributes(page: ComparisonPageData): ComparisonAttribute[] {
-  if (!Array.isArray(page.entities) || page.entities.length < 2) return page.attributes ?? [];
-  if (!Array.isArray(page.attributes) || page.attributes.length === 0) return page.attributes ?? [];
+export function guardComparisonAttributes(input: ComparisonPageData): ComparisonAttribute[] {
+  if (!Array.isArray(input.entities) || input.entities.length < 2) return input.attributes ?? [];
+  if (!Array.isArray(input.attributes) || input.attributes.length === 0) return input.attributes ?? [];
+
+  const labelled = input.attributes.filter((attr) => !hasNameOnlyCell(attr, input.entities));
+  const page = labelled.length === input.attributes.length ? input : { ...input, attributes: labelled };
+  if (labelled.length === 0) return labelled;
 
   const prepared = prepare(page);
   const kept: { key: string; index: number; attr: ComparisonAttribute }[] = [];
@@ -665,12 +669,30 @@ export function guardComparisonAttributes(page: ComparisonPageData): ComparisonA
 
   const capped = kept.slice(0, COMPARE_METRIC_ROW_CAP).map((row) => row.attr);
   if (
-    capped.length === page.attributes.length &&
-    capped.every((attr, index) => attr === page.attributes[index])
+    capped.length === input.attributes.length &&
+    capped.every((attr, index) => attr === input.attributes[index])
   ) {
-    return page.attributes;
+    return input.attributes;
   }
   return capped;
+}
+
+/**
+ * Nov 2026: some enrichment runs stored the entity's name as the cell text
+ * ("Disney+" under "YoY Growth Rate") and the real figure, without its unit,
+ * in valueNumber. The table then shows the brand name instead of a value.
+ * Such a row is dropped: the bare number can't be shown without guessing a unit.
+ */
+function hasNameOnlyCell(attr: ComparisonAttribute, entities: ComparisonPageData["entities"]): boolean {
+  const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+  const names = entities.map((e) => norm(e.name ?? "")).filter(Boolean);
+  return (attr.values ?? []).some((value) => {
+    const text = norm(value.valueText ?? "");
+    if (!text) return false;
+    if (names.includes(text)) return true;
+    // "Pandora Premium" stored over a price of 10.99: a plan name, not a value.
+    return value.valueNumber != null && !/\d/.test(text) && names.some((name) => text.startsWith(`${name} `));
+  });
 }
 
 interface RowChoice {

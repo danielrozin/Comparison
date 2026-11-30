@@ -214,6 +214,20 @@ describe("guard preference rules", () => {
     expect(guarded[0].id).toBe("card");
   });
 
+  it("drops rows whose cells hold the entity or plan name instead of a value", () => {
+    const named = metric("named", "Alpha", "Beta");
+    const plan = metric("plan", "Alpha Premium", "$12.99");
+    plan.name = "Premium Price";
+    plan.values[0].valueNumber = 10.99;
+    const real = metric("real", "10", "20");
+    real.name = "Stores";
+    const brandWord = metric("word", "Alpha Centauri", "Beta");
+    brandWord.name = "Nearest Star";
+    brandWord.values[1].valueText = "Proxima";
+    const guarded = guardComparisonAttributes(bare([named, plan, real, brandWord]));
+    expect(guarded.map((attr) => attr.id)).toEqual(["real", "word"]);
+  });
+
   it("otherwise keeps the most recent sourced row, and otherwise the first row", () => {
     const sourced = bare([
       metric("old", "10", "20"),
