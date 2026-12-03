@@ -172,7 +172,7 @@ const MANUAL_CONSOLIDATIONS: Record<string, string> = {
   "macbook-air-vs-macbook-pro-2026-comparison-which-to-buy": "macbook-air-vs-macbook-pro",
   "macbook-air-vs-macbook-pro-differences-2026-specs-battery-performance": "macbook-air-vs-macbook-pro",
   "best-macbook-2026-comparison-macbook-air-vs-pro-specs": "macbook-air-vs-macbook-pro",
-  "ddr5-vs-ddr4": "ddr4-vs-ddr5",
+  "ddr4-vs-ddr5": "ddr5-vs-ddr4", // ddr5-vs-ddr4 is the hand-written, sourced editorial page
   "iphone-18-pro-vs-iphone-air": "iphone-air-vs-iphone-18-pro",
   "korean-war-vs-vietnam-war": "vietnam-war-vs-korean-war",
   "macbook-pro-14-vs-16-inch": "macbook-pro-14-vs-macbook-pro-16",
