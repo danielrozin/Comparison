@@ -2,9 +2,12 @@
 // visits as their own channel — ChatGPT referrals convert ~4x Google's, but are
 // invisible when lumped into "referral"/"direct").
 //
-// Google AI Mode / AI Overviews clicks arrive with a google.com referrer and are
-// indistinguishable from organic in the browser; they are measured in Search
-// Console instead (see scripts/gsc-ai-mode-prompts.mjs).
+// Google AI Mode / AI Overviews clicks arrive with a google.com referrer. Since
+// Dec 1 2026 Google appends `googsrc=ai-uk` to organic links in AI Overviews,
+// AI Mode and Discover AI features for UK users (developers.google.com/search/
+// docs/monitor-debug/identify-google-search-traffic) — classified as
+// "google_ai". Everywhere else they stay indistinguishable from organic and are
+// measured in Search Console's Generative AI report.
 
 export const AI_PLATFORMS = [
   "chatgpt",
@@ -17,6 +20,7 @@ export const AI_PLATFORMS = [
   "grok",
   "you",
   "phind",
+  "google_ai",
 ] as const;
 export type AiPlatform = (typeof AI_PLATFORMS)[number];
 
@@ -44,6 +48,7 @@ const UTM_RULES: [RegExp, AiPlatform][] = [
 /** Pure: which AI assistant sent this visit, or null. */
 export function classifyAiReferral(search: string, referrer: string): AiPlatform | null {
   const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+  if (params.get("googsrc")?.toLowerCase().trim() === "ai-uk") return "google_ai";
   const utm = params.get("utm_source")?.toLowerCase().trim();
   if (utm) {
     for (const [re, p] of UTM_RULES) if (re.test(utm)) return p;

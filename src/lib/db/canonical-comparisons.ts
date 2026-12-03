@@ -97,5 +97,9 @@ export function excludeRedirectedComparisons<T>(rows: T[], slugOf: (row: T) => s
  * redirect targets). Then archived 7 newly-retired redirect sources; the 4 Phase-2 slugs were
  * already archived. Net: 170 + 4 restored − 7 newly archived = 167. REDIRECTED_COMPARE_SLUGS
  * grows 131 → 142 (+11), so ceiling drops 435 → 424 per the floor invariant. 167 ≤ 424 ✓
+ *
+ * Dec 2026: 8 live same-intent duplicates (4 MacBook Air vs Pro variants, DDR5/DDR4,
+ * iPhone 18 Pro/Air, Korean/Vietnam War, MacBook Pro 14 vs 16 inch) folded into
+ * survivors in compare-redirects.ts. 167 − 8 = 159.
  */
-export const CANONICAL_COMPARISON_COUNT_FALLBACK = 167;
+export const CANONICAL_COMPARISON_COUNT_FALLBACK = 159;

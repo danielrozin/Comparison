@@ -164,6 +164,18 @@ const MANUAL_CONSOLIDATIONS: Record<string, string> = {
   "signal-vs-telegram-comparison": "signal-vs-telegram",
   "whatsapp-vs-telegram-2026": "whatsapp-vs-telegram",
   "whatsapp-vs-telegram-comparison": "whatsapp-vs-telegram",
+
+  // Dec 2026 (Google AI optimization guide: no separate page per query
+  // variation). Same-entity-pair pages that were all live and self-canonical.
+  // Survivor = most GSC impressions, else the fuller table (more rows).
+  "macbook-pro-vs-macbook-air-comparison-2026": "macbook-air-vs-macbook-pro",
+  "macbook-air-vs-macbook-pro-2026-comparison-which-to-buy": "macbook-air-vs-macbook-pro",
+  "macbook-air-vs-macbook-pro-differences-2026-specs-battery-performance": "macbook-air-vs-macbook-pro",
+  "best-macbook-2026-comparison-macbook-air-vs-pro-specs": "macbook-air-vs-macbook-pro",
+  "ddr5-vs-ddr4": "ddr4-vs-ddr5",
+  "iphone-18-pro-vs-iphone-air": "iphone-air-vs-iphone-18-pro",
+  "korean-war-vs-vietnam-war": "vietnam-war-vs-korean-war",
+  "macbook-pro-14-vs-16-inch": "macbook-pro-14-vs-macbook-pro-16",
 };
 
 // DAN-1265: entity-alias duplicates — same comparison, different entity naming.

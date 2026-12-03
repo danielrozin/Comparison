@@ -70,6 +70,12 @@ describe("classifyAiReferral", () => {
     expect(classifyAiReferral(search, ref)).toBe(want);
   });
 
+  it("classifies Google's googsrc=ai-uk AI-features parameter as google_ai", () => {
+    expect(classifyAiReferral("?type=x&googsrc=ai-uk", "https://www.google.co.uk/")).toBe("google_ai");
+    expect(classifyAiReferral("googsrc=AI-UK", "")).toBe("google_ai");
+    expect(classifyAiReferral("?googsrc=other", "https://www.google.com/")).toBeNull();
+  });
+
   it("does not treat Google search or unrelated hosts as AI", () => {
     expect(classifyAiReferral("", "https://www.google.com/")).toBeNull();
     expect(classifyAiReferral("", "https://notchatgpt.com.evil.io/")).toBeNull();

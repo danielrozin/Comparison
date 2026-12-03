@@ -27,7 +27,7 @@ const BING_404_VARIANTS: Record<string, string> = {
   "american-express-merchant-acceptance-rates-vs-mastercard-2025-2026": "american-express-vs-mastercard",
   "american-express-merchant-acceptance-rate-vs-mastercard-2025-2026": "american-express-vs-mastercard",
   "mastercard-vs-american-express-merchant-acceptance-comparison-2025-2026": "american-express-vs-mastercard",
-  "macbook-air-vs-macbook-pro-differences-2026-specs": "macbook-air-vs-macbook-pro-differences-2026-specs-battery-performance",
+  "macbook-air-vs-macbook-pro-differences-2026-specs": "macbook-air-vs-macbook-pro",
   "macbook-pro-vs-macbook-air-differences-2026": "macbook-air-vs-macbook-pro",
   "macbook-pro-vs-macbook-air-which-is-better-2026": "macbook-air-vs-macbook-pro",
   "xbox-series-x-vs-ps5-games-comparison-2026": "ps5-vs-xbox-series-x",
