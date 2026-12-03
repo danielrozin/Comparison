@@ -993,10 +993,10 @@ export async function incrementViewCount(comparisonId: string): Promise<void> {
   const prisma = getPrismaClient();
   if (prisma) {
     try {
-      await prisma.comparison.update({
-        where: { id: comparisonId },
-        data: { viewCount: { increment: 1 } },
-      });
+      // Raw SQL on purpose: Prisma's @updatedAt would stamp updated_at on every
+      // view, and updated_at feeds dateModified + sitemap lastmod. Google: don't
+      // change a page's date unless the content changed (Dec 2026 guidance).
+      await prisma.$executeRaw`UPDATE comparisons SET view_count = view_count + 1 WHERE id = ${comparisonId}`;
       return;
     } catch (e) {
       console.warn("Prisma incrementViewCount failed:", e);
@@ -2214,11 +2214,9 @@ export async function bulkUpdateSearchImpressions(
     for (let i = 0; i < slugs.length; i += 500) {
       const chunk = slugs.slice(i, i + 500);
       try {
-        const res = await prisma.comparison.updateMany({
-          where: { slug: { in: chunk } },
-          data: { searchImpressions: impressions },
-        });
-        matched += res.count;
+        // Raw SQL so the weekly GSC sync doesn't bump updated_at (it used to
+        // re-date every page with impressions each Tuesday 09:00 UTC).
+        matched += await prisma.$executeRaw`UPDATE comparisons SET search_impressions = ${impressions} WHERE slug = ANY(${chunk}::text[])`;
       } catch (e) {
         console.warn(
           `bulkUpdateSearchImpressions failed for value ${impressions} (${chunk.length} slugs):`,

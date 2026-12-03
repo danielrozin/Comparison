@@ -328,7 +328,7 @@ export const RECOVERY_CONSOLIDATIONS_404: Record<string, string> = {
   "stephen-curry-vs-kobe-bryant": "kobe-bryant-vs-steph-curry",
   "stephen-curry-vs-kobe-bryant-match-player-stats": "kobe-bryant-vs-steph-curry",
   "stephen-curry-match-player-stats-vs-kobe-bryant": "kobe-bryant-vs-steph-curry",
-  "14-inch-vs-16-inch-macbook-pro": "macbook-pro-14-vs-16-inch",
+  "14-inch-vs-16-inch-macbook-pro": "macbook-pro-14-vs-macbook-pro-16",
   // Kindle vs Kobo name orders. Confirmed 2026-10-03: each is a 404, or a 301
   // whose alphabetical shell lands on a 404. The canonical is the new page.
   "kobo-vs-kindle": "kindle-vs-kobo",

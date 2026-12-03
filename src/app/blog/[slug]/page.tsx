@@ -14,6 +14,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { breadcrumbSchema, faqSchema, socialSameAs, howToSchemaFromBlog, entityWikipediaSameAs } from "@/lib/seo/schema";
 import { getBlogSchemaExtras } from "@/lib/data/blog-schema-extras";
 import { applyBlogFanout, blogExcerptFix } from "@/lib/data/blog-fanout-qa";
+import { getFactCheck } from "@/lib/data/fact-check-log";
+import { FactCheckSources } from "@/components/comparison/FactCheckSources";
 import { BLOG_FIXES_2026_11_META } from "@/lib/data/blog-fact-fixes-2026-11";
 import { blogAuthorName, blogOgAuthors, blogReviewFields, editorialTeamAuthorNode, isHumanReviewedBlogSlug, stripUnreviewedBodyByline } from "@/lib/editorial/blog-authorship";
 import { filterLiveCompareSlugs, resolveCompareLinksInHtml } from "@/lib/seo/resolve-internal-links";
@@ -1240,6 +1242,13 @@ export default async function BlogPostPage({
               />
             </div>
           </section>
+
+          {/* Dec 2026: visible sourcing for hand-checked posts (Google gen-AI factuality guidance). */}
+          {getFactCheck("blog", slug) && (
+            <div className="mt-8">
+              <FactCheckSources entry={getFactCheck("blog", slug)} />
+            </div>
+          )}
 
           {/* Newsletter Signup */}
           <div className="mt-8">

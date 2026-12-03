@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIES, CATEGORY_SUBCATEGORIES } from "@/lib/utils/constants";
 import { listBlogArticles } from "@/lib/services/blog-generator";
+import { isRedirectedBlogSlug } from "@/lib/redirects/blog-redirects";
 import { findRepoBlogOverride } from "@/lib/data/nba-season-preview-blog";
 import { getReviewCategories, getReviewedEntities } from "@/lib/services/review-service";
 import { HUB_CONFIG } from "@/lib/data/hubs";
@@ -133,6 +134,8 @@ export default async function sitemap({
       { url: `${SITE_URL}/studies/most-compared-brands-2026`, lastModified: STUDIES_DATE, changeFrequency: "weekly", priority: 0.8 },
       { url: `${SITE_URL}/studies/b2b-saas-comparison-report-2026`, lastModified: STUDIES_DATE, changeFrequency: "weekly", priority: 0.8 },
       { url: `${SITE_URL}/studies/investing-comparison-report-2026`, lastModified: STUDIES_DATE, changeFrequency: "weekly", priority: 0.8 },
+      { url: `${SITE_URL}/studies/streaming-prices-december-2026`, lastModified: "2026-12-03", changeFrequency: "monthly", priority: 0.8 },
+      { url: `${SITE_URL}/corrections`, lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.5 },
       // Curated comparison landing pages
       { url: `${SITE_URL}/llm-comparisons`, lastModified: LLM_COMPARISONS_LAST_UPDATED, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/llm-comparisons/methodology`, lastModified: COMPARISONS_DATE, changeFrequency: "monthly", priority: 0.6 },
@@ -434,7 +437,8 @@ export default async function sitemap({
     let blogArticlePages: MetadataRoute.Sitemap = [];
     try {
       const { articles } = await listBlogArticles({ limit: MAX_URLS_PER_SITEMAP, status: "published" });
-      blogArticlePages = articles.map((article) => ({
+      // Redirect sources (same-intent clusters folded into one survivor) are not pages.
+      blogArticlePages = articles.filter((article) => !isRedirectedBlogSlug(article.slug)).map((article) => ({
         url: `${SITE_URL}/blog/${article.slug}`,
         // Repo overrides (ROO-235 refreshes) are what readers see; their
         // updatedAt, not the stale DB row's, is the page's last change.

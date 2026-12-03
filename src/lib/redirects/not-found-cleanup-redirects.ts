@@ -25,7 +25,7 @@ export const NOT_FOUND_CLEANUP_CONSOLIDATIONS: Record<string, string> = {
   "japan-vs-china-technology-comparison-2026": "japan-vs-china",
   "iphone-vs-samsung": "iphone-vs-samsung-galaxy",
   "macbook-air-vs-macbook-pro-difference-2026-specs":
-    "macbook-air-vs-macbook-pro-differences-2026-specs-battery-performance",
+    "macbook-air-vs-macbook-pro",
   // Bing Webmaster 404 report (2026-10-19). Each source returned 404 live on
   // www.aversusb.net; each target names the same two (or three) entities and
   // the same topic, and was checked as 200, index/follow, self-canonical and
@@ -56,7 +56,7 @@ export const NOT_FOUND_CLEANUP_CONSOLIDATIONS: Record<string, string> = {
   "mastercard-vs-american-express-merchant-acceptance-comparison-2025-2026":
     "american-express-vs-mastercard",
   "macbook-air-vs-macbook-pro-differences-2026-specs":
-    "macbook-air-vs-macbook-pro-differences-2026-specs-battery-performance",
+    "macbook-air-vs-macbook-pro",
   "macbook-pro-vs-macbook-air-differences-2026": "macbook-air-vs-macbook-pro",
   "macbook-pro-vs-macbook-air-which-is-better-2026":
     "macbook-air-vs-macbook-pro",

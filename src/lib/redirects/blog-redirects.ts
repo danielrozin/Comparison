@@ -427,10 +427,76 @@ const cmlExcludedRedirects: BlogRedirect[] = [
   },
 ];
 
+// Dec 2026 (Google AI optimization guide, updated Dec 2): "don't create separate
+// pages for every query or fan-out variation" — that is scaled content abuse.
+// These same-intent blog clusters were all live, self-canonical and indexable.
+// Survivor = the answer-first page, else the one with the most GSC impressions
+// (Sep 7 – Dec 2 2026). Capital One personal loans folds into the page that
+// states the current fact (no personal loans) rather than the higher-traffic one.
+const SAME_INTENT_CLUSTERS_DEC2026: Record<string, string[]> = {
+  "macbook-pro-thickness-2024-2026-how-the-latest-models-compare": [
+    "macbook-pro-thickness-2024-2026-complete-specs-model-comparison",
+    "macbook-pro-thickness-2024-2026-full-model-comparison",
+    "macbook-pro-thickness-2024-2026-complete-guide-to-all-current-models",
+    "macbook-pro-thickness-2024-2026-complete-specs-comparison",
+    "macbook-pro-thickness-2024-2026-latest-models-compared",
+    "macbook-pro-thickness-comparison-2024-2025-2026-models-explained",
+    "macbook-pro-thickness-2024-2026-complete-model-comparison",
+  ],
+  "mastercard-vs-american-express-credit-cards-2026-comparison-guide": [
+    "mastercard-vs-american-express-consumer-credit-cards-comparison-2026",
+    "mastercard-vs-american-express-credit-cards-2026-complete-consumer-comparison",
+    "mastercard-vs-american-express-complete-credit-card-comparison-2026",
+    "mastercard-vs-american-express-2026-credit-card-comparison-guide",
+    "mastercard-vs-american-express-2026-consumer-credit-card-comparison-guide",
+  ],
+  "does-capital-one-have-zelle": ["does-capital-one-have-zelle-in-2026-features-compared-to-chase"],
+  "does-capital-one-do-personal-loans": [
+    "does-capital-one-offer-personal-loans-in-2026-compare-capital-one-vs-chase-disco",
+  ],
+  "best-project-management-software-2026-asana-vs-monday-vs-clickup": [
+    "best-project-management-software-2026",
+    "best-project-management-software-2026-jira-monday-asana-compared",
+  ],
+  "most-advanced-fighter-jets-in-2026-top-5-global-air-superiority-leaders": [
+    "most-advanced-fighter-jets-in-2026-a-comprehensive-ranking",
+    "most-advanced-fighter-jets-in-2026-top-global-air-combat-aircraft",
+  ],
+  "best-vpn-services-2026-complete-comparison-guide": ["best-vpn-services-2026"],
+  "best-web-hosting-providers-2026-speed-price-support-compared": ["best-web-hosting-providers-2026"],
+  "delta-skymiles-vs-united-mileageplus-which-is-worth-more-2026": [
+    "delta-skymiles-vs-united-mileageplus-2026-which-loyalty-program-wins",
+  ],
+  "does-best-buy-price-match-amazon": ["does-best-buy-price-match-amazon-2026-guide"],
+  "does-chase-bank-offer-personal-loans": [
+    "does-chase-bank-offer-personal-loans-in-2026-complete-guide-vs-capital-one-other",
+  ],
+  "does-hulu-have-live-sports": ["does-hulu-have-live-sports-in-2026-nfl-nba-mlb-vs-espn-peacock"],
+  "does-target-price-match": ["does-target-price-match-complete-policy-guide-2026"],
+  "is-samsung-better-than-apple": ["is-samsung-better-than-apple-in-2026-iphone-vs-galaxy-comparison"],
+};
+
+const sameIntentRedirects: BlogRedirect[] = Object.entries(SAME_INTENT_CLUSTERS_DEC2026).flatMap(
+  ([survivor, dupes]) =>
+    dupes.map((slug) => ({
+      source: `/blog/${slug}`,
+      destination: `/blog/${survivor}`,
+      permanent: true as const,
+    })),
+);
+
 export const BLOG_REDIRECTS: BlogRedirect[] = [
   ...macbookRedirects,
   ...macbookAirRedirects,
   ...mercedesRedirects,
   ...gdpRedirects,
   ...cmlExcludedRedirects,
+  ...sameIntentRedirects,
 ];
+
+const BLOG_REDIRECT_SOURCES = new Set(BLOG_REDIRECTS.map((r) => r.source));
+
+/** True when /blog/{slug} 301s elsewhere — such slugs must not be listed as pages. */
+export function isRedirectedBlogSlug(slug: string): boolean {
+  return BLOG_REDIRECT_SOURCES.has(`/blog/${slug}`);
+}

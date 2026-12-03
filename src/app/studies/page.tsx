@@ -93,6 +93,12 @@ export default async function StudiesIndexPage() {
   // Published studies. Add new entries here as the program scales.
   const STUDIES: StudyEntry[] = [
     {
+      slug: "streaming-prices-december-2026",
+      title: "Streaming Prices, December 2026",
+      blurb: "What Netflix, Disney+, HBO Max, Paramount+ and Peacock cost now, plan by plan, with the yearly cost of each and the cheapest way to get all five. Every price is sourced.",
+      badge: "Price Tracker",
+    },
+    {
       slug: "b2b-saas-comparison-report-2026",
       title: "The B2B SaaS Comparison Report 2026",
       blurb: `${fmt(saasCount)} SaaS comparison pages analyzed: the most-compared software tools, the hottest category rivalries, and where challengers are out-pacing incumbents.`,

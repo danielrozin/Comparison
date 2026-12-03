@@ -51,6 +51,8 @@ import { RelatedBlogPosts } from "@/components/comparison/RelatedBlogPosts";
 import { DeferUntilVisible } from "@/components/comparison/DeferUntilVisible";
 import { InternalLinks } from "@/components/comparison/InternalLinks";
 import { ResourcesSection } from "@/components/comparison/ResourcesSection";
+import { FactCheckSources } from "@/components/comparison/FactCheckSources";
+import { getFactCheck } from "@/lib/data/fact-check-log";
 import { PartnerReviews } from "@/components/comparison/PartnerReviews";
 import { generateResources } from "@/lib/services/resources";
 import { getPartnerReviews } from "@/lib/data/partner-reviews";
@@ -1400,6 +1402,8 @@ export default function ComparisonPage(props: Props) {
 
           <ImplementationNote slug={comparison.slug} />
 
+          <FactCheckSources entry={getFactCheck("compare", comparison.slug)} />
+
           {/* Resources & Learn More */}
           <div id="resources" className="scroll-mt-28">
             <ResourcesSection
@@ -1694,6 +1698,8 @@ function MultiEntityLayout({
           )}
 
           <ImplementationNote slug={comparison.slug} />
+
+          <FactCheckSources entry={getFactCheck("compare", comparison.slug)} />
 
           <div id="resources" className="scroll-mt-28">
             <ResourcesSection
