@@ -118,6 +118,15 @@ export default function CorrectionsPage() {
                 {e.title}
               </Link>
             </h2>
+            {e.credit && (
+              <p className="mt-1 text-sm text-text-secondary">
+                Reported by {e.credit.name} (
+                <a href={e.credit.url} target="_blank" rel="noopener" className="text-blue-700 underline underline-offset-2">
+                  {e.credit.label}
+                </a>
+                )
+              </p>
+            )}
             <ul className="mt-3 space-y-1.5 list-disc pl-5 text-sm">
               {e.sources.map((s) => (
                 <li key={`${s.claim}|${s.url}`}>
