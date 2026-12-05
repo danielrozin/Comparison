@@ -163,7 +163,6 @@ import {
   BackToResults,
   TableOfContents,
   StickyCompareBar,
-  FloatingShareButton,
   QuickSectionNav,
 } from "@/components/comparison/ComparisonClientWidgets";
 
@@ -1126,7 +1125,7 @@ export default function ComparisonPage(props: Props) {
             placement="under-verdict-pro"
             lead=""
             label={UNDER_VERDICT_PRO_LABEL}
-            className="text-center leading-snug break-words"
+            className="hidden sm:block text-center leading-snug break-words"
           />
         </div>
       </div>
@@ -1162,8 +1161,8 @@ export default function ComparisonPage(props: Props) {
         ]}
       />
 
-      {/* Floating mobile share button — visible only on sm and below */}
-      <FloatingShareButton title={comparison.title} slug={comparison.slug} />
+      {/* No FloatingShareButton: the hero's Share button covers phones, and the
+          fixed 48px FAB sat on top of the Quick Answer text. */}
 
       {/* Sticky mini entity bar — slides in after scrolling past the hero */}
       {comparison.entities.length >= 2 && (
@@ -1185,7 +1184,7 @@ export default function ComparisonPage(props: Props) {
       {/* flex-wrap: at 390px the share icons + embed + like exceeded the row and
           pushed the document 51px wider than the viewport on every compare page.
           Hidden on phones: the icon rows pushed the H1 below the fold, and
-          FloatingShareButton already covers sharing there. */}
+          the hero Share button covers sharing there. */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 hidden sm:flex flex-wrap items-center justify-between gap-y-2">
         <ShareBar title={comparison.title} slug={comparison.slug} />
         <div className="flex items-center gap-2">
@@ -1534,7 +1533,7 @@ function MultiEntityLayout({
             placement="under-verdict-pro"
             lead=""
             label={UNDER_VERDICT_PRO_LABEL}
-            className="text-center leading-snug break-words"
+            className="hidden sm:block text-center leading-snug break-words"
           />
         </div>
       </div>

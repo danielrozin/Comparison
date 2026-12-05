@@ -39,6 +39,8 @@ export interface CompareContentOverride {
   shortAnswer?: string;
   /** Replaces a stored verdict that states wrong facts. */
   verdict?: string;
+  /** Replaces a stored Quick Answer TL;DR that states wrong facts. */
+  quickAnswerTldr?: string;
   /** Where each corrected claim was checked. Rendered as "Sources checked". */
   sources?: { claim: string; url: string }[];
   /** ISO date the sources were checked; defaults to the Nov 2026 round. */
@@ -372,6 +374,9 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
     ...comparison,
     ...(o.shortAnswer ? { shortAnswer: o.shortAnswer } : {}),
     ...(o.verdict ? { verdict: o.verdict } : {}),
+    ...(o.quickAnswerTldr && comparison.quickAnswer
+      ? { quickAnswer: { ...comparison.quickAnswer, tldr: o.quickAnswerTldr } }
+      : {}),
     keyDifferences,
     attributes,
     entities,

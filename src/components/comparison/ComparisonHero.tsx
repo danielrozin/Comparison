@@ -169,17 +169,18 @@ function EntityCard({
         )}
       </h3>
       {entity.shortDesc && (
-        <p className="text-xs sm:text-sm text-primary-100/80 leading-snug line-clamp-3">{entity.shortDesc}</p>
+        <p className="hidden sm:block text-sm text-primary-100/80 leading-snug">
+          <span className="line-clamp-3">{entity.shortDesc}</span>
+        </p>
       )}
-      {/* bestFor is authored as a full sentence, not a keyword. As a
-          rounded-full inline pill it collapsed to one or two words per line in
-          the ~160px mobile card and ran past the card's bottom edge. A block
-          with a normal radius and a line clamp reads correctly at any length.
-          No `block` class: it overrode line-clamp's display and the clamp never
-          applied (9+ lines on a 390px phone). */}
+      {/* bestFor is a full sentence. In the ~160px phone card any clamp cut it
+          mid-word (and padding let a 4th line peek out), so on phones it moves
+          to the full-width BestForList under the cards; from sm up it stays in
+          the card. The clamp sits on an inner span so padding can't reveal a
+          clipped line. */}
       {entity.bestFor && (
-        <p className={`mt-3 text-[11px] sm:text-xs font-semibold leading-snug px-2 sm:px-3 py-1.5 rounded-xl line-clamp-3 sm:line-clamp-4 break-words ${pillClass}`}>
-          {entity.bestFor}
+        <p className={`hidden sm:block mt-3 text-xs font-semibold leading-snug px-3 py-2 rounded-xl break-words ${pillClass}`}>
+          <span className="line-clamp-4">{entity.bestFor}</span>
         </p>
       )}
       <ScoreBar entity={entity} variant={variant} />
@@ -189,6 +190,28 @@ function EntityCard({
         </div>
       )}
     </div>
+  );
+}
+
+/** Phone-only "Best for" rows: full sentences, full width, nothing truncated. */
+function BestForList({ a, b }: { a: ComparisonEntityData; b: ComparisonEntityData }) {
+  const rows = [
+    { e: a, dot: "bg-primary-300" },
+    { e: b, dot: "bg-accent-300" },
+  ].filter((r) => r.e.bestFor);
+  if (rows.length === 0) return null;
+  return (
+    <dl className="sm:hidden mt-3 rounded-2xl bg-white/10 border border-white/15 divide-y divide-white/10 text-left">
+      {rows.map(({ e, dot }) => (
+        <div key={e.name} className="px-4 py-3">
+          <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-white/60">
+            <span className={`w-2 h-2 rounded-full ${dot}`} aria-hidden="true" />
+            {e.name} is best for
+          </dt>
+          <dd className="mt-1 text-sm leading-snug text-white">{e.bestFor}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -372,6 +395,8 @@ export function ComparisonHero({ comparison }: { comparison: ComparisonPageData 
             <EntityCard entity={entityB} variant="b" isWinner={winner === "b"} />
           </div>
         </div>
+
+        <BestForList a={entityA} b={entityB} />
 
         {/* Comparison stats row */}
         <div className="motion-safe:animate-fade-in" style={{ animationDelay: "0.35s" }}>

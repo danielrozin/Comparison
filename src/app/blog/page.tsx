@@ -594,17 +594,18 @@ export default async function BlogPage({
           until PostHog flag avb-aff-block-blog assigns "test". */}
       <BlogAffiliateExperiment path="/blog" />
 
-      {/* Category Filters — sticky below the header (h-16 = 64 px) so users can re-filter without scrolling back */}
+      {/* Category Filters — sticky below the header (h-16 = 64 px) so users can re-filter without scrolling back.
+          Phones: one swipeable row. Wrapped, the 13 chips made a 4-row, 209px sticky bar that covered a third of the screen. */}
       <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-border/60 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
           <nav aria-label="Filter articles by category">
-            <div className="flex flex-wrap gap-1 justify-center">
+            <div className="flex gap-1 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center sm:overflow-visible">
               {CATEGORIES.map((cat) => (
                 <Link
                   key={cat}
                   href={cat === "all" ? "/blog" : `/blog?category=${cat}`}
                   aria-current={activeCategory === cat ? "page" : undefined}
-                  className={`inline-flex items-center min-h-11 sm:min-h-0 px-4 py-1.5 rounded-full text-sm font-medium capitalize transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1 ${
+                  className={`flex-shrink-0 whitespace-nowrap inline-flex items-center min-h-11 sm:min-h-0 px-4 py-1.5 rounded-full text-sm font-medium capitalize transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1 ${
                     activeCategory === cat
                       ? "bg-gradient-to-r from-primary-600 to-accent-600 text-white shadow-sm"
                       : "text-text-secondary hover:bg-surface-alt hover:text-text"
