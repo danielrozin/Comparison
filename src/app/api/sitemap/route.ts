@@ -31,8 +31,14 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const type = searchParams.get("type") ?? "comparisons";
   const category = searchParams.get("category") ?? undefined;
-  const limit = Math.min(parseInt(searchParams.get("limit") ?? "500", 10), 2000);
-  const offset = parseInt(searchParams.get("offset") ?? "0", 10);
+  // Crawlers request the SearchAction/DataFeed URL template literally
+  // (limit={limit}); parseInt gives NaN there and Prisma throws → 500.
+  const intParam = (name: string, fallback: number) => {
+    const n = parseInt(searchParams.get(name) ?? "", 10);
+    return Number.isFinite(n) && n >= 0 ? n : fallback;
+  };
+  const limit = Math.min(intParam("limit", 500) || 500, 2000);
+  const offset = intParam("offset", 0);
   const format = searchParams.get("format") ?? "json";
 
   const prisma = getPrisma();
