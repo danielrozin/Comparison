@@ -59,6 +59,8 @@ export const FACT_FIXES_2026_12: Record<string, CompareContentOverride> = {
       "How much does it cost to withdraw money instantly?":
         "Cash App charges 0.5% to 1.75% (minimum $0.25) for an instant transfer and shows the exact fee before you confirm. PayPal charges 1.75% (minimum $0.25, maximum $25) on personal accounts. On a $100 withdrawal that is $0.50 to $1.75 on Cash App versus $1.75 on PayPal. Standard transfers are free on both.",
     },
+    quickAnswerTldr:
+      "PayPal wins for online shopping and international transfers with 200+ country coverage and 99%+ merchant acceptance; Cash App wins for domestic peer-to-peer transfers, with instant withdrawals from 0.5% and 1.5% cashback.",
     verdict:
       "Choose PayPal if you need robust buyer protection, international transfers, broad merchant acceptance, and flexibility across payment methods—essential for online shopping and global business. Choose Cash App if you primarily send money to friends domestically, want instant withdrawals that usually cost the same or less, earn better cashback on purchases, and prefer a streamlined mobile experience.",
     fanoutFaqs: [

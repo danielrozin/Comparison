@@ -473,7 +473,7 @@ export default async function EntityPage({ params }: PageProps) {
                   href={cat.href}
                   className="inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur-sm ring-1 ring-white/20 transition-all duration-150 hover:ring-white/40"
                 >
-                  <span className="capitalize">{cat.name}</span>
+                  <span className="capitalize">{cat.name.replace(/[_-]+/g, " ")}</span>
                   <span className="opacity-50">·</span>
                   <span className="opacity-75">{cat.count}</span>
                 </Link>

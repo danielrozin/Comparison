@@ -21,7 +21,7 @@ export function FactCheckSources({ entry }: { entry: FactCheckEntry | null }) {
         href={s.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-blue-700 underline underline-offset-2 hover:text-blue-900 break-words"
+        className="inline-block py-1 text-blue-700 underline underline-offset-2 hover:text-blue-900 break-words"
       >
         {sourceDomain(s.url)}
         <span className="sr-only"> (opens in new tab)</span>

@@ -1098,9 +1098,9 @@ export default async function BlogPostPage({
             />
             {/* ROO-50: text link under the compare lead, above the headline,
                 so the cookie banner cannot cover it. */}
-            <SoftPricingLine src={`blog-${slug}`} tone="onDark" className="mt-3 mb-4 text-center" />
+            <SoftPricingLine src={`blog-${slug}`} tone="onDark" className="hidden sm:block mt-3 mb-4 text-center" />
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-tight mb-4">
+            <h1 className="mt-4 sm:mt-0 text-[1.75rem] sm:text-4xl lg:text-5xl font-display font-bold leading-tight mb-4">
               {article.title}
             </h1>
 
