@@ -16,6 +16,7 @@
 
 import type { ComparisonPageData as Comparison, FAQData, KeyDifference } from "@/types";
 import { FACT_FIXES_2026_11 } from "@/lib/data/compare-fact-fixes-2026-11";
+import { FACT_FIXES_2026_12 } from "@/lib/data/compare-fact-fixes-2026-12";
 
 interface AttributeValueOverride {
   valueText: string;
@@ -38,12 +39,24 @@ export interface CompareContentOverride {
   shortAnswer?: string;
   /** Replaces a stored verdict that states wrong facts. */
   verdict?: string;
-  /** Where each corrected claim was checked. Documentation only; not rendered. */
+  /** Where each corrected claim was checked. Rendered as "Sources checked". */
   sources?: { claim: string; url: string }[];
+  /** ISO date the sources were checked; defaults to the Nov 2026 round. */
+  checkedOn?: string;
+  /** Reader who reported the error, credited in "Sources checked" and /corrections. */
+  credit?: FactCheckCredit;
+}
+
+export interface FactCheckCredit {
+  name: string;
+  /** Link shown with the credit (the reporter's own resource). */
+  url: string;
+  label: string;
 }
 
 export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> = {
   ...FACT_FIXES_2026_11,
+  ...FACT_FIXES_2026_12,
   // GSC Aug–Nov 2026: 264 impressions from 10+-word prompts, avg position ~5.
   // The stored row treated the $24K+ Terminal as Bloomberg's only option and
   // said there was no personal or student plan — Bloomberg.com sells both.

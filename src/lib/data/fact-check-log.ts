@@ -7,6 +7,7 @@
 
 import { COMPARE_CONTENT_OVERRIDES } from "@/lib/data/compare-content-overrides";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
+import type { FactCheckCredit } from "@/lib/data/compare-content-overrides";
 
 export interface FactCheckSource {
   claim: string;
@@ -20,6 +21,7 @@ export interface FactCheckEntry {
   title: string;
   checkedOn: string; // ISO date
   sources: FactCheckSource[];
+  credit?: FactCheckCredit;
 }
 
 /** Date the Nov 2026 fact-check rounds (PRs #573–#575) were researched and shipped. */
@@ -76,8 +78,8 @@ function cleanSources(sources: FactCheckSource[] | undefined): FactCheckSource[]
 }
 
 export function getFactCheck(kind: "compare" | "blog", slug: string): FactCheckEntry | null {
-  const raw =
-    kind === "compare" ? COMPARE_CONTENT_OVERRIDES[slug]?.sources : BLOG_FANOUT[slug]?.sources;
+  const override = kind === "compare" ? COMPARE_CONTENT_OVERRIDES[slug] : undefined;
+  const raw = kind === "compare" ? override?.sources : BLOG_FANOUT[slug]?.sources;
   const sources = cleanSources(raw);
   if (sources.length === 0) return null;
   return {
@@ -85,8 +87,9 @@ export function getFactCheck(kind: "compare" | "blog", slug: string): FactCheckE
     slug,
     path: `/${kind}/${slug}`,
     title: titleFor(kind, slug),
-    checkedOn: NOV_2026_CHECK_DATE,
+    checkedOn: override?.checkedOn ?? NOV_2026_CHECK_DATE,
     sources,
+    ...(override?.credit ? { credit: override.credit } : {}),
   };
 }
 
@@ -98,7 +101,8 @@ export function listFactChecks(): FactCheckEntry[] {
   const blog = Object.keys(BLOG_FANOUT)
     .map((slug) => getFactCheck("blog", slug))
     .filter((e): e is FactCheckEntry => e !== null);
-  return [...compare, ...blog];
+  // Newest checks first.
+  return [...compare, ...blog].sort((a, b) => b.checkedOn.localeCompare(a.checkedOn));
 }
 
 /** "nytimes.com" from a URL, for compact source labels. */

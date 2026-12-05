@@ -46,6 +46,20 @@ export function FactCheckSources({ entry }: { entry: FactCheckEntry | null }) {
         </Link>
         .
       </p>
+      {entry.credit && (
+        <p className="text-sm text-text-secondary mt-2">
+          Thanks to {entry.credit.name} for reporting an out-of-date figure. See their{" "}
+          <a
+            href={entry.credit.url}
+            target="_blank"
+            rel="noopener"
+            className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+          >
+            {entry.credit.label}
+          </a>
+          .
+        </p>
+      )}
       <ul className="mt-4 space-y-2 list-disc pl-5">{first.map(item)}</ul>
       {rest.length > 0 && (
         <details className="mt-3">
