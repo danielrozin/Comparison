@@ -3,6 +3,7 @@ import { headerSafe } from "@/lib/utils/header-safe";
 import { getPrisma } from "@/lib/db/prisma";
 import { BEST_CONFIG } from "@/lib/data/best-entries";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
+import { softenTestingClaims, softenTestingClaimsDeep } from "@/lib/data/best-claims";
 
 // GET /api/v1/best/{slug}
 //
@@ -69,15 +70,15 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     });
 
     if (row) {
-      title = row.title;
-      h1 = row.h1;
-      description = row.description;
+      title = softenTestingClaims(row.title);
+      h1 = softenTestingClaims(row.h1);
+      description = softenTestingClaims(row.description);
       category = row.category;
       authorName = row.authorName;
       publishedAt = row.publishedAt;
       updatedAt = row.updatedAt;
-      listItems = (row.listItems as unknown as ListItem[]) ?? [];
-      faqs = (row.faqs as unknown as FAQ[]) ?? [];
+      listItems = softenTestingClaimsDeep((row.listItems as unknown as ListItem[]) ?? []);
+      faqs = softenTestingClaimsDeep((row.faqs as unknown as FAQ[]) ?? []);
     }
   }
 

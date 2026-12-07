@@ -6,6 +6,7 @@ import { HubShell } from "@/components/layout/HubShell";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { BEST_CONFIG } from "@/lib/data/best-entries";
 import { getPrisma } from "@/lib/db/prisma";
+import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
 
 // DB-published best pages appear alongside the static config; refresh hourly.
 export const revalidate = 3600;
@@ -50,7 +51,7 @@ async function getListings(): Promise<BestListing[]> {
         select: { slug: true, title: true, description: true, updatedAt: true },
       });
       for (const p of dbPages) {
-        if (!listings.has(p.slug)) {
+        if (!listings.has(p.slug) && !isRedirectedBestSlug(p.slug)) {
           listings.set(p.slug, {
             slug: p.slug,
             h1: p.title,
