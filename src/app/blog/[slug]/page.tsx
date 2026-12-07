@@ -62,6 +62,28 @@ import { buildPageTitle } from "@/lib/seo/metadata";
 // stored metaTitle was truncated, double-branded or buried the answer.
 const BLOG_META_OVERRIDES: Record<string, { title: string; description: string }> = {
   ...BLOG_FIXES_2026_11_META,
+  // Dec 7 2026 GSC audit (US mobile): question queries at position ~10 with 0 clicks.
+  // Titles now answer the question and promise the "how", matching the post body.
+  "does-amazon-take-apple-pay-in-2026": {
+    title: "Why Doesn't Amazon Take Apple Pay? (And What to Use)",
+    description:
+      "Amazon's website and app don't accept Apple Pay. See why, how to add the same card to your Amazon Wallet, and other easy ways to pay.",
+  },
+  "does-amex-have-zelle-in-2026-alternatives-explained": {
+    title: "Does Amex Have Zelle? Yes, With Rewards Checking",
+    description:
+      "Zelle works with Amex Rewards Checking, not Amex credit or charge cards. See how to send money with Zelle at Amex and what to use instead.",
+  },
+  "does-best-buy-price-match-amazon": {
+    title: "Does Best Buy Price Match Amazon? Yes, Here's How",
+    description:
+      "Yes. Best Buy matches Amazon.com prices on identical items, at checkout or within 15 days. See what qualifies, what's excluded and how to ask.",
+  },
+  "are-chase-and-capital-one-affiliated": {
+    title: "Are Chase and Capital One Affiliated? No, Here's Why",
+    description:
+      "No. Chase is part of JPMorgan Chase and Capital One is a separate public company. See who owns each bank and how their cards compare.",
+  },
   "is-wayfair-furniture-better-than-ikea-honest-comparison": {
     title: "Wayfair vs IKEA: Which Furniture Lasts Longer?",
     description:
