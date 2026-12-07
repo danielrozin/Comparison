@@ -16,6 +16,7 @@ import { latestEditorialUpdatedAt } from "@/lib/data/editorial-compares/listing"
 import { LAST_UPDATED as BROWSER_COMPARISON_LAST_UPDATED } from "@/app/browser-comparison-2026/last-updated";
 import { LAST_UPDATED as LLM_COMPARISONS_LAST_UPDATED } from "@/app/llm-comparisons/last-updated";
 import { LAST_UPDATED as PASSWORD_MANAGER_LAST_UPDATED } from "@/app/password-manager-comparison/last-updated";
+import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
 
 function repoOverrideUpdatedAt(slug: string): string | undefined {
   const updatedAt = findRepoBlogOverride(slug)?.updatedAt;
@@ -240,7 +241,7 @@ export default async function sitemap({
           select: { slug: true, updatedAt: true },
         });
         for (const page of dbBestPages) {
-          if (!staticBestSlugs.has(page.slug)) {
+          if (!staticBestSlugs.has(page.slug) && !isRedirectedBestSlug(page.slug)) {
             bestPages.push({
               url: `${SITE_URL}/best/${page.slug}`,
               lastModified: page.updatedAt,

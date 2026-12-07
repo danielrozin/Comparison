@@ -3,6 +3,7 @@ import { getPrisma } from "@/lib/db/prisma";
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { SITE_URL } from "@/lib/utils/constants";
 import { HUB_CONFIG } from "@/lib/data/hubs";
+import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
 
 // GET /api/sitemap
 // Returns a JSON sitemap (DataFeed JSON-LD) of all published content.
@@ -158,7 +159,7 @@ export async function GET(request: NextRequest) {
       }),
     ]);
     const hasMore = offset + limit < total;
-    const urls = bestPages.map((p) => ({
+    const urls = bestPages.filter((p) => !isRedirectedBestSlug(p.slug)).map((p) => ({
       url: `${SITE_URL}/best/${p.slug}`,
       slug: p.slug,
       title: p.title,

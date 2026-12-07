@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { withBotId } from "botid/next/config";
 import { withSentryConfig } from "@sentry/nextjs";
 import { BLOG_REDIRECTS } from "./src/lib/redirects/blog-redirects";
+import { BEST_REDIRECTS } from "./src/lib/redirects/best-redirects";
 import { VS_REDIRECTS } from "./src/lib/redirects/vs-redirects";
 import { ENTITY_REDIRECTS } from "./src/lib/redirects/entity-redirects";
 import { CATEGORY_SOFT_404_REDIRECTS } from "./src/lib/redirects/category-soft-404-redirects";
@@ -24,6 +25,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...BLOG_REDIRECTS,
+      ...BEST_REDIRECTS,
       ...VS_REDIRECTS,
       // ROO-271: compare→compare consolidations are no longer edge rules.
       // getStaticProps 301s an alias only when its survivor is live and
