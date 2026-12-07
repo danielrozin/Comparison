@@ -11,6 +11,7 @@
 
 import type { ComparisonEntityData, AffiliateLink } from "@/types";
 import { getPrisma } from "@/lib/db/prisma";
+import { findTrackedProgram } from "@/lib/affiliate/programs";
 
 const AMAZON_TAG = process.env.NEXT_PUBLIC_AMAZON_AFFILIATE_TAG || "";
 const AFFILIATE_ENABLED = process.env.NEXT_PUBLIC_AFFILIATE_ENABLED === "true";
@@ -789,6 +790,13 @@ export function generateAffiliateLinks(
   category: string | null,
 ): AffiliateLink[] {
   if (!AFFILIATE_ENABLED) return [];
+
+  // Approved programs with a tracked link (src/lib/affiliate/programs.ts) win
+  // over the untracked brand homepage / Amazon search fallbacks.
+  const tracked = findTrackedProgram(entity.name);
+  if (tracked) {
+    return [{ url: tracked.trackingUrl, partner: tracked.partner, label: `Get ${entity.name}` }];
+  }
 
   const links: AffiliateLink[] = [];
 
