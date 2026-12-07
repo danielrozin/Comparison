@@ -1,5 +1,6 @@
 import type { ComparisonEntityData } from "@/types";
 import { isDigitalEntity, isNonBuyableEntity, isVehicleEntity } from "@/lib/services/affiliate";
+import { TRACKED_PARTNERS } from "./programs";
 
 /**
  * ROO-411 — which compares may show a shop (affiliate) CTA.
@@ -117,16 +118,21 @@ export function classifyAffiliateCompare({
 }
 
 /**
- * Non-buyable compares lose every shop link (Amazon, brand homepage, generic
- * "Learn more"), so the hero button, sticky bar, under-verdict row and
- * Where-to-buy list all render nothing and fire no affiliate events.
+ * Non-buyable compares lose every untracked shop link (Amazon, brand homepage,
+ * generic "Learn more"). Tracked links from programs we're approved for
+ * (programs.ts) stay, since they are the product itself (e.g. Wix).
  */
 export function applyAffiliateCompareRule<T extends ComparisonEntityData>(
   entities: T[],
   classification: AffiliateCompareClass,
 ): T[] {
   if (classification.buyable) return entities;
-  return entities.map((entity) => ({ ...entity, affiliateLinks: [] }));
+  // Tracked programs we're approved for (Wix, invideo…) are relevant on
+  // software compares too; only the untracked shop/brand/generic links go.
+  return entities.map((entity) => ({
+    ...entity,
+    affiliateLinks: (entity.affiliateLinks ?? []).filter((l) => TRACKED_PARTNERS.has(l.partner)),
+  }));
 }
 
 export { affiliateCtaLabel, shortProductName } from "./affiliate-cta-label";
