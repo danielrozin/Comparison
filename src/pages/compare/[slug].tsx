@@ -331,6 +331,22 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
     description:
       "Bloomberg or the Wall Street Journal? Compare price, market coverage, career reporting and apps side by side. Pick the right subscription.",
   },
+  // Dec 7 2026 GSC audit (US mobile): exact-match queries at position 8–16 with 0 clicks.
+  "geico-vs-state-farm": {
+    title: "GEICO vs State Farm 2026: Which Car Insurer Fits You?",
+    description:
+      "GEICO sells direct online and by phone; State Farm sells through local agents and is owned by policyholders. See who each suits and how to compare quotes.",
+  },
+  "macy-s-vs-nordstrom": {
+    title: "Macy's vs Nordstrom: Which Is Cheaper in 2026?",
+    description:
+      "Macy's is the mid-priced department store; Nordstrom is the upscale one known for service. Compare prices, brands and shopping experience side by side.",
+  },
+  "doordash-vs-uber-eats": {
+    title: "Uber Eats vs DoorDash 2026: Which Is Better?",
+    description:
+      "Uber Eats or DoorDash? Compare restaurant selection, delivery fees, memberships and speed side by side. See which app to order from where you live.",
+  },
 };
 
 async function getComparisonVotes(comparisonId: string): Promise<ComparisonVoteData | null> {
