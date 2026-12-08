@@ -152,6 +152,8 @@ For a lower-cost live TV option, read our [Sling TV vs YouTube TV guide](/blog/s
 3. **Check bundles before stacking.** Disney+ and Hulu together cost $12.99 with ads; Prime Video is already in Amazon Prime.
 4. **Confirm the price on the service's own page before you subscribe.** Several services raised prices in 2026, and existing subscribers often switch to new prices on a later billing date.
 
+All current figures in one place: see the [AversusB December 2026 price check](/blog/consumer-price-check-december-2026) for streaming, delivery and savings prices side by side.
+
 ## Frequently asked questions
 
 ${FAQ_SECTION}

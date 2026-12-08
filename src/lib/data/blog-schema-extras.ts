@@ -34,6 +34,7 @@ import { IKEA_WAYFAIR_BLOG_SLUG, IKEA_WAYFAIR_FAQS } from "@/lib/data/ikea-wayfa
 import { BEST_ROBOT_VACUUMS_BLOG_SLUG, BEST_ROBOT_VACUUMS_FAQS } from "@/lib/data/best-robot-vacuums-blog";
 import { NORMAL_BLOOD_PRESSURE_BLOG_SLUG, NORMAL_BLOOD_PRESSURE_FAQS } from "@/lib/data/normal-blood-pressure-blog";
 import { HOME_DEPOT_CARD_BLOG_SLUG, HOME_DEPOT_CARD_FAQS } from "@/lib/data/home-depot-credit-card-blog";
+import { PRICE_CHECK_DEC_2026_BLOG_SLUG, PRICE_CHECK_DEC_2026_FAQS } from "@/lib/data/price-check-dec-2026-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
@@ -60,6 +61,7 @@ export interface BlogSchemaExtras {
 
 export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   // Dec 2026 repo rewrites: FAQs mirror each post's visible FAQ section.
+  [PRICE_CHECK_DEC_2026_BLOG_SLUG]: { faqs: PRICE_CHECK_DEC_2026_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
   [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
   [CHASE_CAPITAL_ONE_BLOG_SLUG]: { faqs: CHASE_CAPITAL_ONE_FAQS },

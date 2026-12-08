@@ -112,6 +112,8 @@ If you mostly cook but want help with planning, a meal kit is a different trade-
 
 Yes. Amazon's page on the offer now says the Grubhub+ offer for Prime members is no longer available. Grubhub's app listing says Grubhub+ is $9.99 a month after a 30-day free trial.
 
+All current figures in one place: see the [AversusB December 2026 price check](/blog/consumer-price-check-december-2026) for streaming, delivery and savings prices side by side.
+
 ## Frequently asked questions
 
 ${FAQ_SECTION}
