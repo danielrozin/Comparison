@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { applyBlogFanout, BLOG_FANOUT, blogExcerptFix } from "@/lib/data/blog-fanout-qa";
 import { BLOG_FIXES_2026_11, BLOG_FIXES_2026_11_META } from "@/lib/data/blog-fact-fixes-2026-11";
 import { getBlogSchemaExtras } from "@/lib/data/blog-schema-extras";
+import { findRepoBlogOverride } from "@/lib/data/nba-season-preview-blog";
 
 describe("BLOG_FIXES_2026_11", () => {
   it("is merged into BLOG_FANOUT, cites sources and has no HTML entities", () => {
@@ -16,6 +17,8 @@ describe("BLOG_FIXES_2026_11", () => {
 
   it("emits FAQPage markup that mirrors the visible Quick answers", () => {
     for (const [slug, fix] of Object.entries(BLOG_FIXES_2026_11)) {
+      // Repo rewrites (Dec 2026) render their own FAQ section instead.
+      if (findRepoBlogOverride(slug)) continue;
       expect(getBlogSchemaExtras(slug)?.faqs, slug).toEqual(fix.faqs);
     }
   });
