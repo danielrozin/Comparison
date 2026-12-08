@@ -54,6 +54,7 @@ import { BLOG_COMPARE_SOFT_HREF } from "@/lib/data/blog-compare-constants";
 import {
   NBA_SEASON_PREVIEW_BLOG_SLUG,
   NBA_SEASON_PREVIEW_SOURCE_PAGE,
+  findRepoBlogOverride,
   splitHtmlAtCompareCtas,
 } from "@/lib/data/nba-season-preview-blog";
 import { AuthorByline } from "@/components/comparison/AuthorByline";
@@ -372,13 +373,17 @@ export async function generateMetadata({
   if (!stored) {
     return { title: "Article Not Found" };
   }
-  const article = { ...stored, excerpt: blogExcerptFix(slug) ?? stored.excerpt };
+  // A hand-checked repo rewrite (findRepoBlogOverride) carries its own title,
+  // excerpt and description; older Nov 2026 patches only apply to DB copy.
+  const isRepoRewrite = !!findRepoBlogOverride(slug);
+  const metaOverride = isRepoRewrite ? undefined : BLOG_META_OVERRIDES[slug];
+  const article = { ...stored, excerpt: (isRepoRewrite ? undefined : blogExcerptFix(slug)) ?? stored.excerpt };
   const ogImage = `${SITE_URL}/api/og?title=${encodeURIComponent(article.title)}&type=blog&cat=${encodeURIComponent(article.category || "")}`;
   return {
     // Absolute + buildPageTitle: stored metaTitles sometimes already end in a
     // brand ("| aversusb"), and the root template would append another one.
-    title: { absolute: buildPageTitle(BLOG_META_OVERRIDES[slug]?.title ?? (article.metaTitle || article.title)) },
-    description: BLOG_META_OVERRIDES[slug]?.description ?? (article.metaDescription || article.excerpt),
+    title: { absolute: buildPageTitle(metaOverride?.title ?? (article.metaTitle || article.title)) },
+    description: metaOverride?.description ?? (article.metaDescription || article.excerpt),
     // Dec 2026 triage: low-value posts stay reachable but out of Google's index.
     robots: isNoindexBlogSlug(slug)
       ? { index: false, follow: true }
@@ -564,8 +569,11 @@ export default async function BlogPostPage({
   const article = {
     ...rawArticle,
     // Nov 2026: fan-out Quick answers + hand-checked corrections (blog-fanout-qa.ts).
-    content: applyBlogFanout(slug, stripUnreviewedBodyByline(rawArticle.content, slug)),
-    excerpt: blogExcerptFix(slug) ?? rawArticle.excerpt,
+    // Repo rewrites already include their own FAQ and corrections.
+    content: findRepoBlogOverride(slug)
+      ? rawArticle.content
+      : applyBlogFanout(slug, stripUnreviewedBodyByline(rawArticle.content, slug)),
+    excerpt: (findRepoBlogOverride(slug) ? undefined : blogExcerptFix(slug)) ?? rawArticle.excerpt,
     relatedComparisonSlugs: await resolveBlogRelatedCompareSlugs(
       slug,
       rawArticle.relatedComparisonSlugs ?? []

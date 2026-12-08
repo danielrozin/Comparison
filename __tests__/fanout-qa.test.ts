@@ -3,6 +3,7 @@ import type { ComparisonPageData as Comparison } from "@/types";
 import { applyCompareContentOverride, COMPARE_CONTENT_OVERRIDES } from "@/lib/data/compare-content-overrides";
 import { applyBlogFanout, BLOG_FANOUT, IKEA_WAYFAIR_SLUG } from "@/lib/data/blog-fanout-qa";
 import { getBlogSchemaExtras } from "@/lib/data/blog-schema-extras";
+import { IKEA_WAYFAIR_FAQS } from "@/lib/data/ikea-wayfair-blog";
 
 const SLUG = "bloomberg-vs-the-wall-street-journal";
 
@@ -104,6 +105,8 @@ describe("applyBlogFanout", () => {
   });
 
   it("FAQPage schema mirrors the visible Quick answers", () => {
-    expect(getBlogSchemaExtras(IKEA_WAYFAIR_SLUG)?.faqs).toEqual(BLOG_FANOUT[IKEA_WAYFAIR_SLUG].faqs);
+    // IKEA vs Wayfair is now a repo rewrite (Dec 2026) with its own FAQ section,
+    // so its schema follows the rewrite, not the Nov Quick answers.
+    expect(getBlogSchemaExtras(IKEA_WAYFAIR_SLUG)?.faqs).toEqual(IKEA_WAYFAIR_FAQS);
   });
 });

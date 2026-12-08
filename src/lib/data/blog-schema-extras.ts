@@ -26,7 +26,15 @@ import { CHEAPEST_CAR_INSURANCE_FAQS } from "@/lib/data/cheapest-car-insurance-b
 import { MARVEL_MOVIES_RANKED_FAQS } from "@/lib/data/marvel-movies-ranked-blog";
 import { KDENLIVE_SHOTCUT_RESOLVE_FAQS } from "@/lib/data/kdenlive-shotcut-resolve-blog";
 import { FREE_WORD_ALTERNATIVE_MAC_FAQS } from "@/lib/data/free-word-alternative-mac-blog";
-import { BLOG_FANOUT, CHASE_CAPITAL_ONE_SLUG, IKEA_WAYFAIR_SLUG, STREAMING_SPORTS_SLUG } from "@/lib/data/blog-fanout-qa";
+import { BEST_STREAMING_2026_BLOG_SLUG, BEST_STREAMING_2026_FAQS } from "@/lib/data/best-streaming-2026-blog";
+import { BEST_FOOD_DELIVERY_BLOG_SLUG, BEST_FOOD_DELIVERY_FAQS } from "@/lib/data/best-food-delivery-apps-blog";
+import { CHASE_CAPITAL_ONE_BLOG_SLUG, CHASE_CAPITAL_ONE_FAQS } from "@/lib/data/chase-capital-one-blog";
+import { MARCUS_HYSA_BLOG_SLUG, MARCUS_HYSA_FAQS } from "@/lib/data/marcus-hysa-blog";
+import { IKEA_WAYFAIR_BLOG_SLUG, IKEA_WAYFAIR_FAQS } from "@/lib/data/ikea-wayfair-blog";
+import { BEST_ROBOT_VACUUMS_BLOG_SLUG, BEST_ROBOT_VACUUMS_FAQS } from "@/lib/data/best-robot-vacuums-blog";
+import { NORMAL_BLOOD_PRESSURE_BLOG_SLUG, NORMAL_BLOOD_PRESSURE_FAQS } from "@/lib/data/normal-blood-pressure-blog";
+import { HOME_DEPOT_CARD_BLOG_SLUG, HOME_DEPOT_CARD_FAQS } from "@/lib/data/home-depot-credit-card-blog";
+import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
   question: string;
@@ -51,11 +59,15 @@ export interface BlogSchemaExtras {
 }
 
 export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
-  // Nov 2026 AI Mode: FAQs mirror the visible "Quick answers" section that
-  // blog-fanout-qa.ts inserts into the post.
-  [IKEA_WAYFAIR_SLUG]: { faqs: BLOG_FANOUT[IKEA_WAYFAIR_SLUG].faqs },
-  [CHASE_CAPITAL_ONE_SLUG]: { faqs: BLOG_FANOUT[CHASE_CAPITAL_ONE_SLUG].faqs },
-  [STREAMING_SPORTS_SLUG]: { faqs: BLOG_FANOUT[STREAMING_SPORTS_SLUG].faqs },
+  // Dec 2026 repo rewrites: FAQs mirror each post's visible FAQ section.
+  [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
+  [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
+  [CHASE_CAPITAL_ONE_BLOG_SLUG]: { faqs: CHASE_CAPITAL_ONE_FAQS },
+  [MARCUS_HYSA_BLOG_SLUG]: { faqs: MARCUS_HYSA_FAQS },
+  [IKEA_WAYFAIR_BLOG_SLUG]: { faqs: IKEA_WAYFAIR_FAQS },
+  [BEST_ROBOT_VACUUMS_BLOG_SLUG]: { faqs: BEST_ROBOT_VACUUMS_FAQS },
+  [NORMAL_BLOOD_PRESSURE_BLOG_SLUG]: { faqs: NORMAL_BLOOD_PRESSURE_FAQS },
+  [HOME_DEPOT_CARD_BLOG_SLUG]: { faqs: HOME_DEPOT_CARD_FAQS },
   // ROO-235: FAQs mirror the visible FAQ section of the repo article.
   "imax-vs-dolby-cinema-2026-is-the-premium-ticket-worth-it": { faqs: IMAX_DOLBY_FAQS },
   // ROO-272: FAQs mirror the visible FAQ section of the repo article.
