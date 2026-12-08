@@ -467,13 +467,24 @@ const SAME_INTENT_CLUSTERS_DEC2026: Record<string, string[]> = {
   "delta-skymiles-vs-united-mileageplus-which-is-worth-more-2026": [
     "delta-skymiles-vs-united-mileageplus-2026-which-loyalty-program-wins",
   ],
-  "does-best-buy-price-match-amazon": ["does-best-buy-price-match-amazon-2026-guide"],
   "does-chase-bank-offer-personal-loans": [
     "does-chase-bank-offer-personal-loans-in-2026-complete-guide-vs-capital-one-other",
   ],
   "does-hulu-have-live-sports": ["does-hulu-have-live-sports-in-2026-nfl-nba-mlb-vs-espn-peacock"],
   "does-target-price-match": ["does-target-price-match-complete-policy-guide-2026"],
   "is-samsung-better-than-apple": ["is-samsung-better-than-apple-in-2026-iphone-vs-galaxy-comparison"],
+  // Dec 8 2026 blog triage: same-intent posts with no traffic, folded into the stronger one.
+  "best-wireless-earbuds-2026-airpods-pro-vs-galaxy-buds-vs-sony-wf-1000xm6": [
+    "galaxy-buds-3-vs-sony-wf1000xm6-2026-which-wireless-earbuds-win",
+  ],
+  "best-website-builders-2026-wix-vs-squarespace-vs-wordpress": [
+    "wix-vs-wordpress-2026-which-is-better-for-your-website",
+  ],
+  "how-to-get-a-cashiers-check": ["what-is-a-cashiers-check"],
+  "does-best-buy-price-match-amazon": ["does-best-buy-price-match-amazon-2026-guide", "does-best-buy-do-price-match"],
+  "best-ai-assistants-2026-chatgpt-vs-claude-vs-gemini-vs-perplexity": [
+    "best-ai-chatbots-2026-chatgpt-vs-claude-vs-gemini-vs-perplexity",
+  ],
 };
 
 const sameIntentRedirects: BlogRedirect[] = Object.entries(SAME_INTENT_CLUSTERS_DEC2026).flatMap(

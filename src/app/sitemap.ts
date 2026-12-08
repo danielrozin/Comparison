@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { CATEGORIES, CATEGORY_SUBCATEGORIES } from "@/lib/utils/constants";
 import { listBlogArticles } from "@/lib/services/blog-generator";
 import { isRedirectedBlogSlug } from "@/lib/redirects/blog-redirects";
+import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 import { findRepoBlogOverride } from "@/lib/data/nba-season-preview-blog";
 import { getReviewCategories, getReviewedEntities } from "@/lib/services/review-service";
 import { HUB_CONFIG } from "@/lib/data/hubs";
@@ -438,8 +439,11 @@ export default async function sitemap({
     let blogArticlePages: MetadataRoute.Sitemap = [];
     try {
       const { articles } = await listBlogArticles({ limit: MAX_URLS_PER_SITEMAP, status: "published" });
-      // Redirect sources (same-intent clusters folded into one survivor) are not pages.
-      blogArticlePages = articles.filter((article) => !isRedirectedBlogSlug(article.slug)).map((article) => ({
+      // Redirect sources (same-intent clusters folded into one survivor) are not pages,
+      // and noindexed posts (Dec 2026 triage) don't belong in a sitemap.
+      blogArticlePages = articles
+        .filter((article) => !isRedirectedBlogSlug(article.slug) && !isNoindexBlogSlug(article.slug))
+        .map((article) => ({
         url: `${SITE_URL}/blog/${article.slug}`,
         // Repo overrides (ROO-235 refreshes) are what readers see; their
         // updatedAt, not the stale DB row's, is the page's last change.

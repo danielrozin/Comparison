@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
+import { isRedirectedBlogSlug } from "@/lib/redirects/blog-redirects";
 import { getPrisma } from "@/lib/db/prisma";
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { SITE_URL } from "@/lib/utils/constants";
@@ -71,7 +73,8 @@ export async function GET(request: NextRequest) {
     ]);
 
     const hasMore = offset + limit < total;
-    const urls = articles.map((a) => ({
+    // Noindexed (Dec 2026 triage) and redirected posts are not listed.
+    const urls = articles.filter((a) => !isNoindexBlogSlug(a.slug) && !isRedirectedBlogSlug(a.slug)).map((a) => ({
       url: `${SITE_URL}/blog/${a.slug}`,
       slug: a.slug,
       title: a.title,
