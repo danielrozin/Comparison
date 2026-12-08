@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBlogBySlug } from "@/lib/services/blog-generator";
+import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 import {
   getComparisonTitlesBySlugs,
   getComparisonsForEntity,
@@ -378,17 +379,20 @@ export async function generateMetadata({
     // brand ("| aversusb"), and the root template would append another one.
     title: { absolute: buildPageTitle(BLOG_META_OVERRIDES[slug]?.title ?? (article.metaTitle || article.title)) },
     description: BLOG_META_OVERRIDES[slug]?.description ?? (article.metaDescription || article.excerpt),
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-snippet": -1,
-        "max-image-preview": "large" as const,
-        "max-video-preview": -1,
-      },
-    },
+    // Dec 2026 triage: low-value posts stay reachable but out of Google's index.
+    robots: isNoindexBlogSlug(slug)
+      ? { index: false, follow: true }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-snippet": -1,
+            "max-image-preview": "large" as const,
+            "max-video-preview": -1,
+          },
+        },
     alternates: {
       canonical: `${SITE_URL}/blog/${slug}`,
       languages: {
