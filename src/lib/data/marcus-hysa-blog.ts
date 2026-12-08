@@ -170,6 +170,8 @@ High-Yield CDs run from 6 months to 6 years and charge a penalty for withdrawing
 
 Marcus deposit accounts are held at Goldman Sachs Bank USA, a member of the FDIC, which you can confirm in the FDIC's BankFind tool. The FDIC insures deposits up to $250,000 per depositor, per FDIC-insured bank, per ownership category. That means coverage can be higher for joint accounts (Marcus allows up to 4 joint owners) or for accounts with beneficiaries (up to 6). Marcus points customers to the FDIC's Electronic Deposit Insurance Estimator (EDIE) to work out their exact coverage.
 
+All current figures in one place: see the [AversusB December 2026 price check](/blog/consumer-price-check-december-2026) for streaming, delivery and savings prices side by side.
+
 ## Frequently asked questions
 
 ${FAQ_SECTION}

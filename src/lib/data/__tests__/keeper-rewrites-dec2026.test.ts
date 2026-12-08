@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findRepoBlogOverride } from "@/lib/data/nba-season-preview-blog";
+import { findRepoBlogArticle, findRepoBlogOverride } from "@/lib/data/nba-season-preview-blog";
 import { getBlogSchemaExtras } from "@/lib/data/blog-schema-extras";
 import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 
@@ -12,11 +12,12 @@ const SLUGS = [
   "best-robot-vacuums-2026-roomba-vs-roborock-vs-dyson-compared",
   "normal-blood-pressure",
   "home-depot-credit-card",
+  "consumer-price-check-december-2026",
 ];
 
 describe("Dec 2026 keeper rewrites", () => {
   it.each(SLUGS)("%s is served from the repo with matching FAQ markup", (slug) => {
-    const a = findRepoBlogOverride(slug);
+    const a = findRepoBlogOverride(slug) ?? findRepoBlogArticle(slug);
     expect(a).not.toBeNull();
     const md = a!.content;
     expect(md.startsWith("**Updated Dec 2026.**")).toBe(true);

@@ -35,6 +35,7 @@ import { MARCUS_HYSA_ARTICLE, MARCUS_HYSA_BLOG_SLUG } from "@/lib/data/marcus-hy
 import { IKEA_WAYFAIR_ARTICLE, IKEA_WAYFAIR_BLOG_SLUG } from "@/lib/data/ikea-wayfair-blog";
 import { BEST_ROBOT_VACUUMS_ARTICLE, BEST_ROBOT_VACUUMS_BLOG_SLUG } from "@/lib/data/best-robot-vacuums-blog";
 import { NORMAL_BLOOD_PRESSURE_ARTICLE, NORMAL_BLOOD_PRESSURE_BLOG_SLUG } from "@/lib/data/normal-blood-pressure-blog";
+import { PRICE_CHECK_DEC_2026_ARTICLE } from "@/lib/data/price-check-dec-2026-blog";
 import { HOME_DEPOT_CARD_ARTICLE, HOME_DEPOT_CARD_BLOG_SLUG } from "@/lib/data/home-depot-credit-card-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
@@ -189,6 +190,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   BEST_ROBOT_VACUUMS_ARTICLE,
   NORMAL_BLOOD_PRESSURE_ARTICLE,
   HOME_DEPOT_CARD_ARTICLE,
+  PRICE_CHECK_DEC_2026_ARTICLE,
 ];
 
 /**
