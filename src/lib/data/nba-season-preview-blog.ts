@@ -28,6 +28,14 @@ import { GOOGLE_MAPS_ALTERNATIVES_ARTICLE } from "@/lib/data/google-maps-alterna
 import { CHEAPEST_CAR_INSURANCE_ARTICLE, CHEAPEST_CAR_INSURANCE_BLOG_SLUG } from "@/lib/data/cheapest-car-insurance-blog";
 import { KDENLIVE_SHOTCUT_RESOLVE_ARTICLE } from "@/lib/data/kdenlive-shotcut-resolve-blog";
 import { FREE_WORD_ALTERNATIVE_MAC_ARTICLE } from "@/lib/data/free-word-alternative-mac-blog";
+import { BEST_STREAMING_2026_ARTICLE, BEST_STREAMING_2026_BLOG_SLUG } from "@/lib/data/best-streaming-2026-blog";
+import { BEST_FOOD_DELIVERY_ARTICLE, BEST_FOOD_DELIVERY_BLOG_SLUG } from "@/lib/data/best-food-delivery-apps-blog";
+import { CHASE_CAPITAL_ONE_ARTICLE, CHASE_CAPITAL_ONE_BLOG_SLUG } from "@/lib/data/chase-capital-one-blog";
+import { MARCUS_HYSA_ARTICLE, MARCUS_HYSA_BLOG_SLUG } from "@/lib/data/marcus-hysa-blog";
+import { IKEA_WAYFAIR_ARTICLE, IKEA_WAYFAIR_BLOG_SLUG } from "@/lib/data/ikea-wayfair-blog";
+import { BEST_ROBOT_VACUUMS_ARTICLE, BEST_ROBOT_VACUUMS_BLOG_SLUG } from "@/lib/data/best-robot-vacuums-blog";
+import { NORMAL_BLOOD_PRESSURE_ARTICLE, NORMAL_BLOOD_PRESSURE_BLOG_SLUG } from "@/lib/data/normal-blood-pressure-blog";
+import { HOME_DEPOT_CARD_ARTICLE, HOME_DEPOT_CARD_BLOG_SLUG } from "@/lib/data/home-depot-credit-card-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -173,6 +181,14 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   MARVEL_MOVIES_RANKED_ARTICLE,
   KDENLIVE_SHOTCUT_RESOLVE_ARTICLE,
   FREE_WORD_ALTERNATIVE_MAC_ARTICLE,
+  BEST_STREAMING_2026_ARTICLE,
+  BEST_FOOD_DELIVERY_ARTICLE,
+  CHASE_CAPITAL_ONE_ARTICLE,
+  MARCUS_HYSA_ARTICLE,
+  IKEA_WAYFAIR_ARTICLE,
+  BEST_ROBOT_VACUUMS_ARTICLE,
+  NORMAL_BLOOD_PRESSURE_ARTICLE,
+  HOME_DEPOT_CARD_ARTICLE,
 ];
 
 /**
@@ -194,6 +210,15 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   BEST_PRODUCTIVITY_APPS_BLOG_SLUG,
   CHEAPEST_CAR_INSURANCE_BLOG_SLUG,
   MARVEL_MOVIES_RANKED_BLOG_SLUG,
+  // Dec 2026: top-traffic keeper rewrites (answer-first, sourced, FAQ).
+  BEST_STREAMING_2026_BLOG_SLUG,
+  BEST_FOOD_DELIVERY_BLOG_SLUG,
+  CHASE_CAPITAL_ONE_BLOG_SLUG,
+  MARCUS_HYSA_BLOG_SLUG,
+  IKEA_WAYFAIR_BLOG_SLUG,
+  BEST_ROBOT_VACUUMS_BLOG_SLUG,
+  NORMAL_BLOOD_PRESSURE_BLOG_SLUG,
+  HOME_DEPOT_CARD_BLOG_SLUG,
 ]);
 
 export function findRepoBlogOverride(slug: string): BlogArticle | null {
