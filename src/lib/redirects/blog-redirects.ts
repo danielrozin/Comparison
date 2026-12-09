@@ -514,3 +514,10 @@ const BLOG_REDIRECT_SOURCES = new Set(BLOG_REDIRECTS.map((r) => r.source));
 export function isRedirectedBlogSlug(slug: string): boolean {
   return BLOG_REDIRECT_SOURCES.has(`/blog/${slug}`);
 }
+
+const BLOG_REDIRECT_TARGETS = new Map(BLOG_REDIRECTS.map((r) => [r.source, r.destination]));
+
+/** "/blog/<survivor>" when /blog/{slug} redirects, else null. */
+export function blogRedirectTarget(slug: string): string | null {
+  return BLOG_REDIRECT_TARGETS.get(`/blog/${slug}`) ?? null;
+}

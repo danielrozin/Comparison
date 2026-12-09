@@ -188,6 +188,48 @@ export const GUIDE_CONFIG: Record<string, GuideEntry> = {
         ],
       },
       {
+        "heading": "Savings Rates, Fees & Bank Questions",
+        "description": "Short, sourced answers to the money questions people search most, each checked against the bank's or app's own pages in December 2026.",
+        "links": [
+          {
+            "slug": "consumer-price-check-december-2026",
+            "type": "blog",
+            "title": "AversusB Price Check: December 2026",
+            "excerpt": "Current savings APYs, delivery memberships and streaming prices in one sourced table."
+          },
+          {
+            "slug": "marcus-goldman-sachs-hysa-rate-2026",
+            "type": "blog",
+            "title": "Marcus High-Yield Savings: Rate, Fees and Limits",
+            "excerpt": "The current Marcus APY, minimums, limits and FDIC coverage, with Ally, Capital One and Amex for context."
+          },
+          {
+            "slug": "is-chase-owned-by-capital-one-the-relationship-explained",
+            "type": "blog",
+            "title": "Does Chase Own Capital One?",
+            "excerpt": "No. Who owns each bank, how big they are, and what happened with Discover."
+          },
+          {
+            "slug": "home-depot-credit-card",
+            "type": "blog",
+            "title": "Home Depot Credit Card: 6 Months No Interest",
+            "excerpt": "How the deferred-interest offer works and when you get charged interest anyway."
+          },
+          {
+            "slug": "cash-app-fees",
+            "type": "blog",
+            "title": "Cash App Fees",
+            "excerpt": "What Cash App charges for instant transfers, card use and more."
+          },
+          {
+            "slug": "freetaxusa-vs-turbotax",
+            "type": "blog",
+            "title": "FreeTaxUSA vs TurboTax",
+            "excerpt": "What each tax filing service costs and what you get."
+          }
+        ]
+      },
+      {
         heading: "Loans, Mortgages & Insurance",
         description:
           "Borrowing money is expensive when you don't compare options. Whether you're looking at a home equity product, a personal loan, or insurance, a few minutes of comparison can save thousands over the loan term.",
@@ -223,7 +265,7 @@ export const GUIDE_CONFIG: Record<string, GuideEntry> = {
       },
       {
         q: "Should I have a checking account at a big bank or an online bank?",
-        a: "Online banks (Ally, Marcus, SoFi) pay 10-20x more interest on savings and charge fewer fees than traditional banks. The trade-off is no physical branches and sometimes slower dispute resolution. If you regularly deposit cash or need in-person service, a traditional bank or credit union is worth the lower rates. Most people benefit from a hybrid: an online HYSA for savings, a traditional checking account for convenience.",
+        a: "Online savings accounts pay far more than the national average: on December 8, 2026, Marcus paid 3.50% APY and Ally, Capital One 360 Performance Savings and American Express paid 3.20%, against an FDIC national average of 0.39%. They also tend to charge fewer fees than traditional banks. The trade-off is no physical branches and sometimes slower dispute resolution. If you regularly deposit cash or need in-person service, a traditional bank or credit union is worth the lower rates. Most people benefit from a hybrid: an online HYSA for savings, a traditional checking account for convenience.",
       },
       {
         q: "What credit score do I need for a travel rewards card?",
@@ -607,5 +649,360 @@ export const GUIDE_CONFIG: Record<string, GuideEntry> = {
         a: "Google Flights' research suggests the 'sweet spot' for domestic US flights is 1-3 months before departure; for international, 2-6 months out. Booking too early (6+ months out) rarely saves money on most routes — airlines tend to release more competitive fares as the departure date approaches and unsold seats accumulate. The exception is peak travel periods (Christmas, Thanksgiving, spring break) where early booking does pay off. Last-minute fares almost never beat mid-range booking windows for popular routes.",
       },
     ],
+  },
+  "streaming-tv": {
+    "slug": "streaming-tv",
+    "title": "Streaming TV Guide 2026: Prices, Live TV & Sports",
+    "description": "Compare streaming services, live TV and sports options with prices checked in December 2026. Find the right plan and see head-to-head comparisons.",
+    "h1": "Streaming TV Guide (2026)",
+    "intro": "As of December 8, 2026, Netflix, Peacock and Paramount+ each start at $8.99 a month with ads, YouTube TV costs $89.99 a month, and ESPN+ is now called ESPN Select ($13.99 a month). Prices change often, so every page below shows when it was checked.\n\nStart with the section that matches what you watch: on-demand shows and films, live TV and sports, or the device you stream on.",
+    "sections": [
+      {
+        "heading": "Which streaming service should I get?",
+        "description": "Prices and plans for the major on-demand services, plus head-to-head comparisons of the most common pairs.",
+        "links": [
+          {
+            "slug": "best-streaming-services-of-2026-top-picks-for-movies-tv-sports",
+            "type": "blog",
+            "title": "Best Streaming Services 2026: Prices Compared",
+            "excerpt": "Every major service's cheapest and ad-free price, checked December 2026."
+          },
+          {
+            "slug": "consumer-price-check-december-2026",
+            "type": "blog",
+            "title": "AversusB Price Check: December 2026",
+            "excerpt": "What it costs to subscribe to all seven big services at once."
+          },
+          {
+            "slug": "hbo-max-vs-netflix",
+            "type": "compare",
+            "title": "HBO Max vs Netflix",
+            "excerpt": "Library, plans and price side by side."
+          },
+          {
+            "slug": "disney-vs-netflix",
+            "type": "compare",
+            "title": "Disney+ vs Netflix",
+            "excerpt": "Family catalog against the biggest general library."
+          },
+          {
+            "slug": "netflix-vs-peacock-comparison-2026",
+            "type": "compare",
+            "title": "Netflix vs Peacock",
+            "excerpt": "What each includes and what it costs."
+          },
+          {
+            "slug": "disney-plus-vs-hulu",
+            "type": "compare",
+            "title": "Disney+ vs Hulu",
+            "excerpt": "Two Disney services compared, and when the bundle makes sense."
+          },
+          {
+            "slug": "hbo-max-vs-hulu",
+            "type": "compare",
+            "title": "HBO Max vs Hulu",
+            "excerpt": "Prestige series against next-day TV."
+          },
+          {
+            "slug": "hulu-vs-peacock",
+            "type": "compare",
+            "title": "Hulu vs Peacock",
+            "excerpt": "Current TV and NBCUniversal content compared."
+          },
+          {
+            "slug": "paramount-vs-peacock",
+            "type": "compare",
+            "title": "Paramount+ vs Peacock",
+            "excerpt": "CBS and Paramount against NBCUniversal."
+          }
+        ]
+      },
+      {
+        "heading": "Live TV and sports",
+        "description": "Live TV services carry local channels and sports networks. These pages cover which service has which games.",
+        "links": [
+          {
+            "slug": "sling-tv-vs-youtube-tv",
+            "type": "blog",
+            "title": "Sling TV vs YouTube TV",
+            "excerpt": "Locals, ESPN, RedZone and NFL Sunday Ticket compared."
+          },
+          {
+            "slug": "does-hulu-have-live-sports",
+            "type": "blog",
+            "title": "Does Hulu Have Live Sports?",
+            "excerpt": "What Hulu includes live, and what needs Hulu + Live TV."
+          },
+          {
+            "slug": "how-to-watch-nba-games",
+            "type": "blog",
+            "title": "How to Watch NBA Games",
+            "excerpt": "Which services carry national and local NBA games."
+          },
+          {
+            "slug": "youtube-tv-vs-hulu-live",
+            "type": "compare",
+            "title": "YouTube TV vs Hulu + Live TV",
+            "excerpt": "The two biggest live TV services side by side."
+          }
+        ]
+      },
+      {
+        "heading": "Streaming devices",
+        "description": "If your TV isn't smart, or its apps are slow, a streaming device is the cheapest upgrade.",
+        "links": [
+          {
+            "slug": "amazon-fire-tv-vs-roku",
+            "type": "compare",
+            "title": "Amazon Fire TV vs Roku",
+            "excerpt": "The two most common streaming platforms compared."
+          },
+          {
+            "slug": "apple-tv-vs-roku",
+            "type": "compare",
+            "title": "Apple TV vs Roku",
+            "excerpt": "Premium box against budget sticks."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the cheapest major streaming service in December 2026?",
+        "a": "Netflix (Standard with ads), Peacock (Select) and Paramount+ (Essential) each start at $8.99 a month in the US, as of December 8, 2026."
+      },
+      {
+        "q": "What happened to ESPN+?",
+        "a": "ESPN+ is now called ESPN Select and costs $13.99 a month or $139.99 a year. ESPN Unlimited, the full ESPN streaming service, costs $31.99 a month."
+      },
+      {
+        "q": "How much does YouTube TV cost?",
+        "a": "YouTube TV's base plan costs $89.99 a month for 100+ channels, as of December 8, 2026."
+      }
+    ]
+  },
+  "website-builders": {
+    "slug": "website-builders",
+    "title": "Website Builder Guide 2026: Wix, Squarespace, WordPress",
+    "description": "Compare Wix, Squarespace, WordPress, Webflow, Framer and Shopify side by side, plus web hosting. Pick the right platform for your site or store.",
+    "h1": "Website Builder Guide (2026)",
+    "intro": "There are two ways to build a website: an all-in-one builder (Wix, Squarespace, Framer, Webflow) that hosts the site for you, or WordPress, which you install on hosting you choose. For online stores, Shopify and WooCommerce are the usual starting points.\n\nUse the comparisons below to narrow it down by what you are building: a simple site, a design-heavy site, or a store.",
+    "sections": [
+      {
+        "heading": "All-in-one website builders",
+        "description": "Builders bundle hosting, templates and support in one subscription.",
+        "links": [
+          {
+            "slug": "best-website-builders-2026-wix-vs-squarespace-vs-wordpress",
+            "type": "blog",
+            "title": "Best Website Builders 2026: Wix vs Squarespace vs WordPress",
+            "excerpt": "The three most-searched platforms compared."
+          },
+          {
+            "slug": "squarespace-vs-wix-vs-wordpress",
+            "type": "compare",
+            "title": "Squarespace vs Wix vs WordPress",
+            "excerpt": "Three-way comparison of the most popular options."
+          },
+          {
+            "slug": "squarespace-vs-wix",
+            "type": "compare",
+            "title": "Squarespace vs Wix",
+            "excerpt": "Design templates against drag-and-drop flexibility."
+          },
+          {
+            "slug": "wordpress-vs-wix",
+            "type": "compare",
+            "title": "WordPress vs Wix",
+            "excerpt": "Self-hosted control against an all-in-one builder."
+          },
+          {
+            "slug": "squarespace-vs-wordpress",
+            "type": "compare",
+            "title": "Squarespace vs WordPress",
+            "excerpt": "Managed simplicity against open-source control."
+          }
+        ]
+      },
+      {
+        "heading": "Design-first builders",
+        "description": "For portfolios, startups and marketing sites where design control matters most.",
+        "links": [
+          {
+            "slug": "framer-vs-wordpress-2026-which-website-platform-is-better",
+            "type": "blog",
+            "title": "Framer vs WordPress",
+            "excerpt": "When a design tool that publishes sites beats WordPress."
+          },
+          {
+            "slug": "webflow-vs-wix",
+            "type": "compare",
+            "title": "Webflow vs Wix",
+            "excerpt": "Professional design control against an easier editor."
+          },
+          {
+            "slug": "framer-vs-wix",
+            "type": "compare",
+            "title": "Framer vs Wix",
+            "excerpt": "Two visual builders compared."
+          },
+          {
+            "slug": "canva-vs-figma-2026-which-design-tool-is-right-for-you",
+            "type": "blog",
+            "title": "Canva vs Figma",
+            "excerpt": "Which design tool fits your site graphics and mockups."
+          }
+        ]
+      },
+      {
+        "heading": "Online stores and hosting",
+        "description": "Selling online, or running WordPress on your own hosting.",
+        "links": [
+          {
+            "slug": "shopify-vs-woocommerce",
+            "type": "compare",
+            "title": "Shopify vs WooCommerce",
+            "excerpt": "Hosted store platform against the WordPress plugin."
+          },
+          {
+            "slug": "best-web-hosting-providers-2026-speed-price-support-compared",
+            "type": "blog",
+            "title": "Best Web Hosting Providers 2026",
+            "excerpt": "Hosting options for WordPress and other self-hosted sites."
+          },
+          {
+            "slug": "hostinger-vs-siteground",
+            "type": "compare",
+            "title": "Hostinger vs SiteGround",
+            "excerpt": "Two popular WordPress hosts side by side."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Should I use a website builder or WordPress?",
+        "a": "A builder such as Wix or Squarespace includes hosting, security updates and support in one subscription, so it is simpler. WordPress is free software that you install on hosting you pay for, which gives more control and plugins but means you handle updates and backups."
+      },
+      {
+        "q": "Which platform is best for an online store?",
+        "a": "Shopify is a hosted store platform, while WooCommerce adds a store to a WordPress site you host yourself. Compare them on fees, apps and how much maintenance you want to do."
+      }
+    ]
+  },
+  "ai-assistants": {
+    "slug": "ai-assistants",
+    "title": "AI Assistants Guide 2026: ChatGPT, Claude, Gemini & More",
+    "description": "Compare ChatGPT, Claude, Gemini, Perplexity, Copilot and Grok, plus AI coding and image tools. See head-to-head comparisons and pick the right AI assistant.",
+    "h1": "AI Assistants Guide (2026)",
+    "intro": "The main general-purpose AI assistants are ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Copilot (Microsoft), Perplexity and Grok (xAI). They differ in how they search the web, which apps they connect to, and what their paid plans include.\n\nStart with the head-to-head comparisons below, then look at the specialist tools for coding and images.",
+    "sections": [
+      {
+        "heading": "General AI assistants",
+        "description": "Chat assistants for writing, research, analysis and everyday questions.",
+        "links": [
+          {
+            "slug": "best-ai-assistants-2026-chatgpt-vs-claude-vs-gemini-vs-perplexity",
+            "type": "blog",
+            "title": "Best AI Assistants 2026: ChatGPT vs Claude vs Gemini vs Perplexity",
+            "excerpt": "The four most-used assistants compared."
+          },
+          {
+            "slug": "best-ai-chatbots-2026",
+            "type": "blog",
+            "title": "Best AI Chatbots 2026",
+            "excerpt": "A wider look at AI chat apps."
+          },
+          {
+            "slug": "chatgpt-vs-claude-vs-gemini",
+            "type": "compare",
+            "title": "ChatGPT vs Claude vs Gemini",
+            "excerpt": "Three-way comparison."
+          },
+          {
+            "slug": "chatgpt-vs-claude",
+            "type": "compare",
+            "title": "ChatGPT vs Claude",
+            "excerpt": "OpenAI against Anthropic's assistant."
+          },
+          {
+            "slug": "chatgpt-vs-gemini",
+            "type": "compare",
+            "title": "ChatGPT vs Gemini",
+            "excerpt": "OpenAI against Google's assistant."
+          },
+          {
+            "slug": "claude-vs-google-gemini",
+            "type": "compare",
+            "title": "Claude vs Gemini",
+            "excerpt": "Anthropic against Google."
+          },
+          {
+            "slug": "gemini-vs-perplexity",
+            "type": "compare",
+            "title": "Gemini vs Perplexity",
+            "excerpt": "Google's assistant against an answer engine built around web search."
+          },
+          {
+            "slug": "chatgpt-vs-copilot",
+            "type": "compare",
+            "title": "ChatGPT vs Copilot",
+            "excerpt": "Standalone assistant against Microsoft's built-in one."
+          },
+          {
+            "slug": "chatgpt-vs-grok",
+            "type": "compare",
+            "title": "ChatGPT vs Grok",
+            "excerpt": "OpenAI against xAI."
+          }
+        ]
+      },
+      {
+        "heading": "AI for coding and images",
+        "description": "Specialist tools for writing code and generating images.",
+        "links": [
+          {
+            "slug": "best-ai-coding-tools-2026-cursor-vs-copilot-vs-windsurf-ranked",
+            "type": "blog",
+            "title": "Best AI Coding Tools 2026",
+            "excerpt": "Cursor, GitHub Copilot and Windsurf compared."
+          },
+          {
+            "slug": "cursor-vs-copilot",
+            "type": "compare",
+            "title": "Cursor vs Copilot",
+            "excerpt": "AI code editor against GitHub's assistant."
+          },
+          {
+            "slug": "dall-e-vs-midjourney",
+            "type": "compare",
+            "title": "DALL-E vs Midjourney",
+            "excerpt": "Two leading AI image generators."
+          }
+        ]
+      },
+      {
+        "heading": "The companies behind the models",
+        "description": "Background on who builds the assistants.",
+        "links": [
+          {
+            "slug": "openai-vs-anthropic-2026-which-ai-company-is-leading",
+            "type": "blog",
+            "title": "OpenAI vs Anthropic",
+            "excerpt": "The two AI labs compared."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who makes ChatGPT, Claude and Gemini?",
+        "a": "ChatGPT is made by OpenAI, Claude by Anthropic and Gemini by Google. Copilot is Microsoft's assistant, Perplexity is made by Perplexity AI, and Grok by xAI."
+      },
+      {
+        "q": "Which AI assistant should I use?",
+        "a": "It depends on the task and the apps you already use. Compare them on web search, file and image handling, app integrations and the price of the paid plan, using the head-to-head pages above."
+      }
+    ]
   },
 };
