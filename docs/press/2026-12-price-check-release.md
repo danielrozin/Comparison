@@ -1,4 +1,4 @@
-# DRAFT press release (not sent; needs founder approval)
+# Press release: final text (approved by Daniel Rozin 2026-12-09; not yet submitted)
 
 Channel: EIN Presswire free first release (claim with Info@aversusb.net).
 Image: public/images/press/aversusb-price-check-dec-2026-savings.png
@@ -6,7 +6,7 @@ Image caption / alt: "Bar chart: Marcus 3.50% APY, Ally, Capital One 360 Perform
 Links (max 2, brand or plain URL anchors only, never keyword anchors):
 1. https://www.aversusb.net/blog/consumer-price-check-december-2026
 2. https://www.aversusb.net
-Before sending, fill: [FOUNDER NAME], [CITY, STATE/COUNTRY] dateline, and approve the quote.
+Before submitting: change the dateline date to the day you submit. If it goes out after about December 15, re-check prices first.
 
 ---
 
@@ -16,7 +16,7 @@ AversusB Price Check Finds Seven Major Streaming Services Cost $80.93 a Month on
 **Subheadline:**
 Consumer comparison site re-checked prices against official pages and found every one of eight popular guides it reviewed had outdated figures; online savings accounts now pay 8 to 9 times the national average
 
-**[CITY], December [DD], 2026** — AversusB, a consumer comparison site, today published its December 2026 Price Check, a sourced snapshot of what Americans pay for streaming, food delivery memberships and high-yield savings. Every figure was read on the provider's own US page on December 8, 2026.
+**TEL AVIV, Israel, December 10, 2026** — AversusB, a consumer comparison site, today published its December 2026 Price Check, a sourced snapshot of what Americans pay for streaming, food delivery memberships and high-yield savings. Every figure was read on the provider's own US page on December 8, 2026.
 
 **Key findings**
 
@@ -29,7 +29,7 @@ Consumer comparison site re-checked prices against official pages and found ever
 
 AversusB began the check by auditing eight of its own most-read consumer guides. Every one contained at least one outdated price, rate or product name, such as a YouTube TV price from $72.99 when the official price is $89.99, and a savings rate near 4.10% when the bank's site showed 3.50%. Each guide has been rewritten to open with a direct answer, show the date it was checked and list its sources.
 
-"[FOUNDER QUOTE, approve or rewrite. Suggested: Prices for subscriptions and savings change every few months, and a lot of what people read online, including some of our own pages, hadn't caught up. We checked every number against the company's own page and put the date next to it, so readers know exactly how fresh it is.]" said [FOUNDER NAME], founder of AversusB.
+"Prices for subscriptions and savings change every few months, and a lot of what people read online, including some of our own pages, hadn't caught up," said Daniel Rozin, founder of AversusB. "We checked every number against the company's own page and put the date next to it, so readers know exactly how fresh it is."
 
 **Methodology**
 
@@ -42,5 +42,5 @@ The full report, with sources for every figure, is available at https://www.aver
 AversusB (https://www.aversusb.net) publishes side-by-side comparisons of products, services and brands, with each fact checked against official sources and dated.
 
 **Media contact**
-AversusB
+Daniel Rozin, AversusB
 Info@aversusb.net

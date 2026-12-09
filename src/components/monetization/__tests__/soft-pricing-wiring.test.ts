@@ -25,17 +25,19 @@ describe("ROO-44 lander wiring", () => {
     expect(filtersAt).toBeGreaterThan(pricingAt);
   });
 
-  it("tags each blog article with blog-{slug} above the headline", () => {
+  it("tags each blog article with blog-{slug} after the article body", () => {
     const page = source("src/app/blog/[slug]/page.tsx");
     const compareAt = page.indexOf("<HomeCompareCTA");
     const pricingAt = page.indexOf("src={`blog-${slug}`}");
     const headingAt = page.indexOf("font-display font-bold leading-tight mb-4");
     const bodyAt = page.indexOf('id="blog-article-body"');
 
+    // Dec 2026: answer first. The H1 and article lead; the compare card and
+    // pricing line follow the body.
+    expect(compareAt).toBeGreaterThan(headingAt);
+    expect(compareAt).toBeGreaterThan(bodyAt);
     expect(pricingAt).toBeGreaterThan(compareAt);
-    expect(headingAt).toBeGreaterThan(pricingAt);
-    expect(page).toContain("mobileLead");
-    expect(bodyAt).toBeGreaterThan(pricingAt);
+    expect(page).toContain("stickyBar={false}");
   });
 
   it("tags both compare layouts with compare-{slug} above the hero", () => {

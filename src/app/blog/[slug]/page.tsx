@@ -1105,31 +1105,7 @@ export default async function BlogPostPage({
               </span>
             </div>
 
-            {/* ROO-46 / ROO-51: compare lead above the title. A card under a
-                long headline sits inside the cookie banner on a short phone. */}
-            <HomeCompareCTA
-              variant="solid"
-              showTrending={false}
-              mobileLead
-              primarySlug={article.relatedComparisonSlugs?.[0] ?? null}
-              primaryTitle={
-                article.relatedComparisonSlugs?.[0]
-                  ? comparisonTitles[article.relatedComparisonSlugs[0]] ?? null
-                  : null
-              }
-              chips={(article.relatedComparisonSlugs ?? []).slice(1, 5).map((compareSlug) => ({
-                slug: compareSlug,
-                label: comparisonTitles[compareSlug] || compareSlug.replace(/-/g, " "),
-              }))}
-              source={slug}
-              placement="blog_hero_cta"
-              softHref={BLOG_COMPARE_SOFT_HREF}
-            />
-            {/* ROO-50: text link under the compare lead, above the headline,
-                so the cookie banner cannot cover it. */}
-            <SoftPricingLine src={`blog-${slug}`} tone="onDark" className="hidden sm:block mt-3 mb-4 text-center" />
-
-            <h1 className="mt-4 sm:mt-0 text-[1.75rem] sm:text-4xl lg:text-5xl font-display font-bold leading-tight mb-4">
+            <h1 className="text-[1.75rem] sm:text-4xl lg:text-5xl font-display font-bold leading-tight mb-4">
               {article.title}
             </h1>
 
@@ -1223,6 +1199,31 @@ export default async function BlogPostPage({
                   nbaSourcePage={hasNbaCtas ? NBA_SEASON_PREVIEW_SOURCE_PAGE : undefined}
                   liveSlugs={liveCompareSlugSet}
                 />
+              </div>
+
+              {/* Dec 2026: the compare card follows the article. The answer
+                  comes first for readers, Google and AI engines; the card is
+                  the next step once the reader has the answer. */}
+              <div className="mt-8" data-testid="blog-after-article-compare">
+                <HomeCompareCTA
+                  variant="solid"
+                  showTrending={false}
+                  stickyBar={false}
+                  primarySlug={article.relatedComparisonSlugs?.[0] ?? null}
+                  primaryTitle={
+                    article.relatedComparisonSlugs?.[0]
+                      ? comparisonTitles[article.relatedComparisonSlugs[0]] ?? null
+                      : null
+                  }
+                  chips={(article.relatedComparisonSlugs ?? []).slice(1, 5).map((compareSlug) => ({
+                    slug: compareSlug,
+                    label: comparisonTitles[compareSlug] || compareSlug.replace(/-/g, " "),
+                  }))}
+                  source={slug}
+                  placement="blog_after_article_cta"
+                  softHref={BLOG_COMPARE_SOFT_HREF}
+                />
+                <SoftPricingLine src={`blog-${slug}`} className="mt-3 text-center" />
               </div>
 
           {/* Tags */}
