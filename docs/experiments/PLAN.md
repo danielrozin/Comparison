@@ -2,6 +2,8 @@
 
 Owner: growth (Claude) for Daniel Rozin. Platform: PostHog project 505329 (feature flags + Experiments + Surveys + Replay).
 
+**Dashboard:** [Experiments & monetization](https://us.posthog.com/project/505329/dashboard/2480855) (pinned): live test results, survey answers, email signups, shop clicks, next-comparison clicks, pages per visitor.
+
 ## 1. Where we are (the facts the plan is built on)
 
 | Fact | Number | Source |
@@ -39,7 +41,7 @@ Owner: growth (Claude) for Daniel Rozin. Platform: PostHog project 505329 (featu
 
 | # | Test | Type | Primary metric | ICE | Status |
 |---|---|---|---|---|---|
-| S1 | Intent survey: "What brought you here today?" (buy / compare for work / settle a debate / school / curious), 1 in 10 readers on compare + blog | PostHog survey | answer mix by page category | 5/5/5 | Draft ([survey](https://us.posthog.com/project/505329/surveys/01a25aa1-63af-0000-c26e-6ccbb4ef90ab)); needs Surveys enabled in project |
+| S1 | Intent survey: "What brought you here today?" (buy / compare for work / settle a debate / school / curious), 1 in 10 readers on compare + blog | PostHog survey | answer mix by page category | 5/5/5 | **Running** since 2026-12-09 15:26 UTC ([survey](https://us.posthog.com/project/505329/surveys/01a25aa1-63af-0000-c26e-6ccbb4ef90ab)); 12s delay, partial responses on |
 | E1 | **Exit capture**: email offer when a reader is leaving a compare or article vs nothing | A/B `exp-exit-capture` | `newsletter_signup_submitted` per triggered visitor | 4/4/5 | **Running** since 2026-12-09 ([exp 705546](https://us.posthog.com/project/505329/experiments/705546)), review 2026-12-30 |
 | E2 | **Sticky shop bar** on compare pages: current bar vs no bar | A/B `exp-sticky-affiliate-bar` | `related_comparison_click` per visitor (engagement); secondary `affiliate_link_clicked` | 3/3/5 | **Parked**: code live, flag not created. ~1k eligible visitors/mo and ~3 clicks/mo cannot power it |
 | E3 | Blog affiliate block (ROO-359, already built) | A/B `avb-aff-block-blog` | `affiliate_link_clicked` | 3/3/5 | **Running**: flag was live unmeasured; experiment attached 2026-12-09 ([exp 705547](https://us.posthog.com/project/505329/experiments/705547)), directional only |
