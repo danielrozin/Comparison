@@ -485,6 +485,9 @@ const SAME_INTENT_CLUSTERS_DEC2026: Record<string, string[]> = {
   "best-ai-assistants-2026-chatgpt-vs-claude-vs-gemini-vs-perplexity": [
     "best-ai-chatbots-2026-chatgpt-vs-claude-vs-gemini-vs-perplexity",
   ],
+  // Dec 9 2026: same question ("does Chase own / is it affiliated with Capital One");
+  // the rewritten survivor (PR #585) answers both.
+  "is-chase-owned-by-capital-one-the-relationship-explained": ["are-chase-and-capital-one-affiliated"],
 };
 
 const sameIntentRedirects: BlogRedirect[] = Object.entries(SAME_INTENT_CLUSTERS_DEC2026).flatMap(
@@ -510,4 +513,11 @@ const BLOG_REDIRECT_SOURCES = new Set(BLOG_REDIRECTS.map((r) => r.source));
 /** True when /blog/{slug} 301s elsewhere — such slugs must not be listed as pages. */
 export function isRedirectedBlogSlug(slug: string): boolean {
   return BLOG_REDIRECT_SOURCES.has(`/blog/${slug}`);
+}
+
+const BLOG_REDIRECT_TARGETS = new Map(BLOG_REDIRECTS.map((r) => [r.source, r.destination]));
+
+/** "/blog/<survivor>" when /blog/{slug} redirects, else null. */
+export function blogRedirectTarget(slug: string): string | null {
+  return BLOG_REDIRECT_TARGETS.get(`/blog/${slug}`) ?? null;
 }

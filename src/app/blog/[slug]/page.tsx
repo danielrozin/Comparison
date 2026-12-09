@@ -81,11 +81,6 @@ const BLOG_META_OVERRIDES: Record<string, { title: string; description: string }
     description:
       "Yes. Best Buy matches Amazon.com prices on identical items, at checkout or within 15 days. See what qualifies, what's excluded and how to ask.",
   },
-  "are-chase-and-capital-one-affiliated": {
-    title: "Are Chase and Capital One Affiliated? No, Here's Why",
-    description:
-      "No. Chase is part of JPMorgan Chase and Capital One is a separate public company. See who owns each bank and how their cards compare.",
-  },
   "is-wayfair-furniture-better-than-ikea-honest-comparison": {
     title: "Wayfair vs IKEA: Which Furniture Lasts Longer?",
     description:
@@ -1278,7 +1273,8 @@ export default async function BlogPostPage({
           </section>
 
           {/* Dec 2026: visible sourcing for hand-checked posts (Google gen-AI factuality guidance). */}
-          {getFactCheck("blog", slug) && (
+          {/* Repo rewrites carry their own Sources section; skip the older Nov list. */}
+          {!findRepoBlogOverride(slug) && getFactCheck("blog", slug) && (
             <div className="mt-8">
               <FactCheckSources entry={getFactCheck("blog", slug)} />
             </div>

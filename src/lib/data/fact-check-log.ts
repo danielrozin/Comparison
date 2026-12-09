@@ -7,6 +7,7 @@
 
 import { COMPARE_CONTENT_OVERRIDES } from "@/lib/data/compare-content-overrides";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
+import { findRepoBlogOverride, listRepoBlogOverrideSlugs } from "@/lib/data/nba-season-preview-blog";
 import type { FactCheckCredit } from "@/lib/data/compare-content-overrides";
 
 export interface FactCheckSource {
@@ -45,7 +46,7 @@ const TITLES: Record<string, string> = {
   "blog/marcus-goldman-sachs-hysa-rate-2026": "Marcus by Goldman Sachs HYSA Rate 2026",
   "blog/does-wells-fargo-have-zelle-in-2026-guide": "Does Wells Fargo Have Zelle?",
   "blog/does-amex-have-zelle-in-2026-alternatives-explained": "Does AmEx Have Zelle?",
-  "blog/are-chase-and-capital-one-affiliated": "Are Chase and Capital One Affiliated?",
+  "blog/is-chase-owned-by-capital-one-the-relationship-explained": "Does Chase Own Capital One?",
   "blog/does-walmart-cash-checks": "Does Walmart Cash Checks?",
   "blog/does-best-buy-price-match-amazon": "Does Best Buy Price Match Amazon?",
   "blog/does-home-depot-take-apple-pay": "Does Home Depot Take Apple Pay?",
@@ -93,13 +94,39 @@ export function getFactCheck(kind: "compare" | "blog", slug: string): FactCheckE
   };
 }
 
+/**
+ * A repo rewrite (findRepoBlogOverride) replaces the whole post and lists its own
+ * "## Sources". The log shows that newer check instead of the older fan-out fix.
+ */
+export function repoRewriteFactCheck(slug: string): FactCheckEntry | null {
+  const article = findRepoBlogOverride(slug);
+  if (!article) return null;
+  const at = article.content.search(/^## Sources\s*$/m);
+  if (at < 0) return null;
+  const block = article.content.slice(at).split(/\n## (?!Sources)/)[0];
+  const sources = cleanSources(
+    [...block.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => ({ claim: m[1], url: m[2] })),
+  );
+  if (sources.length === 0) return null;
+  const checked = String(article.updatedAt ?? article.publishedAt ?? NOV_2026_CHECK_DATE).slice(0, 10);
+  return {
+    kind: "blog",
+    slug,
+    path: `/blog/${slug}`,
+    title: article.title,
+    checkedOn: checked,
+    sources,
+  };
+}
+
 /** Every page with a sourced correction, compare pages first, then blog posts. */
 export function listFactChecks(): FactCheckEntry[] {
   const compare = Object.keys(COMPARE_CONTENT_OVERRIDES)
     .map((slug) => getFactCheck("compare", slug))
     .filter((e): e is FactCheckEntry => e !== null);
-  const blog = Object.keys(BLOG_FANOUT)
-    .map((slug) => getFactCheck("blog", slug))
+  const blogSlugs = new Set([...Object.keys(BLOG_FANOUT), ...listRepoBlogOverrideSlugs()]);
+  const blog = [...blogSlugs]
+    .map((slug) => repoRewriteFactCheck(slug) ?? getFactCheck("blog", slug))
     .filter((e): e is FactCheckEntry => e !== null);
   // Newest checks first.
   return [...compare, ...blog].sort((a, b) => b.checkedOn.localeCompare(a.checkedOn));

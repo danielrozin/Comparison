@@ -1,6 +1,8 @@
 import { getConsolidatedCompareSlug } from "@/lib/redirects/compare-redirects";
 import { resolveCanonicalComparisonSlugs } from "@/lib/services/comparison-service";
 import { getBlogBySlug } from "@/lib/services/blog-generator";
+import { blogRedirectTarget } from "@/lib/redirects/blog-redirects";
+import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 
 /**
  * DAN-2581 — the markdown-body counterpart to `<CompareLink>`.
@@ -129,8 +131,20 @@ export async function filterLiveSearchComparisons<T extends { slug: string }>(
  * through untouched, since nothing else on this site is generated-and-retired.
  */
 export async function filterLiveInternalLinks<T extends { href: string }>(
-  links: T[]
+  rawLinks: T[]
 ): Promise<T[]> {
+  // Dec 2026 blog triage: follow same-intent redirects to the survivor and drop
+  // noindexed posts, so hubs and tools never point at hidden pages.
+  const seenBlog = new Set<string>();
+  const links = rawLinks.flatMap((link) => {
+    if (!link.href.startsWith("/blog/")) return [link];
+    const slug = link.href.replace(/^\/blog\//, "").replace(/\/$/, "");
+    const href = blogRedirectTarget(slug) ?? `/blog/${slug}`;
+    const finalSlug = href.replace(/^\/blog\//, "");
+    if (isNoindexBlogSlug(finalSlug) || seenBlog.has(finalSlug)) return [];
+    seenBlog.add(finalSlug);
+    return [{ ...link, href }];
+  });
   const compareSlugs = links
     .filter((l) => l.href.startsWith("/compare/"))
     .map((l) => toCanonicalSlug(l.href.replace(/^\/compare\//, "").replace(/\/$/, "")));

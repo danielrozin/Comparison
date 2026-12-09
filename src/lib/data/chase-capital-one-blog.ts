@@ -66,6 +66,11 @@ export const CHASE_CAPITAL_ONE_FAQS = [
       "No. Capital One is an independent company headquartered in McLean, Virginia. Its bank, Capital One, N.A., is owned by Capital One Financial Corporation, not by JPMorgan Chase.",
   },
   {
+    question: "Are Chase and Capital One affiliated?",
+    answer:
+      "No. They have no ownership ties, partnership or shared parent. Chase belongs to JPMorgan Chase & Co. and Capital One to Capital One Financial Corporation, and they compete for the same credit card and banking customers.",
+  },
+  {
     question: "What is Chase?",
     answer:
       "Chase is the consumer and commercial banking brand of JPMorgan Chase & Co., a financial services firm based in New York. The firm uses two brands: Chase and J.P. Morgan. Its main bank is JPMorgan Chase Bank, N.A.",
