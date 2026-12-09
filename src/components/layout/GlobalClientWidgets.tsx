@@ -35,3 +35,8 @@ export const MobileBottomNav = dynamic(
   () => import("@/components/layout/MobileBottomNav").then((m) => ({ default: m.MobileBottomNav })),
   { ssr: false, loading: () => null }
 );
+
+export const ExitCaptureExperiment = dynamic(
+  () => import("@/components/engagement/ExitCaptureExperiment").then((m) => ({ default: m.ExitCaptureExperiment })),
+  { ssr: false, loading: () => null }
+);

@@ -5,6 +5,7 @@ import type { ComparisonEntityData } from "@/types";
 import { trackAffiliateClick, trackEvent } from "@/lib/utils/analytics";
 import { useExperiment } from "@/lib/experiments";
 import { usePaidAffiliateHref } from "@/lib/hooks/usePaidAffiliateHref";
+import { GROWTH_EXPERIMENTS, useExperimentVariant } from "@/lib/experiments/posthog-experiments";
 
 const PRODUCT_CATEGORIES = new Set([
   "technology",
@@ -118,6 +119,9 @@ export function StickyAffiliateCTA({
   // Hooks must run before the early returns below, so resolve both hrefs here.
   const hrefA = usePaidAffiliateHref(linkA?.url ?? "");
   const hrefB = usePaidAffiliateHref(linkB?.url ?? "");
+  // EXP exp-sticky-affiliate-bar: does this bar earn clicks, or only cost UX?
+  // Only pages with a link enter the test. "hidden" removes the bar.
+  const stickyArm = useExperimentVariant(GROWTH_EXPERIMENTS.stickyAffiliateBar.flag, hasLinks);
 
   useEffect(() => {
     if (!hasLinks) return;
@@ -158,7 +162,7 @@ export function StickyAffiliateCTA({
     };
   }, [hasLinks, slug, placementVariant]);
 
-  if (!hasLinks || dismissed) return null;
+  if (!hasLinks || dismissed || stickyArm === "hidden") return null;
 
   const handleDismiss = () => {
     setDismissed(true);
