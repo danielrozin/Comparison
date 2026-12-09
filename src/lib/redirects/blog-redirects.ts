@@ -485,6 +485,9 @@ const SAME_INTENT_CLUSTERS_DEC2026: Record<string, string[]> = {
   "best-ai-assistants-2026-chatgpt-vs-claude-vs-gemini-vs-perplexity": [
     "best-ai-chatbots-2026-chatgpt-vs-claude-vs-gemini-vs-perplexity",
   ],
+  // Dec 9 2026: same question ("does Chase own / is it affiliated with Capital One");
+  // the rewritten survivor (PR #585) answers both.
+  "is-chase-owned-by-capital-one-the-relationship-explained": ["are-chase-and-capital-one-affiliated"],
 };
 
 const sameIntentRedirects: BlogRedirect[] = Object.entries(SAME_INTENT_CLUSTERS_DEC2026).flatMap(

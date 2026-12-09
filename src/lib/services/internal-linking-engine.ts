@@ -22,6 +22,8 @@ import {
   isRedirectedCompareSlug,
 } from "@/lib/redirects/compare-redirects";
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
+import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
+import { isRedirectedBlogSlug } from "@/lib/redirects/blog-redirects";
 
 // Category affinity map (same as InternalLinks component)
 const RELATED_CATEGORIES: Record<string, string[]> = {
@@ -394,64 +396,97 @@ async function rankPruneAndLimit(
 // Related Blog Posts — find blogs that link to this comparison
 // ---------------------------------------------------------------------------
 
+const RELATED_BLOG_STOPWORDS = new Set([
+  "vs", "and", "or", "the", "a", "an", "of", "for", "to", "in", "on", "with", "is", "are", "which",
+  "best", "better", "2025", "2026", "2027", "guide", "review", "compared", "comparison", "how", "what",
+  "does", "do", "your", "you", "plus", "pro", "new", "top", "complete", "app", "apps",
+]);
+
+function relatedBlogTokens(text: string): Set<string> {
+  return new Set(
+    text
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((t) => t.length > 1 && !RELATED_BLOG_STOPWORDS.has(t)),
+  );
+}
+
+/** Indexable, non-redirected posts only: hidden posts make poor recommendations. */
+function isRecommendableBlog(slug: string): boolean {
+  return !isNoindexBlogSlug(slug) && !isRedirectedBlogSlug(slug);
+}
+
+/**
+ * Score a candidate post by how many of the comparison's entity words it shares
+ * (slug + title). Exported for tests.
+ */
+export function relatedBlogScore(comparisonSlug: string, blog: { slug: string; title: string }): number {
+  const want = relatedBlogTokens(comparisonSlug);
+  if (want.size === 0) return 0;
+  const have = relatedBlogTokens(`${blog.slug} ${blog.title}`);
+  let score = 0;
+  for (const t of want) if (have.has(t)) score++;
+  return score;
+}
+
 export async function getRelatedBlogPosts(
   comparisonSlug: string,
   category: string | null,
   limit: number = 5
 ): Promise<RelatedBlogPost[]> {
-  const cacheKey = `linking:blogs:${comparisonSlug}:${limit}`;
+  // v2 (Dec 2026): topical fallback replaced most-viewed-in-category, which put
+  // Philo streaming posts on cash-app-vs-paypal.
+  const cacheKey = `linking:blogs:v2:${comparisonSlug}:${limit}`;
   const cached = await getFromCache<RelatedBlogPost[]>(cacheKey);
   if (cached) return cached;
 
   const prisma = getPrismaClient();
   if (!prisma) return [];
 
+  type Row = { slug: string; title: string; excerpt: string | null; category: string | null };
+  const toPost = (b: Row): RelatedBlogPost => ({
+    slug: b.slug,
+    title: b.title,
+    excerpt: b.excerpt || "",
+    category: b.category,
+  });
+
   try {
-    // Find blogs whose relatedComparisonSlugs array contains this comparison
-    const blogs = await prisma.blogArticle.findMany({
+    // 1. Posts that explicitly reference this comparison.
+    const blogs: Row[] = await prisma.blogArticle.findMany({
       where: {
         status: "published",
         relatedComparisonSlugs: { has: comparisonSlug },
       },
       select: { slug: true, title: true, excerpt: true, category: true },
       orderBy: { viewCount: "desc" },
-      take: limit,
+      take: limit * 3,
     });
+    let results: RelatedBlogPost[] = blogs.filter((b) => isRecommendableBlog(b.slug)).slice(0, limit).map(toPost);
 
-    // If we have fewer than limit, supplement with same-category blogs
-    let results: RelatedBlogPost[] = blogs.map(
-      (b: { slug: string; title: string; excerpt: string | null; category: string | null }) => ({
-        slug: b.slug,
-        title: b.title,
-        excerpt: b.excerpt || "",
-        category: b.category,
-      })
-    );
-
-    if (results.length < limit && category) {
+    // 2. Fill only with posts that share an entity word with the comparison
+    //    (e.g. "paypal", "cash"). Fewer cards beats off-topic cards.
+    if (results.length < limit) {
       const existingSlugs = new Set(results.map((r) => r.slug));
-      const relatedCats = RELATED_CATEGORIES[category] || [];
-      const categoryBlogs = await prisma.blogArticle.findMany({
+      const relatedCats = category ? RELATED_CATEGORIES[category] || [] : [];
+      const candidates: Row[] = await prisma.blogArticle.findMany({
         where: {
           status: "published",
-          category: { in: [category, ...relatedCats] },
+          ...(category ? { category: { in: [category, ...relatedCats] } } : {}),
           slug: { notIn: [...existingSlugs] },
         },
         select: { slug: true, title: true, excerpt: true, category: true },
         orderBy: { viewCount: "desc" },
-        take: limit - results.length,
+        take: 400,
       });
-      results = [
-        ...results,
-        ...categoryBlogs.map(
-          (b: { slug: string; title: string; excerpt: string | null; category: string | null }) => ({
-            slug: b.slug,
-            title: b.title,
-            excerpt: b.excerpt || "",
-            category: b.category,
-          })
-        ),
-      ];
+      const scored = candidates
+        .filter((b) => isRecommendableBlog(b.slug))
+        .map((b, i) => ({ b, i, score: relatedBlogScore(comparisonSlug, b) }))
+        .filter((x) => x.score > 0)
+        .sort((x, y) => y.score - x.score || x.i - y.i)
+        .slice(0, limit - results.length)
+        .map((x) => toPost(x.b));
+      results = [...results, ...scored];
     }
 
     if (results.length > 0) {
