@@ -22,6 +22,13 @@ const SLUGS = [
   "best-crm-software-2026-hubspot-vs-salesforce-vs-pipedrive",
   "best-antivirus-software-2026-norton-vs-mcafee-vs-bitdefender",
   "mercedes-benz-alternatives-in-2026-best-luxury-cars-brands-to-consider",
+  // Batch 3 (Dec 9)
+  "cava-menu",
+  "chick-fil-a-breakfast-menu",
+  "does-wells-fargo-have-zelle-in-2026-guide",
+  "best-keurig-pods-2026-ranked-flavor-value-compatibility",
+  "does-target-accept-apple-pay",
+  "does-walmart-take-apple-pay",
 ];
 
 describe("Dec 2026 keeper rewrites", () => {

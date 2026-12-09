@@ -243,8 +243,7 @@ export const DEAD_REDIRECT_SOURCES_DAN2045: string[] = [
   "safari-vs-edge",
   // -> quickbooks-vs-sage (archived); source is archived
   "sage-vs-quickbooks",
-  // -> pipedrive-vs-salesforce (archived); source is archived
-  "salesforce-vs-pipedrive",
+  // salesforce-vs-pipedrive removed 2026-12-09: pipedrive-vs-salesforce is live again (editorial compare).
   // -> ipad-vs-samsung-galaxy-tab (archived); source is archived
   "samsung-galaxy-tab-vs-ipad",
   // -> new-relic-vs-sentry (archived); source is archived

@@ -576,7 +576,7 @@ export default function SalesforceAlternativesPage() {
           <p className="text-text">
             Compare:{" "}
             <CompareLink
-              href="/compare/salesforce-vs-pipedrive"
+              href="/compare/pipedrive-vs-salesforce"
               className="text-primary-600 font-semibold hover:underline"
             >
               Salesforce vs Pipedrive
@@ -925,7 +925,7 @@ export default function SalesforceAlternativesPage() {
         <RelatedComparisons
           hrefs={[
             "/compare/salesforce-vs-hubspot",
-            "/compare/salesforce-vs-pipedrive",
+            "/compare/pipedrive-vs-salesforce",
             "/compare/salesforce-vs-zoho-crm",
             "/compare/salesforce-vs-microsoft-dynamics",
           ]}
@@ -947,7 +947,7 @@ export default function SalesforceAlternativesPage() {
               — the most-asked CRM 2-way
             </li>
             <li>
-              <CompareLink href="/compare/salesforce-vs-pipedrive" className="text-primary-600 font-semibold hover:underline">
+              <CompareLink href="/compare/pipedrive-vs-salesforce" className="text-primary-600 font-semibold hover:underline">
                 Salesforce vs Pipedrive
               </CompareLink>{" "}
               — enterprise depth vs pipeline simplicity

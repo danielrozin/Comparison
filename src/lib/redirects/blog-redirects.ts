@@ -468,6 +468,7 @@ const SAME_INTENT_CLUSTERS_DEC2026: Record<string, string[]> = {
     "best-streaming-services-in-2026-top-picks-for-every-budget-interest",
     "the-best-streaming-services-in-2026-your-complete-guide-to-cutting-cable",
   ],
+  "does-walmart-take-apple-pay": ["does-walmart-accept-apple-pay-in-2026-complete-payment-guide"],
   "best-vpn-services-2026-complete-comparison-guide": ["best-vpn-services-2026"],
   "best-web-hosting-providers-2026-speed-price-support-compared": ["best-web-hosting-providers-2026"],
   "delta-skymiles-vs-united-mileageplus-which-is-worth-more-2026": [
