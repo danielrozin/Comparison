@@ -34,7 +34,7 @@ export const BEST_STREAMING_2026_BLOG_SLUG = "best-streaming-services-of-2026-to
 
 /** Original DB publish date is preserved; only updatedAt moves. */
 const PUBLISHED_AT = "2026-03-23T06:45:43.519Z";
-const UPDATED_AT = "2026-12-08T00:00:00Z";
+const UPDATED_AT = "2026-12-09T00:00:00Z";
 
 const NETFLIX_PRICES = "https://help.netflix.com/en/node/24926/us";
 const DISNEY_PRICES = "https://help.disneyplus.com/article/disneyplus-price";
@@ -144,6 +144,17 @@ Bundles also include ESPN: Disney+, Hulu and ESPN Select with ads costs $21.99 a
 - **ESPN Unlimited:** $31.99 a month if ESPN's channels are the sports you care about.
 
 For a lower-cost live TV option, read our [Sling TV vs YouTube TV guide](/blog/sling-tv-vs-youtube-tv). If you want to know what Hulu carries live, see [does Hulu have live sports](/blog/does-hulu-have-live-sports).
+
+## What are the best streaming bundles in 2026?
+
+Bundles are the simplest way to pay less than stacking single services. The options with official prices, as of December 2026:
+
+- **Disney+ and Hulu:** $12.99 a month with ads or $21.99 ad-free, 50 cents more than Disney+ with ads on its own.
+- **Disney+, Hulu and ESPN Select:** $21.99 a month with ads, $4.49 less than Disney+ with ads and ESPN Select bought separately, with Hulu added.
+- **Disney's ESPN Unlimited bundles:** from $35.99 a month, for viewers who want the ESPN TV networks.
+- **Amazon Prime:** Prime Video is included in the $14.99 monthly or $139 yearly Prime membership.
+
+If you are replacing cable, compare a bundle plus one live TV service (above) with the total of everything you subscribe to now; the [December 2026 price check](/blog/consumer-price-check-december-2026) adds up the seven largest services at $80.93 a month on their cheapest plans.
 
 ## How do I pick the right streaming service?
 

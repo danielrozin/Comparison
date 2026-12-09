@@ -126,9 +126,10 @@ describe("hub pages place popular compare cards above the headline (ROO-53)", ()
     expect(page).toContain("buildTrendingCompareCta");
   });
 
-  it("leaves article heroes on the single compare lead", () => {
+  it("puts the article compare card after the body, not in the hero", () => {
     const page = source("src/app/blog/[slug]/page.tsx");
-    expect(page).toContain("mobileLead");
+    expect(page).not.toContain("mobileLead");
+    expect(page.indexOf("<HomeCompareCTA")).toBeGreaterThan(page.indexOf('id="blog-article-body"'));
     expect(page).not.toContain("popularCards");
   });
 });

@@ -50,6 +50,8 @@ export interface HomeCompareCTAProps {
    * flow under the breadcrumb stays above that banner.
    */
   mobileLead?: boolean;
+  /** Skip the fixed mobile bar. Used where the card sits in page flow (blog footer). */
+  stickyBar?: boolean;
   /**
    * ROO-53: on /blog and /trending, replace the single mobile button with a
    * short stack of real compare cards. A "Compare now" label was above the
@@ -103,6 +105,7 @@ export function HomeCompareCTA({
   variant = "glass",
   showTrending = true,
   mobileLead = false,
+  stickyBar = true,
   popularCards = false,
 }: HomeCompareCTAProps) {
   const [showSticky, setShowSticky] = useState(false);
@@ -123,7 +126,7 @@ export function HomeCompareCTA({
     : [];
 
   useEffect(() => {
-    if (mobileLead) return;
+    if (mobileLead || !stickyBar) return;
     function onScroll() {
       const scrolled = window.scrollY;
       const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -134,7 +137,7 @@ export function HomeCompareCTA({
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [mobileLead]);
+  }, [mobileLead, stickyBar]);
 
   // ROO-453: clean href; the source rides on data-source-page.
   function withSourcePage(href: string) {
@@ -362,7 +365,7 @@ export function HomeCompareCTA({
       {/* Sticky mobile bar — md:hidden.
           Skipped when mobileLead is set: this bar is z-40, under the cookie
           banner (z-60), so taps never reach it until consent is dismissed. */}
-      {!mobileLead && (
+      {!mobileLead && stickyBar && (
       <div
         className={`fixed bottom-0 inset-x-0 z-40 md:hidden transition-transform duration-200 ${
           showSticky ? "translate-y-0" : "translate-y-full"

@@ -462,6 +462,12 @@ const SAME_INTENT_CLUSTERS_DEC2026: Record<string, string[]> = {
     "most-advanced-fighter-jets-in-2026-a-comprehensive-ranking",
     "most-advanced-fighter-jets-in-2026-top-global-air-combat-aircraft",
   ],
+  // Dec 9 2026: same "best streaming services 2026" query; the survivor is the
+  // sourced Dec rewrite (best-streaming-2026-blog.ts).
+  "best-streaming-services-of-2026-top-picks-for-movies-tv-sports": [
+    "best-streaming-services-in-2026-top-picks-for-every-budget-interest",
+    "the-best-streaming-services-in-2026-your-complete-guide-to-cutting-cable",
+  ],
   "best-vpn-services-2026-complete-comparison-guide": ["best-vpn-services-2026"],
   "best-web-hosting-providers-2026-speed-price-support-compared": ["best-web-hosting-providers-2026"],
   "delta-skymiles-vs-united-mileageplus-which-is-worth-more-2026": [
