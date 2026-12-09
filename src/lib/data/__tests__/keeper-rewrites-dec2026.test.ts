@@ -13,6 +13,15 @@ const SLUGS = [
   "normal-blood-pressure",
   "home-depot-credit-card",
   "consumer-price-check-december-2026",
+  // Batch 2 (Dec 9)
+  "does-amex-have-zelle-in-2026-alternatives-explained",
+  "best-live-tv-streaming-services-plans-for-spring-2026-complete-buyers-guide",
+  "best-password-managers-2026-1password-vs-bitwarden-vs-lastpass",
+  "doctor-vs-lawyer-2026-salary-worklife-balance-which-career",
+  "best-ai-chatbots-2026",
+  "best-crm-software-2026-hubspot-vs-salesforce-vs-pipedrive",
+  "best-antivirus-software-2026-norton-vs-mcafee-vs-bitdefender",
+  "mercedes-benz-alternatives-in-2026-best-luxury-cars-brands-to-consider",
 ];
 
 describe("Dec 2026 keeper rewrites", () => {
