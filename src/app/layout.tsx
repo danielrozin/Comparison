@@ -4,7 +4,7 @@ import { unstable_cache } from "next/cache";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { FeedbackWidget, CookieConsentBanner, BackToTop, ReadingProgress, SearchOverlay, MobileBottomNav } from "@/components/layout/GlobalClientWidgets";
+import { FeedbackWidget, CookieConsentBanner, BackToTop, ReadingProgress, SearchOverlay, MobileBottomNav, ExitCaptureExperiment } from "@/components/layout/GlobalClientWidgets";
 import { organizationSchema, webSiteSchema, dataCatalogSchema, siteNavigationSchema, definedTermSetSchema, webApplicationSchema, YOUTUBE_CHANNEL_URL } from "@/lib/seo/schema";
 import { prisma } from "@/lib/db/prisma";
 import { canonicalComparisonWhere, CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
@@ -241,6 +241,7 @@ export default async function RootLayout({
           <ReadingProgress />
           <FeedbackWidget />
           <CookieConsentBanner />
+          <ExitCaptureExperiment />
           <BackToTop />
           <SearchOverlay />
           <MobileBottomNav />

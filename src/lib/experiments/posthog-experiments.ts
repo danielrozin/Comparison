@@ -1,0 +1,90 @@
+"use client";
+
+/**
+ * Growth experiments run on PostHog feature flags (project 505329).
+ *
+ * Rules every experiment here follows:
+ * - Control is the fallback. A flag that is missing, inactive, still loading,
+ *   or blocked returns `null`, and the page behaves exactly as before.
+ * - Read the flag only where the visitor meets the change. Reading it fires
+ *   `$feature_flag_called`, which is the exposure PostHog counts.
+ * - Every arm is also registered as a super property (`exp_<flag>`), so any
+ *   later event can be broken down by arm in ordinary insights.
+ *
+ * The registry below is the single list of live and planned growth tests.
+ * Hypotheses, metrics and sample-size notes live in docs/experiments/PLAN.md.
+ */
+
+import { useEffect, useState } from "react";
+import posthog from "posthog-js";
+
+export interface GrowthExperiment {
+  flag: string;
+  /** Variant keys exactly as configured in PostHog; the first is the baseline. */
+  variants: readonly string[];
+  surface: string;
+  primaryMetric: string;
+}
+
+export const GROWTH_EXPERIMENTS = {
+  exitCapture: {
+    flag: "exp-exit-capture",
+    variants: ["control", "test"],
+    surface: "compare + blog pages, exit intent (desktop) or 60% scroll (mobile)",
+    primaryMetric: "newsletter_signup_submitted",
+  },
+  stickyAffiliateBar: {
+    flag: "exp-sticky-affiliate-bar",
+    variants: ["control", "hidden"],
+    surface: "compare pages that have at least one shop/official link",
+    primaryMetric: "affiliate_link_clicked",
+  },
+} as const satisfies Record<string, GrowthExperiment>;
+
+/** Pure: map a raw PostHog flag value to an arm, or null for "not in the test". */
+export function normalizeVariant(value: string | boolean | undefined | null): string | null {
+  if (value === undefined || value === null || value === false) return null;
+  if (value === true) return "test";
+  return String(value);
+}
+
+/** Read the flag now (records the exposure). Null when PostHog is not running. */
+export function readExperimentVariant(flag: string): string | null {
+  try {
+    const arm = normalizeVariant(posthog.getFeatureFlag(flag));
+    if (arm) posthog.register({ [`exp_${flag}`]: arm });
+    return arm;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * React hook: the visitor's arm for `flag`, or null (control behaviour).
+ * Pass `enabled: false` to keep the visitor out of the test entirely, e.g. on
+ * a page where the change cannot appear. Then the flag is never read.
+ */
+export function useExperimentVariant(flag: string, enabled = true): string | null {
+  const [arm, setArm] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    let unsubscribe: (() => void) | undefined;
+    try {
+      const off = posthog.onFeatureFlags(() => {
+        if (!active) return;
+        setArm(readExperimentVariant(flag));
+      });
+      if (typeof off === "function") unsubscribe = off;
+    } catch {
+      // PostHog not initialised (consent off, bot, preview host): stay on control.
+    }
+    return () => {
+      active = false;
+      unsubscribe?.();
+    };
+  }, [flag, enabled]);
+
+  return arm;
+}
