@@ -286,7 +286,7 @@ describe("Paddle vs Stripe (ROO-464)", () => {
     expect(screen.queryByText(/Daniel Rozin/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Human reviewed/)).not.toBeInTheDocument();
     expect(screen.getByText(/Drafted with AI from web research/)).toBeInTheDocument();
-    expect(screen.getByRole("table")).toBeInTheDocument();
+    expect(screen.getByRole("table", { name: /attribute comparison table/i })).toBeInTheDocument();
 
     const visibleFaqs = screen.getAllByText(
       (_, node) => node?.classList?.contains("faq-answer") ?? false,
