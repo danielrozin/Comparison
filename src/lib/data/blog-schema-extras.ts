@@ -34,6 +34,12 @@ import { IKEA_WAYFAIR_BLOG_SLUG, IKEA_WAYFAIR_FAQS } from "@/lib/data/ikea-wayfa
 import { BEST_ROBOT_VACUUMS_BLOG_SLUG, BEST_ROBOT_VACUUMS_FAQS } from "@/lib/data/best-robot-vacuums-blog";
 import { NORMAL_BLOOD_PRESSURE_BLOG_SLUG, NORMAL_BLOOD_PRESSURE_FAQS } from "@/lib/data/normal-blood-pressure-blog";
 import { HOME_DEPOT_CARD_BLOG_SLUG, HOME_DEPOT_CARD_FAQS } from "@/lib/data/home-depot-credit-card-blog";
+import { WALMART_APPLE_PAY_BLOG_SLUG, WALMART_APPLE_PAY_FAQS } from "@/lib/data/walmart-apple-pay-blog";
+import { TARGET_APPLE_PAY_BLOG_SLUG, TARGET_APPLE_PAY_FAQS } from "@/lib/data/target-apple-pay-blog";
+import { BEST_KEURIG_PODS_BLOG_SLUG, BEST_KEURIG_PODS_FAQS } from "@/lib/data/best-keurig-pods-blog";
+import { WELLS_FARGO_ZELLE_BLOG_SLUG, WELLS_FARGO_ZELLE_FAQS } from "@/lib/data/wells-fargo-zelle-blog";
+import { CHICK_FIL_A_BREAKFAST_BLOG_SLUG, CHICK_FIL_A_BREAKFAST_FAQS } from "@/lib/data/chick-fil-a-breakfast-blog";
+import { CAVA_MENU_BLOG_SLUG, CAVA_MENU_FAQS } from "@/lib/data/cava-menu-blog";
 import { MERCEDES_ALTERNATIVES_BLOG_SLUG, MERCEDES_ALTERNATIVES_FAQS } from "@/lib/data/mercedes-alternatives-blog";
 import { BEST_ANTIVIRUS_BLOG_SLUG, BEST_ANTIVIRUS_FAQS } from "@/lib/data/best-antivirus-blog";
 import { BEST_CRM_BLOG_SLUG, BEST_CRM_FAQS } from "@/lib/data/best-crm-software-blog";
@@ -78,6 +84,12 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   [BEST_ROBOT_VACUUMS_BLOG_SLUG]: { faqs: BEST_ROBOT_VACUUMS_FAQS },
   [NORMAL_BLOOD_PRESSURE_BLOG_SLUG]: { faqs: NORMAL_BLOOD_PRESSURE_FAQS },
   [HOME_DEPOT_CARD_BLOG_SLUG]: { faqs: HOME_DEPOT_CARD_FAQS },
+  [WALMART_APPLE_PAY_BLOG_SLUG]: { faqs: WALMART_APPLE_PAY_FAQS },
+  [TARGET_APPLE_PAY_BLOG_SLUG]: { faqs: TARGET_APPLE_PAY_FAQS },
+  [BEST_KEURIG_PODS_BLOG_SLUG]: { faqs: BEST_KEURIG_PODS_FAQS },
+  [WELLS_FARGO_ZELLE_BLOG_SLUG]: { faqs: WELLS_FARGO_ZELLE_FAQS },
+  [CHICK_FIL_A_BREAKFAST_BLOG_SLUG]: { faqs: CHICK_FIL_A_BREAKFAST_FAQS },
+  [CAVA_MENU_BLOG_SLUG]: { faqs: CAVA_MENU_FAQS },
   [MERCEDES_ALTERNATIVES_BLOG_SLUG]: { faqs: MERCEDES_ALTERNATIVES_FAQS },
   [BEST_ANTIVIRUS_BLOG_SLUG]: { faqs: BEST_ANTIVIRUS_FAQS },
   [BEST_CRM_BLOG_SLUG]: { faqs: BEST_CRM_FAQS },

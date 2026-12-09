@@ -150,6 +150,9 @@ import { RYZEN_7_9800X3D_VS_CORE_ULTRA_7_270K_PLUS } from "./ryzen-7-9800x3d-vs-
 import { MONITOR_4K_IPS_VS_1440P_OLED } from "./4k-ips-vs-1440p-oled";
 import { BRICK_VS_OPAL } from "./brick-vs-opal";
 import { PADDLE_VS_STRIPE } from "./paddle-vs-stripe";
+import { PIPEDRIVE_VS_SALESFORCE } from "./pipedrive-vs-salesforce";
+import { HUBSPOT_VS_ZOHO } from "./hubspot-vs-zoho";
+import { ONEPASSWORD_VS_LASTPASS } from "./1password-vs-lastpass";
 import { ULTRASONIC_VS_EVAPORATIVE_VS_STEAM_HUMIDIFIER } from "./ultrasonic-vs-evaporative-vs-steam-humidifier";
 import { RX_9070_GRE_VS_RX_9060_XT } from "./rx-9070-gre-vs-rx-9060-xt";
 import { DAP_VS_PORTABLE_DAC_AMP } from "./dap-vs-portable-dac-amp";
@@ -325,6 +328,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [MONITOR_4K_IPS_VS_1440P_OLED.slug]: MONITOR_4K_IPS_VS_1440P_OLED,
   [BRICK_VS_OPAL.slug]: BRICK_VS_OPAL,
   [PADDLE_VS_STRIPE.slug]: PADDLE_VS_STRIPE,
+  [PIPEDRIVE_VS_SALESFORCE.slug]: PIPEDRIVE_VS_SALESFORCE,
+  [HUBSPOT_VS_ZOHO.slug]: HUBSPOT_VS_ZOHO,
+  [ONEPASSWORD_VS_LASTPASS.slug]: ONEPASSWORD_VS_LASTPASS,
   [ULTRASONIC_VS_EVAPORATIVE_VS_STEAM_HUMIDIFIER.slug]: ULTRASONIC_VS_EVAPORATIVE_VS_STEAM_HUMIDIFIER,
   [RX_9070_GRE_VS_RX_9060_XT.slug]: RX_9070_GRE_VS_RX_9060_XT,
   [DAP_VS_PORTABLE_DAC_AMP.slug]: DAP_VS_PORTABLE_DAC_AMP,
