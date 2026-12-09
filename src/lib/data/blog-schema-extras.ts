@@ -34,6 +34,14 @@ import { IKEA_WAYFAIR_BLOG_SLUG, IKEA_WAYFAIR_FAQS } from "@/lib/data/ikea-wayfa
 import { BEST_ROBOT_VACUUMS_BLOG_SLUG, BEST_ROBOT_VACUUMS_FAQS } from "@/lib/data/best-robot-vacuums-blog";
 import { NORMAL_BLOOD_PRESSURE_BLOG_SLUG, NORMAL_BLOOD_PRESSURE_FAQS } from "@/lib/data/normal-blood-pressure-blog";
 import { HOME_DEPOT_CARD_BLOG_SLUG, HOME_DEPOT_CARD_FAQS } from "@/lib/data/home-depot-credit-card-blog";
+import { MERCEDES_ALTERNATIVES_BLOG_SLUG, MERCEDES_ALTERNATIVES_FAQS } from "@/lib/data/mercedes-alternatives-blog";
+import { BEST_ANTIVIRUS_BLOG_SLUG, BEST_ANTIVIRUS_FAQS } from "@/lib/data/best-antivirus-blog";
+import { BEST_CRM_BLOG_SLUG, BEST_CRM_FAQS } from "@/lib/data/best-crm-software-blog";
+import { BEST_AI_CHATBOTS_BLOG_SLUG, BEST_AI_CHATBOTS_FAQS } from "@/lib/data/best-ai-chatbots-blog";
+import { DOCTOR_VS_LAWYER_BLOG_SLUG, DOCTOR_VS_LAWYER_FAQS } from "@/lib/data/doctor-vs-lawyer-blog";
+import { BEST_PASSWORD_MANAGERS_BLOG_SLUG, BEST_PASSWORD_MANAGERS_FAQS } from "@/lib/data/best-password-managers-blog";
+import { BEST_LIVE_TV_BLOG_SLUG, BEST_LIVE_TV_FAQS } from "@/lib/data/best-live-tv-streaming-blog";
+import { AMEX_ZELLE_BLOG_SLUG, AMEX_ZELLE_FAQS } from "@/lib/data/amex-zelle-blog";
 import { PRICE_CHECK_DEC_2026_BLOG_SLUG, PRICE_CHECK_DEC_2026_FAQS } from "@/lib/data/price-check-dec-2026-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
@@ -70,6 +78,14 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   [BEST_ROBOT_VACUUMS_BLOG_SLUG]: { faqs: BEST_ROBOT_VACUUMS_FAQS },
   [NORMAL_BLOOD_PRESSURE_BLOG_SLUG]: { faqs: NORMAL_BLOOD_PRESSURE_FAQS },
   [HOME_DEPOT_CARD_BLOG_SLUG]: { faqs: HOME_DEPOT_CARD_FAQS },
+  [MERCEDES_ALTERNATIVES_BLOG_SLUG]: { faqs: MERCEDES_ALTERNATIVES_FAQS },
+  [BEST_ANTIVIRUS_BLOG_SLUG]: { faqs: BEST_ANTIVIRUS_FAQS },
+  [BEST_CRM_BLOG_SLUG]: { faqs: BEST_CRM_FAQS },
+  [BEST_AI_CHATBOTS_BLOG_SLUG]: { faqs: BEST_AI_CHATBOTS_FAQS },
+  [DOCTOR_VS_LAWYER_BLOG_SLUG]: { faqs: DOCTOR_VS_LAWYER_FAQS },
+  [BEST_PASSWORD_MANAGERS_BLOG_SLUG]: { faqs: BEST_PASSWORD_MANAGERS_FAQS },
+  [BEST_LIVE_TV_BLOG_SLUG]: { faqs: BEST_LIVE_TV_FAQS },
+  [AMEX_ZELLE_BLOG_SLUG]: { faqs: AMEX_ZELLE_FAQS },
   // ROO-235: FAQs mirror the visible FAQ section of the repo article.
   "imax-vs-dolby-cinema-2026-is-the-premium-ticket-worth-it": { faqs: IMAX_DOLBY_FAQS },
   // ROO-272: FAQs mirror the visible FAQ section of the repo article.

@@ -37,6 +37,14 @@ import { BEST_ROBOT_VACUUMS_ARTICLE, BEST_ROBOT_VACUUMS_BLOG_SLUG } from "@/lib/
 import { NORMAL_BLOOD_PRESSURE_ARTICLE, NORMAL_BLOOD_PRESSURE_BLOG_SLUG } from "@/lib/data/normal-blood-pressure-blog";
 import { PRICE_CHECK_DEC_2026_ARTICLE } from "@/lib/data/price-check-dec-2026-blog";
 import { HOME_DEPOT_CARD_ARTICLE, HOME_DEPOT_CARD_BLOG_SLUG } from "@/lib/data/home-depot-credit-card-blog";
+import { MERCEDES_ALTERNATIVES_ARTICLE, MERCEDES_ALTERNATIVES_BLOG_SLUG } from "@/lib/data/mercedes-alternatives-blog";
+import { BEST_ANTIVIRUS_ARTICLE, BEST_ANTIVIRUS_BLOG_SLUG } from "@/lib/data/best-antivirus-blog";
+import { BEST_CRM_ARTICLE, BEST_CRM_BLOG_SLUG } from "@/lib/data/best-crm-software-blog";
+import { BEST_AI_CHATBOTS_ARTICLE, BEST_AI_CHATBOTS_BLOG_SLUG } from "@/lib/data/best-ai-chatbots-blog";
+import { DOCTOR_VS_LAWYER_ARTICLE, DOCTOR_VS_LAWYER_BLOG_SLUG } from "@/lib/data/doctor-vs-lawyer-blog";
+import { BEST_PASSWORD_MANAGERS_ARTICLE, BEST_PASSWORD_MANAGERS_BLOG_SLUG } from "@/lib/data/best-password-managers-blog";
+import { BEST_LIVE_TV_ARTICLE, BEST_LIVE_TV_BLOG_SLUG } from "@/lib/data/best-live-tv-streaming-blog";
+import { AMEX_ZELLE_ARTICLE, AMEX_ZELLE_BLOG_SLUG } from "@/lib/data/amex-zelle-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -190,6 +198,14 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   BEST_ROBOT_VACUUMS_ARTICLE,
   NORMAL_BLOOD_PRESSURE_ARTICLE,
   HOME_DEPOT_CARD_ARTICLE,
+  MERCEDES_ALTERNATIVES_ARTICLE,
+  BEST_ANTIVIRUS_ARTICLE,
+  BEST_CRM_ARTICLE,
+  BEST_AI_CHATBOTS_ARTICLE,
+  DOCTOR_VS_LAWYER_ARTICLE,
+  BEST_PASSWORD_MANAGERS_ARTICLE,
+  BEST_LIVE_TV_ARTICLE,
+  AMEX_ZELLE_ARTICLE,
   PRICE_CHECK_DEC_2026_ARTICLE,
 ];
 
@@ -221,6 +237,14 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   BEST_ROBOT_VACUUMS_BLOG_SLUG,
   NORMAL_BLOOD_PRESSURE_BLOG_SLUG,
   HOME_DEPOT_CARD_BLOG_SLUG,
+  MERCEDES_ALTERNATIVES_BLOG_SLUG,
+  BEST_ANTIVIRUS_BLOG_SLUG,
+  BEST_CRM_BLOG_SLUG,
+  BEST_AI_CHATBOTS_BLOG_SLUG,
+  DOCTOR_VS_LAWYER_BLOG_SLUG,
+  BEST_PASSWORD_MANAGERS_BLOG_SLUG,
+  BEST_LIVE_TV_BLOG_SLUG,
+  AMEX_ZELLE_BLOG_SLUG,
 ]);
 
 export function findRepoBlogOverride(slug: string): BlogArticle | null {
