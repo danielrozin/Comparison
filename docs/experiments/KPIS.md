@@ -1,6 +1,6 @@
 # AversusB business KPIs (set 2026-12-10)
 
-Dashboard: PostHog "Business KPIs (real visitors)", linked from [PLAN.md](PLAN.md).
+Dashboard: [Business KPIs (real visitors)](https://us.posthog.com/project/505329/dashboard/2485318) in PostHog (pinned). Its scorecard tile compares the last 30 days with the previous 30.
 Every number counts **real visitors only** (definition below). Baselines cover 2026-11-10 to 2026-12-10.
 
 ## Real visitor (the filter behind every KPI)
@@ -24,7 +24,7 @@ Each one is a step toward money:
 
 | | Baseline (30 days) | Target Jan 31, 2027 | Target Mar 31, 2027 |
 |---|---|---|---|
-| **Monetizable actions** | **6** (1 email + 4 shop + 1 checkout) | 30 | 100 |
+| **Monetizable actions** | **7** (1 email + 4 shop + 2 checkouts); previous 30 days: 15 | 30 | 100 |
 
 ## Input KPIs (what moves the north star)
 
@@ -38,7 +38,7 @@ Each one is a step toward money:
 | Capture | Email signups per 1,000 real visitors | 0.2 (1 signup) | E1 exit popup |
 | Monetization | Shop-button click-through (clickers / viewers) | 1.0% (4 / 417) | E3 blog block, E4 verdict pick |
 | Monetization | Pricing page visitors | 50 | S2 tells us why they don't buy |
-| Monetization | Pro checkouts started / paid | 1 / 0 | later, after S2 |
+| Monetization | Pro checkouts started / paid | 2 / 0 | later, after S2 |
 | Revenue | Affiliate revenue, Pro MRR | $0 / $0 | Impact + Stripe (outside PostHog) |
 
 ## Guardrails (must not get worse while tests run)
