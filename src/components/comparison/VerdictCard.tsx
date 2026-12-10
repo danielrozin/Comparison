@@ -83,6 +83,15 @@ function computeScores(
   return { scoreA, scoreB };
 }
 
+/** The entity index the verdict crowns (-1 for none), same rule as the card. */
+export function verdictWinnerIdx(
+  entities: ComparisonEntityData[],
+  attributes: ComparisonAttribute[],
+  winnerName?: string | null,
+): number {
+  return resolveVerdictWinnerIdx(computeScores(entities, attributes), winnerName);
+}
+
 export function VerdictCard({ verdict, shortAnswer, entities, attributes, winnerName }: VerdictCardProps) {
   const entityA = entities[0];
   const entityB = entities[1];

@@ -72,6 +72,8 @@ import { CompareRedditFooterLink } from "@/components/community/CompareRedditFoo
 import { ExpertAnalysis } from "@/components/comparison/ExpertAnalysis";
 import { ImplementationNote } from "@/components/comparison/ImplementationNote";
 import { VerdictCard } from "@/components/comparison/VerdictCard";
+import { VerdictPickButton } from "@/components/comparison/VerdictPickButton";
+import { FocusedCompareSlot } from "@/components/comparison/FocusedCompareSlot";
 import { CompareChangeAlert } from "@/components/comparison/CompareChangeAlert";
 import { KeyDifferencesSummary } from "@/components/comparison/KeyDifferencesSummary";
 import { ShortAnswerBlock } from "@/components/comparison/ShortAnswerBlock";
@@ -1306,8 +1308,21 @@ export default function ComparisonPage(props: Props) {
         </div>
       )}
 
-      {/* ROO-264: compact "Compare next" row directly under the verdict */}
-      <CompareNextRow slug={slug} chips={underVerdictChips} />
+      {/* EXP exp-verdict-pick (E4): shop button for the crowned winner, test arm only */}
+      {(comparison.verdict || comparison.shortAnswer) && (
+        <VerdictPickButton
+          entities={comparison.entities}
+          attributes={comparison.attributes}
+          winnerName={comparison.quickAnswer?.winnerName}
+          slug={slug}
+        />
+      )}
+
+      {/* ROO-264: compact "Compare next" row directly under the verdict.
+          EXP exp-focused-compare (E6): FocusedCompareSlot removes it for the focused arm. */}
+      <FocusedCompareSlot>
+        <CompareNextRow slug={slug} chips={underVerdictChips} />
+      </FocusedCompareSlot>
 
       {/* ROO-242: the one email capture, right after the verdict */}
       <CompareChangeAlert
@@ -1323,11 +1338,13 @@ export default function ComparisonPage(props: Props) {
 
       {/* User Poll — after verdict card */}
       {comparison.entities.length >= 2 && (
-        <ComparisonPoll
-          comparisonId={comparison.id}
-          comparisonSlug={comparison.slug}
-          entities={comparison.entities.map((e) => ({ name: e.name, imageUrl: e.imageUrl, position: e.position }))}
-        />
+        <FocusedCompareSlot>
+          <ComparisonPoll
+            comparisonId={comparison.id}
+            comparisonSlug={comparison.slug}
+            entities={comparison.entities.map((e) => ({ name: e.name, imageUrl: e.imageUrl, position: e.position }))}
+          />
+        </FocusedCompareSlot>
       )}
 
       {/* Key Differences Summary — top 3, above the fold */}
@@ -1340,8 +1357,10 @@ export default function ComparisonPage(props: Props) {
       )}
 
 
-      {/* ROO-29: mid-page next-step compare chips — bounce recovery */}
-      <CompareNextStepCTA chips={nextStepChips} />
+      {/* ROO-29: mid-page next-step compare chips — bounce recovery (E6 slot) */}
+      <FocusedCompareSlot>
+        <CompareNextStepCTA chips={nextStepChips} />
+      </FocusedCompareSlot>
 
       {/* Key Facts & Figures table */}
       {comparison.attributes.length > 0 && (
