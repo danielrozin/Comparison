@@ -60,3 +60,47 @@ describe("exit capture targeting", () => {
     expect(inCooldown("garbage", now)).toBe(false);
   });
 });
+
+import { verdictPickButtonText, verdictPickTarget } from "@/components/comparison/VerdictPickButton";
+import type { ComparisonAttribute, ComparisonEntityData } from "@/types";
+
+function entity(id: string, name: string, partner?: string): ComparisonEntityData {
+  return {
+    id,
+    slug: name.toLowerCase(),
+    name,
+    affiliateLinks: partner ? [{ url: `https://example.com/${id}`, partner, label: "x" }] : [],
+  } as unknown as ComparisonEntityData;
+}
+
+function attrsWinning(winnerId: string, loserId: string): ComparisonAttribute[] {
+  return [
+    {
+      values: [
+        { entityId: winnerId, winner: true },
+        { entityId: loserId, winner: false },
+      ],
+    },
+  ] as unknown as ComparisonAttribute[];
+}
+
+describe("verdict pick (E4) targeting", () => {
+  it("picks the crowned entity when it has a real link", () => {
+    const t = verdictPickTarget([entity("a", "Kindle", "amazon"), entity("b", "Kobo", "amazon")], attrsWinning("a", "b"), "Kindle");
+    expect(t?.entity.name).toBe("Kindle");
+    expect(t?.partner).toBe("amazon");
+  });
+
+  it("stays out of the test with no winner, a generic link, or no link", () => {
+    const pair = [entity("a", "A", "amazon"), entity("b", "B", "amazon")];
+    expect(verdictPickTarget(pair, attrsWinning("a", "b"), null)).toBeNull();
+    expect(verdictPickTarget(pair, [], "A")).toBeNull();
+    expect(verdictPickTarget([entity("a", "A", "generic"), entity("b", "B")], attrsWinning("a", "b"), "A")).toBeNull();
+    expect(verdictPickTarget([entity("a", "A"), entity("b", "B", "amazon")], attrsWinning("a", "b"), "A")).toBeNull();
+  });
+
+  it("never says Buy Now", () => {
+    expect(verdictPickButtonText("Kindle", "amazon")).toBe("Check Kindle price");
+    expect(verdictPickButtonText("Notion", "brand")).toBe("Visit the official Notion site");
+  });
+});

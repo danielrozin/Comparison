@@ -2,6 +2,8 @@
 
 Owner: growth (Claude) for Daniel Rozin. Platform: PostHog project 505329 (feature flags + Experiments + Surveys + Replay).
 
+**KPIs:** [KPIS.md](KPIS.md) (north star: monetizable actions per month, real visitors only).
+
 **Dashboard:** [Experiments & monetization](https://us.posthog.com/project/505329/dashboard/2480855) (pinned): live test results, survey answers, email signups, shop clicks, next-comparison clicks, pages per visitor.
 
 ## 1. Where we are (the facts the plan is built on)
@@ -45,12 +47,15 @@ Owner: growth (Claude) for Daniel Rozin. Platform: PostHog project 505329 (featu
 | E1 | **Exit capture**: email offer when a reader is leaving a compare or article vs nothing | A/B `exp-exit-capture` | `newsletter_signup_submitted` per triggered visitor | 4/4/5 | **Running** since 2026-12-09 ([exp 705546](https://us.posthog.com/project/505329/experiments/705546)), review 2026-12-30 |
 | E2 | **Sticky shop bar** on compare pages: current bar vs no bar | A/B `exp-sticky-affiliate-bar` | `related_comparison_click` per visitor (engagement); secondary `affiliate_link_clicked` | 3/3/5 | **Parked**: code live, flag not created. ~1k eligible visitors/mo and ~3 clicks/mo cannot power it |
 | E3 | Blog affiliate block (ROO-359, already built) | A/B `avb-aff-block-blog` | `affiliate_link_clicked` | 3/3/5 | **Running**: flag was live unmeasured; experiment attached 2026-12-09 ([exp 705547](https://us.posthog.com/project/505329/experiments/705547)), directional only |
-| E4 | "Our pick for most people" winner card with official-site button, top of compare pages, buyable compares only | A/B | outbound click rate | 4/3/3 | Next |
+| S2 | Pricing objection survey: "What's stopping you from trying Pro today?", 100% of /pricing visitors after 10s | PostHog survey | answer mix | 4/4/5 | **Running** since 2026-12-10 ([survey](https://us.posthog.com/project/505329/surveys/01a25f90-9d0e-0000-8a09-632f611f6dbe)) |
+| E4 | **Verdict pick**: "Our pick: {winner}" card with Check price / Official site button under the verdict, only when the crowned winner has a real link | A/B `exp-verdict-pick` | `affiliate_link_clicked` | 4/3/4 | **Built** 2026-12-10 ([exp 710455](https://us.posthog.com/project/505329/experiments/710455)), launch after deploy; directional (low volume) |
 | E5 | Exit offer variant: Pro free trial vs email (3-arm, after E1 has a baseline) | A/B | trial starts, signups | 3/2/4 | After E1 |
-| E6 | Related-compare "next step" grid after the verdict vs current related list | A/B | pages per session | 3/3/3 | Later |
+| E6 | **Focused compare page**: remove the duplicate next-step blocks (compact row, poll, mid-page chips), keep one Compare-next card block | A/B `exp-focused-compare` | `related_comparison_click` | 4/3/5 | **Built** 2026-12-10 ([exp 710456](https://us.posthog.com/project/505329/experiments/710456)), launch after deploy |
 | E7 | Pricing page: trial-first vs plans-first | A/B | checkout clicks | 2/2/4 | Too little traffic (3 views/mo); use replays |
 
-**Rules:** at most one live test per surface. E1 and E2 can run together because they change different elements and randomize independently. Survey S1 runs alongside both.
+**Rules:** at most one live test per element and primary metric. E1 (exit modal), E4 (verdict button) and E6 (next-step blocks) change different elements on the compare page and randomize independently; E4 measures shop clicks, E6 next-comparison clicks. Surveys S1 and S2 run alongside.
+
+**Bot guard (wave 2+):** about 45% of raw traffic is automated (see [KPIS.md](KPIS.md)). New tests read their flag only after the first scroll or 8s (`useEngagedExperimentVariant`), so bots never enter.
 
 ## 5. Sample size notes
 
