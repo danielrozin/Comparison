@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
+import { SITE_NAME, SITE_URL, CATEGORIES } from "@/lib/utils/constants";
+import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
 import { PartnershipForm } from "./PartnershipForm";
 
 const PARTNER_TITLE = `Partner With ${SITE_NAME} — Sponsored Comparisons & Data Partnerships`;
@@ -51,76 +52,63 @@ export const metadata: Metadata = {
   },
 };
 
+// B1 placement price test (docs/experiments/PLAN.md): one-time prices, real numbers only.
+// Every figure on this page must be one we can prove. The stats below come from the
+// canonical comparison count, the category list, and PostHog real-visitor data
+// (bots removed, see docs/experiments/KPIS.md). Never write an audience number here
+// that a buyer could disprove.
 const TIERS = [
   {
-    name: "Standard",
-    price: "$500",
-    period: "/month",
-    description: "Get your brand in front of comparison shoppers",
+    name: "Link in an existing article",
+    price: "$150",
+    period: "one-time",
+    description: "One link to your site inside a relevant article that is already published",
     features: [
-      "Sponsored comparison listing",
-      "Brand logo on comparison pages",
-      "Link to your product page",
-      "Monthly performance report",
+      "We pick the article together, from pages that match your topic",
+      "The link is marked rel=\"sponsored\" and disclosed on the page",
+      "No change to our verdicts, scores, or rankings",
     ],
   },
   {
-    name: "Featured",
-    price: "$1,000",
-    period: "/month",
-    description: "Stand out with enhanced visibility and content",
+    name: "Sponsored article",
+    price: "$250",
+    period: "one-time",
+    description: "A new article on a topic that fits your product, written by our team",
     features: [
-      "Everything in Standard",
-      "Featured badge on comparison pages",
-      "Custom comparison attributes",
-      "Dedicated comparison landing page",
-      "Priority placement in category pages",
-    ],
-    popular: true,
-  },
-  {
-    name: "Premium",
-    price: "$2,000",
-    period: "/month",
-    description: "Full partnership with custom content and data",
-    features: [
-      "Everything in Featured",
-      "Custom branded comparison widgets",
-      "API access to comparison data",
-      "Co-branded blog content",
-      "Quarterly strategy review",
-      "Dedicated account manager",
+      "You suggest the topic and check the draft for factual accuracy",
+      "Labeled Sponsored, with one link marked rel=\"sponsored\"",
+      "Published on A Versus B and linked from related pages",
+      "No change to our verdicts, scores, or rankings",
     ],
   },
 ];
 
 const STATS = [
-  { label: "Monthly Comparisons", value: "500K+" },
-  { label: "Categories Covered", value: "50+" },
-  { label: "Average Time on Page", value: "4.2 min" },
-  { label: "Decision-Stage Visitors", value: "89%" },
+  { label: "Real readers a month (bots removed)", value: "4,500+" },
+  { label: "Live side-by-side comparisons", value: `${CANONICAL_COMPARISON_COUNT_FALLBACK}+` },
+  { label: "Categories covered", value: `${CATEGORIES.length}` },
 ];
 
 const PARTNER_FAQS = [
   {
     q: "How much does it cost to partner with A Versus B?",
-    a: "Partnership tiers start at $500/month for Standard (sponsored listing + logo), $1,000/month for Featured (dedicated landing page + priority placement), and $2,000/month for Premium (custom widgets, API access, co-branded content, and a dedicated account manager). All tiers are billed monthly with no lock-in period.",
+    a: "A link to your site inside a relevant article that is already published costs $150, one time. A new sponsored article written by our team costs $250, one time, and you check the draft for accuracy before it goes live. Every paid link is marked rel=\"sponsored\" and disclosed. For anything bigger, such as data or API access, tell us what you need in the form below.",
   },
   {
     q: "Are sponsored comparisons labeled as paid content?",
-    a: "Yes — all sponsored comparisons carry a clear 'Sponsored' label. Our editorial team retains full control over comparison methodology and data accuracy. Sponsorship affects visibility and placement, but never the comparison results themselves.",
+    a: "Yes. Every sponsored article carries a clear Sponsored label, and every paid link is marked rel=\"sponsored\". Our editorial team keeps full control over comparison methodology and data. Payment never changes a verdict, a score, or a ranking.",
   },
   {
     q: "What types of brands are a good fit for A Versus B partnerships?",
     a: "Any brand whose products or services are regularly compared by consumers: software companies, SaaS platforms, consumer electronics brands, financial services, insurance providers, e-commerce retailers, and B2B vendors. If shoppers search 'X vs Y' and your product is X or Y, you're a strong fit.",
   },
   {
-    q: "How is partnership performance measured?",
-    a: "Every partner receives a monthly performance report with impressions, clicks, and click-through rates by comparison page. Featured and Premium partners also get conversion tracking integration so you can tie traffic directly to downstream sales.",
+    q: "Can I see how my placement performs?",
+    a: "Yes. Ask us at any time and we will send you the page views of the article that carries your link and the clicks on your link, from our analytics.",
   },
   {
     q: "How quickly can a sponsored comparison go live?",
-    a: "Standard placements typically go live within 3–5 business days after contract signing. Featured and Premium tiers that require custom content or a dedicated landing page take 5–10 business days. Fill out the form below and we'll send a full timeline with your proposal.",
+    a: "A link in an existing article usually goes live within a few business days of payment. A sponsored article takes longer because you review the draft first. Fill out the form below and we will confirm the timing in our reply.",
   },
 ];
 
@@ -256,7 +244,7 @@ export default function PartnershipsPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
       {/* Stats */}
-      <ul role="list" className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16 list-none">
+      <ul role="list" className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16 list-none">
         {STATS.map((stat) => (
           <li
             key={stat.label}
@@ -288,11 +276,11 @@ export default function PartnershipsPage() {
             },
             {
               title: "Trusted Reviews",
-              desc: "We provide data-driven, unbiased comparisons. Sponsored content is clearly labeled, maintaining trust with readers.",
+              desc: "We provide data-driven comparisons. Sponsored content is clearly labeled, and payment never changes a verdict.",
             },
             {
               title: "Full Transparency",
-              desc: "Monthly performance reports with impressions, clicks, and conversion tracking. Know exactly what you're getting.",
+              desc: "Prices are on this page, every paid link is marked rel=\"sponsored\", and we share your link's clicks whenever you ask.",
             },
           ].map((item) => (
             <li
@@ -314,23 +302,14 @@ export default function PartnershipsPage() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
             </svg>
           </div>
-          <h2 id="partnerships-tiers-heading" className="text-2xl font-display font-bold text-text">Partnership Tiers</h2>
+          <h2 id="partnerships-tiers-heading" className="text-2xl font-display font-bold text-text">Placement Prices</h2>
         </div>
-        <ul role="list" className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
+        <ul role="list" className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto list-none">
           {TIERS.map((tier) => (
             <li
               key={tier.name}
-              className={`bg-surface-alt border rounded-2xl p-6 relative ${
-                tier.popular
-                  ? "border-primary-500 ring-2 ring-primary-500/20 hover:shadow-lg"
-                  : "border-border hover:border-primary-300 hover:shadow-md"
-              }`}
+              className="bg-surface-alt border border-border rounded-2xl p-6 relative hover:border-primary-300 hover:shadow-md"
             >
-              {tier.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-600 to-accent-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
-                  Most Popular
-                </div>
-              )}
               <h3 className="font-display font-bold text-text text-lg mb-1">{tier.name}</h3>
               <div className="flex items-baseline gap-1 mb-2">
                 <span className="text-3xl font-display font-black text-text">{tier.price}</span>
@@ -358,9 +337,9 @@ export default function PartnershipsPage() {
       <div className="bg-surface-alt border border-border rounded-2xl p-6 mb-16">
         <h3 className="font-display font-bold text-text mb-2">Sponsored Content Disclosure</h3>
         <p className="text-sm text-text-secondary leading-relaxed">
-          All sponsored comparisons and partnerships are clearly labeled. Our editorial team
-          maintains full control over comparison methodology and data accuracy. Sponsorship
-          affects visibility and placement but never the comparison results themselves. See
+          All sponsored articles and paid links are clearly labeled, and paid links are marked
+          rel=&quot;sponsored&quot;. Our editorial team keeps full control over comparison
+          methodology and data. Payment never changes a verdict, a score, or a ranking. See
           our{" "}
           <Link href="/disclaimer" className="text-primary-600 hover:underline">
             full disclaimer

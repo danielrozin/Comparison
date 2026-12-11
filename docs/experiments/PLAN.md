@@ -52,6 +52,7 @@ Owner: growth (Claude) for Daniel Rozin. Platform: PostHog project 505329 (featu
 | E5 | Exit offer variant: Pro free trial vs email (3-arm, after E1 has a baseline) | A/B | trial starts, signups | 3/2/4 | After E1 |
 | E6 | **Focused compare page**: remove the duplicate next-step blocks (compact row, poll, mid-page chips), keep one Compare-next card block | A/B `exp-focused-compare` | `related_comparison_click` | 4/3/5 | **Built** 2026-12-10 ([exp 710456](https://us.posthog.com/project/505329/experiments/710456)), launch after deploy |
 | E7 | Pricing page: trial-first vs plans-first | A/B | checkout clicks | 2/2/4 | Too little traffic (3 views/mo); use replays |
+| B1 | **Placement price**: Partnerships page shows real numbers and one-time prices ($150 link in an existing article, $250 sponsored article, both rel="sponsored"); email quotes for the link alternate $150 / $250 | Price test (page + quotes, not a flag) | quotes accepted per price; `partnership_inquiry_submitted` by `option` | 4/3/5 | **Built** 2026-12-11 (page PR), runs 8 weeks after deploy or until 10 quotes per price |
 
 **Rules:** at most one live test per element and primary metric. E1 (exit modal), E4 (verdict button) and E6 (next-step blocks) change different elements on the compare page and randomize independently; E4 measures shop clicks, E6 next-comparison clicks. Surveys S1 and S2 run alongside.
 

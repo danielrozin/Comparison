@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { trackPartnershipInquiry } from "@/lib/utils/analytics";
 
+// B1 placement price test: these options match the price cards on the page.
 const BUDGET_RANGES = [
-  "Under $500/month",
-  "$500 - $1,000/month",
-  "$1,000 - $2,000/month",
-  "$2,000+/month",
+  "Link in an existing article ($150)",
+  "Sponsored article ($250)",
+  "Both",
+  "Something bigger (data, API, or a series)",
 ] as const;
 
 const CATEGORIES = [
@@ -70,7 +72,7 @@ export function PartnershipForm() {
             `Contact: ${form.contactName}`,
             `Website: ${form.website}`,
             `Category: ${form.category}`,
-            `Budget: ${form.budget}`,
+            `Interested in: ${form.budget}`,
             `Goals: ${form.goals.join(", ")}`,
             ``,
             `Message: ${form.message}`,
@@ -79,6 +81,7 @@ export function PartnershipForm() {
           url: window.location.href,
         }),
       });
+      trackPartnershipInquiry(form.budget, form.category);
       setStatus("success");
     } catch {
       setStatus("error");
@@ -190,7 +193,7 @@ export function PartnershipForm() {
         </div>
         <div>
           <label htmlFor="budget" className="block text-sm font-medium text-text mb-1">
-            Monthly Budget *
+            What are you interested in? *
           </label>
           <select
             id="budget"
@@ -200,7 +203,7 @@ export function PartnershipForm() {
             onChange={handleChange}
             className="w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm text-text focus:border-primary-600 focus:ring-2 focus:ring-primary-600 outline-none"
           >
-            <option value="">Select budget range</option>
+            <option value="">Select an option</option>
             {BUDGET_RANGES.map((range) => (
               <option key={range} value={range}>
                 {range}

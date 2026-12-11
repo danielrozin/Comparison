@@ -184,7 +184,7 @@ const faqPageSchema = {
       name: "Does A Versus B accept paid placements or sponsored comparisons?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. A Versus B does not accept payment to influence comparison verdicts or rankings. All verdicts are produced by our AI and editorial process without commercial interference.",
+        text: "Payment never influences a comparison verdict, score, or ranking. All verdicts are produced by our AI and editorial process without commercial interference. We do offer clearly labeled sponsored articles and paid links inside existing articles, and every paid link is marked rel=\"sponsored\". Prices are on the Partnerships page.",
       },
     },
     {
@@ -726,7 +726,7 @@ export default function AboutPage() {
             },
             {
               q: "Does A Versus B accept paid placements or sponsored comparisons?",
-              a: <span>No. We do not accept payment to influence verdicts or rankings. All verdicts are produced by our AI and editorial process without commercial interference.</span>,
+              a: <span>Payment never influences a verdict, score, or ranking. All verdicts are produced by our AI and editorial process without commercial interference. We do offer clearly labeled sponsored articles and paid links inside existing articles, each marked rel=&quot;sponsored&quot;. Prices are on the <Link href="/partnerships" className="text-primary-600 hover:underline">Partnerships page</Link>.</span>,
             },
             {
               q: "How often is comparison data updated?",
