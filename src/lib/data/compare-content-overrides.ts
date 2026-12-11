@@ -47,6 +47,14 @@ export interface CompareContentOverride {
   checkedOn?: string;
   /** Reader who reported the error, credited in "Sources checked" and /corrections. */
   credit?: FactCheckCredit;
+  /**
+   * Stale figures this override replaced, matched as case-insensitive text.
+   * Not applied at render time: `npm run audit:retired-claims` lists every
+   * section that still states one (sections the patches above can't reach,
+   * such as the stored meta description), so a page never states a fact two
+   * ways. Keep each entry specific enough not to match a correct figure.
+   */
+  retiredClaims?: string[];
 }
 
 export interface FactCheckCredit {
