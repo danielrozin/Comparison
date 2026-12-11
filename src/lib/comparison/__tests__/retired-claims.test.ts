@@ -42,10 +42,10 @@ describe("findRetiredClaims", () => {
         metadata: {
           metaTitle: "Norton vs McAfee",
           metaDescription: "Norton detects 99.7% of malware vs McAfee's 98.5%.",
-        } as ComparisonPageData["metadata"],
+        } as unknown as ComparisonPageData["metadata"],
         entities: [
           { id: "n", name: "Norton 360", pros: ["Perfect 18/18 score"], cons: ["2-hour average support response"] },
-        ] as ComparisonPageData["entities"],
+        ] as unknown as ComparisonPageData["entities"],
       }),
       ["99.7%", "2-hour average"],
     );
@@ -56,7 +56,7 @@ describe("findRetiredClaims", () => {
   it("labels table cells with the entity name", () => {
     const hits = findRetiredClaims(
       page({
-        entities: [{ id: "p", name: "Paramount+", pros: [], cons: [] }] as ComparisonPageData["entities"],
+        entities: [{ id: "p", name: "Paramount+", pros: [], cons: [] }] as unknown as ComparisonPageData["entities"],
         attributes: [
           { id: "a", slug: "subs", name: "Subscribers", values: [{ entityId: "p", valueText: "55.9 million" }] },
         ] as unknown as ComparisonPageData["attributes"],
@@ -94,7 +94,7 @@ describe("retiredClaims on overrides", () => {
             pros: ["99.7% malware detection rate (highest independent benchmark)"],
             cons: [],
           },
-        ] as ComparisonPageData["entities"],
+        ] as unknown as ComparisonPageData["entities"],
       }),
     );
     expect(findRetiredClaims(out, COMPARE_CONTENT_OVERRIDES["mcafee-vs-norton"].retiredClaims ?? [])).toEqual([]);
