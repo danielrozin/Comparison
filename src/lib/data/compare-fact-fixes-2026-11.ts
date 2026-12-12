@@ -910,7 +910,7 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
       "Can you watch NFL on Paramount+ or Peacock?": "Yes to both, but for different games. Paramount+ streams CBS's NFL games — this includes AFC games (the AFC is on CBS) and Super Bowl years when CBS airs it. You can watch CBS NFL games on Paramount+ Essential ($8.99/month). Peacock streams NBC's NFL games — this includes Sunday Night Football (the highest-rated program in US TV) plus occasional Peacock exclusives. In January 2024, Peacock exclusively streamed the Dolphins vs Chiefs Wild Card playoff game, which was controversial for putting a playoff game behind a paywall, and in 2026 it has an exclusive Week 17 primetime game. If you want Sunday Night Football, Peacock is required for streaming. If you want CBS AFC games, Paramount+ works.",
       "Does Peacock have The Office all seasons?": "Yes — Peacock has all 9 seasons of The Office (US) exclusively in the United States. The Office left Netflix in January 2021 and became a Peacock exclusive. This was a major driver of Peacock subscriber growth — The Office is one of the most rewatched shows in streaming history. All 201 episodes are available on Peacock Premium ($12.99/month); Peacock's free tier has been closed to new users since 2023. It is not available on Netflix, Amazon Prime Video, Hulu, or any other major US streaming service. If The Office is a primary reason you want to subscribe to something, Peacock is your only option."
     },
-    "shortAnswer": "Peacock vs Paramount+ (Paramount Plus) in 2026: here's the head-to-head on live sports, movie libraries, and price to settle which streaming service wins. Paramount+ and Peacock are competing streaming services in 2026, with Paramount+ offering stronger content from CBS, MTV, and movies plus NFL and UFC, while Peacock excels in live sports and NBC programming. Both have grown substantially, with Paramount+ at 82.2 million subscribers and Peacock at 48 million paid subscribers, making the choice dependent on your content preferences and budget.",
+    "shortAnswer": "Choose Peacock for Sunday Night Football, NBA games, Premier League soccer, the Olympics and The Office. Choose Paramount+ for NFL games on CBS, every UFC event and CBS shows, for less: $8.99 a month with ads, versus $12.99 for Peacock Premium. Paramount+ is bigger, with 82.2 million subscribers to Peacock's 48 million paid at September 30, 2026.",
     "fanoutFaqs": [
       {
         "question": "Does Paramount Plus or Peacock have more sports?",
@@ -978,7 +978,8 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
         "claim": "Paramount+ US 3 simultaneous streams (third-party, about)",
         "url": "https://www.cabletv.com/paramount-plus/plans"
       }
-    ]
+    ],
+    "retiredClaims": ["55.9 million", "46 million", "60 million", "dependent on your content preferences"]
   },
   "netflix-vs-peacock-comparison-2026": {
     "keyDifferences": {
@@ -1726,7 +1727,8 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
         "claim": "McAfee privately held by Advent/Permira-led group since 2022",
         "url": "https://cybernews.com/best-antivirus-software/mcafee-vs-norton/"
       }
-    ]
+    ],
+    "retiredClaims": ["99.7%", "98.5%", "7% system performance", "12% system slowdown", "$2,000,000 identity", "2-hour average", "4-hour average", "$69.99"]
   },
   "amazon-vs-best-buy": {
     "keyDifferences": {

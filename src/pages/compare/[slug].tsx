@@ -349,6 +349,21 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
     description:
       "Uber Eats or DoorDash? Compare restaurant selection, delivery fees, memberships and speed side by side. See which app to order from where you live.",
   },
+  // Dec 11 2026 Semrush (US): "norton vs mcafee" ~2,300/mo at position 9–11 and
+  // "hulu live vs youtube tv" ~4,800/mo at 16. The stored Norton/McAfee meta
+  // description still quoted the retired 99.7% vs 98.5% detection figures; this
+  // one uses only the AV-TEST result checked in the Nov 2026 fact-fix round.
+  // The YouTube TV/Hulu description states no prices until they are checked.
+  "mcafee-vs-norton": {
+    title: "Norton vs McAfee 2026: Which Antivirus Is Better?",
+    description:
+      "Norton and McAfee both scored 18/18 in AV-TEST's March–April 2026 test. Norton wins on identity protection, McAfee on price for unlimited devices.",
+  },
+  "youtube-tv-vs-hulu-live": {
+    title: "Hulu Live TV vs YouTube TV 2026: Which Is Worth It?",
+    description:
+      "Hulu + Live TV or YouTube TV? Compare monthly price, channels, cloud DVR, live sports and the streaming apps each plan includes, then see which to pick.",
+  },
 };
 
 async function getComparisonVotes(comparisonId: string): Promise<ComparisonVoteData | null> {
