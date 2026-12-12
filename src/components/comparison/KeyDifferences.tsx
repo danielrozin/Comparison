@@ -20,7 +20,7 @@ function EntityMiniAvatar({ entity, variant }: { entity: ComparisonEntityData; v
   if (hasImage) {
     return (
       <div className="w-8 h-8 rounded-full overflow-hidden ring-2 ring-white shadow-sm flex-shrink-0">
-        <Image src={entity.imageUrl!} alt={entity.name} width={32} height={32} sizes="32px" decoding="async" className="w-full h-full object-cover" />
+        <Image src={entity.imageUrl!} alt={entity.name} width={32} height={32} sizes="32px" decoding="async" className="w-full h-full object-contain bg-white p-0.5" />
       </div>
     );
   }
@@ -211,7 +211,7 @@ export function KeyDifferencesBlock({
       {filtered.length > 0 && (
       <div className="hidden sm:block bg-white border border-border rounded-xl overflow-hidden shadow-sm">
         {/* Header */}
-        <div className="grid grid-cols-[1fr_auto_1fr] bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900">
+        <div className="grid grid-cols-[minmax(0,1fr)_9rem_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_11rem_minmax(0,1fr)] bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900">
           <div className="px-4 py-3 text-sm font-semibold text-blue-200 text-center">
             {entityA.name}
           </div>
@@ -228,7 +228,7 @@ export function KeyDifferencesBlock({
         {filtered.map((diff, i) => (
           <li
             key={diff.label}
-            className={`grid grid-cols-[1fr_auto_1fr] ${
+            className={`grid grid-cols-[minmax(0,1fr)_9rem_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_11rem_minmax(0,1fr)] ${
               i !== filtered.length - 1 ? "border-b border-border/50" : ""
             } ${
               diff.winner === "a"
@@ -254,7 +254,7 @@ export function KeyDifferencesBlock({
             </div>
 
             {/* Label */}
-            <div className="px-4 py-3 text-xs font-semibold text-text-secondary text-center min-w-[120px] bg-surface-alt/50 group-hover/row:bg-surface-alt self-center transition-colors duration-150">
+            <div className="px-4 py-3 text-xs font-semibold text-text-secondary text-center bg-surface-alt/50 group-hover/row:bg-surface-alt flex items-center justify-center break-words transition-colors duration-150">
               {diff.label}
             </div>
 

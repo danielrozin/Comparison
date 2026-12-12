@@ -169,6 +169,7 @@ export function CompareNextStepCTA({
         className={`fixed bottom-0 inset-x-0 z-40 md:hidden transition-transform duration-200 ${
           showSticky ? "translate-y-0" : "translate-y-full"
         }`}
+        data-sticky-cta={showSticky ? "on" : "off"}
         role="complementary"
         aria-label="Compare next CTA"
       >

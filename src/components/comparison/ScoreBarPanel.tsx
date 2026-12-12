@@ -58,7 +58,7 @@ export function ScoreBarPanel({ scoreA, scoreB, winnerIdx, entityA, entityB }: S
           aria-label={`${entityA.name}: ${scoreA} out of 10${winnerIdx === 0 ? " — winner" : ""}`}
         >
           {entityA.imageUrl ? (
-            <Image src={entityA.imageUrl} alt="" width={24} height={24} className="w-6 h-6 rounded-full object-cover ring-1 ring-white/20 flex-shrink-0" />
+            <Image src={entityA.imageUrl} alt="" width={24} height={24} className="w-6 h-6 rounded-full object-contain bg-white p-px ring-1 ring-white/20 flex-shrink-0" />
           ) : (
             <div className="w-6 h-6 rounded-full bg-blue-500/30 flex items-center justify-center flex-shrink-0 text-xs font-bold text-blue-200" aria-hidden="true">
               {entityA.name.charAt(0).toUpperCase()}
@@ -102,7 +102,7 @@ export function ScoreBarPanel({ scoreA, scoreB, winnerIdx, entityA, entityB }: S
             </div>
           </div>
           {entityB.imageUrl ? (
-            <Image src={entityB.imageUrl} alt="" width={24} height={24} className="w-6 h-6 rounded-full object-cover ring-1 ring-white/20 flex-shrink-0" />
+            <Image src={entityB.imageUrl} alt="" width={24} height={24} className="w-6 h-6 rounded-full object-contain bg-white p-px ring-1 ring-white/20 flex-shrink-0" />
           ) : (
             <div className="w-6 h-6 rounded-full bg-purple-500/30 flex items-center justify-center flex-shrink-0 text-xs font-bold text-purple-200" aria-hidden="true">
               {entityB.name.charAt(0).toUpperCase()}

@@ -65,7 +65,7 @@ function formatDate(iso: string): string | null {
 }
 
 const linkClass =
-  "block rounded-xl border border-border bg-surface-alt px-4 py-3 text-sm font-semibold text-text hover:border-primary-300 hover:text-primary-700 hover:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500";
+  "block h-full rounded-xl border border-border bg-surface-alt px-4 py-3 text-sm font-semibold text-text hover:border-primary-300 hover:text-primary-700 hover:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500";
 
 export default async function CompareHubPage() {
   const cards = await liveCards();

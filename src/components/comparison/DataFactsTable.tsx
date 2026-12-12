@@ -36,16 +36,16 @@ export function DataFactsTable({ attributes, entityA, entityB }: DataFactsTableP
           <table className="w-full text-sm" aria-label={`${entityA.name} vs ${entityB.name} — key numeric facts`}>
             <thead>
               <tr className="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 text-white">
-                <th scope="col" className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider">
+                <th scope="col" className="text-left px-2.5 sm:px-4 py-3 text-xs font-semibold uppercase tracking-wider">
                   Metric
                 </th>
-                <th scope="col" className="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider">
+                <th scope="col" className="text-center px-2.5 sm:px-4 py-3 text-xs font-semibold uppercase tracking-wider">
                   {entityA.name}
                 </th>
-                <th scope="col" className="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider">
+                <th scope="col" className="text-center px-2.5 sm:px-4 py-3 text-xs font-semibold uppercase tracking-wider">
                   {entityB.name}
                 </th>
-                <th scope="col" className="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider w-20">
+                <th scope="col" className="text-center px-2.5 sm:px-4 py-3 text-xs font-semibold uppercase tracking-wider w-16 sm:w-20">
                   Ratio
                 </th>
               </tr>
@@ -86,25 +86,25 @@ export function DataFactsTable({ attributes, entityA, entityB }: DataFactsTableP
                 const rowIdx = numericAttrs.indexOf(attr);
                 return (
                   <tr key={attr.id} className={`group/row hover:bg-primary-50/40 hover:shadow-[inset_2px_0_0_0_rgba(99,102,241,0.15)] transition-all duration-150 ${rowIdx % 2 === 1 ? "bg-surface-alt/50" : ""}`}>
-                    <th scope="row" className="px-4 py-3 text-text font-medium text-left">
+                    <th scope="row" className="px-2.5 sm:px-4 py-3 text-text font-medium text-left">
                       {attr.name}
                       {attr.unit && (
                         <span className="text-text-secondary text-xs ml-1">({attr.unit})</span>
                       )}
                     </th>
-                    <td className={`px-4 py-3 text-center tabular-nums ${aWins ? "font-bold text-green-700 bg-green-50/60" : "text-text-secondary"}`}>
+                    <td className={`px-2.5 sm:px-4 py-3 text-center tabular-nums ${aWins ? "font-bold text-green-700 bg-green-50/60" : "text-text-secondary"}`}>
                       <span className="inline-flex items-center gap-1">
                         {aVal?.valueText || (numA != null ? formatNumber(numA) : "—")}
                         {aWins && <WinnerBadge />}
                       </span>
                     </td>
-                    <td className={`px-4 py-3 text-center tabular-nums ${bWins ? "font-bold text-green-700 bg-green-50/60" : "text-text-secondary"}`}>
+                    <td className={`px-2.5 sm:px-4 py-3 text-center tabular-nums ${bWins ? "font-bold text-green-700 bg-green-50/60" : "text-text-secondary"}`}>
                       <span className="inline-flex items-center gap-1">
                         {bVal?.valueText || (numB != null ? formatNumber(numB) : "—")}
                         {bWins && <WinnerBadge />}
                       </span>
                     </td>
-                    <td className="px-4 py-3 w-24">
+                    <td className="px-2.5 sm:px-4 py-3 w-16 sm:w-24">
                       {sameKind && numA != null && numB != null ? (
                         <div className="flex flex-col items-center gap-1" aria-hidden="true">
                           <div className="w-full h-2 rounded-full overflow-hidden bg-surface-alt flex">

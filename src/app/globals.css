@@ -140,6 +140,16 @@ body {
 .fab-slot-2 {
   bottom: calc(8.25rem + env(safe-area-inset-bottom));
 }
+/* When a sticky mobile CTA bar (data-sticky-cta="on") is showing, lift the
+   floating buttons above it so they never cover the bar or its button. */
+@media (max-width: 767.98px) {
+  body:has([data-sticky-cta="on"]) .fab-slot-1 {
+    bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+  body:has([data-sticky-cta="on"]) .fab-slot-2 {
+    bottom: calc(10.25rem + env(safe-area-inset-bottom));
+  }
+}
 @media (min-width: 768px) {
   /* No bottom nav on desktop — drop the stack back down to the viewport edge. */
   .fab-slot-1 {

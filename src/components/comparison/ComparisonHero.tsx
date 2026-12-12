@@ -82,7 +82,10 @@ function EntityAvatar({
     .toUpperCase();
 
   return (
-    <div className={`relative w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-3 sm:mb-4`}>
+    // Same frame size as the photo frame above, so a card with initials lines
+    // up with a card that has a logo or photo.
+    <div className="w-full max-w-40 aspect-[10/7] sm:max-w-52 mx-auto mb-3 sm:mb-4 flex items-center justify-center">
+    <div className="relative w-20 h-20 sm:w-28 sm:h-28">
       {/* Pulsing outer glow ring for fallback avatars */}
       <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${palette.bg} blur-xl opacity-40 motion-safe:animate-pulse scale-125`} />
       <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${palette.bg} blur-md opacity-60`} />
@@ -93,6 +96,7 @@ function EntityAvatar({
           {initials || entity.name.charAt(0)}
         </span>
       </div>
+    </div>
     </div>
   );
 }
@@ -376,8 +380,8 @@ export function ComparisonHero({ comparison }: { comparison: ComparisonPageData 
         )}
 
         {/* Entity VS Cards */}
-        <div role="group" aria-label={`${entityA.name} versus ${entityB.name}`} className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-6 items-start">
-          <div className="motion-safe:animate-slide-up" style={{ animationDelay: "0.2s" }}>
+        <div role="group" aria-label={`${entityA.name} versus ${entityB.name}`} className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-6 items-stretch">
+          <div className="motion-safe:animate-slide-up [&>*]:h-full" style={{ animationDelay: "0.2s" }}>
             <EntityCard entity={entityA} variant="a" isWinner={winner === "a"} />
           </div>
 
@@ -391,7 +395,7 @@ export function ComparisonHero({ comparison }: { comparison: ComparisonPageData 
             </div>
           </div>
 
-          <div className="motion-safe:animate-slide-up" style={{ animationDelay: "0.2s" }}>
+          <div className="motion-safe:animate-slide-up [&>*]:h-full" style={{ animationDelay: "0.2s" }}>
             <EntityCard entity={entityB} variant="b" isWinner={winner === "b"} />
           </div>
         </div>
