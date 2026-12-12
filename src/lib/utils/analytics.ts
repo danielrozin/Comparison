@@ -798,6 +798,12 @@ export function trackPollEmailCapture(page: string) {
   trackMetaEvent("Lead", { content_name: "newsletter", content_category: "poll_capture" });
 }
 
+/** B1 placement price test: one event per partnership form submission, with the option picked. */
+export function trackPartnershipInquiry(option: string, category: string) {
+  trackEvent("partnership_inquiry", { option, category });
+  posthog.capture("partnership_inquiry_submitted", { option, category });
+}
+
 export function trackEmbedCtaClick(comparisonSlug: string, page: string) {
   trackEvent("embed_cta_click", { comparison_slug: comparisonSlug, page });
 }
