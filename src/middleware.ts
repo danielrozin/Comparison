@@ -20,6 +20,9 @@ const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 const RATE_LIMITS: Record<string, { windowMs: number; maxRequests: number }> = {
   "/api/v1/": { windowMs: 60_000, maxRequests: 60 },
+  // AI connector (MCP). Claude, ChatGPT and Perplexity call from shared
+  // egress ranges, so one IP carries many users: keep this roomy.
+  "/api/mcp": { windowMs: 60_000, maxRequests: 300 },
   // Burst guard only. The durable cap (3/IP/hour, 10/IP/day, daily global)
   // lives in Postgres. Polling an in-flight generation needs more than 5/min.
   "/api/comparisons/generate": { windowMs: 60_000, maxRequests: 20 },
