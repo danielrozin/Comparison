@@ -20,6 +20,15 @@ export async function GET() {
     version: "1.0.0",
     homepage: SITE_URL,
     openapi: `${SITE_URL}/api/openapi`,
+    // Real MCP server (Streamable HTTP, JSON-RPC). The `tools` list below
+    // describes the plain HTTP endpoints for clients that call them directly.
+    mcpServer: {
+      url: `${SITE_URL}/api/mcp`,
+      transport: "streamable-http",
+      authentication: "none",
+      docs: `${SITE_URL}/connectors`,
+      tools: ["compare", "get_verdict", "list_alternatives", "best_in_category", "search_comparisons"],
+    },
     tools: [
       {
         name: "get_changes",

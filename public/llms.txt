@@ -381,6 +381,7 @@ Every page includes JSON-LD Schema.org markup:
 
 A Versus B provides a public REST API for accessing comparison data programmatically:
 - [Developer Documentation](https://www.aversusb.net/developers)
+- [MCP connector](https://www.aversusb.net/connectors): remote MCP server at https://www.aversusb.net/api/mcp (Streamable HTTP, no auth) for Claude, ChatGPT and other MCP clients
 - Endpoints: comparisons, entities, search, trending, categories
 - Tiers: Free (100 req/day), Pro ($29/mo), Enterprise (custom)
 - Embed widgets available for partner sites and publishers
