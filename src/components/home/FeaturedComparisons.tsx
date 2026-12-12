@@ -42,7 +42,7 @@ export function FeaturedComparisons({
         </div>
         <Link
           href="/trending"
-          className="text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded"
+          className="text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors whitespace-nowrap flex-shrink-0 ml-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded"
         >
           View all <span aria-hidden="true">&rarr;</span>
         </Link>
@@ -79,7 +79,7 @@ export function FeaturedComparisons({
                 </div>
               )}
 
-              <div className="p-5 flex flex-col flex-1">
+              <div className={`p-5 ${isTop ? "pt-10" : ""} flex flex-col flex-1`}>
                 <div className="flex items-start gap-3 mb-3">
                   <div className="flex -space-x-2 flex-shrink-0" aria-hidden="true">
                     <div className="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-sm font-bold text-white ring-2 ring-white shadow-sm">

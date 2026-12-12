@@ -246,7 +246,7 @@ export default async function RootLayout({
           <SearchOverlay />
           <MobileBottomNav />
           {/* Spacer so footer content doesn't hide behind the fixed mobile bottom nav */}
-          <div className="md:hidden h-14" style={{ paddingBottom: "env(safe-area-inset-bottom)" }} aria-hidden="true" />
+          <div className="md:hidden h-14 bg-surface-dark" style={{ paddingBottom: "env(safe-area-inset-bottom)" }} aria-hidden="true" />
         </ExperimentProviderServer>
         {/* DAN-1645: Vercel Speed Insights (RUM) — site-wide real-user CWV so
             /compare field data is comparable against other routes. */}

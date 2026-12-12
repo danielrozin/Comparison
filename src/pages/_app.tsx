@@ -48,7 +48,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <SearchOverlay />
         <MobileBottomNav />
         {/* Spacer so footer content doesn't hide behind the fixed mobile bottom nav */}
-        <div className="md:hidden h-14" style={{ paddingBottom: "env(safe-area-inset-bottom)" }} aria-hidden="true" />
+        <div className="md:hidden h-14 bg-surface-dark" style={{ paddingBottom: "env(safe-area-inset-bottom)" }} aria-hidden="true" />
       </ExperimentProvider>
       {/* DAN-1645: Vercel Speed Insights (RUM) — real-user LCP/INP/CLS for
           /compare/[slug] and every Pages Router route, so we can certify the

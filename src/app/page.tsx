@@ -287,7 +287,7 @@ export default async function HomePage() {
             </div>
 
             {/* Social-proof stats row */}
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-7 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-10 animate-fade-in" style={{ animationDelay: "0.3s" }}>
               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm hover:bg-white/15 transition-colors">
                 <svg className="w-4 h-4 text-accent-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                   <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h7a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
@@ -338,7 +338,7 @@ export default async function HomePage() {
         </div>
 
         {/* Scroll down indicator — absolutely positioned so it sits above the wave without adding height */}
-        <div className="absolute bottom-[88px] left-0 right-0 flex justify-center animate-fade-in pointer-events-none" style={{ animationDelay: "0.7s" }} aria-hidden="true">
+        <div className="hidden sm:flex absolute bottom-[88px] left-0 right-0 justify-center animate-fade-in pointer-events-none" style={{ animationDelay: "0.7s" }} aria-hidden="true">
           <div className="flex flex-col items-center gap-1 motion-safe:animate-bounce-gentle">
             <span className="text-xs font-semibold text-white/40 uppercase tracking-widest">Scroll</span>
             <svg className="w-5 h-5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -393,7 +393,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/trending"
-            className="text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors"
+            className="text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors whitespace-nowrap flex-shrink-0 ml-3"
           >
             View all <span aria-hidden="true">&rarr;</span>
           </Link>
@@ -438,7 +438,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/trending"
-              className="text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors"
+              className="text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors whitespace-nowrap flex-shrink-0 ml-3"
             >
               View all <span aria-hidden="true">&rarr;</span>
             </Link>

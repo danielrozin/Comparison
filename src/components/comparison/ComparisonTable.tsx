@@ -705,7 +705,7 @@ function RedesignedTable({
                         alt=""
                         width={24}
                         height={24}
-                        className="w-6 h-6 rounded-full object-cover border border-white/30"
+                        className="w-6 h-6 rounded-full object-contain bg-white p-px border border-white/30"
                       />
                     )}
                     <span>{entityA.name}</span>
@@ -719,7 +719,7 @@ function RedesignedTable({
                         alt=""
                         width={24}
                         height={24}
-                        className="w-6 h-6 rounded-full object-cover border border-white/30"
+                        className="w-6 h-6 rounded-full object-contain bg-white p-px border border-white/30"
                       />
                     )}
                     <span>{entityB.name}</span>
@@ -815,7 +815,7 @@ function RedesignedTable({
             >
               <div className="flex items-center justify-center gap-1.5">
                 {entity.imageUrl ? (
-                  <Image src={entity.imageUrl} alt="" width={20} height={20} className="w-5 h-5 rounded-full object-cover border border-white/30 flex-shrink-0" />
+                  <Image src={entity.imageUrl} alt="" width={20} height={20} className="w-5 h-5 rounded-full object-contain bg-white p-px border border-white/30 flex-shrink-0" />
                 ) : (
                   <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0 ${idx === 0 ? "bg-blue-400/40" : "bg-purple-400/40"}`}>
                     {entity.name.charAt(0).toUpperCase()}
