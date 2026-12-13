@@ -15,6 +15,7 @@
     "audit:blog-dupes": "ts-node --compiler-options {\"module\":\"CommonJS\"} scripts/audit-blog-dupes.ts",
     "audit:compare-metrics": "tsx scripts/audit-compare-metric-dupes.ts",
     "audit:retired-claims": "tsx scripts/audit-retired-claims.ts",
+    "repair:bulk-dates": "tsx scripts/repair-bulk-sync-dates.ts",
     "backfill:blog-embeddings": "ts-node --compiler-options {\"module\":\"CommonJS\"} scripts/backfill-blog-embeddings.ts",
     "lint:aliases": "tsx --env-file=.env.local scripts/lint-entity-aliases.ts",
     "studies:snapshot": "tsx --env-file=.env.local scripts/dan2037-snapshot.ts",

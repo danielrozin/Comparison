@@ -1384,6 +1384,7 @@ export default function ComparisonPage(props: Props) {
             attributes={comparison.attributes}
             entityA={comparison.entities[0]}
             entityB={comparison.entities[1]}
+            asOf={comparison.metadata.updatedAt}
           />
         </div>
       )}
