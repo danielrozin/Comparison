@@ -6529,6 +6529,60 @@
       "youtubeVideoId": null,
       "youtubeUrl": null,
       "uploadedAt": "2026-11-28T14:02:37.646Z"
+    },
+    {
+      "slug": "uk-vs-usa",
+      "title": "UK vs USA",
+      "entityA": "United Kingdom",
+      "entityB": "United States",
+      "category": "countries",
+      "renderer": "v3",
+      "asOf": "December 2026",
+      "videoFile": "uk-vs-usa.mp4",
+      "durationSeconds": 35,
+      "transcript": "United Kingdom or United States? The numbers settle it. Five categories. One winner. Here is how they actually compare. United States takes gdp. United States takes population. United Kingdom takes healthcare system. United States takes area. United States wins it 3 to 1.",
+      "chapters": [
+        {
+          "name": "United Kingdom vs United States",
+          "startOffset": 0,
+          "endOffset": 5
+        },
+        {
+          "name": "Tale of the tape",
+          "startOffset": 5,
+          "endOffset": 11
+        },
+        {
+          "name": "Round 1: GDP",
+          "startOffset": 11,
+          "endOffset": 16
+        },
+        {
+          "name": "Round 2: Population",
+          "startOffset": 16,
+          "endOffset": 21
+        },
+        {
+          "name": "Round 3: Healthcare System",
+          "startOffset": 21,
+          "endOffset": 26
+        },
+        {
+          "name": "Round 4: Area",
+          "startOffset": 26,
+          "endOffset": 31
+        },
+        {
+          "name": "The verdict",
+          "startOffset": 31,
+          "endOffset": 37
+        }
+      ],
+      "youtubeTitle": "United Kingdom vs United States: Full Comparison",
+      "youtubeDescription": "The USA is 40 times larger in area and has 5 times the population of the UK. The US economy ($25.5T) is roughly 8 times larger. The UK excels in healthcare access (NHS) and cultural soft power relative to its size.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/uk-vs-usa\n\nFull comparison: https://www.aversusb.net/compare/uk-vs-usa",
+      "youtubeVideoId": null,
+      "youtubeUrl": null,
+      "uploadedAt": "2026-12-13T19:48:58.012Z"
     }
   ]
 }

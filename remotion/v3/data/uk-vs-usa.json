@@ -1,0 +1,129 @@
+{
+  "title": "UK vs USA",
+  "entityA": "United Kingdom",
+  "entityB": "United States",
+  "category": "countries",
+  "shortAnswer": "The USA is 40 times larger in area and has 5 times the population of the UK. The US economy ($25.5T) is roughly 8 times larger. The UK excels in healthcare access (NHS) and cultural soft power relative to its size.",
+  "stats": [
+    {
+      "label": "GDP",
+      "valueA": "$3.1T",
+      "valueB": "$25.5T",
+      "winner": "b"
+    },
+    {
+      "label": "Population",
+      "valueA": "67M",
+      "valueB": "333M",
+      "winner": "b"
+    },
+    {
+      "label": "Healthcare System",
+      "valueA": "Universal NHS",
+      "valueB": "Private/Mixed",
+      "winner": "a"
+    },
+    {
+      "label": "Area",
+      "valueA": "94K sq mi",
+      "valueB": "3.8M sq mi",
+      "winner": "b"
+    }
+  ],
+  "verdict": "The USA dominates in scale across almost every metric. The UK punches above its weight in culture, finance, and global influence per capita.",
+  "slug": "uk-vs-usa",
+  "imageA": null,
+  "imageB": null,
+  "lines": {
+    "hook": "United Kingdom or United States? The numbers settle it.",
+    "tape": "Five categories. One winner. Here is how they actually compare.",
+    "rounds": [
+      "United States takes gdp.",
+      "United States takes population.",
+      "United Kingdom takes healthcare system.",
+      "United States takes area."
+    ],
+    "verdict": "United States wins it 3 to 1."
+  },
+  "audio": {
+    "cold": "video-assets/uk-vs-usa/audio/cold.mp3",
+    "tape": "video-assets/uk-vs-usa/audio/tape.mp3",
+    "rounds": [
+      "video-assets/uk-vs-usa/audio/round-1.mp3",
+      "video-assets/uk-vs-usa/audio/round-2.mp3",
+      "video-assets/uk-vs-usa/audio/round-3.mp3",
+      "video-assets/uk-vs-usa/audio/round-4.mp3"
+    ],
+    "verdict": "video-assets/uk-vs-usa/audio/verdict.mp3"
+  },
+  "timings": {
+    "cold": 155,
+    "tape": 162,
+    "rounds": [
+      150,
+      150,
+      150,
+      150
+    ],
+    "verdict": 195,
+    "leadInFrames": 9
+  },
+  "transcript": "United Kingdom or United States? The numbers settle it. Five categories. One winner. Here is how they actually compare. United States takes gdp. United States takes population. United Kingdom takes healthcare system. United States takes area. United States wins it 3 to 1.",
+  "chapters": [
+    {
+      "id": "cold",
+      "kind": "cold",
+      "text": "United Kingdom or United States? The numbers settle it.",
+      "startOffset": 0,
+      "endOffset": 5.17
+    },
+    {
+      "id": "tape",
+      "kind": "tape",
+      "text": "Five categories. One winner. Here is how they actually compare.",
+      "startOffset": 5.17,
+      "endOffset": 10.579999999999998
+    },
+    {
+      "id": "round-1",
+      "kind": "round",
+      "text": "United States takes gdp.",
+      "startOffset": 10.579999999999998,
+      "endOffset": 15.579999999999998
+    },
+    {
+      "id": "round-2",
+      "kind": "round",
+      "text": "United States takes population.",
+      "startOffset": 15.579999999999998,
+      "endOffset": 20.58
+    },
+    {
+      "id": "round-3",
+      "kind": "round",
+      "text": "United Kingdom takes healthcare system.",
+      "startOffset": 20.58,
+      "endOffset": 25.58
+    },
+    {
+      "id": "round-4",
+      "kind": "round",
+      "text": "United States takes area.",
+      "startOffset": 25.58,
+      "endOffset": 30.58
+    },
+    {
+      "id": "verdict",
+      "kind": "verdict",
+      "text": "United States wins it 3 to 1.",
+      "startOffset": 30.58,
+      "endOffset": 37.08
+    }
+  ],
+  "youtubeTitle": "United Kingdom vs United States: Full Comparison",
+  "youtubeDescription": "The USA is 40 times larger in area and has 5 times the population of the UK. The US economy ($25.5T) is roughly 8 times larger. The UK excels in healthcare access (NHS) and cultural soft power relative to its size.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/uk-vs-usa",
+  "asOf": "December 2026",
+  "narrationSrc": null,
+  "musicSrc": null,
+  "attribution": []
+}
