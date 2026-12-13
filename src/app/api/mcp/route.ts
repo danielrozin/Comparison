@@ -2,7 +2,8 @@ import { NextRequest, NextResponse, after } from "next/server";
 import { SITE_URL } from "@/lib/utils/constants";
 import { getPostHogClient, flushPostHog } from "@/lib/posthog-server";
 import { clientFromSessionId, detectClient, makeSessionId, type McpClient } from "@/lib/mcp/links";
-import { handleBody, RPC_ERRORS, type ToolCallEvent } from "@/lib/mcp/server";
+import { handleBody, RPC_ERRORS, type InitializeInfo, type ToolCallEvent } from "@/lib/mcp/server";
+import { classifyAgent, signatureAgentHost } from "@/lib/analytics/agent-traffic";
 import { siteDataSource } from "@/lib/mcp/data-source";
 
 // POST /api/mcp — A Versus B's remote MCP connector (Streamable HTTP).
@@ -35,24 +36,71 @@ const BASE_HEADERS = {
   "X-Robots-Tag": "noindex",
 };
 
-function trackToolCall(event: ToolCallEvent) {
+type CallerInfo = {
+  userAgent: string | null;
+  signatureAgent: string | null;
+  agent: string | null;
+  agentOperator: string | null;
+  /** Random part of the session id, to join tool calls to their initialize. */
+  session: string | null;
+};
+
+function callerInfo(request: NextRequest, sessionId: string | null): CallerInfo {
+  const userAgent = request.headers.get("user-agent")?.slice(0, 200) ?? null;
+  const signatureAgent = signatureAgentHost(request.headers.get("signature-agent"));
+  const agent = classifyAgent(userAgent, signatureAgent);
+  return {
+    userAgent,
+    signatureAgent,
+    agent: agent?.agent ?? null,
+    agentOperator: agent?.operator ?? null,
+    session: sessionId?.match(/^avb-[a-z]+-([A-Za-z0-9]{1,32})$/)?.[1] ?? null,
+  };
+}
+
+function capture(client: McpClient, event: string, properties: Record<string, unknown>) {
   if (!process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN) return;
   try {
     getPostHogClient().capture({
-      distinctId: `mcp_${event.client}`,
-      event: "mcp_tool_called",
-      properties: {
-        client: event.client,
-        tool: event.tool,
-        slug: event.slug,
-        found: event.found,
-        is_error: event.isError,
-        $process_person_profile: false,
-      },
+      distinctId: `mcp_${client}`,
+      event,
+      properties: { ...properties, $process_person_profile: false, $geoip_disable: true },
     });
   } catch (err) {
     console.error("[mcp] posthog capture failed:", err);
   }
+}
+
+function callerProperties(caller: CallerInfo) {
+  return {
+    user_agent: caller.userAgent,
+    signature_agent: caller.signatureAgent,
+    agent: caller.agent,
+    agent_operator: caller.agentOperator,
+    mcp_session: caller.session,
+  };
+}
+
+function trackToolCall(event: ToolCallEvent, caller: CallerInfo) {
+  capture(event.client, "mcp_tool_called", {
+    client: event.client,
+    tool: event.tool,
+    slug: event.slug,
+    found: event.found,
+    is_error: event.isError,
+    ...callerProperties(caller),
+  });
+}
+
+function trackConnect(client: McpClient, info: InitializeInfo, caller: CallerInfo) {
+  capture(client, "mcp_client_connected", {
+    client,
+    client_name: info.clientName,
+    client_title: info.clientTitle,
+    client_version: info.clientVersion,
+    protocol_version: info.protocolVersion,
+    ...callerProperties(caller),
+  });
 }
 
 function jsonRpcError(code: number, message: string, status: number) {
@@ -112,12 +160,14 @@ export async function POST(request: NextRequest) {
     data: siteDataSource,
     siteUrl: SITE_URL,
     client,
-    onInitialize: (c) => {
+    onInitialize: (c, info) => {
       state.sessionId = makeSessionId(c, crypto.randomUUID());
+      state.tracked = true;
+      trackConnect(c, info, callerInfo(request, state.sessionId));
     },
     onToolCall: (event) => {
       state.tracked = true;
-      trackToolCall(event);
+      trackToolCall(event, callerInfo(request, incomingSession));
     },
   });
 

@@ -54,8 +54,20 @@ export type McpServerContext = {
   client: McpClient;
   onToolCall?: (event: ToolCallEvent) => void;
   /** Called once per initialize so the route can return a session id. */
-  onInitialize?: (client: McpClient) => void;
+  onInitialize?: (client: McpClient, info: InitializeInfo) => void;
 };
+
+/** What the client said about itself on initialize, cut to safe lengths. */
+export type InitializeInfo = {
+  clientName: string | null;
+  clientTitle: string | null;
+  clientVersion: string | null;
+  protocolVersion: string | null;
+};
+
+function shortString(value: unknown, max = 80): string | null {
+  return typeof value === "string" && value.trim() ? value.trim().slice(0, max) : null;
+}
 
 function rpcError(id: JsonRpcId, code: number, message: string): JsonRpcResponse {
   return { jsonrpc: "2.0", id, error: { code, message } };
@@ -105,7 +117,12 @@ export async function handleMessage(message: unknown, ctx: McpServerContext): Pr
       const title = typeof clientInfo.title === "string" ? clientInfo.title : null;
       const client = name || title ? detectClient(name, title) : ctx.client;
       ctx.client = client;
-      ctx.onInitialize?.(client);
+      ctx.onInitialize?.(client, {
+        clientName: shortString(name),
+        clientTitle: shortString(title),
+        clientVersion: shortString(clientInfo.version, 40),
+        protocolVersion: shortString(params.protocolVersion, 20),
+      });
       return {
         jsonrpc: "2.0",
         id,

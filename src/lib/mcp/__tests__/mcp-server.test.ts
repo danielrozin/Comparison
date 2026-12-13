@@ -102,7 +102,12 @@ describe("protocol", () => {
       ctx({ onInitialize }),
     );
     expect(reply).toMatchObject({ id: 0, result: { protocolVersion: "2025-06-18", serverInfo: { name: "aversusb" } } });
-    expect(onInitialize).toHaveBeenCalledWith("claude");
+    expect(onInitialize).toHaveBeenCalledWith("claude", {
+      clientName: "claude-ai",
+      clientTitle: null,
+      clientVersion: "1",
+      protocolVersion: "2025-06-18",
+    });
   });
 
   it("falls back to the latest version for unknown versions", async () => {
