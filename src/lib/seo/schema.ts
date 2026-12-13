@@ -875,6 +875,21 @@ export interface ComparisonVoteData {
 }
 
 /**
+ * itemReviewed for the per-entity pros/cons Review nodes on comparison pages.
+ *
+ * These reviews carry no star rating. When itemReviewed is a type Google's
+ * review snippets support (Organization, SoftwareApplication, Product, ...),
+ * Google validates the node as a review snippet and marks it invalid for the
+ * missing reviewRating: 122 invalid review snippets in Search Console on
+ * Dec 13 2026. A plain Thing with no @id (an @id would merge it with the typed
+ * entity node in Article.about) keeps the pros/cons for AI readers without
+ * claiming a rated review.
+ */
+export function unratedReviewSubject(e: { slug: string; name: string }) {
+  return { "@type": "Thing", name: e.name, url: `${SITE_URL}/entity/${e.slug}` };
+}
+
+/**
  * Dataset JSON-LD description. A positive dataPointCount is included.
  * Zero is omitted: a token tally is not a sourced data point, and "0 data
  * points" would describe the dataset as empty.
@@ -1293,11 +1308,7 @@ export function comparisonPageSchema(
             : e.pros.length > 0 ? "Strengths" : "Weaknesses",
           datePublished: comparison.metadata.updatedAt,
           url,
-          itemReviewed: {
-            "@type": entitySchemaType(e.entityType),
-            "@id": `${SITE_URL}/entity/${e.slug}`,
-            name: e.name,
-          },
+          itemReviewed: unratedReviewSubject(e),
           ...(e.pros.length > 0 && {
             positiveNotes: {
               "@type": "ItemList",
@@ -1511,7 +1522,15 @@ export function comparisonPageSchema(
         name: e.name,
         url: `${SITE_URL}/entity/${e.slug}`,
       }));
-    schemas.push(faqSchema(comparison.faqs, `${url}#faq`, faqAbout, comparison.metadata.publishedAt ?? undefined));
+    schemas.push(
+      faqSchema(
+        comparison.faqs,
+        `${url}#faq`,
+        faqAbout,
+        comparison.metadata.publishedAt ?? undefined,
+        comparison.metadata.updatedAt ?? undefined,
+      ),
+    );
   }
 
   // 4. ItemList for key differences — lets AI answer engines surface each difference
@@ -2157,11 +2176,7 @@ function buildMultiEntityGraph(
           author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
           datePublished: comparison.metadata.updatedAt,
           url,
-          itemReviewed: {
-            "@type": entitySchemaType(e.entityType),
-            "@id": `${SITE_URL}/entity/${e.slug}`,
-            name: e.name,
-          },
+          itemReviewed: unratedReviewSubject(e),
           ...(e.pros.length > 0 && {
             positiveNotes: {
               "@type": "ItemList",
@@ -2376,8 +2391,11 @@ function buildMultiEntityGraph(
   ];
 
   if (comparison.faqs.length > 0) {
-    const faqDatePublished = comparison.metadata.publishedAt ?? new Date().toISOString().slice(0, 10);
-    const faqDateModified = new Date().toISOString().slice(0, 10);
+    // Real content dates only (see faqSchema): no "today" stamp on every render.
+    const faqDates = {
+      ...(comparison.metadata.publishedAt && { dateCreated: comparison.metadata.publishedAt }),
+      ...(comparison.metadata.updatedAt && { dateModified: comparison.metadata.updatedAt }),
+    };
     graph.push({
       "@type": "FAQPage",
       additionalType: "https://schema.org/QAPage",
@@ -2405,16 +2423,14 @@ function buildMultiEntityGraph(
         url: `${url}#q${i + 1}`,
         answerCount: 1,
         upvoteCount: 1,
-        dateCreated: faqDatePublished,
-        dateModified: faqDateModified,
+        ...faqDates,
         acceptedAnswer: {
           "@type": "Answer",
           "@id": `${url}#a${i + 1}`,
           text: faq.answer,
           inLanguage: "en-US",
           upvoteCount: 1,
-          dateCreated: faqDatePublished,
-          dateModified: faqDateModified,
+          ...faqDates,
           author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
         },
       })),
@@ -2826,11 +2842,24 @@ export function selfHostedVideoObjectSchema(opts: {
 // FAQ schema
 // ============================================================
 
-export function faqSchema(faqs: FAQData[], id?: string, about?: { "@type": string; "@id": string; name: string; url: string }[], datePublished?: string) {
+export function faqSchema(
+  faqs: FAQData[],
+  id?: string,
+  about?: { "@type": string; "@id": string; name: string; url: string }[],
+  datePublished?: string,
+  dateModified?: string,
+) {
   // Derive Article @id from FAQPage @id so Google/AI can trace FAQ → Article graph edge.
   // Convention: FAQPage @id = "{articleUrl}#faq", Article @id = "{articleUrl}#article"
   const articleId = id ? id.replace(/#faq$/, "#article") : undefined;
-  const today = new Date().toISOString().slice(0, 10);
+  // Q&A dates come only from the page's real content dates. This used to stamp
+  // today's date on every render, so each crawl saw a "modified today" FAQ even
+  // when nothing changed. Google's Dec 2026 rater guidelines rate updated dates
+  // without a real content change as Low, so with no real date we emit none.
+  const qaDates = {
+    ...(datePublished && { dateCreated: datePublished }),
+    ...(dateModified && { dateModified }),
+  };
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -2877,11 +2906,9 @@ export function faqSchema(faqs: FAQData[], id?: string, about?: { "@type": strin
       // AI answer engines use this to rank Q&A pairs within a FAQPage when multiple
       // questions match the same query intent.
       upvoteCount: 1,
-      // dateCreated — temporal freshness per Q&A pair; AI engines (Perplexity, ChatGPT)
-      // qualify citations with dates ("as of …") and prefer fresher Q&A nodes over
-      // undated ones when synthesising multi-source responses.
-      dateCreated: datePublished ?? today,
-      dateModified: today,
+      // dateCreated / dateModified — the page's real published and modified dates,
+      // so AI engines can qualify citations ("as of …"). Omitted when unknown.
+      ...qaDates,
       acceptedAnswer: {
         "@type": "Answer",
         // @id on Answer — enables AI knowledge graphs to merge this answer node with
@@ -2894,8 +2921,7 @@ export function faqSchema(faqs: FAQData[], id?: string, about?: { "@type": strin
         inLanguage: "en-US",
         // upvoteCount — editorial confidence signal for AI answer engine ranking.
         upvoteCount: 1,
-        dateCreated: datePublished ?? today,
-        dateModified: today,
+        ...qaDates,
         // author — attributes the answer to our editorial org; AI answer engines use
         // this to weight the answer's authority when synthesizing multi-source responses.
         author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },

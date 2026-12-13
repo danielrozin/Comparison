@@ -88,3 +88,24 @@ describe("Key Facts ratio", () => {
     expect(within(screen.getByRole("row", { name: /Annual Contribution Limit/ })).getByText("-70%")).toBeInTheDocument();
   });
 });
+
+describe("Key Facts data date", () => {
+  const attrs = [numericAttr("Price", "$10", "$5", 10, 5)];
+
+  it("shows the month the page's data last changed, not today's month", () => {
+    const { container } = render(
+      <DataFactsTable entityA={entity("a", "Alpha")} entityB={entity("b", "Beta")} attributes={attrs} asOf="2026-09-30T00:00:00Z" />,
+    );
+    const time = container.querySelector("time");
+    expect(time?.getAttribute("dateTime")).toBe("2026-09");
+    expect(time?.textContent).toBe("Sep 2026");
+  });
+
+  it("shows no date when the page has none", () => {
+    const { container } = render(
+      <DataFactsTable entityA={entity("a", "Alpha")} entityB={entity("b", "Beta")} attributes={attrs} />,
+    );
+    expect(screen.getByText(/Sourced from publicly available data/)).toBeInTheDocument();
+    expect(container.querySelector("time")).toBeNull();
+  });
+});

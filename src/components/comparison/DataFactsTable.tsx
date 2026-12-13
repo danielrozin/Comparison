@@ -4,9 +4,26 @@ interface DataFactsTableProps {
   attributes: ComparisonAttribute[];
   entityA: ComparisonEntityData;
   entityB: ComparisonEntityData;
+  /**
+   * When this page's data last changed (ISO date). Shown as the data's month.
+   * With no date the line has none: it used to print the current month on
+   * every render, which claimed fresh data that nobody had checked.
+   */
+  asOf?: string | null;
 }
 
-export function DataFactsTable({ attributes, entityA, entityB }: DataFactsTableProps) {
+function dataMonth(asOf?: string | null): { iso: string; label: string } | null {
+  if (!asOf) return null;
+  const d = new Date(asOf);
+  if (Number.isNaN(d.getTime())) return null;
+  return {
+    iso: d.toISOString().slice(0, 7),
+    label: d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
+  };
+}
+
+export function DataFactsTable({ attributes, entityA, entityB, asOf }: DataFactsTableProps) {
+  const month = dataMonth(asOf);
   // Filter to only numeric attributes with real values — these are the "hard facts"
   const numericAttrs = attributes.filter(
     (attr) =>
@@ -136,7 +153,13 @@ export function DataFactsTable({ attributes, entityA, entityB }: DataFactsTableP
         </div>
 
       <p className="text-xs text-text-secondary mt-2 text-right">
-        Sourced from publicly available data · <time dateTime={new Date().toISOString().slice(0, 7)} suppressHydrationWarning>{new Date().toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}</time>
+        Sourced from publicly available data
+        {month && (
+          <>
+            {" · "}
+            <time dateTime={month.iso}>{month.label}</time>
+          </>
+        )}
       </p>
     </section>
   );
