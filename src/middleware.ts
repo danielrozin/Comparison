@@ -1,4 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, type NextFetchEvent } from "next/server";
+import { agentTrafficEvent, sendAgentTrafficEvent } from "@/lib/analytics/agent-traffic";
+import { isProductionAnalyticsHost } from "@/lib/analytics/production-analytics-host";
 import {
   compareHtmlSuffixRedirectPath,
   HTML_SUFFIX_COMPARE_STATUS,
@@ -86,8 +88,33 @@ function cleanupStaleEntries() {
   }
 }
 
-export function middleware(request: NextRequest) {
+// Count AI agents and external API callers in PostHog (server-side, since
+// bots never run our client JavaScript). Never delays the response.
+function trackAgentTraffic(request: NextRequest, event: NextFetchEvent | undefined) {
+  const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+  if (!token || !event || process.env.AGENT_TRACKING === "off") return;
+  if (!isProductionAnalyticsHost(request.nextUrl.hostname)) return;
+  const evt = agentTrafficEvent({
+    pathname: request.nextUrl.pathname,
+    method: request.method,
+    userAgent: request.headers.get("user-agent"),
+    signatureAgent: request.headers.get("signature-agent"),
+    fetchSite: request.headers.get("sec-fetch-site"),
+    hasApiKey:
+      request.headers.has("x-api-key") ||
+      (request.headers.get("authorization") ?? "").startsWith("Bearer ") ||
+      request.nextUrl.searchParams.has("api_key"),
+  });
+  if (!evt) return;
+  event.waitUntil(
+    sendAgentTrafficEvent(evt, { token, host: process.env.NEXT_PUBLIC_POSTHOG_HOST }),
+  );
+}
+
+export function middleware(request: NextRequest, event?: NextFetchEvent) {
   const { pathname } = request.nextUrl;
+
+  trackAgentTraffic(request, event);
 
   // ROO-25: `/compare/{slug}:{html}` soft-404s. The colon is not a legal
   // slug character, and a truncated `</b` adds a raw slash, so next.config
