@@ -351,3 +351,42 @@ describe("comparisonPageSchema — FAQ dates are the page's real dates (Google D
     expect(q.dateModified).toBeUndefined();
   });
 });
+
+describe("comparisonPageSchema — unrated pros/cons reviews are not review snippets", () => {
+  const SNIPPET_TYPES = new Set([
+    "Book", "Course", "CreativeWorkSeason", "CreativeWorkSeries", "Episode", "Event", "Game",
+    "HowTo", "LocalBusiness", "MediaObject", "Movie", "MusicPlaylist", "MusicRecording",
+    "Organization", "Product", "Recipe", "SoftwareApplication",
+  ]);
+
+  function reviews(schemas: unknown): Array<Record<string, unknown>> {
+    const out: Array<Record<string, unknown>> = [];
+    const walk = (x: unknown) => {
+      if (Array.isArray(x)) x.forEach(walk);
+      else if (x && typeof x === "object") {
+        const o = x as Record<string, unknown>;
+        if (o["@type"] === "Review") out.push(o);
+        Object.values(o).forEach(walk);
+      }
+    };
+    walk(schemas);
+    return out;
+  }
+
+  it.each([
+    ["2-way", 2],
+    ["3-way", 3],
+  ])("%s: a review without reviewRating never names a snippet-eligible item", (_label, n) => {
+    const entities = Array.from({ length: n }, (_, i) =>
+      entity(i, `Brand ${i}`, `brand-${i}`, { entityType: i === 0 ? "company" : "software", pros: ["Fast"], cons: ["Pricey"] }),
+    );
+    const found = reviews(comparisonPageSchema(baseComparison("x-vs-y", "X vs Y", entities)));
+    expect(found.length).toBeGreaterThan(0);
+    for (const r of found) {
+      if (r.reviewRating) continue;
+      const item = r.itemReviewed as Record<string, unknown>;
+      expect(SNIPPET_TYPES.has(item["@type"] as string)).toBe(false);
+      expect(item["@id"]).toBeUndefined();
+    }
+  });
+});

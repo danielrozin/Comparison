@@ -875,6 +875,21 @@ export interface ComparisonVoteData {
 }
 
 /**
+ * itemReviewed for the per-entity pros/cons Review nodes on comparison pages.
+ *
+ * These reviews carry no star rating. When itemReviewed is a type Google's
+ * review snippets support (Organization, SoftwareApplication, Product, ...),
+ * Google validates the node as a review snippet and marks it invalid for the
+ * missing reviewRating: 122 invalid review snippets in Search Console on
+ * Dec 13 2026. A plain Thing with no @id (an @id would merge it with the typed
+ * entity node in Article.about) keeps the pros/cons for AI readers without
+ * claiming a rated review.
+ */
+export function unratedReviewSubject(e: { slug: string; name: string }) {
+  return { "@type": "Thing", name: e.name, url: `${SITE_URL}/entity/${e.slug}` };
+}
+
+/**
  * Dataset JSON-LD description. A positive dataPointCount is included.
  * Zero is omitted: a token tally is not a sourced data point, and "0 data
  * points" would describe the dataset as empty.
@@ -1293,11 +1308,7 @@ export function comparisonPageSchema(
             : e.pros.length > 0 ? "Strengths" : "Weaknesses",
           datePublished: comparison.metadata.updatedAt,
           url,
-          itemReviewed: {
-            "@type": entitySchemaType(e.entityType),
-            "@id": `${SITE_URL}/entity/${e.slug}`,
-            name: e.name,
-          },
+          itemReviewed: unratedReviewSubject(e),
           ...(e.pros.length > 0 && {
             positiveNotes: {
               "@type": "ItemList",
@@ -2165,11 +2176,7 @@ function buildMultiEntityGraph(
           author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
           datePublished: comparison.metadata.updatedAt,
           url,
-          itemReviewed: {
-            "@type": entitySchemaType(e.entityType),
-            "@id": `${SITE_URL}/entity/${e.slug}`,
-            name: e.name,
-          },
+          itemReviewed: unratedReviewSubject(e),
           ...(e.pros.length > 0 && {
             positiveNotes: {
               "@type": "ItemList",
