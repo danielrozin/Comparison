@@ -9,6 +9,7 @@ import {
 import { StarRating } from "@/components/ui/StarRating";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
+import { newestChangeDate, hubDateModified, hubCopyrightNotice } from "@/lib/seo/hub-dates";
 
 export const revalidate = 3600; // ISR: 1 hour
 
@@ -108,13 +109,14 @@ export default async function ReviewCategoryPage({ params }: PageProps) {
   ]);
   const reviewCatUrl = `${SITE_URL}/reviews/category/${slug}`;
   const reviewCatOgImage = `${SITE_URL}/api/og?title=${encodeURIComponent(`${cat.name} Reviews`)}&type=reviews`;
-  const reviewCatToday = new Date().toISOString().slice(0, 10);
+  // Newest real aggregation among the listed products, not today (see hub-dates.ts).
+  const reviewCatDate = newestChangeDate(entities.map((e) => e.reviewAggregation?.lastAggregatedAt));
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${reviewCatUrl}#collectionpage`,
     name: `Best ${cat.name} Reviews & SmartScores`,
-    alternativeHeadline: `Top ${cat.name} ${new Date().getFullYear()} — Aggregated SmartScore Rankings`,
+    alternativeHeadline: `Top ${cat.name} — Aggregated SmartScore Rankings`,
     description: `Compare the best ${cat.name.toLowerCase()} with aggregated SmartScores from Reddit, G2, Capterra, Trustpilot, and more.`,
     abstract: `Aggregated ${cat.name} reviews with SmartScores from multiple platforms.`,
     url: reviewCatUrl,
@@ -125,9 +127,7 @@ export default async function ReviewCategoryPage({ params }: PageProps) {
     conditionsOfAccess: "Free",
     interactivityType: "expositive",
     datePublished: "2024-01-01",
-    dateModified: reviewCatToday,
-    lastReviewed: reviewCatToday,
-    contentReferenceTime: reviewCatToday,
+    ...hubDateModified(reviewCatDate),
     numberOfItems: total,
     thumbnailUrl: reviewCatOgImage,
     image: {
@@ -141,7 +141,7 @@ export default async function ReviewCategoryPage({ params }: PageProps) {
     },
     license: "https://creativecommons.org/licenses/by/4.0/",
     usageInfo: `${SITE_URL}/terms`,
-    copyrightNotice: `© ${new Date().getFullYear()} ${SITE_NAME}. Licensed under CC BY 4.0.`,
+    copyrightNotice: hubCopyrightNotice(SITE_NAME, reviewCatDate),
     copyrightHolder: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     acquireLicensePage: `${SITE_URL}/terms`,
     audience: { "@type": "Audience", audienceType: "Consumers, Researchers, Software Buyers", geographicArea: { "@type": "AdministrativeArea", name: "Worldwide" } },
@@ -149,7 +149,7 @@ export default async function ReviewCategoryPage({ params }: PageProps) {
     accessModeSufficient: [{ "@type": "ItemList", itemListElement: ["textual"] }],
     accessibilityFeature: ["tableOfContents", "structuralNavigation", "alternativeText", "readingOrder", "bookmarks"],
     accessibilitySummary: "Structured comparison content with table of contents, heading navigation, alternative text for images, and logical reading order. All data tables include captions and row/column headers.",
-    keywords: `${cat.name} reviews, best ${cat.name.toLowerCase()} ${new Date().getFullYear()}, SmartScore ${cat.name.toLowerCase()}`,
+    keywords: `${cat.name} reviews, best ${cat.name.toLowerCase()}, SmartScore ${cat.name.toLowerCase()}`,
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL },
     potentialAction: [
@@ -190,8 +190,7 @@ export default async function ReviewCategoryPage({ params }: PageProps) {
     license: "https://creativecommons.org/licenses/by/4.0/",
     creator: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
-    dateModified: reviewCatToday,
-    contentReferenceTime: reviewCatToday,
+    ...hubDateModified(reviewCatDate),
     keywords: `${cat.name} reviews, SmartScore, aggregated reviews, ${cat.name.toLowerCase()} comparison`,
     numberOfItems: total,
     distribution: [
@@ -219,7 +218,9 @@ export default async function ReviewCategoryPage({ params }: PageProps) {
     mainEntity: [
       {
         "@type": "Question",
-        name: `What are the best ${cat.name.toLowerCase()} in ${new Date().getFullYear()}?`,
+        name: reviewCatDate
+          ? `What are the best ${cat.name.toLowerCase()} in ${reviewCatDate.slice(0, 4)}?`
+          : `What are the best ${cat.name.toLowerCase()}?`,
         acceptedAnswer: {
           "@type": "Answer",
           text: entities.length > 0
@@ -248,7 +249,9 @@ export default async function ReviewCategoryPage({ params }: PageProps) {
         name: `How often are ${cat.name.toLowerCase()} reviews updated?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Review data is refreshed regularly from source platforms. The dataset was last updated on ${reviewCatToday}. Each product page shows its last-reviewed date.`,
+          text: reviewCatDate
+            ? `Review data is refreshed regularly from source platforms. The dataset was last updated on ${reviewCatDate}. Each product page shows its last-reviewed date.`
+            : `Review data is refreshed regularly from source platforms. Each product page shows its last-reviewed date.`,
         },
       },
     ],

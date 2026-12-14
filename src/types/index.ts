@@ -123,6 +123,8 @@ export interface RelatedComparison {
   slug: string;
   title: string;
   category: string | null;
+  /** Last real change (ISO). Only set where the query selects it. */
+  updatedAt?: string | null;
 }
 
 export interface ComparisonMetadata {

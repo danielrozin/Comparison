@@ -19,6 +19,8 @@ import { CategoryFilters } from "@/components/ui/CategoryFilters";
 import type { SortOption, RatingFilter } from "@/components/ui/CategoryFilters";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { CategoryIcon } from "@/lib/utils/category-icons";
+import { newestChangeDate, hubDateModified, hubCopyrightNotice } from "@/lib/seo/hub-dates";
+
 const ITEMS_PER_PAGE = 16;
 
 interface PageProps {
@@ -185,7 +187,8 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
 
   const categoryUrl = `${SITE_URL}/category/${slug}`;
   const categoryOgImage = `${SITE_URL}/api/og?title=${encodeURIComponent(`${category.name} Comparisons`)}&type=category`;
-  const categoryToday = new Date().toISOString().slice(0, 10);
+  // Newest real change among the listed comparisons, not today (see hub-dates.ts).
+  const categoryDate = newestChangeDate(allComparisons.map((c) => c.updatedAt));
 
   // Wikipedia @id anchors for each category — used in about[] to give AI knowledge graphs
   // an unambiguous entity disambiguation handle, boosting GEO citation confidence.
@@ -230,10 +233,8 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
     // Without these, Google and AI crawlers treat collection pages as undated, weakening E-E-A-T.
     datePublished: "2024-01-01",
     dateCreated: "2024-01-01",
-    dateModified: categoryToday,
-    lastReviewed: categoryToday,
+    ...hubDateModified(categoryDate),
     reviewedBy: [{ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL }],
-    contentReferenceTime: categoryToday,
     thumbnailUrl: categoryOgImage,
     image: {
       "@type": "ImageObject",
@@ -273,10 +274,10 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
         item: { "@type": "WebPage", "@id": `${SITE_URL}/compare/${c.slug}`, name: c.title, url: `${SITE_URL}/compare/${c.slug}` },
       })),
     },
-    alternativeHeadline: `Best ${category.name} Comparisons & Rankings ${new Date().getFullYear()}`,
+    alternativeHeadline: `Best ${category.name} Comparisons & Rankings`,
     license: "https://creativecommons.org/licenses/by/4.0/",
     usageInfo: `${SITE_URL}/terms`,
-    copyrightNotice: `© ${new Date().getFullYear()} ${SITE_NAME}. Licensed under CC BY 4.0.`,
+    copyrightNotice: hubCopyrightNotice(SITE_NAME, categoryDate),
     copyrightHolder: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     acquireLicensePage: `${SITE_URL}/terms`,
     audience: { "@type": "Audience", audienceType: "Consumers, Researchers, Decision Makers, Students", geographicArea: { "@type": "AdministrativeArea", name: "Worldwide" } },
@@ -291,7 +292,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", "h2", ".faq-answer"],
     },
-    keywords: `${category.name} comparison, ${category.name} vs, best ${category.name} ${new Date().getFullYear()}`,
+    keywords: `${category.name} comparison, ${category.name} vs, best ${category.name}`,
     publishingPrinciples: `${SITE_URL}/how-we-write-verdicts`,
     ethicsPolicy: `${SITE_URL}/disclaimer`,
     correctionsPolicy: `${SITE_URL}/how-we-write-verdicts`,
@@ -348,7 +349,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
     identifier: `${categoryUrl}#dataset`,
     inLanguage: "en-US",
     datePublished: "2024-01-01",
-    dateModified: categoryToday,
+    ...hubDateModified(categoryDate),
     creator: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     license: "https://creativecommons.org/licenses/by/4.0/",

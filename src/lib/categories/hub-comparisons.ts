@@ -15,6 +15,8 @@ export type CategoryComparisonRef = {
   slug: string;
   title: string;
   category?: string | null;
+  /** Last real change (ISO), when known. */
+  updatedAt?: string | null;
 };
 
 function canonicalSlug(slug: string): string {
@@ -34,7 +36,12 @@ export function mergeEditorialCategoryComparisons(
   const merged: CategoryComparisonRef[] = [];
   const seen = new Set<string>();
 
-  const push = (slug: string, title: string, rowCategory: string | null | undefined) => {
+  const push = (
+    slug: string,
+    title: string,
+    rowCategory: string | null | undefined,
+    updatedAt?: string | null,
+  ) => {
     const canonical = canonicalSlug(slug);
     if (isRedirectedCompareSlug(canonical) || seen.has(canonical)) return;
     seen.add(canonical);
@@ -42,20 +49,21 @@ export function mergeEditorialCategoryComparisons(
       slug: canonical,
       title,
       category: rowCategory ?? category,
+      ...(updatedAt ? { updatedAt } : {}),
     });
   };
 
   for (const row of rows) {
     if (isRedirectedCompareSlug(row.slug)) continue;
-    push(row.slug, row.title, row.category);
+    push(row.slug, row.title, row.category, row.updatedAt);
   }
   for (const entry of listEditorialCompareSitemapEntries()) {
     if (entry.category.toLowerCase() !== wanted) continue;
-    push(entry.slug, entry.title, entry.category);
+    push(entry.slug, entry.title, entry.category, entry.lastModified);
   }
   for (const row of rows) {
     if (!isRedirectedCompareSlug(row.slug)) continue;
-    push(row.slug, row.title, row.category);
+    push(row.slug, row.title, row.category, row.updatedAt);
   }
   return merged;
 }

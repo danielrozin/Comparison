@@ -18,6 +18,7 @@ import { SoftPricingLine } from "@/components/monetization/SoftPricingLine";
 import { CategoryIcon } from "@/lib/utils/category-icons";
 import { LatestEditorialCompares } from "@/components/home/LatestEditorialCompares";
 import { liveLatestEditorialCompares } from "@/lib/data/editorial-compares/live-latest";
+import { newestChangeDate, hubDateModified, hubCopyrightNotice } from "@/lib/seo/hub-dates";
 
 export const revalidate = 300; // ISR: revalidate trending page every 5 minutes
 
@@ -193,7 +194,8 @@ export default async function TrendingPage({ searchParams }: PageProps) {
     { name: "Trending", url: `${SITE_URL}/trending` },
   ]);
 
-  const trendingToday = new Date().toISOString().slice(0, 10);
+  // Newest real change among the listed comparisons, not today (see hub-dates.ts).
+  const trendingDate = newestChangeDate(allTrending.map((item) => item.updatedAt));
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -209,13 +211,11 @@ export default async function TrendingPage({ searchParams }: PageProps) {
     conditionsOfAccess: "Free",
     interactivityType: "expositive",
     // dateCreated + datePublished — stable baseline so ISR revalidation does not
-    // reset content age. dateModified updates on each revalidation (correct).
+    // reset content age. dateModified is the newest real change in the list.
     dateCreated: "2024-01-01",
     datePublished: "2024-01-01",
-    dateModified: trendingToday,
-    lastReviewed: trendingToday,
+    ...hubDateModified(trendingDate),
     reviewedBy: [{ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL }],
-    contentReferenceTime: trendingToday,
     thumbnailUrl: ogImage,
     image: {
       "@type": "ImageObject",
@@ -248,12 +248,12 @@ export default async function TrendingPage({ searchParams }: PageProps) {
     educationalUse: "comparison",
     license: "https://creativecommons.org/licenses/by/4.0/",
     usageInfo: `${SITE_URL}/terms`,
-    copyrightNotice: `© ${new Date().getFullYear()} ${SITE_NAME}. Licensed under CC BY 4.0.`,
+    copyrightNotice: hubCopyrightNotice(SITE_NAME, trendingDate),
     copyrightHolder: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     acquireLicensePage: `${SITE_URL}/terms`,
     audience: { "@type": "Audience", audienceType: "Consumers, Researchers, Decision Makers", geographicArea: { "@type": "AdministrativeArea", name: "Worldwide" } },
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "#trending-description", ".trending-intro", ".faq-answer"] },
-    keywords: `trending comparisons, most popular comparisons, top vs comparisons ${new Date().getFullYear()}`,
+    keywords: `trending comparisons, most popular comparisons, top vs comparisons`,
     timeRequired: "PT2M",
     wordCount: 400,
     // mentions[] — top-10 trending Article nodes; AI crawlers use this to enumerate
@@ -292,7 +292,7 @@ export default async function TrendingPage({ searchParams }: PageProps) {
     identifier: `${SITE_URL}/trending#dataset`,
     inLanguage: "en-US",
     datePublished: "2024-01-01",
-    dateModified: trendingToday,
+    ...hubDateModified(trendingDate),
     creator: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     license: "https://creativecommons.org/licenses/by/4.0/",

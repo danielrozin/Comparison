@@ -732,12 +732,14 @@ export async function getTrendingComparisons(
             title: string;
             category: string | null;
             viewCount: number;
+            updatedAt: Date;
             entities: { entity: { imageUrl: string | null } }[];
           }) => ({
             slug: r.slug,
             title: r.title,
             category: r.category || "general",
             viewCount: r.viewCount,
+            updatedAt: r.updatedAt.toISOString(),
             entityImages: r.entities
               .map((e: { entity: { imageUrl: string | null } }) => e.entity.imageUrl)
               .filter(Boolean) as string[],
@@ -1018,7 +1020,7 @@ export async function getComparisonsByCategory(
           where: canonicalComparisonWhere({
             category: { equals: category, mode: "insensitive" as const },
           }),
-          select: { slug: true, title: true, category: true },
+          select: { slug: true, title: true, category: true, updatedAt: true },
           orderBy: { viewCount: "desc" },
           skip: offset,
           take: limit,
@@ -1030,7 +1032,17 @@ export async function getComparisonsByCategory(
         }),
       ]);
       if (rows.length > 0 || total > 0) {
-        return { comparisons: rows, total };
+        return {
+          comparisons: rows.map(
+            (r: { slug: string; title: string; category: string | null; updatedAt: Date }) => ({
+              slug: r.slug,
+              title: r.title,
+              category: r.category,
+              updatedAt: r.updatedAt.toISOString(),
+            }),
+          ),
+          total,
+        };
       }
     } catch (e) {
       console.warn("Prisma getComparisonsByCategory failed:", e);
