@@ -49,6 +49,22 @@ describe("applyCompareContentOverride", () => {
     expect(out.verdict).not.toMatch(/60-day/);
   });
 
+  it("replaces stale passages in the stored analysis and leaves the rest", () => {
+    const stored =
+      "Intro.\n\nPricing is closely matched: Disney+ with ads costs $7.99/month; without ads $13.99/month. Paramount+ Essential (with ads) is $5.99/month; with SHOWTIME $11.99/month. At comparable tiers, Disney+ is slightly more expensive, which is defensible given the demonstrated strength of its exclusive IP. The Disney Bundle (Disney+, Hulu, ESPN+) at $15.99-25.99/month is the most compelling multi-service deal in streaming for US customers who want breadth.\n\nOutro.";
+    const out = applyCompareContentOverride("disney-plus-vs-paramount-plus", row({ expertAnalysis: stored }));
+    expect(out.expertAnalysis).toMatch(/^Intro\./);
+    expect(out.expertAnalysis).toMatch(/Outro\.$/);
+    expect(out.expertAnalysis).toContain("$21.49");
+    expect(out.expertAnalysis).not.toContain("$5.99");
+    expect(out.shortAnswer).toMatch(/^Paramount\+ is cheaper/);
+  });
+
+  it("leaves the analysis alone when an override has no passage for it", () => {
+    const out = applyCompareContentOverride("youtube-music-vs-amazon-music", row({ expertAnalysis: "stored analysis" }));
+    expect(out.expertAnalysis).toBe("stored analysis");
+  });
+
   it("opens every fan-out answer with a sentence AI Mode can quote (≤160 chars)", () => {
     for (const [slug, o] of Object.entries(COMPARE_CONTENT_OVERRIDES)) {
       for (const faq of o.fanoutFaqs ?? []) {

@@ -41,6 +41,12 @@ export interface CompareContentOverride {
   verdict?: string;
   /** Replaces a stored Quick Answer TL;DR that states wrong facts. */
   quickAnswerTldr?: string;
+  /**
+   * Exact passages of the stored expert analysis replaced with corrected text
+   * (stale prices or counts the other patches can't reach). A passage that is
+   * not found is left alone, so a later edit to the stored row can't break the page.
+   */
+  expertAnalysisReplacements?: Record<string, string>;
   /** Where each corrected claim was checked. Rendered as "Sources checked". */
   sources?: { claim: string; url: string }[];
   /** ISO date the sources were checked; defaults to the Nov 2026 round. */
@@ -341,6 +347,10 @@ function patchList(list: string[], map: Record<string, string>): string[] {
   return (list ?? []).map((item) => map[item] ?? item);
 }
 
+function replacePassages(text: string, map: Record<string, string>): string {
+  return Object.entries(map).reduce((out, [from, to]) => out.split(from).join(to), text);
+}
+
 /** Returns a corrected copy of the comparison; the input is not mutated. */
 export function applyCompareContentOverride<T extends Comparison>(slug: string, comparison: T): T {
   const o = COMPARE_CONTENT_OVERRIDES[slug];
@@ -384,6 +394,9 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
     ...(o.verdict ? { verdict: o.verdict } : {}),
     ...(o.quickAnswerTldr && comparison.quickAnswer
       ? { quickAnswer: { ...comparison.quickAnswer, tldr: o.quickAnswerTldr } }
+      : {}),
+    ...(o.expertAnalysisReplacements && comparison.expertAnalysis
+      ? { expertAnalysis: replacePassages(comparison.expertAnalysis, o.expertAnalysisReplacements) }
       : {}),
     keyDifferences,
     attributes,

@@ -54,6 +54,7 @@ export function listPageTextSections(page: ComparisonPageData): { section: strin
   push("quick answer", page.quickAnswer?.tldr);
   push("quick answer key fact", page.quickAnswer?.keyFact);
   push("quick answer winner reason", page.quickAnswer?.winnerReason);
+  push("expert analysis", page.expertAnalysis);
   for (const d of page.keyDifferences ?? []) {
     push(`key difference: ${d.label}`, d.entityAValue);
     push(`key difference: ${d.label}`, d.entityBValue);
