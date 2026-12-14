@@ -16,6 +16,7 @@ import { Pagination } from "@/components/ui/Pagination";
 import { CategoryFilters } from "@/components/ui/CategoryFilters";
 import type { SortOption, RatingFilter } from "@/components/ui/CategoryFilters";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
+import { newestChangeDate, hubDateModified, hubCopyrightNotice } from "@/lib/seo/hub-dates";
 
 /** Turn [label](/path) marks in an FAQ answer into real links. Other answers stay text. */
 function FaqAnswerText({ answer }: { answer: string }) {
@@ -186,7 +187,8 @@ export default async function SubcategoryPage({ params, searchParams }: PageProp
 
   const subcatUrl = `${SITE_URL}/category/${slug}/${subcategory}`;
   const subcatOgImage = `${SITE_URL}/api/og?title=${encodeURIComponent(`${subcat.name} Comparisons`)}&type=category`;
-  const subcatToday = new Date().toISOString().slice(0, 10);
+  // Newest real change among the listed comparisons, not today (see hub-dates.ts).
+  const subcatDate = newestChangeDate(subcatComparisons.map((c) => c.updatedAt));
   const subcatFaqs = getSubcategoryFaqs(slug, subcategory);
   const breadcrumbs = breadcrumbSchema([
     { name: "Home", url: SITE_URL },
@@ -211,10 +213,8 @@ export default async function SubcategoryPage({ params, searchParams }: PageProp
     interactivityType: "expositive",
     datePublished: "2024-01-01",
     dateCreated: "2024-01-01",
-    dateModified: subcatToday,
-    lastReviewed: subcatToday,
+    ...hubDateModified(subcatDate),
     reviewedBy: [{ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL }],
-    contentReferenceTime: subcatToday,
     thumbnailUrl: subcatOgImage,
     image: {
       "@type": "ImageObject",
@@ -225,11 +225,11 @@ export default async function SubcategoryPage({ params, searchParams }: PageProp
       height: 630,
       caption: `${subcat.name} Comparisons — A Versus B`,
     },
-    keywords: `${subcat.name} comparison, best ${subcat.name.toLowerCase()} ${new Date().getFullYear()}, ${subcat.name.toLowerCase()} vs`,
-    alternativeHeadline: `Best ${subcat.name} Comparisons & Rankings ${new Date().getFullYear()}`,
+    keywords: `${subcat.name} comparison, best ${subcat.name.toLowerCase()}, ${subcat.name.toLowerCase()} vs`,
+    alternativeHeadline: `Best ${subcat.name} Comparisons & Rankings`,
     license: "https://creativecommons.org/licenses/by/4.0/",
     usageInfo: `${SITE_URL}/terms`,
-    copyrightNotice: `© ${new Date().getFullYear()} ${SITE_NAME}. Licensed under CC BY 4.0.`,
+    copyrightNotice: hubCopyrightNotice(SITE_NAME, subcatDate),
     copyrightHolder: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     acquireLicensePage: `${SITE_URL}/terms`,
     audience: { "@type": "Audience", audienceType: "Consumers, Researchers, Decision Makers, Students", geographicArea: { "@type": "AdministrativeArea", name: "Worldwide" } },
@@ -307,7 +307,7 @@ export default async function SubcategoryPage({ params, searchParams }: PageProp
     identifier: `${subcatUrl}#dataset`,
     inLanguage: "en-US",
     datePublished: "2024-01-01",
-    dateModified: subcatToday,
+    ...hubDateModified(subcatDate),
     creator: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     license: "https://creativecommons.org/licenses/by/4.0/",

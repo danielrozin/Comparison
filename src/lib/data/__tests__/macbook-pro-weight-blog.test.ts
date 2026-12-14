@@ -13,12 +13,12 @@ describe("macbook-pro-weight-blog override (ROO-269)", () => {
     expect(findRepoBlogOverride(MACBOOK_PRO_WEIGHT_BLOG_SLUG)).toBe(MACBOOK_PRO_WEIGHT_ARTICLE);
     expect(MACBOOK_PRO_WEIGHT_ARTICLE.metaDescription.length).toBeLessThanOrEqual(160);
     expect(MACBOOK_PRO_WEIGHT_ARTICLE.publishedAt).toBe("2026-05-01T06:53:19.352Z");
-    expect(MACBOOK_PRO_WEIGHT_ARTICLE.updatedAt).toBe("2026-10-19T00:00:00Z");
+    expect(MACBOOK_PRO_WEIGHT_ARTICLE.updatedAt).toBe("2026-12-14T00:00:00Z");
   });
 
   it("leads with the answer, leaves labels to the template, and avoids source-talk", () => {
     const text = MACBOOK_PRO_WEIGHT_ARTICLE.content;
-    expect(text.startsWith("**Updated Oct 2026.**")).toBe(true);
+    expect(text.startsWith("**Updated Dec 2026.**")).toBe(true);
     expect(text).not.toMatch(BANNED);
     expect(text).not.toMatch(/^# /m);
     expect(text).toContain("## Sources");
@@ -39,9 +39,10 @@ describe("macbook-pro-weight-blog override (ROO-269)", () => {
 
   it("carries Apple's current weights and dated launch prices", () => {
     const text = MACBOOK_PRO_WEIGHT_ARTICLE.content;
-    for (const w of ["1.55 kg", "1.60 kg", "1.62 kg", "2.14 kg", "2.15 kg", "1.23 kg", "1.51 kg"]) expect(text).toContain(w);
+    for (const w of ["1.38 kg", "1.40 kg", "1.82 kg", "1.84 kg", "1.55 kg", "1.60 kg", "1.62 kg", "2.14 kg", "2.15 kg", "1.23 kg", "1.51 kg"]) expect(text).toContain(w);
     expect(text).not.toMatch(/1\.63 kg|2\.13 kg|1\.22 kg|1\.24 kg/);
     expect(text).toContain("$2,199, per Apple Newsroom, March 2026");
+    expect(text).toContain("$2,899, per Apple Newsroom, October 2026");
     expect(text).toContain("See vendor page for current price");
   });
 });

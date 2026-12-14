@@ -160,4 +160,84 @@ export const FACT_FIXES_2026_12: Record<string, CompareContentOverride> = {
       { claim: "eBay final value fees: 13.6% most categories, 13.25% trading cards & coins, 15.3% books/movies/music; $0.40 per order ($0.30 at $10 or less); charged on the total incl. shipping and tax", url: EBAY_FEES },
     ],
   },
+  // Dec 14 2026 refresh (weekly page fixes): every price on this page was
+  // pre-2026. Netflix raised US prices in March 2026 and YouTube Premium in
+  // April 2026. The short answer now leads with the direct answer.
+  "netflix-vs-youtube-premium": {
+    checkedOn: "2026-12-14",
+    shortAnswer:
+      "Keep Netflix ($8.99/month with ads, $19.99 without) if you watch series and films; keep YouTube Premium ($15.99/month) if you watch YouTube daily, since it removes all YouTube ads and includes YouTube Music. They do different jobs, so many people pay for both.",
+    keyDifferences: {
+      "Monthly Subscription Price (Basic Ad-Supported)": {
+        entityAValue: "$8.99 (Standard with ads)",
+        entityBValue: "$8.99 (Premium Lite: most videos ad-free, no YouTube Music)",
+        winner: "tie",
+      },
+      "Monthly Subscription Price (Premium Ad-Free)": {
+        entityAValue: "$19.99 (Standard); $26.99 for 4K Premium",
+        entityBValue: "$15.99 (Individual)",
+        winner: "b",
+      },
+      "Global Subscriber Count": {
+        entityAValue: "325M+ paid memberships (last reported)",
+      },
+    },
+    attributes: {
+      "scorecard-count-global-subscriber": {
+        Netflix: { valueText: "325M+ paid memberships (last reported)", valueNumber: 325000000 },
+      },
+      subscribers: {
+        Netflix: { valueText: "325M+ (last reported)", valueNumber: 325 },
+      },
+      "subscriber-base-2026-est-": {
+        Netflix: { valueText: "325M+ paid memberships (last reported)", valueNumber: 325 },
+      },
+      "monthly-price-ad-free-": {
+        Netflix: { valueText: "$19.99", valueNumber: 19.99 },
+      },
+      "entry-level-monthly-price": {
+        Netflix: { valueText: "$8.99", valueNumber: 8.99 },
+      },
+      "premium-ad-free-tier-price": {
+        Netflix: { valueText: "$26.99", valueNumber: 26.99 },
+      },
+      "monthly-subscription-cost-standard-plan-": {
+        Netflix: { valueText: "$19.99", valueNumber: 19.99 },
+      },
+    },
+    prosCons: {
+      Netflix: {
+        "282 million global subscribers with vast library of 5,000+ titles":
+          "325M+ paid memberships and a library of 5,000+ titles",
+        "Ad-supported plan ($9/month) reduces visual quality to 720p":
+          "The cheapest plan ($8.99/month) shows ads, and 4K needs the $26.99 Premium plan",
+        "Premium plan at $15.49/month is more expensive than YouTube Premium for similar ad-free experience":
+          "Ad-free Netflix starts at $19.99/month, $4 more than YouTube Premium",
+      },
+      "YouTube Premium": {
+        "$14.99/month is $0.50 cheaper than Netflix Premium while offering unlimited streams":
+          "$15.99/month is $4 less than ad-free Netflix ($19.99) and has no screen limit",
+        "100M+ Premium subscribers is significantly smaller than Netflix's 282M user base":
+          "100M+ Premium subscribers, a much smaller paid base than Netflix's 325M+",
+      },
+    },
+    faqAnswers: {
+      "Is YouTube Premium worth it?":
+        "Yes, for most people who watch YouTube every day. At $15.99/month in the US it gives you three things: (1) no ads on any YouTube video, (2) YouTube Music Premium, which costs $11.99/month on its own, and (3) background play and downloads on mobile. If you watch YouTube for 30+ minutes a day and would otherwise pay for a music app, it pays for itself. Light viewers can try Premium Lite ($8.99/month), which removes ads from most videos but leaves out YouTube Music.",
+      "How many people can share YouTube Premium?":
+        "Individual YouTube Premium ($15.99/month) is for one person. The Family plan ($26.99/month) covers you and up to 5 other people in the same household, about $4.50 each when all six seats are used, and each person keeps their own Google account and YouTube Music Premium. Family members must share one home address, which YouTube checks from time to time.",
+    },
+    expertAnalysisReplacements: {
+      "Netflix pricing in 2026: Standard with ads ($7.99/month, 1080p, 2 streams, ads), Standard ($15.49/month, 1080p, 2 streams), Premium ($22.99/month, 4K HDR, 4 streams, spatial audio). Netflix has approximately 270 million global subscribers.":
+        "Netflix US pricing since March 2026: Standard with ads ($8.99/month, 1080p, 2 streams), Standard ($19.99/month, 1080p, 2 streams), Premium ($26.99/month, 4K HDR, 4 streams, spatial audio). Netflix last reported more than 325 million paid memberships.",
+      "YouTube Premium pricing in 2026: Individual ($13.99/month), Family ($22.99/month, up to 6 members), Student ($7.99/month).":
+        "YouTube Premium US pricing since April 2026: Individual ($15.99/month), Family ($26.99/month, up to 6 members) and Premium Lite ($8.99/month, most videos ad-free, no YouTube Music), plus a discounted student plan.",
+    },
+    sources: [
+      { claim: "Netflix US prices from March 2026: $8.99 with ads, $19.99 Standard, $26.99 Premium", url: "https://www.cbsnews.com/news/netflix-price-increase-2026-subscription-fees" },
+      { claim: "Netflix passed 325M paid memberships (Q4 2025 letter, Jan 20 2026)", url: "https://www.axios.com/2026/01/20/netflix-stock-nflx-subscribers-warner-bros" },
+      { claim: "YouTube Premium US prices from April 2026: $15.99 Individual, $26.99 Family, $8.99 Lite, $11.99 Music Premium", url: "https://9to5google.com/2026/04/10/youtube-premium-us-price-hike/" },
+    ],
+    retiredClaims: ["$15.49", "$14.99", "$13.99/month", "$22.99/month", "282 million", "282M", "$3.83", "$9.00"],
+  },
 };

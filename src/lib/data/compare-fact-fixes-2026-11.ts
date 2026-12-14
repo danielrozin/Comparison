@@ -633,6 +633,19 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
     ]
   },
   "disney-plus-vs-paramount-plus": {
+    // Dec 14 2026 refresh: lead with a direct answer and correct the stale
+    // pre-2026 prices in the stored analysis (checked against
+    // streaming-prices-dec-2026.ts and the sources below).
+    "shortAnswer": "Paramount+ is cheaper ($8.99/month with ads, $13.99 without) and streams NFL games on CBS and UFC; Disney+ ($12.49 with ads, $21.49 without) has Marvel, Star Wars, Pixar and the strongest family catalog. Pick Disney+ for kids and franchises, Paramount+ for live sports and a lower bill.",
+    "expertAnalysisReplacements": {
+      "The service has approximately 67 million subscribers globally.": "The service had 82.2 million subscribers at September 30, 2026.",
+      "Pricing is closely matched: Disney+ with ads costs $7.99/month; without ads $13.99/month. Paramount+ Essential (with ads) is $5.99/month; with SHOWTIME $11.99/month. At comparable tiers, Disney+ is slightly more expensive, which is defensible given the demonstrated strength of its exclusive IP. The Disney Bundle (Disney+, Hulu, ESPN+) at $15.99-25.99/month is the most compelling multi-service deal in streaming for US customers who want breadth.": "Paramount+ is the cheaper service at every tier: Essential with ads is $8.99/month and Premium (which includes SHOWTIME) is $13.99/month, against $12.49 for Disney+ Basic with ads and $21.49 for Disney+ Premium. Disney+ makes up some of the gap with bundles: Disney+, Hulu and ESPN Unlimited together start at $35.99/month for US customers who want breadth and live ESPN sports."
+    },
+    "retiredClaims": [
+      "Disney+ with ads costs $7.99",
+      "Paramount+ Essential (with ads) is $5.99",
+      "approximately 67 million subscribers"
+    ],
     "keyDifferences": {
       "Starting Price": {
         "entityAValue": "$12.49/month"
