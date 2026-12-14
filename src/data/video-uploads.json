@@ -6583,6 +6583,65 @@
       "youtubeVideoId": null,
       "youtubeUrl": null,
       "uploadedAt": "2026-12-13T19:48:58.012Z"
+    },
+    {
+      "slug": "f-35-vs-j-20",
+      "title": "F-35 Lightning II vs J-20 Mighty Dragon",
+      "entityA": "F-35 Lightning II",
+      "entityB": "J-20 Mighty Dragon",
+      "category": "military",
+      "renderer": "v3",
+      "asOf": "December 2026",
+      "videoFile": "f-35-vs-j-20.mp4",
+      "durationSeconds": 41,
+      "transcript": "F-35 Lightning II or J-20 Mighty Dragon? The numbers settle it. Five categories. One winner. Here is how they actually compare. F-35 Lightning II takes stealth. J-20 Mighty Dragon takes top speed. J-20 Mighty Dragon takes combat radius. F-35 Lightning II takes units produced. F-35 Lightning II takes allied operators. F-35 Lightning II wins it 3 to 2.",
+      "chapters": [
+        {
+          "name": "F-35 Lightning II vs J-20 Mighty Dragon",
+          "startOffset": 0,
+          "endOffset": 7
+        },
+        {
+          "name": "Tale of the tape",
+          "startOffset": 7,
+          "endOffset": 12
+        },
+        {
+          "name": "Round 1: Stealth",
+          "startOffset": 12,
+          "endOffset": 17
+        },
+        {
+          "name": "Round 2: Top Speed",
+          "startOffset": 17,
+          "endOffset": 22
+        },
+        {
+          "name": "Round 3: Combat Radius",
+          "startOffset": 22,
+          "endOffset": 27
+        },
+        {
+          "name": "Round 4: Units Produced",
+          "startOffset": 27,
+          "endOffset": 32
+        },
+        {
+          "name": "Round 5: Allied Operators",
+          "startOffset": 32,
+          "endOffset": 37
+        },
+        {
+          "name": "The verdict",
+          "startOffset": 37,
+          "endOffset": 44
+        }
+      ],
+      "youtubeTitle": "F-35 Lightning II vs J-20 Mighty Dragon: Full Comparison",
+      "youtubeDescription": "The F-35 Lightning II is the world's most advanced multi-role stealth fighter with 1,000+ delivered across 18 nations. China's J-20 Mighty Dragon is a large stealth interceptor/air superiority fighter with ~250 produced. The F-35 leads in stealth, sensors, and allied interoperability. The J-20 has advantages in speed, range, and payload capacity.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/f-35-vs-j-20\n\nImage credits:\nImage A by U.S. Air Force photo by Master Sgt. Donald R. Allen (Public domain) — https://commons.wikimedia.org/wiki/File:F-35A_flight_(cropped).jpg\n\nFull comparison: https://www.aversusb.net/compare/f-35-vs-j-20",
+      "youtubeVideoId": null,
+      "youtubeUrl": null,
+      "uploadedAt": "2026-12-14T22:08:17.668Z"
     }
   ]
 }

@@ -1,0 +1,158 @@
+{
+  "title": "F-35 Lightning II vs J-20 Mighty Dragon",
+  "entityA": "F-35 Lightning II",
+  "entityB": "J-20 Mighty Dragon",
+  "category": "military",
+  "shortAnswer": "The F-35 Lightning II is the world's most advanced multi-role stealth fighter with 1,000+ delivered across 18 nations. China's J-20 Mighty Dragon is a large stealth interceptor/air superiority fighter with ~250 produced. The F-35 leads in stealth, sensors, and allied interoperability. The J-20 has advantages in speed, range, and payload capacity.",
+  "stats": [
+    {
+      "label": "Stealth",
+      "valueA": "World-leading (0.001m² RCS est.)",
+      "valueB": "Advanced but likely inferior",
+      "winner": "a"
+    },
+    {
+      "label": "Top Speed",
+      "valueA": "Mach 1.6",
+      "valueB": "Mach 2.0+",
+      "winner": "b"
+    },
+    {
+      "label": "Combat Radius",
+      "valueA": "~770 km (internal fuel)",
+      "valueB": "~1,100 km (estimated)",
+      "winner": "b"
+    },
+    {
+      "label": "Units Produced",
+      "valueA": "1,000+",
+      "valueB": "~250",
+      "winner": "a"
+    },
+    {
+      "label": "Allied Operators",
+      "valueA": "18 nations",
+      "valueB": "China only",
+      "winner": "a"
+    }
+  ],
+  "verdict": "The F-35 wins on stealth technology, sensor fusion, network warfare, and massive allied ecosystem. The J-20 is a formidable air superiority platform with longer range and faster speed, but its true stealth and sensor capabilities remain unproven against Western systems. The F-35's combat-proven track record and 18-nation alliance give it a decisive strategic advantage.",
+  "slug": "f-35-vs-j-20",
+  "imageA": {
+    "url": "video-assets/f-35-vs-j-20/entity-a.jpg",
+    "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/F-35A_flight_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 1772,
+    "height": 1271,
+    "credit": "U.S. Air Force photo by Master Sgt. Donald R. Allen",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:F-35A_flight_(cropped).jpg",
+    "tier": 1,
+    "origin": "wikipedia-lead",
+    "remoteUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/F-35A_flight_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  "imageB": null,
+  "lines": {
+    "hook": "F-35 Lightning II or J-20 Mighty Dragon? The numbers settle it.",
+    "tape": "Five categories. One winner. Here is how they actually compare.",
+    "rounds": [
+      "F-35 Lightning II takes stealth.",
+      "J-20 Mighty Dragon takes top speed.",
+      "J-20 Mighty Dragon takes combat radius.",
+      "F-35 Lightning II takes units produced.",
+      "F-35 Lightning II takes allied operators."
+    ],
+    "verdict": "F-35 Lightning II wins it 3 to 2."
+  },
+  "audio": {
+    "cold": "video-assets/f-35-vs-j-20/audio/cold.mp3",
+    "tape": "video-assets/f-35-vs-j-20/audio/tape.mp3",
+    "rounds": [
+      "video-assets/f-35-vs-j-20/audio/round-1.mp3",
+      "video-assets/f-35-vs-j-20/audio/round-2.mp3",
+      "video-assets/f-35-vs-j-20/audio/round-3.mp3",
+      "video-assets/f-35-vs-j-20/audio/round-4.mp3",
+      "video-assets/f-35-vs-j-20/audio/round-5.mp3"
+    ],
+    "verdict": "video-assets/f-35-vs-j-20/audio/verdict.mp3"
+  },
+  "timings": {
+    "cold": 218,
+    "tape": 155,
+    "rounds": [
+      150,
+      150,
+      150,
+      150,
+      150
+    ],
+    "verdict": 195,
+    "leadInFrames": 9
+  },
+  "transcript": "F-35 Lightning II or J-20 Mighty Dragon? The numbers settle it. Five categories. One winner. Here is how they actually compare. F-35 Lightning II takes stealth. J-20 Mighty Dragon takes top speed. J-20 Mighty Dragon takes combat radius. F-35 Lightning II takes units produced. F-35 Lightning II takes allied operators. F-35 Lightning II wins it 3 to 2.",
+  "chapters": [
+    {
+      "id": "cold",
+      "kind": "cold",
+      "text": "F-35 Lightning II or J-20 Mighty Dragon? The numbers settle it.",
+      "startOffset": 0,
+      "endOffset": 7.25
+    },
+    {
+      "id": "tape",
+      "kind": "tape",
+      "text": "Five categories. One winner. Here is how they actually compare.",
+      "startOffset": 7.25,
+      "endOffset": 12.42
+    },
+    {
+      "id": "round-1",
+      "kind": "round",
+      "text": "F-35 Lightning II takes stealth.",
+      "startOffset": 12.42,
+      "endOffset": 17.42
+    },
+    {
+      "id": "round-2",
+      "kind": "round",
+      "text": "J-20 Mighty Dragon takes top speed.",
+      "startOffset": 17.42,
+      "endOffset": 22.42
+    },
+    {
+      "id": "round-3",
+      "kind": "round",
+      "text": "J-20 Mighty Dragon takes combat radius.",
+      "startOffset": 22.42,
+      "endOffset": 27.42
+    },
+    {
+      "id": "round-4",
+      "kind": "round",
+      "text": "F-35 Lightning II takes units produced.",
+      "startOffset": 27.42,
+      "endOffset": 32.42
+    },
+    {
+      "id": "round-5",
+      "kind": "round",
+      "text": "F-35 Lightning II takes allied operators.",
+      "startOffset": 32.42,
+      "endOffset": 37.42
+    },
+    {
+      "id": "verdict",
+      "kind": "verdict",
+      "text": "F-35 Lightning II wins it 3 to 2.",
+      "startOffset": 37.42,
+      "endOffset": 43.92
+    }
+  ],
+  "youtubeTitle": "F-35 Lightning II vs J-20 Mighty Dragon: Full Comparison",
+  "youtubeDescription": "The F-35 Lightning II is the world's most advanced multi-role stealth fighter with 1,000+ delivered across 18 nations. China's J-20 Mighty Dragon is a large stealth interceptor/air superiority fighter with ~250 produced. The F-35 leads in stealth, sensors, and allied interoperability. The J-20 has advantages in speed, range, and payload capacity.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/f-35-vs-j-20",
+  "asOf": "December 2026",
+  "narrationSrc": null,
+  "musicSrc": null,
+  "attribution": [
+    "Image A by U.S. Air Force photo by Master Sgt. Donald R. Allen (Public domain) — https://commons.wikimedia.org/wiki/File:F-35A_flight_(cropped).jpg"
+  ]
+}
