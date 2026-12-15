@@ -117,8 +117,8 @@ describe('ROO-263: lookup errors never become a 404', () => {
   })
 
   it('renders a live page normally', async () => {
-    getComparisonBySlug.mockResolvedValue(comparison('coursera-vs-edx'))
-    const result = await run('coursera-vs-edx')
+    getComparisonBySlug.mockResolvedValue(comparison('aws-vs-google-cloud'))
+    const result = await run('aws-vs-google-cloud')
     expect(result).toHaveProperty('props')
     if (!('props' in result)) throw new Error('expected props')
     expect((result.props as { meta: { indexable: boolean } }).meta.indexable).toBe(true)
