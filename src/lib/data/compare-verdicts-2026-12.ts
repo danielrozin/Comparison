@@ -3,7 +3,8 @@
 // were stored model text with stale prices and counts. These replace them with
 // a verdict checked against each company's own pages (prices, plans, filings)
 // on 2026-12-15, and correct the stored table cells, pros and cons and FAQ
-// answers that stated the old figures. retiredClaims lists them for the audit script.
+// answers and expert-analysis passages that stated the old figures.
+// retiredClaims lists the replaced figures for the audit script.
 // Merged into COMPARE_CONTENT_OVERRIDES in compare-content-overrides.ts.
 
 import type { CompareContentOverride } from "@/lib/data/compare-content-overrides";
@@ -175,6 +176,24 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "Does Max have live TV?": "HBO Max has no live channel lineup, but it does carry live sports on its Standard and Premium plans. For live TV channels, Hulu + Live TV costs $99.99 a month with 100+ channels and includes Disney+ and ESPN Unlimited. If you want HBO series and live TV, you would subscribe to HBO Max and Hulu + Live TV separately. YouTube TV and DirecTV Stream are other live TV streaming options.",
       "How much does Max cost vs Hulu?": "HBO Max starts at $10.99 a month with ads, while Hulu starts at $12.49 a month with ads. Without ads, HBO Max Standard costs $18.49 a month and Hulu costs $21.49. HBO Max Premium at $22.99 adds 4K video and 4 streams at once. Hulu + Live TV costs $99.99 a month. For bundles, Disney+ and Hulu with ads costs $12.99 a month, and the Disney+, Hulu, HBO Max bundle starts at $21.99 a month."
     },
+    expertAnalysisReplacements: {
+      "Max (the rebrand of HBO Max, launched May 2023 under Warner Bros. Discovery) and Hulu": "HBO Max (called Max for a time, and HBO Max again since summer 2025, under Warner Bros. Discovery) and Hulu",
+      "Max, owned by Warner Bros. Discovery": "HBO Max, owned by Warner Bros. Discovery",
+      "The core of Max's value proposition": "The core of HBO Max's value proposition",
+      "Max also includes": "HBO Max also includes",
+      "and Max Originals.": "and HBO Max originals.",
+      "Pricing in 2026: With Ads ($5.99/month), Ad-Free ($15.99/month), and Ultimate Ad-Free ($19.99/month, 4K UHD, Dolby Vision, 4 simultaneous streams). Max has approximately 57 million U.S. subscribers.": "Pricing in 2026: Basic with Ads ($10.99/month), Standard ($18.49/month, no ads), and Premium ($22.99/month, 4K and 4 streams at once). Live sports come with the Standard and Premium plans.",
+      "maintains Max's prestige positioning": "maintains HBO Max's prestige positioning",
+      "serves approximately 51 million U.S. subscribers with a fundamentally different value proposition: broad entertainment access, next-day network TV, and the only major streaming service offering a live television option.": "had 64.1 million subscribers when Disney last reported the figure, in September 2025, and offers a fundamentally different value proposition: broad entertainment access, next-day network TV, and a live TV option through Hulu + Live TV.",
+      "Hulu + Live TV ($82.99/month) adds 95+ live channels": "Hulu + Live TV ($99.99/month) adds 100+ live channels",
+      "Pricing: With Ads ($7.99/month), No Ads ($17.99/month), or as part of the Disney Bundle (Disney+, Hulu, ESPN+ from $14.99/month).": "Pricing: With Ads ($12.49/month), No Ads ($21.49/month), or with Disney+ in the Disney+ and Hulu bundle ($12.99/month with ads). Hulu + Live TV also includes Disney+ and ESPN Unlimited.",
+      "practice: Max is the destination": "practice: HBO Max is the destination",
+      "than Max's prestige focus": "than HBO Max's prestige focus",
+      "Hulu + Live TV is the superior choice, offering live sports and news that Max doesn't provide.": "Hulu + Live TV is the stronger choice, offering a full lineup of live channels, including news, that HBO Max doesn't provide, though HBO Max does carry live sports on its Standard and Premium plans.",
+      "Max's HBO catalog is unmatched": "HBO Max's catalog of HBO series is unmatched",
+      "Many households subscribe to both — a combined cost of under $25/month with ads for both services compares": "Many households subscribe to both, and the Disney+, Hulu, HBO Max bundle, from $21.99/month, compares",
+      "the Disney Bundle (Disney+, Hulu, ESPN+) at $14.99/month with ads offers more diverse household content than Max alone.": "the Disney+ and Hulu bundle at $12.99/month with ads offers more diverse household content than HBO Max alone."
+    },
     sources: [
       { claim: "HBO Max plan prices (Basic with Ads $10.99, Standard $18.49, Premium $22.99)", url: "https://help.hbomax.com/Answer/Detail/000002547" },
       { claim: "HBO Max live sports on Standard and Premium only", url: "https://www.hbomax.com/information" },
@@ -203,6 +222,20 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "rebranded HBO Max as simply",
       "Same-day theatrical release",
       "Premium tier at $19.99",
+      "the rebrand of HBO Max",
+      "With Ads ($5.99/month)",
+      "Ad-Free ($15.99/month)",
+      "Ultimate Ad-Free ($19.99/month",
+      "57 million U.S. subscribers",
+      "51 million U.S. subscribers",
+      "the only major streaming service offering a live",
+      "$82.99/month",
+      "With Ads ($7.99/month)",
+      "No Ads ($17.99/month)",
+      "ESPN+ from $14.99/month",
+      "Disney Bundle (Disney+, Hulu, ESPN+)",
+      "live sports and news that Max doesn't provide",
+      "superior choice",
     ],
   },
   "disney-vs-netflix": {
@@ -350,6 +383,15 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "Is Disney+ worth it without kids?": "Yes, especially for Marvel and Star Wars fans. The MCU films and Disney+ series such as WandaVision, Loki, Hawkeye, Ms. Marvel, Andor and The Mandalorian work for any age, and National Geographic content is strong. Disney+ costs $12.49 a month with ads or $21.49 without, and adding Hulu brings adult dramas and Hulu originals: the Disney+ and Hulu bundle with ads costs $12.99 a month.",
       "Why is Netflix more expensive than Disney+?": "In the US, Netflix is not more expensive than Disney+ at the ad-supported or standard ad-free level. Netflix Standard with ads costs $8.99 a month versus $12.49 for Disney+ with ads, and Netflix Standard without ads costs $19.99 versus $21.49 for Disney+ Premium. Netflix costs more only for its Premium plan at $26.99 a month, which adds 4K and 4 streams at once. Disney+ is better value in a bundle, since Disney+ and Hulu with ads costs $12.99 a month."
     },
+    expertAnalysisReplacements: {
+      "Netflix had ~301 million paid subscribers globally as of Q4 2024.": "Netflix passed 325 million paid memberships at the end of 2025 and no longer reports the count each quarter.",
+      "Plans: Standard with Ads ($7.99/month), Standard ($15.49/month), Premium ($22.99/month).": "Plans: Standard with Ads ($8.99/month), Standard ($19.99/month), Premium ($26.99/month, with 4K).",
+      "and ESPN+ (sports, with full ESPN network integration ongoing)": "and ESPN (sports, sold with Disney+ and Hulu in bundles such as the Disney+, Hulu, ESPN Select Bundle)",
+      "Disney+ reached approximately 120M paid subscribers globally as of late 2024.": "Disney+ had 131.6 million subscribers when Disney last reported the figure, in September 2025.",
+      "The Disney Bundle (Disney+ + Hulu + ESPN+, $24.99/month with ads or $37.99/month ad-free) provides": "Disney's bundles (Disney+ and Hulu from $12.99/month with ads, or the Disney+, Hulu, ESPN Select Bundle from $21.99/month) provide",
+      "Disney's bundle (Disney+ + Hulu + ESPN+) is the most competitive alternative": "Disney's bundles (Disney+ with Hulu, and optionally ESPN) are the most competitive alternative",
+      "(240+ countries; Disney+ limited by territory)": "(Netflix reaches more countries; Disney+ is limited by territory)"
+    },
     sources: [
       { claim: "Netflix US prices (Standard with ads $8.99, Standard $19.99, Premium $26.99, 4K on Premium)", url: "https://help.netflix.com/node/24926/us" },
       { claim: "Disney+ US prices ($12.49 with ads, $21.49 Premium) and Disney+/Hulu bundle $12.99", url: "https://help.disneyplus.com/article/disneyplus-en-us-price?lv=true" },
@@ -380,6 +422,16 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "294M projected",
       "$19.99/month (with Hulu integrated)",
       "21.6% (2024)",
+      "~301 million",
+      "Standard with Ads ($7.99/month)",
+      "Standard ($15.49/month)",
+      "Premium ($22.99/month)",
+      "120M paid subscribers",
+      "$24.99/month with ads",
+      "$37.99/month ad-free",
+      "240+ countries",
+      "ESPN+ (sports",
+      "Disney+ + Hulu + ESPN+",
     ],
   },
   "pandora-vs-spotify": {
@@ -496,6 +548,17 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "Is Pandora owned by Spotify?": "No. Pandora and Spotify are separate companies that compete with each other. Pandora is part of SiriusXM, which reports it in its Pandora and Off-platform segment, while Spotify is an independent public company. Spotify is far larger, with 788 million monthly users in Q3 2026 versus 38.8 million for Pandora.",
       "How does Pandora's Music Genome Project work?": "The Music Genome Project is Pandora's music analysis database, in which trained music analysts score each song on up to 400 distinct musical characteristics. These cover things like tempo, key, vocal style, instrumentation and melody. When you start a Pandora station from a song or artist, Pandora finds other songs with similar traits. This human analysis sets Pandora's radio apart from purely algorithmic systems, though Spotify's machine-learning recommendations are now a strong alternative for discovery."
     },
+    expertAnalysisReplacements: {
+      "a database of approximately 450 musical attributes assigned by human analysts to individual songs": "a database in which trained music analysts score each song on up to 400 distinct musical characteristics",
+      "Pandora was acquired by SiriusXM (now owned by Liberty Media) for approximately $3.5 billion in 2019.": "Pandora was acquired by SiriusXM for approximately $3.5 billion in 2019 and remains part of Sirius XM Holdings.",
+      "Pandora Plus ($4.99/month, higher skip limits and offline radio), and Pandora Premium ($9.99/month, on-demand playback)": "Pandora Plus ($5.99/month, no ads, more skips and replays, and offline listening), and Pandora Premium ($11.99/month, on-demand playback), plus Premium Family ($19.99/month for up to six accounts)",
+      "Pandora's active listener base was approximately 47 million monthly active users as of 2024": "Pandora had 38.8 million monthly active users in Q3 2026, down 7% from a year earlier",
+      "Spotify has grown to over 640 million monthly active users globally (as of 2024), including approximately 252 million premium subscribers": "Spotify has grown to 788 million monthly active users globally (Q3 2026), including 306 million Premium subscribers",
+      "Spotify is available in 184 countries; Pandora is U.S.-only.": "Spotify operates around the world; Pandora is U.S.-only.",
+      "Spotify Premium ($10.99/month) unlocks unlimited on-demand mobile listening, downloads, and ad-free experience.": "Spotify Premium ($12.99/month) unlocks unlimited on-demand mobile listening, downloads, lossless audio, and an ad-free experience, with Student ($6.99), Duo ($18.99) and Family ($21.99) plans also available.",
+      "Spotify's on-demand model is unambiguously superior.": "Spotify's on-demand model is the clear choice.",
+      "Given Spotify's equal or superior algorithmic recommendation quality, broader catalog, global availability, and additional podcast/audiobook content, Spotify at $10.99/month is the stronger value for most users.": "Given Spotify's equal or better algorithmic recommendation quality, broader catalog, global availability, lossless audio, and additional podcast/audiobook content, Spotify at $12.99/month is the stronger value for most users, only $1 more than Pandora Premium."
+    },
     sources: [
       { claim: "Spotify US prices (Individual $12.99, Student $6.99, Duo $18.99, Family $21.99) and lossless audio", url: "https://www.spotify.com/us/premium/?gclsrc=ds" },
       { claim: "Spotify Q3 2026: 788M MAUs, 306M Premium subscribers, revenue EUR 5.0B", url: "https://newsroom.spotify.com/2026-10-22/spotify-q3-2026-earnings/" },
@@ -528,6 +591,14 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "available in 184 countries",
       "Industry-leading music discovery",
       "Superior user interface",
+      "approximately 450 musical attributes",
+      "Liberty Media",
+      "$9.99/month",
+      "47 million monthly active users",
+      "640 million monthly active users",
+      "252 million premium subscribers",
+      "184 countries",
+      "unambiguously superior",
     ],
   },
   "steam-vs-xbox-game-pass": {
@@ -601,6 +672,14 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "Does Steam have better games than Xbox Game Pass?": "Steam has far more games, nearly 30,000 versus 500+ on Game Pass Ultimate, while Game Pass gives day-one access to new releases for a monthly fee. For breadth, Steam wins: most PC games, from AAA to indie, are sold there, while Game Pass titles rotate in and out. For new releases, Game Pass includes many on launch day, though new Call of Duty games no longer join at launch since April 2026. For mods, Steam Workshop supports nearly 1,000 games, and Game Pass PC versions often don't work with Workshop mods, which matters for games like Skyrim or Fallout 4. Steam purchases stay yours, and Valve refunds games within 14 days if played under 2 hours; Game Pass access ends when you cancel.",
       "What happens to your games if you cancel Game Pass?": "When you cancel Xbox Game Pass, you lose access to catalog games at the end of your billing period. Your saves and achievements are kept, but you can't launch games you haven't bought. Any game you bought, including with a member discount, stays yours. This is the main difference from Steam, where every purchase is permanent. Games can also leave the Game Pass catalog while you are subscribed, so buy any title you want to keep playing long term."
     },
+    expertAnalysisReplacements: {
+      "Xbox Game Pass (now officially \"Xbox Game Pass Ultimate\" or \"Game Pass\")": "Xbox Game Pass (sold in tiers that include Ultimate and PC Game Pass)",
+      "over 50,000 games": "nearly 30,000 games",
+      "skins for thousands of games)": "skins for nearly 1,000 games)",
+      "Xbox Game Pass Ultimate ($19.99/month as of 2026) provides access to 400+ games for a flat monthly fee — including every first-party Xbox/Bethesda game on day one (Halo, Forza, Starfield, Indiana Jones, upcoming releases from Activision Blizzard including Call of Duty, Diablo, Overwatch 2 content).": "Xbox Game Pass Ultimate ($22.99/month since April 2026) provides access to 500+ games for a flat monthly fee, including new releases on day one, while PC Game Pass ($13.99/month) offers 300+ games with day-one releases and EA Play. Since April 2026, new Call of Duty games join Game Pass about a year after launch instead of on day one.",
+      "and Xbox Live Gold for console multiplayer": "and online multiplayer on console",
+      "day-one access to every Microsoft first-party release (including Activision Blizzard's portfolio), trying 400+ games for $19.99/month": "day-one access to new releases (except new Call of Duty games since April 2026), trying 500+ games for $22.99/month on Ultimate or 300+ for $13.99/month on PC Game Pass"
+    },
     sources: [
       { claim: "Game Pass Ultimate $22.99 and PC Game Pass $13.99 (cut April 21, 2026); Call of Duty no longer day one", url: "https://news.xbox.com/en-us/2026/04/21/xbox-game-pass-update/" },
       { claim: "Store page prices: Ultimate $22.99, Premium $14.99, PC Game Pass $13.99", url: "https://xbox.com/games/store/-/CFQ7TTC0KHS0" },
@@ -623,6 +702,14 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "Thousands released daily",
       "500 vs 30,000 titles",
       "15-day advance notice",
+      "now officially \"Xbox Game Pass Ultimate\"",
+      "over 50,000 games",
+      "skins for thousands of games",
+      "$19.99/month",
+      "access to 400+ games",
+      "every first-party Xbox/Bethesda game on day one",
+      "Xbox Live Gold",
+      "every Microsoft first-party release",
     ],
   },
   "apple-tv-4k-vs-roku-ultra": {
@@ -817,6 +904,14 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "Is Apple TV 4K worth $130 more than cheaper streaming devices?": "Apple TV 4K costs $299, about $150 more than Roku Ultra at its $149.99 list price and about $199 more than Roku's $99.99 sale price. The extra money buys the A19 chip, Siri AI, a Thread smart home hub, Wi-Fi 7 and Gigabit Ethernet. That is worth it mainly in iPhone households; if you mostly stream apps, Roku Ultra plays the same video and audio formats for less.",
       "Does Apple TV 4K have a better interface than Roku?": "It depends on what you value. tvOS on Apple TV 4K ties into iPhone, Siri AI and Apple's smart home features, while Roku OS keeps a simple home screen and search that covers many streaming services. Roku is easier to learn for mixed households, and Apple TV gives more to people who already use Apple devices."
     },
+    expertAnalysisReplacements: {
+      "The Apple TV 4K (3rd generation, 2022) is powered by the A15 Bionic chip — the same processor as iPhone 13 series — which gives it more computing headroom than any other streaming device.": "The Apple TV 4K (4th generation, available since November 13, 2026) is powered by Apple's A19 chip and adds Siri AI.",
+      "Its primary differentiators over competitors include: deep Apple ecosystem integration (AirPlay 2 for wireless streaming from iPhone/iPad/Mac, HomeKit as a smart home hub,": "Its main strengths include deep Apple ecosystem integration (AirPlay for wireless streaming from iPhone/iPad/Mac, a Thread smart home hub for HomeKit and Matter accessories,",
+      "and Dolby Vision + Dolby Atmos support for premium AV formats.": "and Dolby Vision, HDR10+ and Dolby Atmos support, the same premium formats Roku Ultra plays, plus Apple Lossless and FLAC audio.",
+      "Apple TV 4K starts at $129 for the Wi-Fi model; $149 for Wi-Fi + Ethernet + Thread (smart home protocol).": "Apple TV 4K comes in one model at $299, with Wi-Fi 7, Gigabit Ethernet, Thread and 128GB of storage; the HDMI cable is sold separately.",
+      "Roku Ultra ($99–$119) is the flagship": "Roku Ultra ($149.99 list, on sale for $99.99) is the flagship",
+      "AirPlay, HomeKit, and the A15 chip's gaming and fitness capabilities create a home entertainment hub that Roku can't match.": "Siri AI, a Thread smart home hub, and the A19 chip's gaming and fitness capabilities create a home entertainment hub that Roku doesn't match, although Roku Ultra does support AirPlay and HomeKit."
+    },
     sources: [
       { claim: "Apple TV 4K (4th generation) price $299, one model, box contents, HDMI cable sold separately", url: "https://www.apple.com/shop/buy-tv/apple-tv-4k" },
       { claim: "Apple TV 4K A19 chip, Siri AI, Thread, $299, available November 13, 2026", url: "https://www.apple.com/newsroom/2026/10/apple-unveils-the-new-apple-tv-4k/" },
@@ -848,6 +943,14 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "DTS:X",
       "Works with all smart TV brands",
       "Roku Ultra ($99)",
+      "3rd generation, 2022",
+      "iPhone 13 series",
+      "starts at $129",
+      "$149 for Wi-Fi",
+      "$99–$119",
+      "A15 chip",
+      "more computing headroom than any other streaming device",
+      "primary differentiators over competitors",
     ],
   },
   "ipad-pro-vs-macbook-air": {
@@ -999,6 +1102,12 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "What does the iPad Pro cost vs MacBook Air?": "The iPad Pro starts at $1,199 for the 11-inch model with 256GB, and the 13-inch starts at $1,499. Adding the Magic Keyboard ($299) and Apple Pencil Pro ($129) brings an 11-inch setup to $1,627. The MacBook Air starts at $1,299 for the 13-inch with 16GB memory and 512GB storage, keyboard included, and at $1,499 for the 15-inch.",
       "Does iPad Pro support external monitors?": "Yes. The iPad Pro supports one external display at up to 6K at 60Hz or 5K at 120Hz through its Thunderbolt / USB 4 port. The MacBook Air supports up to two external displays while its own screen stays on, and macOS handles windows across them more fully than iPadOS."
     },
+    expertAnalysisReplacements: {
+      "Both the iPad Pro (M4, 2024/2025) and MacBook Air (M4, 2025) now use the same generation of Apple silicon. The M4 chip in both devices delivers identical CPU/GPU performance in benchmark testing, meaning the performance gap that previously favoured the iPad Pro's chip has closed.": "Both the iPad Pro and MacBook Air now use Apple's M5 chip. The base iPad Pro M5 has a 9-core CPU and 12GB of memory, while the MacBook Air M5 has a 10-core CPU and 16GB, so the chip is no longer what separates them.",
+      "it is a noticeably superior screen for visual work": "it is a noticeably stronger screen for visual work",
+      "a fully kitted iPad Pro (256GB M4 + Magic Keyboard + Apple Pencil Pro) costs approximately $1,600-1,700 — more than a MacBook Air M4 at its base configuration": "a fully kitted 11-inch iPad Pro (256GB M5 + Magic Keyboard + Apple Pencil Pro) costs $1,627, more than a MacBook Air M5 at its $1,299 base configuration with 16GB memory and 512GB storage",
+      "(the 11-inch Pro weighs 444g vs MacBook Air's 1.24kg)": "(the 11-inch Pro weighs 444g vs 1.23kg for the 13-inch MacBook Air)"
+    },
     sources: [
       { claim: "iPad Pro M5 prices: 11-inch from $1,199, 13-inch from $1,499, nano-texture on 1TB and 2TB only", url: "https://www.apple.com/shop/buy-ipad/ipad-pro" },
       { claim: "iPad Pro specs: tandem OLED, ProMotion 10Hz to 120Hz, 444 g (11-inch) and 579 g (13-inch), up to 10 hours, M5", url: "https://www.apple.com/ipad-pro/specs/" },
@@ -1031,6 +1140,13 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "~40% of professional tools",
       "MacBook Air M3 starts",
       "2024 iPad Pro",
+      "M4, 2024/2025",
+      "(M4, 2025)",
+      "identical CPU/GPU performance",
+      "256GB M4",
+      "$1,600-1,700",
+      "MacBook Air M4",
+      "noticeably superior screen",
     ],
   },
   "mercedes-vs-lexus": {
@@ -1120,6 +1236,13 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
     faqAnswers: {
       "Is Mercedes-Benz or Lexus more reliable?": "Lexus is more reliable than Mercedes-Benz by J.D. Power's measure. In the 2026 Vehicle Dependability Study, which covers 2023 model-year vehicles after three years, Lexus had 151 problems per 100 vehicles, the best among premium brands, while Mercedes-Benz had 235, worse than the industry average of 204. Lower is better on this scale. Lexus also covers hybrid batteries for 10 years or 150,000 miles on 2020 and newer models, while both brands give a 4-year or 50,000-mile basic warranty."
     },
+    expertAnalysisReplacements: {
+      "Mercedes pricing reflects its prestige positioning: C-Class starts at $48,100; E-Class at $60,450; S-Class at $114,900; AMG models from $78,000 to $200,000+.": "Mercedes pricing reflects its prestige positioning: before destination, the CLA Coupe starts at $42,750, the C-Class Sedan at $49,650 and the S-Class Sedan at $112,550.",
+      "Crucially, Lexus's reliability record per the 2025 J.D. Power and Consumer Reports surveys is exceptional — consistently ranking #1 or #2 for initial quality and long-term reliability, while Mercedes-Benz has struggled with technology complexity driving quality scores down.": "Crucially, Lexus ranked highest among premium brands in J.D. Power's 2026 Vehicle Dependability Study, while Mercedes-Benz finished below the industry average.",
+      "Lexus pricing: IS 300 at $41,575, ES 350 at $43,350, RX 350 at $48,850, LX 600 at $89,650.": "Lexus pricing, including delivery: UX hybrid at $39,050, IS at $46,895, NX at $47,420, ES All-Electric at $48,895, ES Hybrid at $51,095 and RX at $55,450.",
+      "NX 350h, ES 300h, and RX 450h+": "NX 350h, ES Hybrid, and RX 450h+",
+      "J.D. Power's 2025 Vehicle Dependability Study ranked Lexus first overall at 133 problems per 100 vehicles vs. Mercedes-Benz at 190 PP100": "J.D. Power's 2026 Vehicle Dependability Study ranked Lexus highest among premium brands at 151 problems per 100 vehicles vs. Mercedes-Benz at 235 PP100 and an industry average of 204"
+    },
     sources: [
       { claim: "Mercedes-Benz starting prices: CLA Coupe $42,750, GLB $43,800, CLA Sedan $43,900, C-Class Sedan $49,650; excludes destination and delivery", url: "https://www.mbusa.com/en/all-vehicles" },
       { claim: "Lexus SUV starting prices: UXh $39,050 (lowest), NX $47,420, RX $55,450", url: "https://www.lexus.com/models/categories/suvs" },
@@ -1159,6 +1282,19 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "42 awards",
       "14+ models",
       "$56,000",
+      "$48,100",
+      "$60,450",
+      "$114,900",
+      "$78,000 to $200,000",
+      "$41,575",
+      "$43,350",
+      "$48,850",
+      "$89,650",
+      "ES 300h",
+      "#1 or #2",
+      "Consumer Reports surveys",
+      "2025 Vehicle Dependability Study",
+      "ranked Lexus first overall",
     ],
   },
   "burger-king-vs-mcdonald-s": {
@@ -1382,6 +1518,13 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "Does McDonald's or Burger King have better value?": "It depends on how you order. McDonald's anchors its value offer on the McValue menu, which in April 2026 added an Under $3 Menu of at least 10 items and a $4 Breakfast Meal Deal at participating U.S. restaurants. Burger King leans more on rotating promotions and app-exclusive deals, which can beat McDonald's prices while they run. Prices are set locally, so the same item can cost different amounts at different restaurants of either chain.",
       "Which has better chicken — McDonald's or Burger King?": "Taste is personal, but McDonald's has the deeper chicken lineup, led by Chicken McNuggets, the McChicken and its crispy chicken sandwiches. Burger King's Original Chicken Sandwich and its crispy chicken sandwiches are its main chicken offers. Both chains change their chicken menus often, so check the current menu at the restaurant near you."
     },
+    expertAnalysisReplacements: {
+      "McDonald's operates approximately 40,000+ locations globally across 100+ countries, generating approximately $25B in annual revenue (system-wide sales exceed $100B).": "McDonald's had 45,356 restaurants across more than 100 countries at the end of 2025, with $26.9B in 2025 revenue and over $139B in systemwide sales.",
+      "continued growth of the $BK app (30M+ US loyalty members generating 30%+ of digital sales)": "continued growth of its app and loyalty program (nearly 210 million 90-day active loyalty users at the end of 2025)",
+      "(RBI, which also owns Tim Hortons and Popeyes)": "(RBI, which also owns Tim Hortons, Popeyes and Firehouse Subs)",
+      "Burger King has approximately 18,000+ locations globally with strong footprints": "Burger King had 19,900 restaurants in 126 countries and territories at the end of 2025, with strong footprints",
+      "40,000+ vs 18,000+ locations": "45,356 vs 19,900 restaurants at the end of 2025"
+    },
     sources: [
       { claim: "McDonald's 45,356 restaurants at year-end 2025, about 95% franchised, more than 100 countries, 2025 revenue $26.9 billion", url: "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm" },
       { claim: "McDonald's 2025 systemwide sales over $139 billion; 2025 total revenues $26,885 million", url: "https://mcdonalds.mediaroom.com/2026-02-11-McDONALDS-REPORTS-FOURTH-QUARTER-AND-FULL-YEAR-2025-RESULTS" },
@@ -1431,6 +1574,13 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "Dollar Menu",
       "Ch'King",
       "50%+ franchise model",
+      "40,000+ locations",
+      "$25B in annual revenue",
+      "exceed $100B",
+      "$BK app",
+      "30M+ US loyalty members",
+      "18,000+ locations",
+      "40,000+ vs 18,000+",
     ],
   },
   "nike-vs-reebok": {
@@ -1856,6 +2006,13 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "What are the key differences between Patagonia and REI in 2026?": "The main difference is how you buy, since REI is a retailer that sells Patagonia. REI is a member-owned co-op: membership costs $30 once, members typically get about 10% back each year on eligible purchases, and new items can be returned within one year. Its Patagonia page lists 635 products. Patagonia sells its own gear direct, backs it with the Ironclad Guarantee, repairs worn gear, and runs a US Worn Wear trade-in that pays about 20% of the original price as store credit.",
       "Does REI carry Patagonia products?": "Yes. REI's Patagonia brand page lists 635 products, sold alongside REI's own Co-op brand and other labels. Members can earn the annual Co-op Member Reward on eligible Patagonia purchases, though not on sale items. Patagonia's Ironclad Guarantee still applies, since you can return an item to the store you bought it from or to Patagonia. Worn Wear trade-in credit can be used only at Patagonia.com and Patagonia-owned stores, not at REI."
     },
+    expertAnalysisReplacements: {
+      "distributing dividends back to shoppers rather than external shareholders": "returning a typical 10% Co-op Member Reward on eligible purchases to its members rather than paying external shareholders",
+      "a tighter catalog of roughly 500–600 SKUs focused almost exclusively": "a tighter catalog focused almost exclusively",
+      "sits alongside 850-plus third-party brands across gear, footwear, and apparel": "sits alongside 850-plus third-party brands across gear, footwear, and apparel, Patagonia among them (REI's Patagonia page lists 635 products)",
+      "or leveraging the 20% member dividend on a large seasonal purchase": "or earning the typical 10% Co-op Member Reward on a large seasonal purchase (sale items excluded)",
+      "REI's dividend structure and breadth justify membership immediately": "REI's member reward and breadth justify the $30 one-time membership fee immediately"
+    },
     sources: [
       { claim: "REI membership $30 one-time lifetime fee, 10% Co-op Member Reward typical but not guaranteed, exclusions incl. sale items, members get one year for returns", url: "https://www.rei.com/membership/join" },
       { claim: "REI returns within one year of purchase for new items; used gear 30 days; $5.99 mail-return deduction", url: "https://www.rei.com/help/returns" },
@@ -1894,6 +2051,10 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "fully owned by the Holdfast Collective",
       "Shorter product lifespan",
       "Not ideal for BIFL",
+      "distributing dividends back",
+      "500–600 SKUs",
+      "20% member dividend",
+      "dividend structure",
     ],
   },
 };
