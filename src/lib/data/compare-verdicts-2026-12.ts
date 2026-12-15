@@ -14,6 +14,17 @@ export const DEC_15_2026_CHECK_DATE = "2026-12-15";
 export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
   "hbo-max-vs-hulu": {
     checkedOn: DEC_15_2026_CHECK_DATE,
+    entityText: {
+      "Hulu": {
+        "shortDesc": "Disney-owned streaming service with TV series, movies, FX shows and Hulu Originals, from $12.49 a month with ads.",
+      },
+    },
+    faqQuestions: {
+      "Is Max or Hulu better?": "Is HBO Max or Hulu better?",
+      "Is HBO Max now called Max?": "Is Max called HBO Max again?",
+      "Does Max have live TV?": "Does HBO Max have live TV?",
+      "How much does Max cost vs Hulu?": "How much does HBO Max cost vs Hulu?",
+    },
     shortAnswer:
       "Hulu is a broad TV and movie service at $12.49 a month with ads, while HBO Max centers on HBO series and films from $10.99 a month with ads. Going ad-free costs $21.49 on Hulu and $18.49 on HBO Max Standard. Live TV channels come only through Hulu + Live TV at $99.99 a month, while HBO Max carries live sports on its Standard and Premium plans.",
     verdict:
@@ -171,7 +182,7 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
     },
     faqAnswers: {
       "Is Max or Hulu better?": "It depends on what you watch, and the service is now called HBO Max again. HBO Max is better for HBO dramas (The White Lotus, House of the Dragon, Succession, Euphoria, The Wire, The Sopranos), Warner Bros. films and DC content, and its ad-free Standard plan is cheaper at $18.49 a month versus $21.49 for Hulu. Hulu is better for broad TV variety, FX originals (The Bear, Shogun, What We Do in the Shadows) and adult animation, and it pairs well with Disney+, since the Disney+ and Hulu bundle with ads costs $12.99 a month. If you want to replace cable, Hulu + Live TV adds 100+ live channels for $99.99 a month.",
-      "Is HBO Max now called Max?": "No. The service is called HBO Max again. Warner Bros. Discovery had renamed HBO Max to Max, then announced on May 14, 2025 that Max would become HBO Max again that summer. It still carries HBO, Warner Bros., DC and Discovery content, and current plans are Basic with Ads at $10.99 a month, Standard at $18.49 and Premium at $22.99.",
+      "Is HBO Max now called Max?": "Yes. The service is called HBO Max again. Warner Bros. Discovery had renamed HBO Max to Max, then announced on May 14, 2025 that Max would become HBO Max again that summer. It still carries HBO, Warner Bros., DC and Discovery content, and current plans are Basic with Ads at $10.99 a month, Standard at $18.49 and Premium at $22.99.",
       "Does Hulu have HBO shows?": "No. HBO series such as Succession, The Wire, The Sopranos, House of the Dragon, Euphoria, Chernobyl, Game of Thrones and The White Lotus stream on HBO Max in the United States, not on Hulu. Hulu carries FX content instead, since both are owned by Disney. If you want both libraries, the Disney+, Hulu, HBO Max bundle starts at $21.99 a month.",
       "Does Max have live TV?": "HBO Max has no live channel lineup, but it does carry live sports on its Standard and Premium plans. For live TV channels, Hulu + Live TV costs $99.99 a month with 100+ channels and includes Disney+ and ESPN Unlimited. If you want HBO series and live TV, you would subscribe to HBO Max and Hulu + Live TV separately. YouTube TV and DirecTV Stream are other live TV streaming options.",
       "How much does Max cost vs Hulu?": "HBO Max starts at $10.99 a month with ads, while Hulu starts at $12.49 a month with ads. Without ads, HBO Max Standard costs $18.49 a month and Hulu costs $21.49. HBO Max Premium at $22.99 adds 4K video and 4 streams at once. Hulu + Live TV costs $99.99 a month. For bundles, Disney+ and Hulu with ads costs $12.99 a month, and the Disney+, Hulu, HBO Max bundle starts at $21.99 a month."
@@ -206,6 +217,7 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       { claim: "Warner Bros. Discovery announced on May 14, 2025 that Max would be rebranded HBO Max that summer", url: "https://press.wbd.com/us/media-release/warner-bros-discovery-announces-max-become-hbo-max-summer" },
     ],
     retiredClaims: [
+      "25,000+ TV shows",
       "75+ channels",
       "Disney+ and ESPN+ bundled",
       "$7.99 (ad-supported)",
@@ -240,6 +252,8 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
   },
   "disney-vs-netflix": {
     checkedOn: DEC_15_2026_CHECK_DATE,
+    metaDescription:
+      "Disney+ vs Netflix 2026: Netflix costs less with ads ($8.99 vs $12.49) and has more members. Compare prices, content, kids' picks and bundles.",
     shortAnswer:
       "Netflix costs less than Disney+ with ads ($8.99 vs $12.49 a month) and without ads ($19.99 vs $21.49), while Disney+ centers on Disney's own franchises. Netflix passed 325 million paid memberships at the end of 2025 and no longer reports the count each quarter. Disney last reported 131.6 million Disney+ subscribers in September 2025.",
     verdict:
@@ -405,6 +419,7 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       { claim: "Disney Direct-to-Consumer revenue $24,614M in FY2025 versus $22,776M in FY2024, up 8%", url: "https://investors.thewaltdisneycompany.com/news/news-details/2025/The-Walt-Disney-Company-Reports-Fourth-Quarter-and-Full-Year-Earnings-for-Fiscal-2025/default.aspx" },
     ],
     retiredClaims: [
+      "294M Disney+",
       "294 million",
       "rapidly growing toward 294 million subscribers by 2026",
       "over $33 billion in annual revenue",
@@ -436,6 +451,14 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
   },
   "pandora-vs-spotify": {
     checkedOn: DEC_15_2026_CHECK_DATE,
+    metaDescription:
+      "Pandora vs Spotify: Spotify Premium costs $12.99 with lossless audio, while ad-free Pandora Plus radio is $5.99. Compare plans, features and who wins.",
+    entityText: {
+      "Spotify": {
+        "shortDesc": "Music and podcast streaming service with 788 million monthly users in Q3 2026, on-demand play and lossless audio on Premium.",
+        "bestFor": "Listeners who want on-demand control, lossless audio, podcasts and easy sharing on Duo and Family plans",
+      },
+    },
     shortAnswer:
       "Spotify is an on-demand music service at $12.99 a month for Premium, while Pandora is built around personalized radio stations, with ad-free Plus at $5.99. Pandora Premium, which adds on-demand play, costs $11.99. Spotify reported 788 million monthly users in Q3 2026, against 38.8 million for Pandora.",
     verdict:
@@ -473,6 +496,9 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       }
     },
     attributes: {
+      "music-catalog-size": {
+        "Pandora": { "valueText": "No verified count", "winner": false },
+      },
       "scorecard-active-monthly-users": {
         "Pandora": {
           "valueText": "38.8 million (Q3 2026)",
@@ -570,6 +596,9 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       { claim: "Pandora and Off-platform Q3 2026: MAUs down 7% year over year; Pandora is part of Sirius XM Holdings' portfolio", url: "https://www.sec.gov/Archives/edgar/data/0000908937/000090893726000027/siriq32026earningsrelease.htm" },
     ],
     retiredClaims: [
+      "751M users",
+      "626 million users",
+      "from $4.99/mo",
       "751M users",
       "751 million",
       "$4.99/month",
@@ -714,6 +743,18 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
   },
   "apple-tv-4k-vs-roku-ultra": {
     checkedOn: DEC_15_2026_CHECK_DATE,
+    entityText: {
+      "Apple TV 4K": {
+        "shortDesc": "Apple's $299 streaming box with the A19 chip, 4K at 60fps, Dolby Vision and a Thread smart home hub.",
+      },
+      "Roku Ultra": {
+        "shortDesc": "Roku's top streaming player at $149.99 list, with 4K at 60fps, Dolby Vision, Dolby Atmos and a backlit Voice Remote Pro.",
+        "bestFor": "Budget-conscious buyers and households that mix Apple, Alexa and Google Home devices",
+      },
+    },
+    faqQuestions: {
+      "Is Apple TV 4K worth $130 more than cheaper streaming devices?": "Is Apple TV 4K worth $150 more than Roku Ultra?",
+    },
     shortAnswer:
       "Apple TV 4K costs $299 and is built for Apple homes, while Roku Ultra lists at $149.99, now on sale for $99.99, and works with most setups. Both stream 4K at 60fps with Dolby Vision, HDR10+ and Dolby Atmos. Apple adds the A19 chip, Siri AI and a smart home hub, while Roku includes an HDMI cable and a backlit Voice Remote Pro with a lost remote finder.",
     verdict:
@@ -921,6 +962,9 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       { claim: "Roku Ultra 4850R: DTS Digital Surround pass-through and Dolby Atmos decoding over HDMI; Wi-Fi 6; 10/100 Ethernet; HDMI cable in the box; no processor, RAM or storage stated", url: "https://www.roku.com/products/players/roku-ultra" },
     ],
     retiredClaims: [
+      "A17 Pro",
+      "up to 120fps",
+      "$130 more",
       "$129-$199",
       "$99-$119",
       "A17 Pro chip",
@@ -955,6 +999,19 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
   },
   "ipad-pro-vs-macbook-air": {
     checkedOn: DEC_15_2026_CHECK_DATE,
+    metaDescription:
+      "iPad Pro vs MacBook Air, both now on M5: price, display, battery life and weight compared. See which Apple device fits how you work in 2026.",
+    entityText: {
+      "iPad Pro": {
+        "shortDesc": "Apple's M5 tablet with an Ultra Retina XDR tandem OLED display, from $1,199 for the 11-inch.",
+      },
+      "MacBook Air": {
+        "shortDesc": "Apple's everyday M5 laptop, from $1,299 for the 13-inch with 16GB memory and 512GB storage.",
+      },
+    },
+    faqQuestions: {
+      "Is the iPad Pro M4 faster than the MacBook Air M3?": "Is the iPad Pro M5 faster than the MacBook Air M5?",
+    },
     shortAnswer:
       "The iPad Pro is a touch-first tablet starting at $1,199, while the MacBook Air is a full macOS laptop starting at $1,299 with its keyboard built in. The iPad Pro has a tandem OLED screen at up to 120Hz and weighs 444 g in the 11-inch size, but its Magic Keyboard adds $299. The MacBook Air lasts up to 18 hours of video playback versus up to 10 hours on the iPad Pro.",
     verdict:
@@ -1119,6 +1176,8 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       { claim: "Apple Pencil Pro price $129, compatible with iPad Pro (M5)", url: "https://www.apple.com/shop/product/mx2d3am/a/apple-pencil-pro" },
     ],
     retiredClaims: [
+      "MacBook Air M4/M5",
+      "Liquid Retina XDR display",
       "starting at $999",
       "$999 (11-inch M5)",
       "$1,199 (13-inch M4)",
@@ -1299,6 +1358,17 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
   },
   "burger-king-vs-mcdonald-s": {
     checkedOn: DEC_15_2026_CHECK_DATE,
+    metaDescription:
+      "McDonald's vs Burger King: 45,356 restaurants vs 19,900, and $139B vs $29.4B in 2025 system-wide sales. Compare size, value, menu and taste.",
+    entityText: {
+      "McDonald's Corporation": {
+        "shortDesc": "Global fast-food chain with 45,356 restaurants in more than 100 countries and $26.9 billion in 2025 revenue.",
+      },
+      "Burger King (Restaurant Brands International)": {
+        "shortDesc": "Flame-grilled burger chain owned by Restaurant Brands International, with 19,900 restaurants in 126 countries and territories.",
+        "bestFor": "Burger fans who prefer flame-grilled taste, customers who like to customize, and investors who want a multi-brand owner",
+      },
+    },
     shortAnswer:
       "McDonald's is much bigger than Burger King, with 45,356 restaurants at the end of 2025 against Burger King's 19,900. McDonald's reported $26.9 billion in 2025 revenue and over $139 billion in global systemwide sales, while Burger King's global system-wide sales were about $29.4 billion. Burger King is one of several chains owned by Restaurant Brands International.",
     verdict:
@@ -1336,6 +1406,10 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       }
     },
     attributes: {
+      "annual-revenue": {
+        "McDonald's Corporation": { "valueText": "$26.9 billion (2025)", "winner": true },
+        "Burger King (Restaurant Brands International)": { "valueText": "Not reported alone; parent RBI $9.4 billion (2025, all brands)", "winner": false },
+      },
       "scorecard-annual-revenue": {
         "McDonald's Corporation": {
           "valueText": "$26.9 billion (2025)",
@@ -1536,6 +1610,12 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       { claim: "McDonald's USA added an Under $3 Menu (at least 10 items) and a $4 Breakfast Meal Deal to the McValue menu at participating U.S. restaurants, April 2026", url: "https://corporate.mcdonalds.com/corpmcd/our-stories/article/mcdolands-usa-introduces-mcvalue.html" },
     ],
     retiredClaims: [
+      "$23.2B",
+      "41,575",
+      "18,691",
+      "18,245",
+      "$10.3B",
+      "Second-tier fast-food chain",
       "41,575 locations",
       "$23.2 billion",
       "18,691 locations",
@@ -1585,6 +1665,12 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
   },
   "nike-vs-reebok": {
     checkedOn: DEC_15_2026_CHECK_DATE,
+    metaDescription:
+      "Nike vs Reebok 2026: compare running and training shoes, prices and company size, and see which brand wins for runners and for CrossFit.",
+    quickAnswerKeyFact:
+      "Nike reported $46.4 billion in fiscal 2026 revenue, while Reebok, owned by Authentic Brands Group since 2022, publishes no sales figures.",
+    quickAnswerWinnerReason:
+      "A wider range of sport-specific performance shoes, such as the $145 Pegasus 42, backed by $46.4 billion in fiscal 2026 revenue",
     shortAnswer:
       "Nike is a public company with $46.4 billion in fiscal 2026 revenue, while Reebok is a privately held brand of Authentic Brands Group. Reebok publishes no sales figures, so Nike's size lead is clear but cannot be measured exactly. Nike covers running, basketball and soccer in depth, while Reebok's performance range centers on training shoes such as the Nano X5.",
     verdict:
@@ -1705,6 +1791,10 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       { claim: "Reebok Nano X5 built for training, lifting and high-intensity work", url: "https://www.reebok.com/products/reebok-nano-x5-black-grey-5-reebok-lee-3-118837" },
     ],
     retiredClaims: [
+      "$46.7 billion",
+      "~10% of the global footwear market",
+      "550+ stores",
+      "$2.4 billion revenue",
       "$46.7 billion (FY2025)",
       "$46.7 billion revenue base",
       "$46.7B vs $2.4B revenue",
@@ -1744,6 +1834,23 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
   },
   "kohls-vs-target": {
     checkedOn: DEC_15_2026_CHECK_DATE,
+    metaDescription:
+      "Kohl's vs Target 2026: store count, sales momentum, groceries, loyalty rewards and pickup options compared to find your best shopping fit.",
+    quickAnswerKeyFact:
+      "Target's comparable sales rose 5.6% in Q3 2026, against 1.2% at Kohl's, after both fell in 2025 (Target down 2.6%, Kohl's down 3.1%).",
+    quickAnswerWinnerReason:
+      "Stronger recent comparable sales growth (5.6% vs 1.2%), close to twice as many stores, and Order Pickup, Drive Up and Same Day Delivery",
+    entityText: {
+      "Kohl's Corporation": {
+        "shortDesc": "US department store chain with more than 1,100 stores in 49 states, centered on apparel, footwear and home goods.",
+      },
+      "Target Corporation": {
+        "shortDesc": "US general merchandise retailer with 2,026 stores at Oct 31, 2026, selling food and beverage alongside apparel, home and electronics.",
+      },
+    },
+    faqQuestions: {
+      "Which retailer has better sales momentum heading into 2026?": "Which retailer has better sales momentum in 2026?",
+    },
     shortAnswer:
       "Target is far larger than Kohl's, with 2,026 stores and $104.8 billion in 2025 net sales against Kohl's $14.8 billion. Both had a weak 2025, but in the latest quarter Target's comparable sales grew 5.6% while Kohl's rose 1.2%.",
     verdict:
@@ -1860,6 +1967,10 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       { claim: "Kohl's Rewards free to join, 5% rewards on every purchase, 7.5% with a Kohl's Card, issued as Kohl's Cash in $5 increments on the 1st of each month", url: "https://www.kohls.com/kohlsrewards" },
     ],
     retiredClaims: [
+      "1,150+ locations",
+      "1,950+ locations",
+      "grew 2.1% in 2025",
+      "declined 0.9%",
       "up 2.1% in 2025",
       "+2.1% (2025)",
       "+2.1% sales growth",

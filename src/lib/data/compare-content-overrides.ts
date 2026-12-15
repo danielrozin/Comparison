@@ -48,6 +48,19 @@ export interface CompareContentOverride {
    * not found is left alone, so a later edit to the stored row can't break the page.
    */
   expertAnalysisReplacements?: Record<string, string>;
+  /** Replaces a stored meta description that states wrong or outdated facts. */
+  metaDescription?: string;
+  /** entity name → replacement short description and/or "best for" line. */
+  entityText?: Record<string, { shortDesc?: string; bestFor?: string }>;
+  /** Replaces the stored Quick Answer key fact. */
+  quickAnswerKeyFact?: string;
+  /** Replaces the stored Quick Answer winner reason. */
+  quickAnswerWinnerReason?: string;
+  /**
+   * Existing FAQ questions reworded, by exact old question text. Applied after
+   * faqAnswers, so faqAnswers stays keyed by the stored question.
+   */
+  faqQuestions?: Record<string, string>;
   /** Where each corrected claim was checked. Rendered as "Sources checked". */
   sources?: { claim: string; url: string }[];
   /** ISO date the sources were checked; defaults to the Nov 2026 round. */
@@ -57,8 +70,8 @@ export interface CompareContentOverride {
   /**
    * Stale figures this override replaced, matched as case-insensitive text.
    * Not applied at render time: `npm run audit:retired-claims` lists every
-   * section that still states one (sections the patches above can't reach,
-   * such as the stored meta description), so a page never states a fact two
+   * section that still states one (sections the patches above can't reach),
+   * so a page never states a fact two
    * ways. Keep each entry specific enough not to match a correct figure.
    */
   retiredClaims?: string[];
@@ -379,13 +392,14 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
 
   const entities = comparison.entities.map((e) => {
     const map = o.prosCons?.[e.name];
-    if (!map) return e;
-    return { ...e, pros: patchList(e.pros, map), cons: patchList(e.cons, map) };
+    const text = o.entityText?.[e.name];
+    const patched = map ? { ...e, pros: patchList(e.pros, map), cons: patchList(e.cons, map) } : e;
+    return text ? { ...patched, ...text } : patched;
   });
 
-  const existing = (comparison.faqs ?? []).map((f) =>
-    o.faqAnswers?.[f.question] ? { ...f, answer: o.faqAnswers[f.question] } : f,
-  );
+  const existing = (comparison.faqs ?? [])
+    .map((f) => (o.faqAnswers?.[f.question] ? { ...f, answer: o.faqAnswers[f.question] } : f))
+    .map((f) => (o.faqQuestions?.[f.question] ? { ...f, question: o.faqQuestions[f.question] } : f));
   const fanout = o.fanoutFaqs ?? [];
   const fanoutQs = new Set(fanout.map((f) => f.question.toLowerCase()));
   const faqs = [...fanout, ...existing.filter((f) => !fanoutQs.has(f.question.toLowerCase()))];
@@ -394,8 +408,18 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
     ...comparison,
     ...(o.shortAnswer ? { shortAnswer: o.shortAnswer } : {}),
     ...(o.verdict ? { verdict: o.verdict } : {}),
-    ...(o.quickAnswerTldr && comparison.quickAnswer
-      ? { quickAnswer: { ...comparison.quickAnswer, tldr: o.quickAnswerTldr } }
+    ...((o.quickAnswerTldr || o.quickAnswerKeyFact || o.quickAnswerWinnerReason) && comparison.quickAnswer
+      ? {
+          quickAnswer: {
+            ...comparison.quickAnswer,
+            ...(o.quickAnswerTldr ? { tldr: o.quickAnswerTldr } : {}),
+            ...(o.quickAnswerKeyFact ? { keyFact: o.quickAnswerKeyFact } : {}),
+            ...(o.quickAnswerWinnerReason ? { winnerReason: o.quickAnswerWinnerReason } : {}),
+          },
+        }
+      : {}),
+    ...(o.metaDescription && comparison.metadata
+      ? { metadata: { ...comparison.metadata, metaDescription: o.metaDescription } }
       : {}),
     ...(o.expertAnalysisReplacements && comparison.expertAnalysis
       ? { expertAnalysis: replacePassages(comparison.expertAnalysis, o.expertAnalysisReplacements) }
