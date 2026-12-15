@@ -32,6 +32,7 @@ import { sitemapEntityWhere } from "@/lib/seo/sitemap-entity-where";
 import { listBlogArticles } from "@/lib/services/blog-generator";
 import { SITE_URL } from "@/lib/utils/constants";
 import { isDegenerateComparisonSlug, isCleanSlug } from "@/lib/utils/slugify";
+import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 21600; // rebuild every 6 hours
@@ -89,7 +90,7 @@ export async function GET() {
   const comparisonEntries = comparisons
     // Mirrors sitemap.ts shard 1: degenerate (X-vs-X) slugs 404 by design and
     // corrupt slugs 301 away, so neither is a page we may submit to Google.
-    .filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug))
+    .filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug) && !isThinCompareNoindex(c.slug))
     .map((c) => {
     const entityA = c.entities[0]?.entity.name ?? "";
     const entityB = c.entities[1]?.entity.name ?? c.entities[0]?.entity.name ?? "";

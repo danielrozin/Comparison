@@ -87,6 +87,7 @@ import { DataFactsTable } from "@/components/comparison/DataFactsTable";
 import { getVideoMetadata } from "@/lib/services/video-service";
 import { selfHostedVideoExists, selfHostedVideoUploadDate } from "@/lib/services/self-hosted-video";
 import type { ComparisonResource, RelatedComparison } from "@/types";
+import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
 
 // DAN-432 Phase C: /compare/[slug] served by the Pages Router.
 //
@@ -185,6 +186,8 @@ interface PageMeta {
   canonical: string;
   /** False for provisional (visitor-requested, not yet promoted) pages. */
   indexable: boolean;
+  /** Listed in THIN_COMPARE_NOINDEX_SLUGS: noindex, but links are still followed. */
+  thinNoindex?: boolean;
   ogImage: string;
   ogType: "article" | "website";
   publishedTime?: string;
@@ -828,7 +831,8 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
       override?.description ?? enrichedComparison.metadata.metaDescription ?? fallbackDescription,
     ),
     canonical: `${SITE_URL}/compare/${slug}`,
-    indexable: enrichedComparison.metadata.status !== "provisional",
+    indexable: enrichedComparison.metadata.status !== "provisional" && !isThinCompareNoindex(slug),
+    thinNoindex: isThinCompareNoindex(slug),
     ogImage,
     ogType: "article",
     publishedTime: enrichedComparison.metadata.publishedAt || undefined,
@@ -907,7 +911,9 @@ function MetaHead({ meta }: { meta: PageMeta }) {
         content={
           meta.indexable
             ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-            : "noindex, nofollow"
+            : meta.thinNoindex
+              ? "noindex, follow"
+              : "noindex, nofollow"
         }
       />
       {/* author — used by Bing, Yahoo, and AI content attributors for authorship resolution */}

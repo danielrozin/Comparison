@@ -18,6 +18,7 @@ import { LAST_UPDATED as BROWSER_COMPARISON_LAST_UPDATED } from "@/app/browser-c
 import { LAST_UPDATED as LLM_COMPARISONS_LAST_UPDATED } from "@/app/llm-comparisons/last-updated";
 import { LAST_UPDATED as PASSWORD_MANAGER_LAST_UPDATED } from "@/app/password-manager-comparison/last-updated";
 import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
+import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
 
 function repoOverrideUpdatedAt(slug: string): string | undefined {
   const updatedAt = findRepoBlogOverride(slug)?.updatedAt;
@@ -294,7 +295,7 @@ export default async function sitemap({
 
     const editorialFallback = () =>
       editorialRows
-        .filter((row) => isCleanSlug(row.slug) && !isDegenerateComparisonSlug(row.slug))
+        .filter((row) => isCleanSlug(row.slug) && !isDegenerateComparisonSlug(row.slug) && !isThinCompareNoindex(row.slug))
         .map((row) =>
           toEntry(row.slug, row.title, row.category, row.lastModified, row.entityA, row.entityB)
         );
@@ -328,7 +329,7 @@ export default async function sitemap({
 
       const seen = new Set<string>();
       const entries = rows
-        .filter((row) => isCleanSlug(row.slug) && !isDegenerateComparisonSlug(row.slug))
+        .filter((row) => isCleanSlug(row.slug) && !isDegenerateComparisonSlug(row.slug) && !isThinCompareNoindex(row.slug))
         .map((row) => {
           seen.add(row.slug);
           const entityA = row.entities[0]?.entity.name ?? "";
