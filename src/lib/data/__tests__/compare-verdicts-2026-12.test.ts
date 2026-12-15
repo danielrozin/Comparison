@@ -16,8 +16,21 @@ describe("VERDICTS_2026_12", () => {
   });
 
   it("uses plain wording with no dashes, HTML entities or unsupported superlatives", () => {
+    const strings = (value: unknown): string[] =>
+      typeof value === "string"
+        ? [value]
+        : Array.isArray(value)
+          ? value.flatMap(strings)
+          : value && typeof value === "object"
+            ? Object.values(value).flatMap(strings)
+            : [];
     for (const [slug, v] of Object.entries(VERDICTS_2026_12)) {
-      const text = [v.shortAnswer, v.verdict, v.quickAnswerTldr].filter(Boolean).join("\n");
+      // Corrected text only: sources quote pages, retiredClaims and prosCons keys are the old text.
+      const rest = Object.entries(v)
+        .filter(([key]) => !["sources", "retiredClaims", "prosCons"].includes(key))
+        .map(([, value]) => value);
+      const newProsCons = Object.values(v.prosCons ?? {}).flatMap((m) => Object.values(m));
+      const text = [...strings(rest), ...newProsCons].join("\n");
       expect(text, slug).not.toMatch(/[–—]|&(amp|gt|lt|quot);/);
       expect(text.toLowerCase(), slug).not.toMatch(/superior|industry-leading|#1/);
     }
