@@ -6642,6 +6642,65 @@
       "youtubeVideoId": null,
       "youtubeUrl": null,
       "uploadedAt": "2026-12-14T22:08:17.668Z"
+    },
+    {
+      "slug": "dyson-vs-shark-vacuum",
+      "title": "Dyson vs Shark Vacuum",
+      "entityA": "Dyson",
+      "entityB": "Shark",
+      "category": "products",
+      "renderer": "v3",
+      "asOf": "December 2026",
+      "videoFile": "dyson-vs-shark-vacuum.mp4",
+      "durationSeconds": 38,
+      "transcript": "Dyson or Shark? The numbers settle it. Five categories. One winner. Here is how they actually compare. Shark takes price range. Dyson takes suction power. Shark takes weight (cordless). Dyson takes battery life. Dyson takes filtration. Dyson wins it 3 to 2.",
+      "chapters": [
+        {
+          "name": "Dyson vs Shark",
+          "startOffset": 0,
+          "endOffset": 4
+        },
+        {
+          "name": "Tale of the tape",
+          "startOffset": 4,
+          "endOffset": 9
+        },
+        {
+          "name": "Round 1: Price Range",
+          "startOffset": 9,
+          "endOffset": 14
+        },
+        {
+          "name": "Round 2: Suction Power",
+          "startOffset": 14,
+          "endOffset": 19
+        },
+        {
+          "name": "Round 3: Weight (Cordless)",
+          "startOffset": 19,
+          "endOffset": 24
+        },
+        {
+          "name": "Round 4: Battery Life",
+          "startOffset": 24,
+          "endOffset": 29
+        },
+        {
+          "name": "Round 5: Filtration",
+          "startOffset": 29,
+          "endOffset": 34
+        },
+        {
+          "name": "The verdict",
+          "startOffset": 34,
+          "endOffset": 41
+        }
+      ],
+      "youtubeTitle": "Dyson vs Shark: Full Comparison",
+      "youtubeDescription": "Dyson vacuums offer superior suction, innovative cyclone technology, and premium build quality at $400-800+. Shark delivers 80% of the performance at 40-60% of the price ($150-400). Dyson is the premium choice; Shark is the smart value pick.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/dyson-vs-shark-vacuum\n\nImage credits:\nImage B by NOAA Photo Library (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Corl0207_(28225976491).jpg\n\nFull comparison: https://www.aversusb.net/compare/dyson-vs-shark-vacuum",
+      "youtubeVideoId": null,
+      "youtubeUrl": null,
+      "uploadedAt": "2026-12-16T01:01:37.126Z"
     }
   ]
 }

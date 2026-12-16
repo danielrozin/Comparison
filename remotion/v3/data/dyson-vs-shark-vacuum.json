@@ -1,0 +1,158 @@
+{
+  "title": "Dyson vs Shark Vacuum",
+  "entityA": "Dyson",
+  "entityB": "Shark",
+  "category": "products",
+  "shortAnswer": "Dyson vacuums offer superior suction, innovative cyclone technology, and premium build quality at $400-800+. Shark delivers 80% of the performance at 40-60% of the price ($150-400). Dyson is the premium choice; Shark is the smart value pick.",
+  "stats": [
+    {
+      "label": "Price Range",
+      "valueA": "$400-800+",
+      "valueB": "$150-400",
+      "winner": "b"
+    },
+    {
+      "label": "Suction Power",
+      "valueA": "Up to 280 AW",
+      "valueB": "Up to 200 AW",
+      "winner": "a"
+    },
+    {
+      "label": "Weight (Cordless)",
+      "valueA": "6-8 lbs",
+      "valueB": "4-6 lbs",
+      "winner": "b"
+    },
+    {
+      "label": "Battery Life",
+      "valueA": "40-60 min",
+      "valueB": "40-50 min",
+      "winner": "a"
+    },
+    {
+      "label": "Filtration",
+      "valueA": "Whole-machine HEPA",
+      "valueB": "Anti-Allergen HEPA",
+      "winner": "a"
+    }
+  ],
+  "verdict": "Dyson wins on raw suction power, filtration, and brand cachet. Shark wins on value, often matching Dyson's key features at half the price. For most homes, Shark is the better buy unless you want the absolute best.",
+  "slug": "dyson-vs-shark-vacuum",
+  "imageA": null,
+  "imageB": {
+    "url": "video-assets/dyson-vs-shark-vacuum/entity-b.jpg",
+    "fullUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Corl0207_%2828225976491%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4000,
+    "height": 2248,
+    "credit": "NOAA Photo Library",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corl0207_(28225976491).jpg",
+    "tier": 1,
+    "origin": "wikipedia-lead",
+    "remoteUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Corl0207_%2828225976491%29.jpg/3840px-Corl0207_%2828225976491%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "lines": {
+    "hook": "Dyson or Shark? The numbers settle it.",
+    "tape": "Five categories. One winner. Here is how they actually compare.",
+    "rounds": [
+      "Shark takes price range.",
+      "Dyson takes suction power.",
+      "Shark takes weight (cordless).",
+      "Dyson takes battery life.",
+      "Dyson takes filtration."
+    ],
+    "verdict": "Dyson wins it 3 to 2."
+  },
+  "audio": {
+    "cold": "video-assets/dyson-vs-shark-vacuum/audio/cold.mp3",
+    "tape": "video-assets/dyson-vs-shark-vacuum/audio/tape.mp3",
+    "rounds": [
+      "video-assets/dyson-vs-shark-vacuum/audio/round-1.mp3",
+      "video-assets/dyson-vs-shark-vacuum/audio/round-2.mp3",
+      "video-assets/dyson-vs-shark-vacuum/audio/round-3.mp3",
+      "video-assets/dyson-vs-shark-vacuum/audio/round-4.mp3",
+      "video-assets/dyson-vs-shark-vacuum/audio/round-5.mp3"
+    ],
+    "verdict": "video-assets/dyson-vs-shark-vacuum/audio/verdict.mp3"
+  },
+  "timings": {
+    "cold": 129,
+    "tape": 150,
+    "rounds": [
+      150,
+      150,
+      150,
+      150,
+      150
+    ],
+    "verdict": 195,
+    "leadInFrames": 9
+  },
+  "transcript": "Dyson or Shark? The numbers settle it. Five categories. One winner. Here is how they actually compare. Shark takes price range. Dyson takes suction power. Shark takes weight (cordless). Dyson takes battery life. Dyson takes filtration. Dyson wins it 3 to 2.",
+  "chapters": [
+    {
+      "id": "cold",
+      "kind": "cold",
+      "text": "Dyson or Shark? The numbers settle it.",
+      "startOffset": 0,
+      "endOffset": 4.29
+    },
+    {
+      "id": "tape",
+      "kind": "tape",
+      "text": "Five categories. One winner. Here is how they actually compare.",
+      "startOffset": 4.29,
+      "endOffset": 9.3
+    },
+    {
+      "id": "round-1",
+      "kind": "round",
+      "text": "Shark takes price range.",
+      "startOffset": 9.3,
+      "endOffset": 14.3
+    },
+    {
+      "id": "round-2",
+      "kind": "round",
+      "text": "Dyson takes suction power.",
+      "startOffset": 14.3,
+      "endOffset": 19.3
+    },
+    {
+      "id": "round-3",
+      "kind": "round",
+      "text": "Shark takes weight (cordless).",
+      "startOffset": 19.3,
+      "endOffset": 24.3
+    },
+    {
+      "id": "round-4",
+      "kind": "round",
+      "text": "Dyson takes battery life.",
+      "startOffset": 24.3,
+      "endOffset": 29.3
+    },
+    {
+      "id": "round-5",
+      "kind": "round",
+      "text": "Dyson takes filtration.",
+      "startOffset": 29.3,
+      "endOffset": 34.3
+    },
+    {
+      "id": "verdict",
+      "kind": "verdict",
+      "text": "Dyson wins it 3 to 2.",
+      "startOffset": 34.3,
+      "endOffset": 40.8
+    }
+  ],
+  "youtubeTitle": "Dyson vs Shark: Full Comparison",
+  "youtubeDescription": "Dyson vacuums offer superior suction, innovative cyclone technology, and premium build quality at $400-800+. Shark delivers 80% of the performance at 40-60% of the price ($150-400). Dyson is the premium choice; Shark is the smart value pick.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/dyson-vs-shark-vacuum",
+  "asOf": "December 2026",
+  "narrationSrc": null,
+  "musicSrc": null,
+  "attribution": [
+    "Image B by NOAA Photo Library (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Corl0207_(28225976491).jpg"
+  ]
+}
