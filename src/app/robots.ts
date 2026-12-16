@@ -27,6 +27,8 @@ export default function robots(): MetadataRoute.Robots {
           "/api/openapi",
           "/api/sitemap",
           "/api/answer/",
+          // MCP Server Card, listed in /.well-known/ard.json for AI agents.
+          "/api/mcp/server-card",
           "/.well-known/",
           // Explicit allows for the JS/CSS bundles and the image optimizer.
           // `Allow: /` already covers them; they stay so the intent is obvious
