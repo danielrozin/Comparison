@@ -55,4 +55,20 @@ describe("compare under-verdict wiring", () => {
     expect(multi).toBeGreaterThan(page.indexOf('id="verdict" aria-label="Verdict"'));
     expect(page).toContain("Try it free for 7 days");
   });
+
+  it("shows the Pro lines only where the page is about tools for work", () => {
+    const page = source("src/pages/compare/[slug].tsx");
+    // Fix 6 (Dec 2026): both layouts work out the page intent once.
+    expect(
+      page.split("showsProLines(compareCtaIntent(comparison.entities, comparison.category))").length - 1,
+    ).toBe(2);
+    // Every Pro line sits behind the gate.
+    for (const placement of ['placement="under-verdict-pro"', 'placement="verdict-trial"']) {
+      let at = page.indexOf(placement);
+      while (at > -1) {
+        expect(page.slice(at - 200, at)).toContain("showProLines &&");
+        at = page.indexOf(placement, at + placement.length);
+      }
+    }
+  });
 });
