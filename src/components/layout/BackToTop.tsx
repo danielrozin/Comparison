@@ -6,7 +6,26 @@ export function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 400);
+    // Phones: show only while the reader scrolls back up (the same moment the
+    // bottom nav slides in). Shown all the time, the 44px button sat on top of
+    // card text and the Related Comparisons cards while reading down the page.
+    const desktop = window.matchMedia("(min-width: 768px)");
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+      if (y <= 400) {
+        setVisible(false);
+        return;
+      }
+      if (desktop.matches) {
+        setVisible(true);
+        return;
+      }
+      if (delta < -2) setVisible(true);
+      else if (delta > 2) setVisible(false);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);

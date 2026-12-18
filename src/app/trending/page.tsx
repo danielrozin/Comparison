@@ -455,10 +455,14 @@ export default async function TrendingPage({ searchParams }: PageProps) {
 
       {/* Category filter chips — sticky below the header so users can re-filter without scrolling back */}
       {categories.length > 1 && (
-        <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-border/60 shadow-sm">
+        <div className="sticky top-16 z-30 bg-white border-b border-border/60 shadow-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
-            <nav aria-label="Filter by category">
-              <div className="flex flex-wrap gap-2 overflow-x-auto scrollbar-hide pb-0.5">
+            {/* Phones: one row that scrolls sideways. Wrapped, the 17 chips
+                took 8 rows (~350px) and, being sticky, covered most of the
+                screen over the cards. The right fade shows there is more. */}
+            <nav aria-label="Filter by category" className="relative">
+              <div className="sm:hidden pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-white to-transparent z-10" aria-hidden="true" />
+              <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto scrollbar-hide pb-0.5 pr-8 sm:pr-0">
                 <Link
                   href="/trending"
                   aria-current={!activeCategory ? "true" : undefined}

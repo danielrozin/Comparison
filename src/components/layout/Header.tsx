@@ -123,7 +123,7 @@ export function Header() {
   }
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-200 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-md" : "bg-white border-b border-border"}`}>
+    <header className={`sticky top-0 z-50 transition-all duration-200 ${scrolled ? "bg-white shadow-md" : "bg-white border-b border-border"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -131,7 +131,9 @@ export function Header() {
             <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-accent-600 rounded-xl shadow-sm shadow-primary-400/40 flex items-center justify-center group-hover:shadow-md group-hover:shadow-primary-400/50 transition-all duration-200">
               <span className="text-white font-black text-xs tracking-tight drop-shadow-sm">VS</span>
             </div>
-            <span className="text-lg font-bold text-text hidden sm:block group-hover:text-primary-700 transition-colors duration-200">{SITE_NAME}</span>
+            {/* Shown on phones too: with only the 32px badge the header had a
+                wide empty gap between the logo and the search button. */}
+            <span className="text-base sm:text-lg font-bold text-text whitespace-nowrap group-hover:text-primary-700 transition-colors duration-200">{SITE_NAME}</span>
           </Link>
 
           {/* Desktop nav */}

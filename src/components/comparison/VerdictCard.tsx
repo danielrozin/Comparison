@@ -172,18 +172,8 @@ export function VerdictCard({ verdict, shortAnswer, entities, attributes, winner
                         : "bg-purple-500/15 border border-purple-400/30"
                     }`}
                   >
-                    {/* Winner ribbon — decorative only; "Best pick" badge below conveys winner status */}
-                    {isWinner && (
-                      <div className="absolute top-0 right-0" aria-hidden="true">
-                        <div className="relative">
-                          <div className="absolute top-0 right-0 w-0 h-0 border-t-[40px] border-r-[40px] border-t-yellow-400 border-r-transparent opacity-90" />
-                          <div className="absolute top-1 right-0.5 rotate-45 text-xs font-black text-indigo-900 leading-none">
-                            ★
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
+                    {/* No corner ribbon: on phones it sat on top of the "Best pick"
+                        badge and clipped it. The badge alone marks the winner. */}
                     <div className="p-4">
                       <div className="flex items-center gap-2.5 mb-2.5">
                         {entity.imageUrl ? (
@@ -199,8 +189,10 @@ export function VerdictCard({ verdict, shortAnswer, entities, attributes, winner
                             {entity.name.charAt(0).toUpperCase()}
                           </div>
                         )}
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-white/60 truncate">
+                        {/* flex-wrap: a long name plus the badge wraps to a second
+                            line instead of overlapping or clipping the badge. */}
+                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 min-w-0 flex-1">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-white/60 break-words">
                             Choose {entity.name} if
                           </p>
                           {isWinner && (

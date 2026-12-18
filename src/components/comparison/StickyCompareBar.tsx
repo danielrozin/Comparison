@@ -15,6 +15,10 @@ export function StickyCompareBar({ entityA, entityB, sections, winner }: StickyC
   const [activeId, setActiveId] = useState("");
   const [entered, setEntered] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Edge fades: the tab row scrolls sideways on phones, but nothing showed it,
+  // so the last tab looked cut off ("Pro" instead of "Pros & Cons").
+  const [fadeLeft, setFadeLeft] = useState(false);
+  const [fadeRight, setFadeRight] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
 
@@ -76,12 +80,28 @@ export function StickyCompareBar({ entityA, entityB, sections, winner }: StickyC
     scrollPillIntoView(navRef.current, linkRefs.current.get(activeId));
   }, [activeId]);
 
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const update = () => {
+      setFadeLeft(el.scrollLeft > 4);
+      setFadeRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [entered, sections]);
+
   if (!entered) return null;
 
   return (
     <nav
       aria-label="Comparison quick navigation"
-      className={`fixed top-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-border shadow-sm transition-all duration-300 ${
+      className={`fixed top-16 left-0 right-0 z-40 bg-white border-b border-border shadow-sm transition-all duration-300 ${
         visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
       }`}
     >
@@ -129,11 +149,20 @@ export function StickyCompareBar({ entityA, entityB, sections, winner }: StickyC
         <div className="hidden sm:block w-px h-5 bg-border flex-shrink-0" aria-hidden="true" />
 
         {/* Section jump links */}
+        <div className="relative flex-1 min-w-0">
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-white to-transparent z-10 transition-opacity duration-150 ${fadeLeft ? "opacity-100" : "opacity-0"}`}
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-white via-white/80 to-transparent z-10 transition-opacity duration-150 ${fadeRight ? "opacity-100" : "opacity-0"}`}
+        />
         <div
           ref={navRef}
           role="group"
           aria-label="Jump to section"
-          className="flex items-center gap-0.5 overflow-x-auto scrollbar-hide flex-1"
+          className="flex items-center gap-0.5 overflow-x-auto scrollbar-hide"
         >
           {sections.map((s) => {
             const isActive = activeId === s.id;
@@ -156,6 +185,7 @@ export function StickyCompareBar({ entityA, entityB, sections, winner }: StickyC
               </a>
             );
           })}
+        </div>
         </div>
 
         {/* Copy link */}
