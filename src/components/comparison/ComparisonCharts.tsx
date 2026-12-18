@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useRef } from "react";
 import type { ComparisonAttribute, ComparisonEntityData } from "@/types";
+import { shownNumber } from "@/lib/utils/shown-number";
 import {
   BarChart,
   Bar,
@@ -36,6 +37,17 @@ function numOf(v: unknown): number | null {
   return typeof n === "number" && Number.isFinite(n) ? n : null;
 }
 
+type AttrValue = ComparisonAttribute["values"][number];
+
+// A row is charted only when both sides have a number and each number matches
+// what its cell shows. "Unlimited" vs 6 used to draw one full bar for the side
+// with fewer devices, and a price stored per year but shown per month drew a
+// bar twelve times too long.
+function chartNumber(v: AttrValue | undefined): number | null {
+  if (!v) return null;
+  return shownNumber(v.valueNumber, v.valueText);
+}
+
 export function ComparisonCharts({
   attributes,
   entityA,
@@ -45,10 +57,12 @@ export function ComparisonCharts({
 
   const numericAttributes = useMemo(
     () =>
-      attributes.filter((attr) =>
-        attr.values.some((v) => numOf(v.valueNumber) != null)
+      attributes.filter(
+        (attr) =>
+          chartNumber(attr.values.find((v) => v.entityId === entityA.id)) != null &&
+          chartNumber(attr.values.find((v) => v.entityId === entityB.id)) != null
       ),
-    [attributes]
+    [attributes, entityA.id, entityB.id]
   );
 
   const barData = useMemo(

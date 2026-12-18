@@ -83,6 +83,16 @@ body {
   overflow-x: clip;
 }
 
+/* Hero wave dividers (every <svg viewBox="0 0 1440 …"> at the foot of a
+   coloured hero). The wave is scaled to a fractional width and height, so its
+   edges anti-alias and leave a 1px line of the hero colour along the left,
+   right and bottom of the white wave on desktop. Overdraw by a few pixels on
+   each side; the hero (overflow-hidden) and body (overflow-x hidden) clip it. */
+svg[viewBox^="0 0 1440 "] {
+  transform: translateY(1px) scaleX(1.01);
+  transform-origin: center bottom;
+}
+
 /* ─── Breadcrumb touch targets ──────────────────────────────────────────────
    Breadcrumb trails are inline text, and the leading "Home" crumb collapses to
    an icon below sm — a 14x14 tap target. Give every crumb link a 44px hit area
