@@ -13,9 +13,11 @@
  * non-buyable gate and partner wording apply unchanged.
  */
 
+import { useRef } from "react";
 import type { ComparisonAttribute, ComparisonEntityData } from "@/types";
 import { trackAffiliateClick } from "@/lib/utils/analytics";
 import { usePaidAffiliateHref } from "@/lib/hooks/usePaidAffiliateHref";
+import { useCtaViewedOnce } from "@/lib/hooks/useCtaViewedOnce";
 import { GROWTH_EXPERIMENTS, useEngagedExperimentVariant } from "@/lib/experiments/posthog-experiments";
 import { verdictWinnerIdx } from "./VerdictCard";
 
@@ -55,13 +57,21 @@ export function VerdictPickButton({
   const target = verdictPickTarget(entities, attributes, winnerName);
   const href = usePaidAffiliateHref(target?.url ?? "");
   const arm = useEngagedExperimentVariant(FLAG, !!target);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useCtaViewedOnce(
+    boxRef,
+    VERDICT_PICK_PLACEMENT,
+    slug,
+    { partner: target?.partner, position: "verdict" },
+    !!target && arm === "test",
+  );
 
   if (!target || arm !== "test") return null;
   const { entity, partner, label } = target;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-1 pb-2" data-flag={FLAG}>
-      <div className="flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div ref={boxRef} className="flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-text">
           <span className="font-semibold">Our pick: {entity.name}.</span>{" "}
           <span className="text-text-secondary">See today&apos;s price and plans on the seller&apos;s site.</span>
