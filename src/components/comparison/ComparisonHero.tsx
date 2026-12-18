@@ -1,13 +1,13 @@
 import type React from "react";
 import type { ComparisonPageData, ComparisonEntityData } from "@/types";
 import Image from "next/image";
+import { entityInitials } from "@/lib/utils/entity-initials";
 import Link from "next/link";
 import { isEntityPageIndexable } from "@/lib/seo/entity-page-indexable";
 import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
 import { SITE_NAME } from "@/lib/utils/constants";
 import { AffiliateButton } from "./AffiliateButton";
 import { HeroShareButton } from "./HeroShareButton";
-import { entityInitials } from "@/lib/utils/entity-initials";
 
 function WinnerBadge() {
   return (
