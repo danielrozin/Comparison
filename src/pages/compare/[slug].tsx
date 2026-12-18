@@ -72,7 +72,6 @@ import { CompareRedditFooterLink } from "@/components/community/CompareRedditFoo
 import { ExpertAnalysis } from "@/components/comparison/ExpertAnalysis";
 import { ImplementationNote } from "@/components/comparison/ImplementationNote";
 import { VerdictCard } from "@/components/comparison/VerdictCard";
-import { VerdictPickButton } from "@/components/comparison/VerdictPickButton";
 import { FocusedCompareSlot } from "@/components/comparison/FocusedCompareSlot";
 import { CompareChangeAlert } from "@/components/comparison/CompareChangeAlert";
 import { KeyDifferencesSummary } from "@/components/comparison/KeyDifferencesSummary";
@@ -1329,15 +1328,8 @@ export default function ComparisonPage(props: Props) {
         </div>
       )}
 
-      {/* EXP exp-verdict-pick (E4): shop button for the crowned winner, test arm only */}
-      {(comparison.verdict || comparison.shortAnswer) && (
-        <VerdictPickButton
-          entities={comparison.entities}
-          attributes={comparison.attributes}
-          winnerName={comparison.quickAnswer?.winnerName}
-          slug={slug}
-        />
-      )}
+      {/* E4 (exp-verdict-pick) ended with C2: the winner's shop button now
+          sits in the verdict strip under the title for everyone. */}
 
       {/* ROO-264: compact "Compare next" row directly under the verdict.
           EXP exp-focused-compare (E6): FocusedCompareSlot removes it for the focused arm. */}
