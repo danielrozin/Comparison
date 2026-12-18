@@ -22,6 +22,11 @@ interface VerdictCardProps {
   winnerName?: string | null;
 }
 
+/** An explicit null or blank winnerName: the page names no overall winner. */
+export function refusesOverallWinner(winnerName?: string | null): boolean {
+  return winnerName === null || (typeof winnerName === "string" && winnerName.trim() === "");
+}
+
 /** Higher score wins. Equal scores (or no scores) are a tie. */
 function scoreWinnerIdx(scores: { scoreA: number; scoreB: number } | null): number {
   if (!scores) return -1;
@@ -140,7 +145,9 @@ export function VerdictCard({ verdict, shortAnswer, entities, attributes, winner
               the verdict. */}
 
           {/* Score bar — animated on scroll-into-view */}
-          {scores && (
+          {/* A page that names no overall winner shows no score bar: a 8.2 vs 6.8
+              bar under "neither is named the winner" reads as a winner anyway. */}
+          {scores && !refusesOverallWinner(winnerName) && (
             <ScoreBarPanel
               scoreA={scores.scoreA}
               scoreB={scores.scoreB}

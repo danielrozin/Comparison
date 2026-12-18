@@ -24,6 +24,7 @@ import {
 import { getLinkedComparisons, getRelatedBlogPosts } from "./internal-linking-engine";
 import { planAttributeWrites } from "@/lib/comparison/attribute-write-dedupe";
 import { findSelfContradictions, describeContradictions } from "./numeric-claim-guard";
+import { findTableContradictions, describeTableContradictions } from "./table-consistency-guard";
 import {
   assessUserGenerationPromotion,
   decidePersistedStatus,
@@ -1164,6 +1165,19 @@ export async function saveComparison(
       detail: describeContradictions(contradictions),
     });
     return null;
+  }
+
+  // Dec 2026: the key differences and the attribute rows are written
+  // separately and can state one metric two ways (ps5-vs-xbox-series-x said
+  // 25+ and 40+ PS5 exclusives on the same page). Logged, not blocked, until
+  // we know how often it fires: a blocked refresh keeps the older, staler row.
+  const tableContradictions = findTableContradictions(data);
+  if (tableContradictions.length > 0) {
+    console.warn("saveComparison: key differences disagree with attribute rows", {
+      slug: data.slug,
+      count: tableContradictions.length,
+      detail: describeTableContradictions(tableContradictions),
+    });
   }
 
   const origin: SaveOrigin = options?.origin ?? "batch";
