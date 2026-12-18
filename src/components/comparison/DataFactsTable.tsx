@@ -1,4 +1,5 @@
 import type { ComparisonAttribute, ComparisonEntityData } from "@/types";
+import { shownNumber } from "@/lib/utils/shown-number";
 
 interface DataFactsTableProps {
   attributes: ComparisonAttribute[];
@@ -77,11 +78,17 @@ export function DataFactsTable({ attributes, entityA, entityB, asOf }: DataFacts
                 const numA = aVal?.valueNumber;
                 const numB = bVal?.valueNumber;
 
-                const sameKind = showsLimitRatio(
-                  attr.name,
-                  aVal?.valueText ?? "",
-                  bVal?.valueText ?? "",
-                );
+                // The percent and the bar use the numbers the reader sees. A
+                // row that stores a yearly price but shows "$3.99/month"
+                // printed "-95%" next to $2.19 vs $3.99; such rows get no ratio.
+                const sameKind =
+                  showsLimitRatio(
+                    attr.name,
+                    aVal?.valueText ?? "",
+                    bVal?.valueText ?? "",
+                  ) &&
+                  shownNumber(numA, aVal?.valueText) != null &&
+                  shownNumber(numB, bVal?.valueText) != null;
                 let diff: string | null = null;
                 let diffColor = "text-text-secondary";
                 if (sameKind && numA != null && numB != null && numB !== 0) {
