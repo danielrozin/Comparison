@@ -18,8 +18,8 @@ export function CookiePolicyContent() {
   return (
     <LegalPageLayout
       title="Cookie Policy"
-      lastUpdated="March 2026"
-      lastUpdatedISO="2026-03"
+      lastUpdated="December 2026"
+      lastUpdatedISO="2026-12"
       sections={SECTIONS}
     >
       <section aria-label="Introduction">
@@ -53,12 +53,12 @@ export function CookiePolicyContent() {
             <tbody className="divide-y divide-border">
               <tr>
                 <td className="px-4 py-3 font-medium text-text">Essential</td>
-                <td className="px-4 py-3">Site functionality, security</td>
+                <td className="px-4 py-3">Site functionality and security, including your cookie choices (cookie_consent) and whether consent is needed where you are (consent_region)</td>
                 <td className="px-4 py-3">Yes</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium text-text">Analytics</td>
-                <td className="px-4 py-3">Aggregated usage statistics</td>
+                <td className="px-4 py-3">Usage statistics and site improvement, set by Google Analytics, PostHog and Microsoft Clarity</td>
                 <td className="px-4 py-3">No</td>
               </tr>
               <tr>
@@ -68,7 +68,7 @@ export function CookiePolicyContent() {
               </tr>
               <tr>
                 <td className="px-4 py-3 font-medium text-text">Advertising</td>
-                <td className="px-4 py-3">Serve relevant advertisements (with consent)</td>
+                <td className="px-4 py-3">Not used today. If we add advertising, these cookies will only be set with your consent and this page will be updated first</td>
                 <td className="px-4 py-3">No</td>
               </tr>
             </tbody>
@@ -78,11 +78,20 @@ export function CookiePolicyContent() {
 
       <section id="third-party-cookies" aria-labelledby="third-party-cookies-heading">
         <h2 id="third-party-cookies-heading" className="text-2xl font-display font-bold text-text mb-4">3. Third-Party Cookies</h2>
-        <p className="mb-4">Some cookies are set by services we integrate with:</p>
+        <p className="mb-4">
+          Some cookies are set by other companies whose services we use. These are third-party
+          cookies, and they are only set when analytics cookies are allowed (see section 5):
+        </p>
         <ul className="list-disc pl-6 space-y-1">
-          <li>Google Analytics (usage analytics)</li>
-          <li>Content delivery networks</li>
+          <li>Google Analytics 4 (Google): counts visits and shows which pages are used. Its cookies last up to two years.</li>
+          <li>PostHog: product analytics and session recordings that help us fix broken pages. Its cookie lasts about one year.</li>
+          <li>Microsoft Clarity: heatmaps and session recordings that show where pages are hard to use. Its cookies last about one year.</li>
         </ul>
+        <p className="mt-4">
+          When you follow a link to a shop or service, for example a VPN provider, that site may set
+          its own cookies, including affiliate cookies that tell it you came from {SITE_NAME}. Those
+          cookies are covered by that site&rsquo;s own cookie policy.
+        </p>
       </section>
 
       <section id="managing-cookies" aria-labelledby="managing-cookies-heading">
@@ -91,15 +100,18 @@ export function CookiePolicyContent() {
         <ul className="list-disc pl-6 space-y-1">
           <li>Our cookie consent banner (click &ldquo;Cookie Preferences&rdquo; in the footer)</li>
           <li>Your browser settings</li>
-          <li>Third-party opt-out tools (e.g., Google Analytics opt-out)</li>
+          <li>Third-party opt-out tools (for example, the Google Analytics opt-out browser add-on)</li>
         </ul>
       </section>
 
       <section id="consent" aria-labelledby="consent-heading">
         <h2 id="consent-heading" className="text-2xl font-display font-bold text-text mb-4">5. Your Consent</h2>
         <p>
-          Non-essential cookies are only set after you provide consent. You can withdraw or change
-          your preferences at any time via the &ldquo;Cookie Preferences&rdquo; link in the footer.
+          If you visit from the European Economic Area or the United Kingdom,
+          non-essential cookies are only set after you accept them in the cookie banner. Elsewhere,
+          analytics cookies are on by default and you can turn them off at any time. Wherever you
+          are, you can withdraw or change your choice at any time via the &ldquo;Cookie
+          Preferences&rdquo; link in the footer.
         </p>
       </section>
 
