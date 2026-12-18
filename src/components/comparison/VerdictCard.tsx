@@ -53,7 +53,7 @@ function TrophyIcon({ className }: { className?: string }) {
   );
 }
 
-function computeScores(
+export function computeScores(
   entities: ComparisonEntityData[],
   attributes: VerdictCardProps["attributes"]
 ): { scoreA: number; scoreB: number } | null {

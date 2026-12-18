@@ -22,16 +22,24 @@ export function KeyTakeaways({ differences, nameA, nameB }: KeyTakeawaysProps) {
       className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 scroll-mt-28"
       data-testid="key-takeaways"
     >
-      <div className="max-w-3xl mx-auto rounded-xl border border-border bg-white p-4 sm:p-5">
-        <h2 id="key-takeaways-heading" className="text-base font-bold text-text mb-2">
-          {nameA} vs {nameB}: key takeaways
-        </h2>
-        <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-text-secondary">
+      {/* Collapsed (C2, Dec 2026): the verdict now sits under the title, and
+          the open list pushed it further down. The items stay in the HTML. */}
+      <details className="group max-w-3xl mx-auto rounded-xl border border-border bg-white p-4 sm:p-5">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+          <h2 id="key-takeaways-heading" className="text-base font-bold text-text">
+            {nameA} vs {nameB}: key takeaways
+          </h2>
+          <span className="shrink-0 text-xs font-semibold text-primary-600">
+            <span className="group-open:hidden">Show {items.length}</span>
+            <span className="hidden group-open:inline">Hide</span>
+          </span>
+        </summary>
+        <ul className="mt-2 list-disc pl-5 space-y-1.5 text-sm sm:text-base text-text-secondary">
           {items.map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ul>
-      </div>
+      </details>
     </section>
   );
 }

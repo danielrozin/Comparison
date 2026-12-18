@@ -7,6 +7,7 @@ import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
 import { SITE_NAME } from "@/lib/utils/constants";
 import { AffiliateButton } from "./AffiliateButton";
 import { HeroShareButton } from "./HeroShareButton";
+import { VerdictStrip } from "./VerdictStrip";
 
 function WinnerBadge() {
   return (
@@ -148,10 +149,6 @@ function EntityCard({
     : variant === "a"
     ? "border-primary-400/30 hover:border-primary-400/60"
     : "border-accent-400/30 hover:border-accent-400/60";
-  const pillClass =
-    variant === "a"
-      ? "text-white bg-primary-500/40 border border-primary-400/50"
-      : "text-white bg-accent-500/40 border border-accent-400/50";
 
   return (
     <div
@@ -177,16 +174,7 @@ function EntityCard({
           <span className="line-clamp-3">{entity.shortDesc}</span>
         </p>
       )}
-      {/* bestFor is a full sentence. In the ~160px phone card any clamp cut it
-          mid-word (and padding let a 4th line peek out), so on phones it moves
-          to the full-width BestForList under the cards; from sm up it stays in
-          the card. The clamp sits on an inner span so padding can't reveal a
-          clipped line. */}
-      {entity.bestFor && (
-        <p className={`hidden sm:block mt-3 text-xs font-semibold leading-snug px-3 py-2 rounded-xl break-words ${pillClass}`}>
-          <span className="line-clamp-4">{entity.bestFor}</span>
-        </p>
-      )}
+      {/* bestFor moved to VerdictStrip ("Which to choose") under the title. */}
       <ScoreBar entity={entity} variant={variant} />
       {entity.affiliateLinks && entity.affiliateLinks.length > 0 && (
         <div className="mt-3">
@@ -194,28 +182,6 @@ function EntityCard({
         </div>
       )}
     </div>
-  );
-}
-
-/** Phone-only "Best for" rows: full sentences, full width, nothing truncated. */
-function BestForList({ a, b }: { a: ComparisonEntityData; b: ComparisonEntityData }) {
-  const rows = [
-    { e: a, dot: "bg-primary-300" },
-    { e: b, dot: "bg-accent-300" },
-  ].filter((r) => r.e.bestFor);
-  if (rows.length === 0) return null;
-  return (
-    <dl className="sm:hidden mt-3 rounded-2xl bg-white/10 border border-white/15 divide-y divide-white/10 text-left">
-      {rows.map(({ e, dot }) => (
-        <div key={e.name} className="px-4 py-3">
-          <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-white/60">
-            <span className={`w-2 h-2 rounded-full ${dot}`} aria-hidden="true" />
-            {e.name} is best for
-          </dt>
-          <dd className="mt-1 text-sm leading-snug text-white">{e.bestFor}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -363,21 +329,10 @@ export function ComparisonHero({ comparison }: { comparison: ComparisonPageData 
           )}
         </div>
 
-        {/* Short Answer preview badge — AEO/GEO snippet signal */}
-        {(comparison.quickAnswer?.tldr || comparison.shortAnswer) && (
-          <div className="flex justify-center mb-6 sm:mb-8">
-            <div className="inline-flex items-start gap-2.5 max-w-2xl bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-left">
-              <div className="flex-shrink-0 w-5 h-5 bg-yellow-400/20 rounded-full flex items-center justify-center mt-0.5">
-                <svg className="w-3 h-3 text-yellow-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <p id="hero-tldr" className="text-sm sm:text-base text-primary-100/90 leading-relaxed">
-                {comparison.quickAnswer?.tldr || comparison.shortAnswer}
-              </p>
-            </div>
-          </div>
-        )}
+        {/* Verdict first (C2): answer, score, which to choose and the winner's
+            shop button under the title. Replaces the TL;DR badge, which
+            repeated the TL;DR box below word for word. */}
+        <VerdictStrip comparison={comparison} />
 
         {/* Entity VS Cards */}
         <div role="group" aria-label={`${entityA.name} versus ${entityB.name}`} className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-6 items-stretch">
@@ -399,8 +354,6 @@ export function ComparisonHero({ comparison }: { comparison: ComparisonPageData 
             <EntityCard entity={entityB} variant="b" isWinner={winner === "b"} />
           </div>
         </div>
-
-        <BestForList a={entityA} b={entityB} />
 
         {/* Comparison stats row */}
         <div className="motion-safe:animate-fade-in" style={{ animationDelay: "0.35s" }}>
