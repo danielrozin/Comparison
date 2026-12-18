@@ -238,6 +238,7 @@ describe("CompareUnderVerdictNextStep", () => {
     expect(trackAffiliateCtaViewed).toHaveBeenCalledWith("under-verdict", "ps5-vs-xbox-series-x", {
       link_count: 2,
       early_commerce: 1,
+      position: "above_title",
     });
     unmount();
     window.IntersectionObserver = previous;

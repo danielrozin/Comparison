@@ -84,6 +84,8 @@ export function CompareUnderVerdictNextStep({
         const recorded = trackAffiliateCtaViewed(PLACEMENT, slug, {
           link_count: commercial.length,
           early_commerce: shopOnAmazon ? 1 : 0,
+          // Named under-verdict for history (ROO-55); it renders above the title.
+          position: "above_title",
         });
         if (!recorded) return;
         seen = true;

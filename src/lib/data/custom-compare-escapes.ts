@@ -49,3 +49,28 @@ export function selectCustomCompareEscapes(
   }
   return items;
 }
+
+/**
+ * Dec 2026: search rows for what the visitor asked for, best first: the
+ * combined "A vs B" query, then A and B taken in turns so both sides show.
+ * Duplicates keep their first place. The page then live-filters this list.
+ */
+export function mergeClosestRows(
+  combined: readonly { slug: string; title: string }[],
+  sideA: readonly { slug: string; title: string }[],
+  sideB: readonly { slug: string; title: string }[],
+): { slug: string; title: string }[] {
+  const out: { slug: string; title: string }[] = [];
+  const seen = new Set<string>();
+  const push = (row: { slug: string; title: string } | undefined) => {
+    if (!row?.slug || seen.has(row.slug)) return;
+    seen.add(row.slug);
+    out.push({ slug: row.slug, title: row.title });
+  };
+  combined.forEach(push);
+  for (let i = 0; i < Math.max(sideA.length, sideB.length); i++) {
+    push(sideA[i]);
+    push(sideB[i]);
+  }
+  return out;
+}

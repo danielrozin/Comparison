@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   CUSTOM_COMPARE_ESCAPE_LIMIT,
   CUSTOM_COMPARE_SOURCE_PAGE,
+  mergeClosestRows,
   selectCustomCompareEscapes,
 } from "../custom-compare-escapes";
 
@@ -75,7 +76,9 @@ describe("/custom-compare page wiring (ROO-132)", () => {
     expect(page).toContain("getTrendingComparisons");
     expect(page).toContain("filterLiveCompareSlugs");
     expect(page).toContain("selectCustomCompareEscapes");
-    expect(page).toContain("beforeTitle={<CustomCompareEscapes");
+    expect(page).toMatch(/beforeTitle=\{\s*<CustomCompareEscapes/);
+    // C1: the closest matches come first when both sides are known.
+    expect(page).toContain("mergeClosestRows");
     expect(page).toContain("<CustomCompareViewTracker");
     expect(page).toContain("escapes={escapes}");
     expect(CUSTOM_COMPARE_SOURCE_PAGE).toBe("/custom-compare");
@@ -84,5 +87,16 @@ describe("/custom-compare page wiring (ROO-132)", () => {
   it("does not turn generation on or promise a 24-hour page", () => {
     expect(page).not.toContain("USER_GENERATION_ENABLED");
     expect(page).not.toMatch(/24 hours/i);
+  });
+});
+
+describe("mergeClosestRows", () => {
+  it("puts the combined match first, then takes the two sides in turns, without repeats", () => {
+    const rows = mergeClosestRows(
+      [{ slug: "a-vs-b-pro", title: "A vs B Pro" }],
+      [{ slug: "a-vs-c", title: "A vs C" }, { slug: "a-vs-b-pro", title: "A vs B Pro" }, { slug: "a-vs-d", title: "A vs D" }],
+      [{ slug: "b-vs-e", title: "B vs E" }],
+    );
+    expect(rows.map((r) => r.slug)).toEqual(["a-vs-b-pro", "a-vs-c", "b-vs-e", "a-vs-d"]);
   });
 });
