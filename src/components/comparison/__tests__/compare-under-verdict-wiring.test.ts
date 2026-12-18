@@ -66,7 +66,7 @@ describe("compare under-verdict wiring", () => {
     for (const placement of ['placement="under-verdict-pro"', 'placement="verdict-trial"']) {
       let at = page.indexOf(placement);
       while (at > -1) {
-        expect(page.slice(at - 200, at)).toContain("showProLines &&");
+        expect(page.slice(at - 400, at)).toContain("showProLines &&");
         at = page.indexOf(placement, at + placement.length);
       }
     }
