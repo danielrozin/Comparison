@@ -8,6 +8,7 @@
 import type { CompareContentOverride, FactCheckCredit } from "@/lib/data/compare-content-overrides";
 
 export const DEC_5_2026_CHECK_DATE = "2026-12-05";
+export const DEC_18_2026_CHECK_DATE = "2026-12-18";
 
 export const TECHNORIOUS_CALCULATOR_URL = "https://technorious.com/cash-app-fee-calculator/";
 
@@ -239,5 +240,40 @@ export const FACT_FIXES_2026_12: Record<string, CompareContentOverride> = {
       { claim: "YouTube Premium US prices from April 2026: $15.99 Individual, $26.99 Family, $8.99 Lite, $11.99 Music Premium", url: "https://9to5google.com/2026/04/10/youtube-premium-us-price-hike/" },
     ],
     retiredClaims: ["$15.49", "$14.99", "$13.99/month", "$22.99/month", "282 million", "282M", "$3.83", "$9.00"],
+  },
+
+  // Dec 18 2026 (UX and conversion plan): the page names no winner but its
+  // stored rows contradicted each other: 25+ vs 15+ exclusives in the key
+  // differences, 40+ vs 25+ in Key Facts, a "Game Pass" price for the PS5,
+  // and 300+ games at $14.99 for Game Pass Ultimate in the analysis. No
+  // official exclusive count exists, so those rows are dropped, not patched.
+  "ps5-vs-xbox-series-x": {
+    checkedOn: DEC_18_2026_CHECK_DATE,
+    dropKeyDifferences: ["Exclusive Games Available", "Game Pass Monthly Cost", "Game Pass Library Size"],
+    dropAttributes: [
+      "Exclusive Games Available (2026)",
+      "AAA Exclusive Releases (2024-2026)",
+      "2025-2026 AAA Exclusive Titles",
+      "Game Pass Monthly Cost",
+      "Game Pass Library Size",
+    ],
+    prosCons: {
+      "Xbox Series X": {
+        "Fewer exclusive games compared to PlayStation (15+ vs 25+)": "Fewer console exclusives than PlayStation",
+      },
+      "PlayStation 5": {
+        "Smaller Game Pass equivalent (PlayStation Plus Extra/Premium at higher cost)":
+          "No Game Pass; Sony's game library plans are PlayStation Plus Extra and Premium",
+      },
+    },
+    expertAnalysisReplacements: {
+      "a rotating library of 300+ games for $14.99/month (Game Pass Ultimate)":
+        "a rotating library of 500+ games with Game Pass Ultimate",
+      "(PS Plus Extra/Premium at $14.99/month)": "(PlayStation Plus Extra and Premium)",
+    },
+    sources: [
+      { claim: "Game Pass plans: Ultimate 500+ games, Premium 200+, Essential 50+, PC 300+", url: "https://www.xbox.com/en-US/xbox-game-pass" },
+    ],
+    retiredClaims: ["40+ exclusives", "25+ major exclusives", "15+ major exclusives", "300+ games for $14.99"],
   },
 };

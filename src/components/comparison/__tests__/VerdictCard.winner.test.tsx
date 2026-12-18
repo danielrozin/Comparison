@@ -89,12 +89,13 @@ describe("VerdictCard winnerName contract", () => {
   // One win for Copilot → scoreB 10, scoreA 5. Live pages crown that gap.
   const unequal = [winningAttr("price", "b")];
 
-  it("does not crown a winner when winnerName is null and scores differ", () => {
+  it("shows no score bar and no crown when winnerName is null and scores differ", () => {
+    // Dec 2026: a 10 vs 5 bar under "neither is named the winner" read as a
+    // winner anyway (ps5-vs-xbox-series-x showed 8.2 vs 6.8), so no bar at all.
     const { container } = renderCard(null, unequal);
     const labels = ariaLabels(container).join("\n");
 
-    expect(labels).toContain("GitHub Copilot: 10 out of 10");
-    expect(labels).toContain("Cursor: 5 out of 10");
+    expect(labels).not.toContain("out of 10");
     expect(labels).not.toMatch(/winner/i);
     expect(labels).not.toMatch(/wins/);
     expect(labels).not.toMatch(/tied/i);
@@ -127,9 +128,9 @@ describe("VerdictCard winnerName contract", () => {
     expect(labels).toContain("GitHub Copilot: 10 out of 10 — winner");
   });
 
-  it("still shows a tie when the scores are equal", () => {
+  it("still shows a tie when the scores are equal and winnerName is omitted", () => {
     const tied = [winningAttr("models", "a"), winningAttr("autocomplete", "b")];
-    const { container } = renderCard(null, tied);
+    const { container } = renderCard(undefined, tied);
     const labels = ariaLabels(container).join("\n");
 
     expect(labels).not.toMatch(/winner/i);
