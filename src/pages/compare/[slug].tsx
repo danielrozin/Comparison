@@ -73,6 +73,7 @@ import { ExpertAnalysis } from "@/components/comparison/ExpertAnalysis";
 import { ImplementationNote } from "@/components/comparison/ImplementationNote";
 import { VerdictCard } from "@/components/comparison/VerdictCard";
 import { VerdictPickButton } from "@/components/comparison/VerdictPickButton";
+import { VpnDealBox } from "@/components/comparison/VpnDealBox";
 import { FocusedCompareSlot } from "@/components/comparison/FocusedCompareSlot";
 import { CompareChangeAlert } from "@/components/comparison/CompareChangeAlert";
 import { KeyDifferencesSummary } from "@/components/comparison/KeyDifferencesSummary";
@@ -1338,6 +1339,9 @@ export default function ComparisonPage(props: Props) {
           slug={slug}
         />
       )}
+
+      {/* Sponsored VPN deal box (NordVPN / Surfshark pages only; null elsewhere). */}
+      <VpnDealBox entityNames={comparison.entities.map((e) => e.name)} slug={slug} />
 
       {/* ROO-264: compact "Compare next" row directly under the verdict.
           EXP exp-focused-compare (E6): FocusedCompareSlot removes it for the focused arm. */}
