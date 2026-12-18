@@ -413,15 +413,17 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
 
         <div className="flex items-center gap-3 mb-3">
           {/* Entity initials with VS badge */}
-          <div className="relative flex flex-shrink-0">
+          {/* w-16 holds both circles (the second used to spill 8px into the
+              title), and the second sits far enough right to show its letter. */}
+          <div className="relative flex flex-shrink-0 w-16 h-9">
             <div className="w-9 h-9 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-sm font-bold text-white ring-2 ring-white shadow-sm z-10">
               {(parts[0] || "A").charAt(0).toUpperCase()}
             </div>
-            <div className="absolute left-5 top-0 w-9 h-9 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-sm font-bold text-white ring-2 ring-white shadow-sm z-0">
+            <div className="absolute left-7 top-0 w-9 h-9 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-sm font-bold text-white ring-2 ring-white shadow-sm z-0">
               {(parts[1] || "B").charAt(0).toUpperCase()}
             </div>
-            <div className="absolute -bottom-1 left-4 z-20 w-6 h-6 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white" aria-hidden="true">
-              <span className="text-xs font-black text-white leading-none">VS</span>
+            <div className="absolute -bottom-1 left-[22px] z-20 w-5 h-5 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white" aria-hidden="true">
+              <span className="text-[8px] font-black text-white leading-none">VS</span>
             </div>
           </div>
           <div className="flex-1 min-w-0 pl-4">
@@ -587,14 +589,14 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                     className="group flex flex-col p-4 bg-gradient-to-br from-accent-50 to-white border border-accent-200 rounded-xl hover:border-accent-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 w-full"
                   >
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="relative flex-shrink-0 h-9" style={{ width: "50px" }}>
+                      <div className="relative flex-shrink-0 h-9" style={{ width: "58px" }}>
                         <div className="absolute left-0 top-0 w-8 h-8 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-xs font-bold text-white ring-2 ring-white shadow-sm z-10">
                           {(parts[0] || "A").charAt(0)}
                         </div>
-                        <div className="absolute left-4 top-0 w-8 h-8 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-xs font-bold text-white ring-2 ring-white shadow-sm z-0">
+                        <div className="absolute left-6 top-0 w-8 h-8 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-xs font-bold text-white ring-2 ring-white shadow-sm z-0">
                           {(parts[1] || "B").charAt(0)}
                         </div>
-                        <div className="absolute -bottom-0.5 left-[14px] z-20 w-4 h-4 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white">
+                        <div className="absolute -bottom-0.5 left-[21px] z-20 w-4 h-4 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white">
                           <span className="text-[6px] font-black text-white leading-none">VS</span>
                         </div>
                       </div>
@@ -637,14 +639,14 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                     <span className="absolute top-2 right-3 text-xs font-bold text-primary-400">
                       #{idx + 1}
                     </span>
-                    <div className="relative flex-shrink-0 h-9 mb-2" style={{ width: "50px" }}>
+                    <div className="relative flex-shrink-0 h-9 mb-2" style={{ width: "58px" }}>
                       <div className="absolute left-0 top-0 w-8 h-8 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-xs font-bold text-white ring-2 ring-white shadow-sm z-10">
                         {(parts[0] || "A").charAt(0)}
                       </div>
-                      <div className="absolute left-4 top-0 w-8 h-8 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-xs font-bold text-white ring-2 ring-white shadow-sm z-0">
+                      <div className="absolute left-6 top-0 w-8 h-8 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-xs font-bold text-white ring-2 ring-white shadow-sm z-0">
                         {(parts[1] || "B").charAt(0)}
                       </div>
-                      <div className="absolute -bottom-0.5 left-[14px] z-20 w-4 h-4 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white">
+                      <div className="absolute -bottom-0.5 left-[21px] z-20 w-4 h-4 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white">
                         <span className="text-[6px] font-black text-white leading-none">VS</span>
                       </div>
                     </div>
