@@ -30,6 +30,7 @@ import {
 } from "@/lib/data/blog-hub-compare";
 import { filterLiveCompareSlugs } from "@/lib/seo/resolve-internal-links";
 import { getComparisonTitlesBySlugs } from "@/lib/services/comparison-service";
+import { humanizeCompareSlug } from "@/lib/utils/humanize";
 
 const blogDescription = "Expert comparison guides, buyer's guides, and in-depth articles to help you make better decisions.";
 const ogImage = `${SITE_URL}/api/og?title=${encodeURIComponent(`Blog — ${SITE_NAME}`)}&type=blog`;
@@ -736,7 +737,7 @@ export default async function BlogPage({
                     className="flex items-center justify-between gap-2 px-4 py-2.5 bg-primary-50 border border-t-0 border-primary-200 rounded-b-xl text-sm font-semibold text-primary-800 hover:bg-primary-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   >
                     <span className="truncate">
-                      Compare: {cardCompareTitles[compareSlug] || compareSlug.replace(/-/g, " ")}
+                      Compare: {cardCompareTitles[compareSlug] || humanizeCompareSlug(compareSlug)}
                     </span>
                     <span aria-hidden="true">&rarr;</span>
                   </TrackedCompareLink>
