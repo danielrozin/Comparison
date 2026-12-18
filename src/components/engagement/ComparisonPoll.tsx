@@ -186,7 +186,9 @@ export function ComparisonPoll({ comparisonId, comparisonSlug, entities }: Compa
         </div>
 
         {!voted ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          // Side by side on phones too: stacked, the two vote cards took a
+          // full screen of height for one tap.
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <VoteButton
               entity={entityA}
               onClick={() => handleVote(entityA.name)}
@@ -291,7 +293,7 @@ function VoteButton({
       onClick={onClick}
       disabled={loading}
       aria-label={`Vote for ${entity.name}`}
-      className={`group relative flex flex-col items-center justify-center gap-2 p-5 border-2 border-border rounded-xl transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 ${bgHover} disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100`}
+      className={`group relative flex flex-col items-center justify-center gap-2 p-4 sm:p-5 min-w-0 border-2 border-border rounded-xl transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 ${bgHover} disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100`}
     >
       {entity.imageUrl ? (
         <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-alt">
@@ -304,7 +306,7 @@ function VoteButton({
           {entity.name.charAt(0).toUpperCase()}
         </div>
       )}
-      <span className={`font-semibold text-sm ${textColor}`}>{entity.name}</span>
+      <span className={`font-semibold text-sm text-center break-words min-w-0 max-w-full ${textColor}`}>{entity.name}</span>
     </button>
   );
 }

@@ -276,7 +276,11 @@ function GroupHeader({
         </div>
       )}
 
-      <ChevronIcon open={isOpen} />
+      {/* ml-auto: groups with no winner have no bar, so the chevron used to sit
+          right after the name while other groups had it on the far right. */}
+      <span className="ml-auto flex-shrink-0">
+        <ChevronIcon open={isOpen} />
+      </span>
     </button>
   );
 }
@@ -807,7 +811,9 @@ function RedesignedTable({
       {/* Mobile: Sticky entity header + compact rows for density */}
       <div className={`md:hidden ${filterNormalized && visibleCategories.length === 0 ? "hidden" : ""}`}>
         {/* Sticky entity names header */}
-        <div className="sticky top-0 z-20 bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 rounded-t-xl grid grid-cols-[1fr_1fr] text-white shadow-lg shadow-indigo-900/30">
+        {/* top-[6.75rem]: below the 64px site header and the 44px section tab bar.
+            At top-0 it stuck underneath both, so the column names never showed. */}
+        <div className="sticky top-[6.75rem] z-20 bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 rounded-t-xl grid grid-cols-[1fr_1fr] text-white shadow-lg shadow-indigo-900/30">
           {[entityA, entityB].map((entity, idx) => (
             <div
               key={entity.id}

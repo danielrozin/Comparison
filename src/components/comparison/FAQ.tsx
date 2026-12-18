@@ -161,15 +161,17 @@ export function FAQBlock({ faqs }: { faqs: FAQData[] }) {
     <ScrollReveal delay={80}>
     <section id="faq" aria-labelledby="faq-heading" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 scroll-mt-28">
       {/* Section header */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-3">
+      {/* gap + min-w-0 + nowrap: on phones the title broke over two lines and
+          squeezed "Expand all" into a two-line stack beside it. */}
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="flex items-center gap-3 min-w-0">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-600 to-accent-500 flex items-center justify-center shadow-sm flex-shrink-0">
             <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
           <div>
-            <h2 id="faq-heading" className="text-2xl font-display font-bold text-text">
+            <h2 id="faq-heading" className="text-xl sm:text-2xl font-display font-bold text-text">
               Frequently Asked Questions
             </h2>
             <p aria-live="polite" aria-atomic="true" className="text-xs text-text-secondary mt-0.5">
@@ -185,7 +187,7 @@ export function FAQBlock({ faqs }: { faqs: FAQData[] }) {
             onClick={handleExpandAll}
             aria-pressed={allOpen}
             aria-label={allOpen ? "Collapse all FAQ answers" : "Expand all FAQ answers"}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600 hover:text-primary-700 transition-colors px-3 py-1.5 rounded-lg hover:bg-primary-50 border border-transparent hover:border-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
+            className="flex-shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 text-xs font-semibold text-primary-600 hover:text-primary-700 transition-colors px-3 py-1.5 rounded-lg hover:bg-primary-50 border border-transparent hover:border-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
           >
             <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${allOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
