@@ -196,8 +196,8 @@ export function CompareNextStepCTA({
 
       {/* Sticky mobile bar — md:hidden; bounce recovery after scroll */}
       <div
-        className={`fixed bottom-0 inset-x-0 z-40 md:hidden pb-[env(safe-area-inset-bottom)] transition-transform duration-200 ${
-          showSticky ? "translate-y-0" : "translate-y-full"
+        className={`fixed bottom-[var(--bottom-nav-offset,env(safe-area-inset-bottom))] inset-x-0 z-40 md:hidden transition-[transform,bottom] duration-300 ${
+          showSticky ? "translate-y-0" : "translate-y-[calc(100%+var(--bottom-nav-offset,0px))]"
         }`}
         data-sticky-cta={showSticky ? "on" : "off"}
         role="complementary"
