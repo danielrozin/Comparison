@@ -124,16 +124,18 @@ export function CookieConsentBanner() {
         role="dialog"
         aria-label="Cookie consent"
         aria-modal="false"
-        className="fixed bottom-0 left-0 right-0 z-[60] pointer-events-none"
+        className="fixed bottom-[calc(3.5rem+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 z-[60] pointer-events-none"
         style={{ animation: "slide-up 0.4s ease-out forwards" }}
       >
-        {/* One row, 64px (h-16), under the ~80px target at 390px wide.
+        {/* Dec 2026 (C4): the bar sits above the 56px (h-14) mobile bottom
+            menu instead of on top of it, so Home, Search and Trending stay
+            tappable while the bar is open. The menu pads the safe area.
+            One row, 64px (h-16), under the ~80px target at 390px wide.
             Inline word-break overrides the global `* { word-break: break-word }`
             so "Accept All" / "Reject All" stay on this row (ROO-50). */}
         <div
           data-cookie-bar="compact"
           className="md:hidden pointer-events-auto border-t border-border bg-surface shadow-[0_-4px_16px_rgba(0,0,0,0.08)]"
-          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         >
           <div
             className="flex h-16 items-center gap-1.5 px-2"
