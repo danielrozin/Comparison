@@ -19,9 +19,12 @@ import {
 export function CustomCompareEscapes({
   links,
   tone = "light",
+  heading = "Popular comparisons",
 }: {
   links: readonly CustomCompareEscape[];
   tone?: "onDark" | "light";
+  /** "Closest comparisons we have" when the links match what the visitor asked for. */
+  heading?: string;
 }) {
   const onDark = tone === "onDark";
   const pricingUrl = `${pricingHref(CUSTOM_COMPARE_PRICING_SRC, CUSTOM_COMPARE_PRICING_PLACEMENT)}&source_page=${encodeURIComponent(CUSTOM_COMPARE_SOURCE_PAGE)}`;
@@ -37,9 +40,9 @@ export function CustomCompareEscapes({
       }
     >
       {links.length > 0 ? (
-        <nav aria-label="Popular comparisons">
+        <nav aria-label={heading}>
           <p className={`text-sm font-semibold ${onDark ? "text-white" : "text-text"}`}>
-            Popular comparisons
+            {heading}
           </p>
           <ul className="mt-2 flex flex-col gap-2 list-none m-0 p-0">
             {links.map((link) => (

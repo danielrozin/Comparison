@@ -12,6 +12,7 @@ const trackEvent = vi.fn();
 vi.mock("@/lib/utils/analytics", () => ({
   trackAffiliateClick: (...args: unknown[]) => trackAffiliateClick(...args),
   trackEvent: (...args: unknown[]) => trackEvent(...args),
+  trackAffiliateCtaViewed: () => true,
 }));
 
 vi.mock("@/lib/experiments", () => ({

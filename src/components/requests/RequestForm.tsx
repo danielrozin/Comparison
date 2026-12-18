@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CATEGORIES } from "@/lib/utils/constants";
+import { trackFreeRequestSubmitted } from "@/lib/utils/analytics";
 
 function getSessionId(): string {
   if (typeof window === "undefined") return "";
@@ -16,9 +17,24 @@ function getSessionId(): string {
   return id;
 }
 
-export function RequestForm({ onSuccess }: { onSuccess?: () => void }) {
-  const [entityA, setEntityA] = useState("");
-  const [entityB, setEntityB] = useState("");
+export function RequestForm({
+  onSuccess,
+  initialA = "",
+  initialB = "",
+  source = "/requests",
+  compact = false,
+}: {
+  onSuccess?: () => void;
+  /** Prefilled sides, e.g. from /custom-compare?a=&b=. */
+  initialA?: string;
+  initialB?: string;
+  /** Page the form sits on, sent with comparison_request_submitted. */
+  source?: string;
+  /** Hide the category and reason fields (the two sides and email only). */
+  compact?: boolean;
+}) {
+  const [entityA, setEntityA] = useState(initialA);
+  const [entityB, setEntityB] = useState(initialB);
   const [category, setCategory] = useState("");
   const [reason, setReason] = useState("");
   const [email, setEmail] = useState("");
@@ -61,6 +77,7 @@ export function RequestForm({ onSuccess }: { onSuccess?: () => void }) {
         return;
       }
 
+      trackFreeRequestSubmitted({ source, slug: typeof data.slug === "string" ? data.slug : undefined });
       setSuccess(true);
       setEntityA("");
       setEntityB("");
@@ -139,6 +156,8 @@ export function RequestForm({ onSuccess }: { onSuccess?: () => void }) {
         </div>
       </div>
 
+      {!compact && (
+      <>
       <div>
         <label htmlFor="category" className="block text-sm font-medium text-text mb-1">
           Category <span className="text-text-secondary">(optional)</span>
@@ -172,6 +191,8 @@ export function RequestForm({ onSuccess }: { onSuccess?: () => void }) {
           className="w-full px-4 py-2.5 border border-border rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all resize-none"
         />
       </div>
+      </>
+      )}
 
       <div>
         <label htmlFor="email" className="block text-sm font-medium text-text mb-1">

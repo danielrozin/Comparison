@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { ComparisonEntityData } from "@/types";
 import { trackAffiliateClick, trackEvent } from "@/lib/utils/analytics";
 import { useExperiment } from "@/lib/experiments";
 import { usePaidAffiliateHref } from "@/lib/hooks/usePaidAffiliateHref";
+import { useCtaViewedOnce } from "@/lib/hooks/useCtaViewedOnce";
 import { GROWTH_EXPERIMENTS, useExperimentVariant } from "@/lib/experiments/posthog-experiments";
 
 const PRODUCT_CATEGORIES = new Set([
@@ -162,6 +163,21 @@ export function StickyAffiliateCTA({
     };
   }, [hasLinks, slug, placementVariant]);
 
+  // Views for the bar, so its clicks have a denominator. Learn-more (generic)
+  // links are not shop buttons and are left out.
+  const barRef = useRef<HTMLDivElement>(null);
+  const anyShopLink =
+    (!!linkA && !!entityA && !isGenericLink(entityA)) ||
+    (!!linkB && !!entityB && !isGenericLink(entityB));
+  const viewPlacement = placementVariant === "inline-verdict" ? "inline_cta" : "sticky";
+  useCtaViewedOnce(
+    barRef,
+    viewPlacement,
+    slug,
+    { position: viewPlacement === "sticky" ? "bottom_bar" : "verdict" },
+    visible && !dismissed && anyShopLink && stickyArm !== "hidden",
+  );
+
   if (!hasLinks || dismissed || stickyArm === "hidden") return null;
 
   const handleDismiss = () => {
@@ -214,6 +230,7 @@ export function StickyAffiliateCTA({
           z-50 stays under the cookie dialog (z-60). bottomOffset lifts the
           bar above the cookie buttons and the mobile nav. */}
       <div
+        ref={barRef}
         role="region"
         aria-label="Comparison purchase options"
         data-visible={visible ? "true" : "false"}
