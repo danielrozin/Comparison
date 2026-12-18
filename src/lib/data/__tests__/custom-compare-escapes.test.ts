@@ -76,7 +76,9 @@ describe("/custom-compare page wiring (ROO-132)", () => {
     expect(page).toContain("getTrendingComparisons");
     expect(page).toContain("filterLiveCompareSlugs");
     expect(page).toContain("selectCustomCompareEscapes");
-    expect(page).toContain("beforeTitle={<CustomCompareEscapes");
+    expect(page).toMatch(/beforeTitle=\{\s*<CustomCompareEscapes/);
+    // C1: the closest matches come first when both sides are known.
+    expect(page).toContain("mergeClosestRows");
     expect(page).toContain("<CustomCompareViewTracker");
     expect(page).toContain("escapes={escapes}");
     expect(CUSTOM_COMPARE_SOURCE_PAGE).toBe("/custom-compare");
