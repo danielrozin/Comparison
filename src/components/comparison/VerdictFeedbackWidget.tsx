@@ -130,7 +130,7 @@ export function VerdictFeedbackWidget({ comparisonSlug }: VerdictFeedbackWidgetP
 
   const renderVoteButtons = (selected: Vote | null) => {
     const baseBtn =
-      "inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-bold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 active:scale-95";
+      "inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-bold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95";
     const upActive = selected === "up";
     const downActive = selected === "down";
     const isLocked = status === "done";
@@ -144,8 +144,8 @@ export function VerdictFeedbackWidget({ comparisonSlug }: VerdictFeedbackWidgetP
           aria-pressed={upActive}
           className={`${baseBtn} ${
             upActive
-              ? "bg-emerald-500/25 border-emerald-300/70 text-emerald-50 shadow-lg shadow-emerald-500/20 scale-105"
-              : "bg-white/10 border-white/20 text-white hover:bg-white/20 hover:border-white/40 hover:scale-105 disabled:opacity-40 disabled:cursor-not-allowed disabled:scale-100"
+              ? "bg-emerald-50 border-emerald-300 text-emerald-800 shadow-sm"
+              : "bg-white border-border text-text hover:bg-surface-alt hover:border-primary-300 disabled:opacity-40 disabled:cursor-not-allowed"
           }`}
         >
           <span aria-hidden="true" className="text-base">👍</span>
@@ -158,8 +158,8 @@ export function VerdictFeedbackWidget({ comparisonSlug }: VerdictFeedbackWidgetP
           aria-pressed={downActive}
           className={`${baseBtn} ${
             downActive
-              ? "bg-rose-500/25 border-rose-300/70 text-rose-50 shadow-lg shadow-rose-500/20 scale-105"
-              : "bg-white/10 border-white/20 text-white hover:bg-white/20 hover:border-white/40 hover:scale-105 disabled:opacity-40 disabled:cursor-not-allowed disabled:scale-100"
+              ? "bg-rose-50 border-rose-300 text-rose-800 shadow-sm"
+              : "bg-white border-border text-text hover:bg-surface-alt hover:border-primary-300 disabled:opacity-40 disabled:cursor-not-allowed"
           }`}
         >
           <span aria-hidden="true" className="text-base">👎</span>
@@ -170,30 +170,32 @@ export function VerdictFeedbackWidget({ comparisonSlug }: VerdictFeedbackWidgetP
   };
 
   return (
+    // Light theme: this widget was built for the dark verdict card, then moved
+    // onto the white page (ROO-264), which left its white text invisible.
     <div
       ref={containerRef}
       data-verdict-feedback
-      className="rounded-xl border border-white/15 bg-white/5 backdrop-blur-sm overflow-hidden"
+      className="rounded-xl border border-border bg-white shadow-sm overflow-hidden"
     >
       {/* Gradient accent top stripe */}
-      <div className="h-0.5 bg-gradient-to-r from-yellow-400/60 via-yellow-300/40 to-transparent" />
+      <div className="h-0.5 bg-gradient-to-r from-amber-400 via-amber-300 to-transparent" />
 
       {/* Micro-header strip */}
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-white/10 bg-white/5">
-        <svg className="w-3.5 h-3.5 text-yellow-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+      <div className="flex items-center gap-2 px-4 py-2 border-b border-border bg-surface-alt">
+        <svg className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z" />
         </svg>
-        <span className="text-xs font-bold text-white/60 uppercase tracking-wider">Community feedback</span>
+        <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">Community feedback</span>
       </div>
 
       <div className="px-4 py-3 sm:px-5 sm:py-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <p className="text-sm sm:text-base font-semibold text-white">
+          <p className="text-sm sm:text-base font-semibold text-text">
             Was this verdict helpful?
           </p>
           {status === "done" && vote && (
-            <p className="text-xs text-white/70 mt-0.5">
+            <p className="text-xs text-text-secondary mt-0.5">
               You voted{" "}
               <span role="img" aria-label={vote === "up" ? "thumbs up" : "thumbs down"}>{vote === "up" ? "👍" : "👎"}</span>{" "}
               on this verdict.{" "}
@@ -203,7 +205,7 @@ export function VerdictFeedbackWidget({ comparisonSlug }: VerdictFeedbackWidgetP
                   setStatus("idle");
                   setShowReasonForm(false);
                 }}
-                className="underline underline-offset-2 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 rounded"
+                className="underline underline-offset-2 hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded"
               >
                 Change vote
               </button>
@@ -215,7 +217,7 @@ export function VerdictFeedbackWidget({ comparisonSlug }: VerdictFeedbackWidgetP
 
       {showReasonForm && vote && (
         <form onSubmit={handleSubmitReason} className="mt-4 space-y-2">
-          <label htmlFor={`verdict-reason-${comparisonSlug}`} className="block text-xs text-white/80">
+          <label htmlFor={`verdict-reason-${comparisonSlug}`} className="block text-xs text-text-secondary">
             What was off? (optional)
           </label>
           <textarea
@@ -229,20 +231,20 @@ export function VerdictFeedbackWidget({ comparisonSlug }: VerdictFeedbackWidgetP
                 ? "Tell us what we got wrong…"
                 : "Anything else you'd like us to know?"
             }
-            className="w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-white/50 focus:border-yellow-300/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 resize-none"
+            className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-text placeholder-text-secondary/60 focus:border-primary-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 resize-none"
           />
           <div className="flex items-center gap-2">
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="rounded-lg bg-yellow-400 px-4 py-2 text-sm font-semibold text-text hover:bg-yellow-300 disabled:opacity-60 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+              className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               {status === "submitting" ? "Sending…" : "Send"}
             </button>
             <button
               type="button"
               onClick={handleDismiss}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-white/80 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary hover:text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               Skip
             </button>
@@ -257,7 +259,7 @@ export function VerdictFeedbackWidget({ comparisonSlug }: VerdictFeedbackWidgetP
           toastVisible ? "opacity-100" : "opacity-0 h-0 overflow-hidden mt-0"
         }`}
       >
-        <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-300/40 px-3 py-1.5 text-xs font-medium text-emerald-50">
+        <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-medium text-emerald-800">
           <span aria-hidden="true">✓</span>
           Thanks — we&apos;ll use this to improve our verdicts.
         </span>
