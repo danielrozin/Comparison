@@ -322,6 +322,18 @@ export const FACT_FIXES_2026_12: Record<string, CompareContentOverride> = {
         NordVPN: { valueText: "10", valueNumber: 10, winner: false },
       },
     },
+    prosCons: {
+      Surfshark: {
+        "Lowest-priced annual plan at $2.19/month after discount":
+          "Lower price: $2.99/month on the 1-year plan and $2.09/month on the 2-year plan",
+      },
+      NordVPN: {
+        "Limited to 6 simultaneous connections (restrictive for multi-device users)":
+          "Limited to 10 devices at once, while Surfshark allows unlimited",
+        "Higher cost at $3.99/month on annual plan ($1.80 more per month than Surfshark)":
+          "Higher cost: $4.99/month on the 1-year plan, $2.00 more per month than Surfshark",
+      },
+    },
     expertAnalysisReplacements: {
       "Pricing is approximately $3.09-5.99/month on 2-year plans.":
         "Its Basic plan costs $2.99/month on the 2-year plan and $4.99/month on the 1-year plan (US prices checked December 18, 2026, each with 3 extra months).",
@@ -336,7 +348,7 @@ export const FACT_FIXES_2026_12: Record<string, CompareContentOverride> = {
         url: "https://surfshark.com/pricing",
       },
     ],
-    retiredClaims: ["$2.19/month", "$47.88", "$26.28", "$3.09-5.99", "6 simultaneous connections", "6 devices"],
+    retiredClaims: ["$2.19/month", "$3.99/month", "$1.80 more", "$47.88", "$26.28", "$3.09-5.99", "6 simultaneous connections", "6 devices"],
   },
 
   // Dec 18 2026 (UX and conversion plan): the page names no winner but its
