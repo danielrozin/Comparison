@@ -6,9 +6,10 @@ import { CustomCompareForm } from "@/components/monetization/CustomCompareForm";
 import { CustomCompareBuilder } from "@/components/monetization/CustomCompareBuilder";
 import { isUserGenerationEnabled } from "@/lib/generation/user-generation-guard";
 import { CustomCompareViewTracker } from "@/components/monetization/CustomCompareViewTracker";
-import { selectCustomCompareEscapes } from "@/lib/data/custom-compare-escapes";
+import { mergeClosestRows, selectCustomCompareEscapes } from "@/lib/data/custom-compare-escapes";
+import { RequestForm } from "@/components/requests/RequestForm";
 import { entitiesFromCompareSlug } from "@/lib/monetization/compare-slug-sides";
-import { getTrendingComparisons } from "@/lib/services/comparison-service";
+import { getTrendingComparisons, searchComparisons } from "@/lib/services/comparison-service";
 import { filterLiveCompareSlugs } from "@/lib/seo/resolve-internal-links";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 
@@ -35,30 +36,59 @@ export default async function CustomComparePage({
   const initialA = (params.a || fromSlug?.a || "").slice(0, 200);
   const initialB = (params.b || fromSlug?.b || "").slice(0, 200);
 
+  // Dec 2026: 329 people reached this page in 30 days, nearly all from a
+  // missing matchup, and none clicked anything (the links were the site's
+  // most-viewed pages, not what they asked for, and the only form was Pro).
+  // Show the closest published comparisons to their ask, then a free request.
+  const closest = await closestEscapes(initialA, initialB);
+
   // Highest viewCount among canonical published pages, then drop anything
   // that is not actually live. No hard-coded matchup list.
-  const trending = await getTrendingComparisons(12);
-  const liveSlugs = await filterLiveCompareSlugs(trending.map((item) => item.slug));
-  const escapes = selectCustomCompareEscapes(trending, liveSlugs);
+  let escapes = closest;
+  if (escapes.length === 0) {
+    const trending = await getTrendingComparisons(12);
+    const liveSlugs = await filterLiveCompareSlugs(trending.map((item) => item.slug));
+    escapes = selectCustomCompareEscapes(trending, liveSlugs);
+  }
+  const asked = initialA && initialB ? `${initialA} vs ${initialB}` : "";
 
   return (
     <HubShell
-      eyebrow="Pro"
-      title="Request a custom comparison"
-      lede="Requesting a matchup that is not already published is a Pro feature (2 requests a month). This page does not generate the comparison. The links above open live comparisons, and pricing explains what a membership adds."
+      eyebrow={asked ? "Not published yet" : "Pro"}
+      title={asked ? `${asked} isn't published yet` : "Request a custom comparison"}
+      lede={
+        asked
+          ? "Here are the closest comparisons we have. You can also request this one for free below, and we'll email you when it's live."
+          : "Suggest a matchup for free below, or browse the comparisons above. Pro members can also request 2 custom comparisons a month."
+      }
       breadcrumbLabel="Custom comparison"
-      beforeTitle={<CustomCompareEscapes links={escapes} tone="onDark" />}
+      beforeTitle={
+        <CustomCompareEscapes
+          links={escapes}
+          tone="onDark"
+          heading={closest.length > 0 ? "Closest comparisons we have" : "Popular comparisons"}
+        />
+      }
     >
       <CustomCompareViewTracker />
       <div className="max-w-xl space-y-6">
         {/* ROO-132: free build path first; only when on-demand generation is on. */}
         {isUserGenerationEnabled() && <CustomCompareBuilder initialA={initialA} initialB={initialB} />}
+        <section aria-labelledby="free-request-heading" className="bg-white border border-border rounded-xl p-6 shadow-sm">
+          <h2 id="free-request-heading" className="text-lg font-bold text-text mb-1">
+            Request it free
+          </h2>
+          <p className="text-sm text-text-secondary mb-4">
+            Readers vote on requests, and the most wanted ones get written first. Add your email to hear when it&apos;s live.
+          </p>
+          <RequestForm initialA={initialA} initialB={initialB} source="/custom-compare" compact />
+        </section>
         <p className="text-sm text-text-secondary">
-          Want a matchup without a membership? Suggest it on{" "}
+          Already a Pro member? Use the form below with the email you paid with. See all open requests on{" "}
           <Link href="/requests" className="font-semibold text-primary-600 hover:text-primary-700">
             the requests page
           </Link>
-          . That path stays free. Use the email you paid with only if you are already a member.
+          .
         </p>
         <div className="bg-white border border-border rounded-xl p-6 shadow-sm">
           <CustomCompareForm
@@ -71,4 +101,22 @@ export default async function CustomComparePage({
       </div>
     </HubShell>
   );
+}
+
+/** Live published comparisons closest to what the visitor asked for. */
+async function closestEscapes(a: string, b: string) {
+  if (!a && !b) return [];
+  try {
+    const [combined, sideA, sideB] = await Promise.all([
+      a && b ? searchComparisons(`${a} vs ${b}`, 6) : Promise.resolve([]),
+      a ? searchComparisons(a, 6) : Promise.resolve([]),
+      b ? searchComparisons(b, 6) : Promise.resolve([]),
+    ]);
+    const rows = mergeClosestRows(combined, sideA, sideB);
+    const live = await filterLiveCompareSlugs(rows.map((row) => row.slug));
+    return selectCustomCompareEscapes(rows, live);
+  } catch (error) {
+    console.warn("custom-compare: closest search failed", error);
+    return [];
+  }
 }

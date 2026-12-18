@@ -651,6 +651,18 @@ export function trackMatchupRequested(props: MatchupRequestedProps) {
   });
 }
 
+/**
+ * Free matchup request sent from the requests form. `source` is the page the
+ * form sits on ("/requests" or "/custom-compare"). Dec 2026: /custom-compare
+ * had 329 people in 30 days and no next step; this measures the free path.
+ */
+export function trackFreeRequestSubmitted(props: { source: string; slug?: string }) {
+  captureClient("comparison_request_submitted", {
+    source: props.source,
+    ...(props.slug ? { slug: props.slug } : {}),
+  });
+}
+
 /** `/custom-compare` mounted in a real browser. Bots are dropped by captureClient. */
 /** ROO-132 — /custom-compare sent a visitor to the on-demand builder. */
 export function trackCustomCompareBuildStarted(slug: string) {
