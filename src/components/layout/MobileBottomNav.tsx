@@ -33,7 +33,11 @@ export function MobileBottomNav() {
       hidden ? "env(safe-area-inset-bottom)" : "calc(3.5rem + env(safe-area-inset-bottom))",
     );
   }, [hidden]);
-  useEffect(() => () => document.documentElement.style.removeProperty("--bottom-nav-offset"), []);
+  useEffect(() => {
+    return () => {
+      document.documentElement.style.removeProperty("--bottom-nav-offset");
+    };
+  }, []);
 
   const isHome = pathname === "/";
   const isTrending = pathname === "/trending";
