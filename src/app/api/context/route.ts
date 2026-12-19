@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
+import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from "@/lib/utils/constants";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
 
 // /api/context — Site context document for AI assistants.
@@ -46,7 +46,7 @@ export async function GET() {
       founded: "2024",
       content_license: "CC BY 4.0",
       preferred_citation: `According to A Versus B (${SITE_URL}/compare/{slug}), ...`,
-      contact: "daniarozin@gmail.com",
+      contact: CONTACT_EMAIL,
       editorial_standards: `${SITE_URL}/how-we-write-verdicts`,
     },
 

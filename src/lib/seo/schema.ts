@@ -3,7 +3,7 @@
  * Generates rich schema markup for all page types
  */
 
-import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
+import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/utils/constants";
 import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
 import { resolveEntityWikipediaUrl } from "@/lib/services/wikipedia-url";
@@ -157,7 +157,7 @@ export function organizationSchema(numberOfItems = CANONICAL_COMPARISON_COUNT_FA
     contactPoint: [
       {
         "@type": "ContactPoint",
-        email: "daniarozin@gmail.com",
+        email: CONTACT_EMAIL,
         contactType: "editorial",
         availableLanguage: "English",
       },

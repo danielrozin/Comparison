@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { CONTACT_EMAIL } from "@/lib/utils/constants";
 
 const SITE_URL = "https://www.aversusb.net";
 const SITE_NAME = "A Versus B";
@@ -13,7 +14,7 @@ export async function GET() {
   <ShortName>${SITE_NAME}</ShortName>
   <Description>Compare anything — products, brands, countries, ideas — on A Versus B.</Description>
   <Tags>compare comparison versus vs</Tags>
-  <Contact>daniarozin@gmail.com</Contact>
+  <Contact>${CONTACT_EMAIL}</Contact>
   <Language>en-us</Language>
   <OutputEncoding>UTF-8</OutputEncoding>
   <InputEncoding>UTF-8</InputEncoding>

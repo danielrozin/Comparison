@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
+import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from "@/lib/utils/constants";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
 
 // GET /api/openapi — OpenAPI 3.0.3 specification for the A Versus B public API.
@@ -22,7 +22,7 @@ export async function GET() {
       title: `${SITE_NAME} Public API`,
       version: "1.0.0",
       description: `The ${SITE_NAME} API provides structured access to ${CANONICAL_COMPARISON_COUNT_FALLBACK} side-by-side comparisons, entity profiles, FAQs, and category data. All endpoints return JSON. No authentication required for read endpoints.`,
-      contact: { name: `${SITE_NAME} Team`, email: "daniarozin@gmail.com", url: `${SITE_URL}/contact` },
+      contact: { name: `${SITE_NAME} Team`, email: CONTACT_EMAIL, url: `${SITE_URL}/contact` },
       license: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
       termsOfService: `${SITE_URL}/terms`,
       "x-logo": { url: `${SITE_URL}/images/logo.png`, altText: `${SITE_NAME} Logo` },

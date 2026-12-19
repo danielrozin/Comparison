@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getPrisma } from "@/lib/db/prisma";
 import { logAdminEvent } from "@/lib/services/admin-logger";
-import { sendNotificationEmail } from "@/lib/services/email";
+import { sendNotificationEmail, FORM_NOTIFICATION_EMAILS } from "@/lib/services/email";
 import { getPostHogClient } from "@/lib/posthog-server";
 import { CONVERSION_SOURCES } from "@/lib/utils/attribution";
 
@@ -54,6 +54,7 @@ export async function POST(request: NextRequest) {
     // an error here would push the user to re-submit and double-count the lead.
     try {
       await sendNotificationEmail({
+        recipients: FORM_NOTIFICATION_EMAILS,
         subject: `New contact: ${subject || "General Inquiry"}`,
         type: `contact-${subject || "General Inquiry"}`,
         message: `Name: ${name}\nSubject: ${subject || "General Inquiry"}\nSource: ${source}\n\n${message}`,
