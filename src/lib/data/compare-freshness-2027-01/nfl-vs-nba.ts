@@ -116,6 +116,12 @@ export const NFL_VS_NBA: Record<string, CompareContentOverride> = {
       },
     },
     attributes: {
+      // No source; patched rather than dropped so no lower stored row
+      // (stadium utilization) moves up into the 25-row table.
+      "median-player-salary": {
+        "National Football League (NFL)": { valueText: "No verified figure", valueNumber: null, winner: false },
+        "National Basketball Association (NBA)": { valueText: "No verified figure", valueNumber: null, winner: false },
+      },
       ...SHARED_ATTRIBUTES,
       "annual-revenue": {
         [NFL]: { valueText: "About $23.5B (2025)", valueNumber: 23.5 },
@@ -128,8 +134,7 @@ export const NFL_VS_NBA: Record<string, CompareContentOverride> = {
       },
     },
     // No source, and the two shares cannot both be U.S. viewing shares.
-    // median-player-salary has no source (also dropped on nfl-vs-nba-revenue).
-    dropAttributeSlugs: ["u-s-viewership-market-share", "median-player-salary"],
+    dropAttributeSlugs: ["u-s-viewership-market-share"],
     prosCons: {
       [NFL]: {
         "Teams generated about $23.5 billion in 2025, nearly double the NBA":
@@ -243,6 +248,12 @@ export const NFL_VS_NBA: Record<string, CompareContentOverride> = {
       },
     },
     attributes: {
+      // No source; patched rather than dropped so no lower stored row
+      // (unsourced ticket prices) moves up into the 25-row table.
+      "stadium-capacity-utilization": {
+        "National Football League (NFL)": { valueText: "No verified figure", valueNumber: null, winner: false },
+        "National Basketball Association (NBA)": { valueText: "No verified figure", valueNumber: null, winner: false },
+      },
       ...SHARED_ATTRIBUTES,
       "total-annual-league-revenue": {
         [NFL]: { valueText: "About $23.5 billion (2025 team revenue)", valueNumber: 23.5 },
@@ -250,8 +261,7 @@ export const NFL_VS_NBA: Record<string, CompareContentOverride> = {
       },
     },
     // No source for either row.
-    // Stadium utilization rates have no source.
-    dropAttributeSlugs: ["u-s-viewership-market-share", "median-player-salary", "stadium-capacity-utilization"],
+    dropAttributeSlugs: ["u-s-viewership-market-share", "median-player-salary"],
     prosCons: {
       [NFL]: {
         "Mobile gambling integration reaches $10 billion in annual sports betting volume":

@@ -60,6 +60,11 @@ export const PS5_VS_XBOX: Record<string, CompareContentOverride> = {
       },
     },
     attributes: {
+      // Surfaced into the table once unsourced rows above it were dropped.
+      "current-market-price": {
+        "PS5 Pro": { valueText: "$899.99 (US list price since Apr 2, 2026)", valueNumber: 899.99 },
+        "Xbox Series X": { valueText: "$799.99 (US list price since Aug 1, 2026)", valueNumber: 799.99, winner: true },
+      },
       "game-pass-playstation-plus-tier-titles": {
         "PS5 Pro": {
           valueText: "Hundreds of games (PlayStation Plus Extra; Sony gives no number)",
@@ -140,6 +145,7 @@ export const PS5_VS_XBOX: Record<string, CompareContentOverride> = {
       { claim: "Upgraded PSSR rolling out to PS5 Pro in 2026, first used in Resident Evil Requiem", url: PS_BLOG_PSSR_2026 },
     ],
     retiredClaims: [
+      "$399-449",
       "widened to $250",
       "$250 cheaper",
       "$649.99",
@@ -213,6 +219,21 @@ export const PS5_VS_XBOX: Record<string, CompareContentOverride> = {
       },
     },
     attributes: {
+      // Surfaced into the table once unsourced rows above it were dropped.
+      "digital-edition-price-usd-2026-": {
+        "Xbox Series X": { valueText: "$749.99 (Series X Digital, since Aug 1, 2026)", valueNumber: 749.99 },
+      },
+      "global-market-share": {
+        "PlayStation 5": { valueText: "No verified figure", valueNumber: null, winner: false },
+        "Xbox Series X": { valueText: "No verified figure", valueNumber: null, winner: false },
+      },
+      "standard-price-usd": {
+        "PlayStation 5": { valueText: "$649.99", valueNumber: 649.99, winner: true },
+        "Xbox Series X": { valueText: "$799.99", valueNumber: 799.99, winner: false },
+      },
+      "global-units-sold-as-of-2026": {
+        "PlayStation 5": { valueText: "97.9 million sold in (to Sep 30, 2026)", valueNumber: 97.9 },
+      },
       subscription: {
         "PlayStation 5": { valueText: "PS Plus Essential $10.99, Extra $16.99, Premium $19.99 per month", valueNumber: null },
         "Xbox Series X": {
@@ -324,6 +345,7 @@ export const PS5_VS_XBOX: Record<string, CompareContentOverride> = {
       { claim: "Xbox Series X plays thousands of games across four Xbox generations", url: XBOX_BACK_COMPAT },
     ],
     retiredClaims: [
+      "90.20",
       "Nearly five years after launch",
       "84.2 million",
       "approximately 28 million",
