@@ -206,6 +206,23 @@ export async function sendBatchOutreachEmails(
 
 // ─── Internal notifications (Resend primary → Web3Forms fallback) ───
 
+/**
+ * Reply-To for admin notifications: the visitor's own address, so a founder who
+ * hits Reply answers the lead instead of the no-reply sender. Only a single,
+ * plain address is accepted; anything with whitespace, line breaks, commas,
+ * angle brackets or a second @ is dropped, so a form field can never add
+ * recipients or headers.
+ */
+export function notificationReplyTo(senderEmail?: string): string | undefined {
+  if (!senderEmail) return undefined;
+  const email = senderEmail.trim();
+  if (email.length === 0 || email.length > 254) return undefined;
+  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(email)) {
+    return undefined;
+  }
+  return email;
+}
+
 export async function sendNotificationEmail(opts: {
   subject: string;
   type: string;
@@ -224,6 +241,7 @@ export async function sendNotificationEmail(opts: {
     `Time: ${new Date().toISOString()}`,
   ].join("\n");
   const context = `notification:${opts.type}`;
+  const replyTo = notificationReplyTo(opts.senderEmail);
 
   // 1) Primary: Resend — reliably delivers to the admin mailbox. Sent from the
   //    VERIFIED notification domain (NOTIFICATION_FROM); using an unverified
@@ -248,6 +266,7 @@ export async function sendNotificationEmail(opts: {
             to: NOTIFICATION_EMAILS,
             subject,
             text,
+            ...(replyTo ? { replyTo } : {}),
           });
           if (!error) {
             return { ok: true, rateLimited: false, id: data?.id ?? undefined };
@@ -298,6 +317,7 @@ export async function sendNotificationEmail(opts: {
           subject,
           from_name: "A Versus B Notifications",
           message: text,
+          ...(replyTo ? { replyto: replyTo } : {}),
         }),
       });
       const data = await res.json().catch(() => ({}));
