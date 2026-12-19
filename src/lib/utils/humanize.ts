@@ -209,3 +209,15 @@ export function humanizeEntityName(slug: string): string {
   const tokens = slug.trim().toLowerCase().split("-").filter(Boolean);
   return tokens.map((t, i) => caseToken(t, i === 0)).join(" ");
 }
+
+/**
+ * Display title for a comparison slug when no stored title is available.
+ *
+ * @example
+ * humanizeCompareSlug("kdenlive-vs-shotcut")           // "Kdenlive vs Shotcut"
+ */
+export function humanizeCompareSlug(slug: string): string {
+  const parts = slug.split("-vs-").map((p) => p.trim()).filter(Boolean);
+  if (parts.length < 2) return humanizeEntityName(slug);
+  return parts.map(humanizeEntityName).join(" vs ");
+}

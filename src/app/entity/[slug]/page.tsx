@@ -449,7 +449,9 @@ export default async function EntityPage({ params }: PageProps) {
               <div className="mt-2.5 flex items-center gap-3 flex-wrap">
                 <StarRating rating={rating} size="lg" reviewCount={reviewCount} inverted />
                 <span className="text-primary-200/80 text-sm font-medium">
-                  · {relatedComparisons.length} comparison{relatedComparisons.length !== 1 ? "s" : ""}
+                  {/* On phones this wraps under the stars, where a leading dot reads as a stray mark. */}
+                  <span className="hidden sm:inline" aria-hidden="true">· </span>
+                  {relatedComparisons.length} comparison{relatedComparisons.length !== 1 ? "s" : ""}
                 </span>
               </div>
             </div>

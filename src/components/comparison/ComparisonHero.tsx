@@ -1,6 +1,7 @@
 import type React from "react";
 import type { ComparisonPageData, ComparisonEntityData } from "@/types";
 import Image from "next/image";
+import { entityInitials } from "@/lib/utils/entity-initials";
 import Link from "next/link";
 import { isEntityPageIndexable } from "@/lib/seo/entity-page-indexable";
 import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
@@ -74,12 +75,7 @@ function EntityAvatar({
     );
   }
 
-  const initials = entity.name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w.charAt(0))
-    .join("")
-    .toUpperCase();
+  const initials = entityInitials(entity.name);
 
   return (
     // Same frame size as the photo frame above, so a card with initials lines
@@ -285,11 +281,18 @@ function ComparisonStats({ comparison }: { comparison: ComparisonPageData }) {
 }
 
 /** Brand suffix belongs on `<title>` (`buildPageTitle`), not the visible H1. */
-function visibleCompareHeading(raw: string): string {
-  const suffix = ` | ${SITE_NAME}`;
-  return raw.toLowerCase().endsWith(suffix.toLowerCase())
-    ? raw.slice(0, raw.length - suffix.length).trim()
-    : raw;
+// Stored meta titles can end in " | A Versus B" or the generator's
+// fallback " | Comparison". Both belong in <title>, not in the visible H1.
+const HEADING_SUFFIXES = [` | ${SITE_NAME}`, " | Comparison"];
+
+export function visibleCompareHeading(raw: string): string {
+  let out = raw.trim();
+  for (const suffix of HEADING_SUFFIXES) {
+    if (out.toLowerCase().endsWith(suffix.toLowerCase())) {
+      out = out.slice(0, out.length - suffix.length).trim();
+    }
+  }
+  return out;
 }
 
 export function ComparisonHero({ comparison }: { comparison: ComparisonPageData }) {

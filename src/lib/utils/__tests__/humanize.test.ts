@@ -4,7 +4,7 @@
  * brand map, particle lowercasing, and model-number preservation.
  */
 import { describe, it, expect } from "vitest";
-import { humanizeEntityName } from "../humanize";
+import { humanizeCompareSlug, humanizeEntityName } from "../humanize";
 
 describe("humanizeEntityName — acceptance criteria (DAN-1141)", () => {
   const cases: [string, string][] = [
@@ -113,5 +113,18 @@ describe("humanizeEntityName — edge cases", () => {
   it("capitalizes plain words", () => {
     expect(humanizeEntityName("samsung-galaxy")).toBe("Samsung Galaxy");
     expect(humanizeEntityName("lionel-messi")).toBe("Lionel Messi");
+  });
+});
+
+describe("humanizeCompareSlug", () => {
+  it("cases each side and keeps a lower-case vs", () => {
+    const out = humanizeCompareSlug("geico-vs-state-farm");
+    expect(out).toBe(`${humanizeEntityName("geico")} vs ${humanizeEntityName("state-farm")}`);
+    expect(out).toMatch(/^[A-Z]/);
+    expect(out).toContain(" vs ");
+  });
+
+  it("falls back to the whole slug when there is no vs", () => {
+    expect(humanizeCompareSlug("iphone-17")).toBe(humanizeEntityName("iphone-17"));
   });
 });

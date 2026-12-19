@@ -4,12 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import type { ComparisonEntityData } from "@/types";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
+import { entityInitials } from "@/lib/utils/entity-initials";
 
 const INITIAL_SHOW = 5;
 
 function EntityAvatar({ entity, variant }: { entity: ComparisonEntityData; variant: "a" | "b" }) {
   const hasImage = entity.imageUrl && !entity.imageUrl.includes("ui-avatars.com");
-  const initials = entity.name.split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join("").toUpperCase();
+  const initials = entityInitials(entity.name);
   const gradientClass = variant === "a" ? "from-primary-400 to-primary-600" : "from-accent-400 to-accent-600";
 
   if (hasImage) {
