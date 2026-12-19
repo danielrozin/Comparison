@@ -10,7 +10,6 @@ import { SearchBox } from "@/components/home/SearchBox";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { FeaturedComparisons } from "@/components/home/FeaturedComparisons";
-import { HomeCompareCTA } from "@/components/home/HomeCompareCTA";
 import { HomeFooterCompareCTA } from "@/components/home/HomeFooterCompareCTA";
 import { FEATURED_COMPARISONS } from "@/lib/data/featured-comparisons";
 import { HOME_COMPARE_CHIP_CANDIDATES } from "@/lib/data/home-compare-constants";
@@ -21,7 +20,6 @@ import { RecentSearches } from "@/components/home/RecentSearches";
 import { RecentlyViewed } from "@/components/home/RecentlyViewed";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { AnimatedStats } from "@/components/home/AnimatedStats";
-import { ComparisonTicker } from "@/components/home/ComparisonTicker";
 import { CategoryIcon } from "@/lib/utils/category-icons";
 import { LatestEditorialCompares } from "@/components/home/LatestEditorialCompares";
 import { liveLatestEditorialCompares } from "@/lib/data/editorial-compares/live-latest";
@@ -69,7 +67,8 @@ export default async function HomePage() {
   ]);
   const blogArticles = blogResult.articles;
 
-  // ROO-16: live-filter curated chips (DAN-2581) — never emit dead /compare hrefs
+  // ROO-16: live-filter the curated picks (DAN-2581), never emit dead /compare hrefs.
+  // Dec 2026 (C4): the hero chips are gone; the live picks feed Featured and the footer CTA.
   const chipCandidateSlugs = [
     ...FEATURED_COMPARISONS.map((f) => f.slug),
     ...HOME_COMPARE_CHIP_CANDIDATES.map((c) => c.slug),
@@ -89,23 +88,6 @@ export default async function HomePage() {
   const primaryTitle =
     featuredLive[0]?.anchor ??
     (primarySlug ? labelBySlug.get(primarySlug) ?? null : null);
-
-  // Chips: curated live first, then trending fillers (deduped), max 6
-  const chipSlugs: string[] = [];
-  for (const slug of liveChipSlugs) {
-    if (!chipSlugs.includes(slug)) chipSlugs.push(slug);
-    if (chipSlugs.length >= 6) break;
-  }
-  if (chipSlugs.length < 6) {
-    for (const t of trending) {
-      if (!chipSlugs.includes(t.slug)) chipSlugs.push(t.slug);
-      if (chipSlugs.length >= 6) break;
-    }
-  }
-  const homeCompareChips = chipSlugs.map((slug) => ({
-    slug,
-    label: labelBySlug.get(slug) || slug.replace(/-/g, " "),
-  }));
 
   const homeOgImage = `${SITE_URL}/api/og?title=${encodeURIComponent("Compare Anything")}&type=home`;
   const homeToday = new Date().toISOString().slice(0, 10);
@@ -281,13 +263,14 @@ export default async function HomePage() {
               visual, data-driven comparisons in seconds.
             </p>
 
-            {/* Search Box — primary CTA */}
-            <div id="search" className="max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: "0.2s" }}>
+            {/* Search Box: the one main action (Dec 2026, C4). No entry
+                animation, so it paints with the headline. */}
+            <div id="search" className="max-w-2xl mx-auto">
               <SearchBox />
             </div>
 
             {/* Social-proof stats row */}
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-10 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm hover:bg-white/15 transition-colors">
                 <svg className="w-4 h-4 text-accent-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                   <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h7a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
@@ -310,15 +293,8 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* ROO-16: primary path into live /compare + tracked chips */}
-            <HomeCompareCTA
-              primarySlug={primarySlug}
-              primaryTitle={primaryTitle}
-              chips={homeCompareChips}
-            />
-
             {/* Category pill links */}
-            <div className="mt-6 animate-fade-in" style={{ animationDelay: "0.5s" }}>
+            <div className="mt-6">
               <p className="text-xs font-semibold text-primary-300 uppercase tracking-wider mb-3">Browse by category</p>
               {/* Mobile: horizontal scroll; Desktop: wrap */}
               <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1 sm:flex-wrap sm:justify-center sm:overflow-x-visible sm:pb-0 [mask-image:linear-gradient(to_right,black_80%,transparent_100%)] sm:[mask-image:none]">
@@ -361,9 +337,6 @@ export default async function HomePage() {
       {/* Your Recently Viewed (localStorage-based, personal) */}
       <RecentlyViewed />
 
-      {/* Trending ticker — social proof strip showing live popular comparisons */}
-      <ComparisonTicker items={trending} />
-
       {/* Recent Searches */}
       <RecentSearches />
 
@@ -371,7 +344,7 @@ export default async function HomePage() {
       <HowItWorks />
 
       {/* Featured Comparisons — curated editor's picks, independent of viewCount (DAN-1020) */}
-      <FeaturedComparisons items={FEATURED_COMPARISONS} />
+      <FeaturedComparisons items={featuredLive} />
 
       {/* Trending Comparisons */}
       <ScrollReveal>
@@ -574,10 +547,10 @@ export default async function HomePage() {
       <section aria-labelledby="trust-heading" className="bg-surface-alt py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 id="trust-heading" className="text-2xl sm:text-3xl font-display font-bold text-text mb-4">
-            Trusted by Thousands
+            A Versus B in numbers
           </h2>
           <p className="text-text-secondary mb-10 max-w-2xl mx-auto">
-            Join thousands of users making informed decisions with clear, side-by-side comparisons across {CATEGORIES.length} categories.
+            Side-by-side comparisons across {CATEGORIES.length} categories, free to read with no sign-up.
           </p>
           <AnimatedStats totalCount={totalCount} categoryCount={CATEGORIES.length} />
         </div>
