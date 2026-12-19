@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FRESHNESS_2027_01 } from "@/lib/data/compare-freshness-2027-01";
 import {
   applyCompareContentOverride,
   COMPARE_CONTENT_OVERRIDES,
@@ -111,7 +112,12 @@ describe("FACT_FIXES_2026_11", () => {
   it("is merged into the overrides, cites sources and has no HTML entities", async () => {
     const { FACT_FIXES_2026_11 } = await import("@/lib/data/compare-fact-fixes-2026-11");
     for (const [slug, fix] of Object.entries(FACT_FIXES_2026_11)) {
-      expect(COMPARE_CONTENT_OVERRIDES[slug], slug).toBe(fix);
+      if (slug in FRESHNESS_2027_01) {
+        // Layered with the January 2027 round: still carries this round's corrections.
+        expect(COMPARE_CONTENT_OVERRIDES[slug].checkedOn, slug).toBe(FRESHNESS_2027_01[slug].checkedOn);
+      } else {
+        expect(COMPARE_CONTENT_OVERRIDES[slug], slug).toBe(fix);
+      }
       expect(fix.sources?.length ?? 0, slug).toBeGreaterThan(0);
       expect(JSON.stringify(fix), slug).not.toMatch(/&(amp|gt|lt|quot);/);
       for (const kd of Object.values(fix.keyDifferences ?? {})) {

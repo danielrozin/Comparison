@@ -59,7 +59,7 @@ describe("official scorecards replace near-miss Key Facts", () => {
     expect(next.resources?.some((resource) => resource.url.includes("sipri.org"))).toBe(true);
   });
 
-  it("keeps Uber and Lyft FY2024 filing revenue on lyft-vs-uber", () => {
+  it("keeps Uber and Lyft FY2025 filing revenue on lyft-vs-uber", () => {
     const next = presentComparisonMetrics(applyEditorialAeoOverlay(lyftVsUberFixture()));
     const labels = ["Uber", "Lyft"];
     const revenue = next.attributes.filter(

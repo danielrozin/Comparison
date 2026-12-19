@@ -18,6 +18,8 @@ import type { ComparisonPageData as Comparison, FAQData, KeyDifference } from "@
 import { FACT_FIXES_2026_11 } from "@/lib/data/compare-fact-fixes-2026-11";
 import { FACT_FIXES_2026_12 } from "@/lib/data/compare-fact-fixes-2026-12";
 import { VERDICTS_2026_12 } from "@/lib/data/compare-verdicts-2026-12";
+import { FRESHNESS_2027_01 } from "@/lib/data/compare-freshness-2027-01";
+import { layerCompareOverrides } from "@/lib/data/merge-compare-override";
 import { normalizeMetricLabel } from "@/lib/services/table-consistency-guard";
 
 interface AttributeValueOverride {
@@ -99,7 +101,7 @@ export interface FactCheckCredit {
   label: string;
 }
 
-export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> = {
+const BASE_OVERRIDES: Record<string, CompareContentOverride> = {
   ...FACT_FIXES_2026_11,
   ...FACT_FIXES_2026_12,
   ...VERDICTS_2026_12,
@@ -372,6 +374,13 @@ export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> =
     ],
   },
 };
+
+// January 2027 freshness round, layered onto each page's earlier corrections
+// (see merge-compare-override.ts) instead of replacing them.
+export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> = layerCompareOverrides(
+  BASE_OVERRIDES,
+  FRESHNESS_2027_01,
+);
 
 function patchList(list: string[], map: Record<string, string>): string[] {
   return (list ?? []).map((item) => map[item] ?? item);
