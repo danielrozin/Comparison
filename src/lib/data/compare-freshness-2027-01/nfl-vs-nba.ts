@@ -128,7 +128,8 @@ export const NFL_VS_NBA: Record<string, CompareContentOverride> = {
       },
     },
     // No source, and the two shares cannot both be U.S. viewing shares.
-    dropAttributeSlugs: ["u-s-viewership-market-share"],
+    // median-player-salary has no source (also dropped on nfl-vs-nba-revenue).
+    dropAttributeSlugs: ["u-s-viewership-market-share", "median-player-salary"],
     prosCons: {
       [NFL]: {
         "Teams generated about $23.5 billion in 2025, nearly double the NBA":
@@ -249,7 +250,8 @@ export const NFL_VS_NBA: Record<string, CompareContentOverride> = {
       },
     },
     // No source for either row.
-    dropAttributeSlugs: ["u-s-viewership-market-share", "median-player-salary"],
+    // Stadium utilization rates have no source.
+    dropAttributeSlugs: ["u-s-viewership-market-share", "median-player-salary", "stadium-capacity-utilization"],
     prosCons: {
       [NFL]: {
         "Mobile gambling integration reaches $10 billion in annual sports betting volume":

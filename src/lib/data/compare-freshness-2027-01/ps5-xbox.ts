@@ -42,7 +42,18 @@ export const PS5_VS_XBOX: Record<string, CompareContentOverride> = {
   // dual-issue figure with Microsoft's standard one.
   "ps5-pro-vs-xbox-series-x": {
     checkedOn: FRESHNESS_2027_01_CHECK_DATE,
-    dropAttributeSlugs: ["gpu-tflops", "exclusive-aaa-game-titles", "exclusive-aaa-franchises-2024-2026-"],
+    // Dropping rows lets lower stored rows into the 25-row table; the last two
+    // here surfaced that way and have no source ("90 TFLOPS" ray tracing,
+    // "120 (2024)" 4K frame rate).
+    dropAttributeSlugs: [
+      "gpu-tflops",
+      "exclusive-aaa-game-titles",
+      "exclusive-aaa-franchises-2024-2026-",
+      "ray-tracing-performance",
+      "target-4k-gaming-frame-rate",
+    ],
+    metaDescription:
+      "PS5 Pro or Xbox Series X? Compare GPU power (16.7 vs 12 TFLOPS), 2026 US prices ($899.99 vs $799.99), disc drives, exclusives and Game Pass.",
     keyDifferences: {
       "Platform Exclusives": {
         entityBValue: "Halo, Forza (also on PC); Starfield also on PS5 since April 2026",
@@ -169,6 +180,15 @@ export const PS5_VS_XBOX: Record<string, CompareContentOverride> = {
       },
     },
     dropAttributeSlugs: [
+      // Surfaced into the 25-row table once the rows below were dropped:
+      // unsourced or wrong (PS5 plays most of the 4,000+ PS4 games).
+      "market-share-2026",
+      "backward-compatibility-support",
+      "backwards-compatible-generations",
+      "years-of-optimization",
+      "multi-platform-game-performance-edge",
+      "exclusive-game-optimization-maturity",
+      "ssd-load-time-advantage",
       "market-share-january-2026-",
       "market-share-percentage",
       "year-over-year-market-share-change",
