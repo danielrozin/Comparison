@@ -25,6 +25,23 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "For streaming, the key factors are the ability to unblock region-locked libraries (Netflix US, BBC iPlayer, Disney+), server speed, and consistency of unblocking over time. A Versus B streaming-specific VPN comparisons highlight these factors in a dedicated attribute row.",
       },
     ],
+    "email-hosting": [
+      {
+        question: "What is the cheapest way to get email on my own domain?",
+        answer:
+          "As of December 2026, Zoho Mail has a free plan for up to 5 users with 5 GB each on one custom domain, without IMAP, POP or ActiveSync. Paid Zoho Mail Lite starts at $1 per user per month billed yearly. Google Workspace and Microsoft 365 business plans both start at $7 per user per month on an annual plan.",
+      },
+      {
+        question: "Is Google Workspace or Microsoft 365 better for business email?",
+        answer:
+          "Their list prices match: $7, $14 or $22 per user per month on annual plans. Microsoft 365 gives every business plan a 100 GB mailbox and 1 TB of OneDrive; Google Workspace pools 30 GB, 2 TB or 5 TB per user shared by Gmail and Drive. Choose by the apps your team already uses.",
+      },
+      {
+        question: "Which email service is the most private?",
+        answer:
+          "Proton Mail stores mail with zero-access encryption and end-to-end encrypts mail between Proton users; subject lines are not end-to-end encrypted. Fastmail encrypts mail in transit and at rest but says it does not offer end-to-end encryption in its own apps. Gmail does not offer end-to-end encryption on personal accounts.",
+      },
+    ],
     "hosting-domains": [
       {
         question: "How does A Versus B compare web hosting providers?",

@@ -66,6 +66,46 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/vpn-security",
   },
 
+  "email-hosting": {
+    slug: "email-hosting",
+    title: "Email Hosting Comparison: Google Workspace, Microsoft 365, Zoho, Proton & Gmail (2026)",
+    description:
+      "Compare email hosting and inboxes side by side: Google Workspace vs Microsoft 365, Zoho Mail, Proton Mail, Fastmail, Outlook and Gmail. December 2026 prices from official pages.",
+    h1: "Email Hosting Comparison Hub (2026)",
+    intro:
+      "Picking an email service comes down to three questions: do you need an address on your own domain, how much do you want to pay per mailbox, and how much privacy do you need. Google Workspace and Microsoft 365 both list $7, $14 and $22 per user per month on annual plans, and differ on apps and storage. Zoho Mail is the low-cost route, with a free plan for up to 5 users on one domain and paid mailboxes from $1 per user per month billed yearly. Proton Mail encrypts your inbox with zero-access encryption, and Fastmail gives 60 GB with custom domains for $5 a month billed yearly. Prices on this hub are US list prices read from each provider in December 2026; check them again before you buy.",
+    comparisonSlugs: [
+      "google-workspace-vs-microsoft-365",
+      "zoho-mail-vs-google-workspace",
+      "outlook-vs-gmail",
+      "proton-mail-vs-gmail",
+      "fastmail-vs-proton-mail",
+    ],
+    faqs: [
+      {
+        q: "What is the cheapest business email with my own domain?",
+        a: "Zoho Mail Free covers up to 5 users with 5 GB each on one custom domain, without IMAP, POP or ActiveSync. Zoho Mail Lite costs $1 per user per month billed yearly. Google Workspace Business Starter and Microsoft 365 Business Basic both cost $7 per user per month on an annual plan, as of December 2026.",
+      },
+      {
+        q: "Google Workspace or Microsoft 365 for a small business?",
+        a: "Both list the same prices: $7, $14 or $22 per user per month on annual plans. Microsoft 365 gives every business plan a 100 GB mailbox and 1 TB of OneDrive and adds desktop Office apps from Business Standard. Google Workspace is browser-first and pools 30 GB, 2 TB or 5 TB per user by plan.",
+      },
+      {
+        q: "Is Gmail or Outlook better for a free personal account?",
+        a: "Outlook.com gives a 15 GB mailbox kept apart from 5 GB of OneDrive. Gmail's free 15 GB is shared with Google Drive and Google Photos. Gmail suits Android and Google Docs users; Outlook suits Windows and Office users.",
+      },
+      {
+        q: "Which email service is the most private?",
+        a: "Proton Mail stores mail with zero-access encryption and end-to-end encrypts mail between Proton users, though subject lines are not end-to-end encrypted. Fastmail encrypts mail in transit and at rest but says it does not offer end-to-end encryption in its own apps.",
+      },
+      {
+        q: "Do I need an office suite with my email?",
+        a: "Not always. Google Workspace and Microsoft 365 bundle email with documents, storage and video meetings. Zoho Mail Lite, Fastmail and Proton Mail Plus are email-first and cost less per mailbox. Zoho Workplace adds office apps to Zoho Mail from $3 per user per month billed yearly.",
+      },
+    ],
+    categoryAnchor: "software/email-hosting",
+  },
+
   "project-management": {
     slug: "project-management",
     title:
