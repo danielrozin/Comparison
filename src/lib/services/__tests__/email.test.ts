@@ -12,6 +12,7 @@ vi.mock("resend", () => ({
 
 import {
   DEFAULT_ADMIN_NOTIFICATION_EMAILS,
+  FORM_NOTIFICATION_EMAILS,
   notificationReplyTo,
   parseAdminNotificationEmails,
   sendNotificationEmail,
@@ -253,5 +254,41 @@ describe("sendNotificationEmail reply-to", () => {
     expect(result).toEqual({ success: true, method: "web3forms" });
     const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
     expect(body.replyto).toBe("ava.wilson@example.com");
+  });
+});
+
+describe("sendNotificationEmail recipients", () => {
+  const previousKey = process.env.RESEND_API_KEY;
+
+  beforeEach(() => {
+    process.env.RESEND_API_KEY = "re_test_key";
+    resetResendRateLimitClock();
+    resendSend.mockReset();
+    resendSend.mockResolvedValue({ data: { id: "x" }, error: null });
+  });
+
+  afterEach(() => {
+    resetResendRateLimitClock();
+    if (previousKey === undefined) delete process.env.RESEND_API_KEY;
+    else process.env.RESEND_API_KEY = previousKey;
+  });
+
+  it("sends visitor form submissions to the site inbox and Daniel", async () => {
+    expect([...FORM_NOTIFICATION_EMAILS]).toEqual(["hello@aversusb.net", "daniarozin@gmail.com"]);
+
+    await sendNotificationEmail({
+      subject: "New contact: General Inquiry",
+      type: "contact-General Inquiry",
+      message: "hi",
+      senderEmail: "lead@example.com",
+      recipients: FORM_NOTIFICATION_EMAILS,
+    });
+
+    expect(resendSend.mock.calls[0][0].to).toEqual(["hello@aversusb.net", "daniarozin@gmail.com"]);
+  });
+
+  it("keeps the admin list for reports that name no recipients", async () => {
+    await sendNotificationEmail({ subject: "Cron", type: "cron-report", message: "ok" });
+    expect(resendSend.mock.calls[0][0].to).toEqual([...DEFAULT_ADMIN_NOTIFICATION_EMAILS]);
   });
 });

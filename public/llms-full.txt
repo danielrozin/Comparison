@@ -330,7 +330,7 @@ Full blog at: https://www.aversusb.net/blog
 
 - Website: https://www.aversusb.net
 - Contact: https://www.aversusb.net/contact
-- Email: daniel@adgpt.com
+- Email: hello@aversusb.net
 - API docs: https://www.aversusb.net/developers
 - Terms: https://www.aversusb.net/terms
 - Privacy: https://www.aversusb.net/privacy

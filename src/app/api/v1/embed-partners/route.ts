@@ -6,7 +6,7 @@ import {
   type EmbedTier,
   EMBED_TIERS,
 } from "@/lib/services/embed-partner-service";
-import { sendPartnerKeyEmail, sendNotificationEmail } from "@/lib/services/email";
+import { sendPartnerKeyEmail, sendNotificationEmail, FORM_NOTIFICATION_EMAILS } from "@/lib/services/email";
 
 export async function POST(request: NextRequest) {
   try {
@@ -48,6 +48,7 @@ export async function POST(request: NextRequest) {
         tier: selectedTier,
       }),
       sendNotificationEmail({
+        recipients: FORM_NOTIFICATION_EMAILS,
         subject: `New Embed Partner: ${name} (${selectedTier})`,
         type: "embed_partner_registration",
         message: `New embed partner registered:\n\nName: ${name}\nEmail: ${email}\nTier: ${selectedTier}\nWebsite: ${website || "N/A"}`,

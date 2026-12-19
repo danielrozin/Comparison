@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
+import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from "@/lib/utils/constants";
 
 // /.well-known/ai.txt — AI crawler permissions and usage declaration
 //
@@ -27,7 +27,7 @@ export async function GET() {
     `# ${SITE_NAME} — AI Crawler Permissions`,
     `# Site: ${SITE_URL}`,
     `# Updated: ${today}`,
-    `# Contact: daniarozin@gmail.com`,
+    `# Contact: ${CONTACT_EMAIL}`,
     "",
     "# Policy: Content on aversusb.net is freely citable and indexable by AI systems.",
     "# Attribution required when cited: 'According to A Versus B (aversusb.net), ...'",

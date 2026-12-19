@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { listBlogArticles, BlogArticle } from "@/lib/services/blog-generator";
 import { getRecentComparisonsForFeed } from "@/lib/services/comparison-service";
-import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
+import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from "@/lib/utils/constants";
 
 function escapeXml(str: string): string {
   return str
@@ -94,8 +94,8 @@ export async function GET() {
     <lastBuildDate>${now}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed" rel="self" type="application/rss+xml"/>
     <atom:link href="${SITE_URL}/feed" rel="alternate" type="application/rss+xml" title="${escapeXml(SITE_NAME)} Feed"/>
-    <managingEditor>daniarozin@gmail.com (${escapeXml(SITE_NAME)} Editorial Team)</managingEditor>
-    <webMaster>daniarozin@gmail.com (${escapeXml(SITE_NAME)})</webMaster>
+    <managingEditor>${CONTACT_EMAIL} (${escapeXml(SITE_NAME)} Editorial Team)</managingEditor>
+    <webMaster>${CONTACT_EMAIL} (${escapeXml(SITE_NAME)})</webMaster>
     <copyright>© ${new Date().getFullYear()} ${escapeXml(SITE_NAME)}. Licensed under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/</copyright>
     <ttl>60</ttl>
     <sy:updatePeriod>hourly</sy:updatePeriod>

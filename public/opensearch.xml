@@ -4,7 +4,7 @@
   <ShortName>A Versus B</ShortName>
   <Description>Compare anything on A Versus B — 3,000+ comparisons across technology, sports, countries, products, and more.</Description>
   <Tags>comparison versus vs compare</Tags>
-  <Contact>daniarozin@gmail.com</Contact>
+  <Contact>hello@aversusb.net</Contact>
   <Url type="text/html" template="https://www.aversusb.net/search?q={searchTerms}"/>
   <Url type="application/json" template="https://www.aversusb.net/api/search?q={searchTerms}&amp;format=json"/>
   <Url type="application/json" template="https://www.aversusb.net/api/v1/search?q={searchTerms}" rel="results"/>
