@@ -47,6 +47,7 @@ const TAXONOMY: {
       { name: "Operating Systems", patterns: /windows|macos|linux|android|ios|chrome.?os/i, tags: ["os", "operating systems"] },
       { name: "Browsers", patterns: /chrome|firefox|safari|edge|brave|opera|browser/i, tags: ["browsers", "web"] },
       { name: "Streaming & Music", patterns: /spotify|apple music|tidal|youtube music|deezer|soundcloud/i, tags: ["music", "streaming"] },
+      { name: "Privacy & Identity Protection", patterns: /incogni|deleteme|optery|lifelock|identity guard|data removal|identity theft|\baura\b/i, tags: ["privacy", "identity protection"] },
     ],
   },
   {
