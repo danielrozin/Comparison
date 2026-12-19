@@ -157,6 +157,7 @@ import { ULTRASONIC_VS_EVAPORATIVE_VS_STEAM_HUMIDIFIER } from "./ultrasonic-vs-e
 import { RX_9070_GRE_VS_RX_9060_XT } from "./rx-9070-gre-vs-rx-9060-xt";
 import { DAP_VS_PORTABLE_DAC_AMP } from "./dap-vs-portable-dac-amp";
 import { REFRESH_RATE_VS_RESOLUTION } from "./refresh-rate-vs-resolution";
+import { CHATGPT_VS_CLAUDE } from "./chatgpt-vs-claude";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -175,6 +176,7 @@ export { EDITORIAL_COMPARE_PUBLISHED_AT, EDITORIAL_COMPARE_UPDATED_AT } from "./
  */
 const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [SIGNAL_VS_WHATSAPP.slug]: SIGNAL_VS_WHATSAPP,
+  [CHATGPT_VS_CLAUDE.slug]: CHATGPT_VS_CLAUDE,
   [SIGNAL_VS_TELEGRAM.slug]: SIGNAL_VS_TELEGRAM,
   [WHATSAPP_VS_TELEGRAM.slug]: WHATSAPP_VS_TELEGRAM,
   [IPHONE_17_VS_17_PRO_VS_16_PRO.slug]: IPHONE_17_VS_17_PRO_VS_16_PRO,
