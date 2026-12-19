@@ -1115,7 +1115,157 @@ Pipedrive has the most consistently praised mobile CRM app in 2026 — fast, rel
 
 *Pricing verified against each vendor's published pricing page on **2026-07-11**. AI feature availability confirmed from each vendor's feature comparison pages. Sources: G2 CRM Software category rankings (Q2 2026), Capterra Best CRM Software (2026), PCMag Best CRM Systems (2026). Have a correction? [Email ${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).*`;
 
+// Email hosting category, 19 December 2026. Prices read that day from each provider's own pricing
+// page (Google Workspace admin help, microsoft.com, zoho.com, proton.me, fastmail.com, hostinger.com,
+// neo.space, namecheap.com); details in the matching /compare packs. No affiliate links yet.
+const BUSINESS_EMAIL_HOSTING_BODY = `*Analysis. Drafted with AI from each provider's own pricing pages. Updated December 19, 2026.*
+
+For most small teams the choice is between Google Workspace and Microsoft 365, which now list identical prices: $7, $14 or $22 per user per month on an annual plan. If you only need mail on your own domain, Zoho Mail costs far less, with a free plan for up to 5 users and paid mailboxes from $1 per user per month billed yearly. Proton Mail is the pick for encrypted email, and Fastmail for a roomy, standard inbox at $5 per user.
+
+## Business email hosting compared (December 2026) {#tldr}
+
+| # | Provider | Best for | Entry price per user per month | Mailbox storage on the entry plan | Free plan or trial |
+|---|----------|----------|--------------------------------|-----------------------------------|--------------------|
+| 1 | **Google Workspace** | Teams in Gmail and Google Docs | $7 annual, $8.40 monthly | 30 GB pooled with Drive | 14-day trial |
+| 2 | **Microsoft 365** | Teams that use Word, Excel and Outlook | $7 yearly, $8.40 monthly | 100 GB mailbox + 1 TB OneDrive | Free trial |
+| 3 | **Zoho Mail** | Lowest cost, free for up to 5 users | $1 yearly (Mail Lite 5 GB) | 5 GB | Free plan, up to 5 users |
+| 4 | **Proton Mail (Proton for Business)** | Encrypted email | $6.99 yearly (Mail Essentials) | 15 GB | No free business plan |
+| 5 | **Fastmail** | Fast, standard email with lots of space | $5 yearly, $6 monthly (Business Standard) | 60 GB | Trial up to 30 days |
+| 6 | **Hostinger Email** | Cheapest long-term prepay | $0.39 on a 48-month term, renews at $1.59 | 5 GB | 30-day money-back |
+| 7 | **Neo** | One-page site plus email | From $2.49 | 15 GB | 15-day trial |
+| 8 | **Namecheap Private Email** | Domain owners at Namecheap | $14.88 a year for 1 mailbox (Launch) | 5 GB | First month free |
+
+*Table: eight business email providers by entry price, storage and trial, US list prices read December 19, 2026. Promotional prices change often; check the provider before you buy.*
+
+For head-to-head detail, see [Google Workspace vs Microsoft 365](/compare/google-workspace-vs-microsoft-365), [Zoho Mail vs Google Workspace](/compare/zoho-mail-vs-google-workspace) and [Fastmail vs Proton Mail](/compare/fastmail-vs-proton-mail).
+
+## What five mailboxes cost for a year {#five-users}
+
+| Provider and plan | Per user per month | Five users for 12 months |
+|-------------------|--------------------|--------------------------|
+| Zoho Mail Free | $0 | $0 (no IMAP, POP or ActiveSync) |
+| Zoho Mail Lite (5 GB) | $1, billed yearly | $60 |
+| Zoho Workplace Standard | $3, billed yearly | $180 |
+| Fastmail Business Standard | $5, billed yearly | $300 |
+| Proton Mail Essentials | $6.99, billed yearly | $419.40 |
+| Google Workspace Business Starter | $7, annual plan | $420 |
+| Microsoft 365 Business Basic | $7, billed yearly | $420 |
+
+*Table: list prices before tax, December 2026. Hostinger, Neo and Namecheap price by term or bundle, so they are covered in their own sections.*
+
+## The 8 providers {#the-eight}
+
+### 1. Google Workspace {#google-workspace}
+
+Google Workspace gives you Gmail on your own domain plus Drive, Docs, Sheets, Slides, Meet, Calendar and Gemini. Business Starter is $7 per user per month on an annual plan or $8.40 month to month; Standard is $14 or $16.80; Plus is $22 or $26.40. Storage is pooled with Drive: 30 GB per user on Starter, 2 TB on Standard and 5 TB on Plus. Business plans cap at 300 users, and there is a 14-day trial.
+
+- **Pick Google Workspace if** your team already works in Gmail and Google Docs.
+- **Watch for** Starter's 30 GB, which Gmail and Drive share.
+
+### 2. Microsoft 365 {#microsoft-365}
+
+Microsoft 365 business plans list the same prices as Google Workspace: Business Basic $7, Standard $14 and Premium $22 per user per month billed yearly, or $8.40, $16.80 and $26.40 monthly. Every plan includes a 100 GB mailbox and 1 TB of OneDrive per user. Basic has web and mobile apps only; Standard and Premium add desktop Word, Excel, PowerPoint and Outlook, and Premium adds Defender for Business and Intune.
+
+- **Pick Microsoft 365 if** you need desktop Office apps or the biggest mailbox on the cheapest plan.
+
+### 3. Zoho Mail {#zoho-mail}
+
+Zoho Mail is the low-cost option. Mail Free covers up to 5 users with 5 GB each on one domain, but leaves out IMAP, POP and ActiveSync, so you use Zoho's own apps, and Zoho says it is available only in select data centers. Mail Lite costs $1 (5 GB) or $1.25 (10 GB) per user per month and Mail Premium $4 (50 GB), all billed yearly. Zoho Workplace adds Writer, Sheet, Show, WorkDrive and Meeting from $3 per user per month billed yearly or $4 monthly.
+
+- **Pick Zoho Mail if** price per mailbox matters most.
+- **Watch for** yearly-only billing on Mail Lite and Mail Premium.
+
+### 4. Proton Mail (Proton for Business) {#proton}
+
+Proton stores mail with zero-access encryption and end-to-end encrypts mail between Proton users; subject lines are not end-to-end encrypted. Business plans, billed yearly, are Mail Essentials at $6.99 per user per month (15 GB, 3 domains), Mail Professional at $12.99 (1 TB, 15 domains, adds Proton VPN and Pass) and Mail Business at $19.99 (3 TB, 20 domains).
+
+- **Pick Proton if** encrypted email is the reason you are choosing.
+- **Watch for** mail to Gmail or Outlook addresses, which is not end-to-end encrypted unless you send a password-protected email.
+
+### 5. Fastmail {#fastmail}
+
+Fastmail's business plans are Basic at $3 per user per month billed yearly (6 GB, no custom domain), Standard at $5 (60 GB) and Professional at $9 (150 GB); monthly billing costs $1 more per user. You can choose EU or USA data residency. Fastmail says it does not offer end-to-end encryption in its own apps. There is a trial of up to 30 days and no free plan.
+
+- **Pick Fastmail if** you want a large, standard inbox on your domain without an office suite.
+- **Watch for** Business Basic, which does not support custom domains.
+
+### 6. Hostinger Email {#hostinger}
+
+Hostinger's prices are promotional and tied to a 48-month term. Starter Business is $0.39 per mailbox per month (5 GB), renewing at $1.59; Standard Business $0.99 (20 GB), renewing at $2.79; Premium Business $1.99 (50 GB), renewing at $3.99. On Starter that means paying $18.72 per mailbox up front for four years. Hostinger offers a 30-day money-back guarantee instead of a free trial and has no document suite.
+
+- **Pick Hostinger if** you want the lowest cost over several years and are happy to prepay.
+- **Watch for** the renewal price after the first term.
+
+### 7. Neo {#neo}
+
+Neo comes from the company behind Titan email. Its plans list Business Starter at $2.49 per mailbox per month (15 GB), Business Standard at $4.99 (50 GB) and Business Max at $9.99 (100 GB), with discounts for longer terms, a 15-day free trial and a one-page website builder included.
+
+- **Pick Neo if** you are a solo founder who wants email and a simple website in one place.
+
+### 8. Namecheap Private Email {#namecheap}
+
+Namecheap sells email by the bundle and the year: Launch is $14.88 a year for 1 mailbox with 5 GB, Expand $41.88 a year for 3 mailboxes and Scale $71.88 a year for 5 mailboxes. The first month is free. It suits people who already keep their domain at Namecheap.
+
+- **Pick Namecheap if** your domain is there and you need one to five mailboxes.
+
+## How to choose {#how-to-choose}
+
+1. **Decide whether you need an office suite.** If you want documents, storage and video calls in one bill, it is Google Workspace or Microsoft 365. If you only need mail, the email-only hosts cost far less.
+2. **Count mailboxes and multiply.** A $6 difference per user per month is $360 a year for five people.
+3. **Check how you will read mail.** Zoho's free plan works only in Zoho's apps; desktop clients such as Outlook or Apple Mail need IMAP or ActiveSync on a paid plan.
+4. **Read the renewal price.** Hostinger and other promotional prices apply to the first term only.
+5. **Decide how much privacy you need.** Of these eight, Proton is the one built around end-to-end encryption.`;
+
 export const BEST_CONFIG: Record<string, BestEntry> = {
+  "business-email-hosting": {
+    slug: "business-email-hosting",
+    title: "Best Business Email Hosting (Dec 2026): 8 Providers Compared | aversusb.net",
+    description:
+      "Compare 8 business email hosts: Google Workspace, Microsoft 365, Zoho Mail, Proton, Fastmail, Hostinger, Neo and Namecheap by price per user, storage and trials. December 2026.",
+    h1: "Best Business Email Hosting (December 2026): 8 Providers Compared",
+    authorName: "AversusB Editorial Team",
+    authorUrl: "/about",
+    publishedAt: "2026-12-19",
+    updatedAt: "2026-12-19",
+    category: "technology",
+    bodyMarkdown: BUSINESS_EMAIL_HOSTING_BODY,
+    listItems: [
+      { position: 1, name: "Google Workspace", anchor: "google-workspace" },
+      { position: 2, name: "Microsoft 365", anchor: "microsoft-365" },
+      { position: 3, name: "Zoho Mail", anchor: "zoho-mail" },
+      { position: 4, name: "Proton Mail (Proton for Business)", anchor: "proton" },
+      { position: 5, name: "Fastmail", anchor: "fastmail" },
+      { position: 6, name: "Hostinger Email", anchor: "hostinger" },
+      { position: 7, name: "Neo", anchor: "neo" },
+      { position: 8, name: "Namecheap Private Email", anchor: "namecheap" },
+    ],
+    faqs: [
+      {
+        q: "What is the best business email hosting?",
+        a: "For most small teams it is Google Workspace or Microsoft 365, which both list $7, $14 or $22 per user per month on annual plans. Pick Google Workspace if you work in Gmail and Google Docs, and Microsoft 365 if you need desktop Office apps. If you only need mail, Zoho Mail costs far less.",
+      },
+      {
+        q: "What is the cheapest business email?",
+        a: "Zoho Mail Free covers up to 5 users with 5 GB each on one domain. Paid Zoho Mail Lite is $1 per user per month billed yearly. Hostinger's Starter Business lists $0.39 per mailbox per month, but only on a 48-month prepaid term, renewing at $1.59.",
+      },
+      {
+        q: "Can I get business email for free?",
+        a: "Yes, from Zoho Mail: its free plan gives up to 5 users a 5 GB mailbox each on one custom domain. It does not include IMAP, POP or ActiveSync, so you read mail in Zoho's own web and mobile apps, and Zoho says it is available only in select data centers.",
+      },
+      {
+        q: "Can I use Gmail with my own domain?",
+        a: "Yes, through Google Workspace, which puts Gmail on your domain from $7 per user per month on an annual plan or $8.40 month to month. A free personal Gmail account does not support a custom domain.",
+      },
+      {
+        q: "Which business email is the most secure?",
+        a: "Proton Mail stores mail with zero-access encryption and end-to-end encrypts mail between Proton users; its business plans start at $6.99 per user per month billed yearly. Microsoft 365 Business Premium and Google Workspace Business Plus add security and device-management tools for larger teams.",
+      },
+      {
+        q: "How much does business email cost for 5 people?",
+        a: "At December 2026 list prices for a year: $60 on Zoho Mail Lite, $300 on Fastmail Business Standard, $419.40 on Proton Mail Essentials, and $420 on either Google Workspace Business Starter or Microsoft 365 Business Basic, before tax.",
+      },
+    ],
+  },
   "cloud-platforms-2026": {
     slug: "cloud-platforms-2026",
     title: "Best Cloud Platforms 2026: 8 Top Providers Compared | aversusb.net",
