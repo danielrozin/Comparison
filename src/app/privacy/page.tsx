@@ -85,7 +85,7 @@ const privacyFaqSchema = {
       name: "What personal data does A Versus B collect?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A Versus B collects minimal data: anonymous usage analytics (page views, device type, country), email addresses only when you voluntarily subscribe to our newsletter, and comparison vote data stored without personally identifiable information.",
+        text: "A Versus B collects minimal data: anonymous usage analytics (page views, device type, country), basic logs of AI assistant connector use (which tool was used and which page was returned, never your question), email addresses only when you voluntarily subscribe to our newsletter, and comparison vote data stored without personally identifiable information.",
       },
     },
     {
@@ -101,7 +101,7 @@ const privacyFaqSchema = {
       name: "Does A Versus B sell or share personal data with third parties?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. A Versus B does not sell personal data. We share anonymized analytics data with our analytics provider (Plausible Analytics) only. We do not share personal information with advertisers.",
+        text: "No. A Versus B does not sell personal data. We share anonymized analytics data with our analytics providers (PostHog and Google Analytics) only. We do not share personal information with advertisers.",
       },
     },
     {

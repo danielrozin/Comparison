@@ -17,14 +17,13 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.aversu
 // ("Website: www.aversusb.net"). Derived from SITE_URL so it can never drift.
 export const SITE_DOMAIN = SITE_URL.replace(/^https?:\/\//, "");
 
-// The single public contact address. DAN-2603: every legal template used to
-// hardcode contact@comparison.com — a domain a third party owns and parks, so
-// every contact route the site advertised was undeliverable to us. This is
-// env-driven so the address can be repointed the moment a mailbox exists on a
-// domain we control (aversusb.net has no MX today; see the ticket). Only change
-// the default to an address whose MX has been probed and answers 250.
+// The single public contact address, shown on every page, feed and machine
+// file. DAN-2603: legal templates once hardcoded contact@comparison.com, a
+// parked third-party domain. Founder decision (Dec 19 2026): the site's address
+// is hello@aversusb.net, with its inbox hosted on Hostinger. Env-driven so it
+// can be repointed without a code change.
 export const CONTACT_EMAIL = (
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "daniarozin@gmail.com"
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@aversusb.net"
 )
   .replace(/\s+/g, "")
   .toLowerCase();
@@ -99,6 +98,7 @@ export const SOFTWARE_SUBCATEGORIES: { slug: string; name: string; icon: string;
   { slug: "design-creative", name: "Design & Creative", icon: "🎨", keywords: ["figma", "sketch", "canva", "photoshop", "illustrator", "lightroom", "premiere", "davinci", "after effects", "capcut", "procreate", "affinity", "adobe"] },
   { slug: "communication", name: "Communication & Collaboration", icon: "💬", keywords: ["slack", "teams", "zoom", "google meet", "discord", "loom", "webex", "confluence"] },
   { slug: "cloud-devtools", name: "Cloud & DevTools", icon: "☁️", keywords: ["aws", "azure", "google cloud", "vercel", "netlify", "github", "gitlab", "docker", "kubernetes", "terraform", "vscode", "intellij", "supabase", "firebase", "heroku", "digitalocean", "java vs", "java-vs", "typescript"] },
+  { slug: "course-platforms", name: "Course & Creator Platforms", icon: "🎓", keywords: ["teachable", "thinkific", "kajabi", "podia", "learnworlds", "online course", "course platform"] },
   { slug: "email-crm", name: "Email Marketing & CRM", icon: "📧", keywords: ["mailchimp", "hubspot", "salesforce", "klaviyo", "convertkit", "brevo", "constant contact", "pipedrive", "zoho", "zendesk", "intercom", "freshdesk", "crm", "email marketing"] },
   { slug: "finance-accounting", name: "Finance & Accounting", icon: "💳", keywords: ["quickbooks", "xero", "freshbooks", "wave", "stripe", "paypal", "square", "accounting", "invoicing", "venmo", "cash app", "klarna", "zelle"] },
   { slug: "password-privacy", name: "Password & Privacy", icon: "🔑", keywords: ["1password", "lastpass", "bitwarden", "dashlane", "keeper", "protonmail", "signal", "telegram", "brave", "duckduckgo", "tor", "password manager", "privacy"] },

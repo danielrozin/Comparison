@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPrisma } from "@/lib/db/prisma";
 import { logAdminEvent } from "@/lib/services/admin-logger";
-import { sendNotificationEmail, sendOutreachEmail } from "@/lib/services/email";
+import { sendNotificationEmail, FORM_NOTIFICATION_EMAILS, sendOutreachEmail } from "@/lib/services/email";
 import { getPostHogClient } from "@/lib/posthog-server";
 import {
   MISSING_COMPARE_NOTIFY_SOURCE,
@@ -115,6 +115,7 @@ export async function POST(request: NextRequest) {
 
     // Send email notification to admin
     await sendNotificationEmail({
+      recipients: FORM_NOTIFICATION_EMAILS,
       subject: "New Newsletter Subscriber",
       type: "newsletter_subscribe",
       message: `New subscriber: ${normalizedEmail}\nSource: ${source || "unknown"}${referrerSlug ? `\nReferrer: ${referrerSlug}` : ""}`,

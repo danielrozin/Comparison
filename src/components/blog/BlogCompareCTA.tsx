@@ -95,8 +95,8 @@ export function BlogCompareCTA({
 
       {/* Sticky mobile bar — md:hidden so desktop stays mid-article only */}
       <div
-        className={`fixed bottom-0 inset-x-0 z-40 md:hidden transition-transform duration-200 ${
-          showSticky ? "translate-y-0" : "translate-y-full"
+        className={`fixed bottom-[var(--bottom-nav-offset,0px)] inset-x-0 z-40 md:hidden transition-[transform,bottom] duration-300 ${
+          showSticky ? "translate-y-0" : "translate-y-[calc(100%+var(--bottom-nav-offset,0px))]"
         }`}
         data-sticky-cta={showSticky ? "on" : "off"}
         role="complementary"

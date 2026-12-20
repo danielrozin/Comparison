@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
+import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/utils/constants";
 import { JsonLd } from "@/components/schema/JsonLd";
 
 const PAGE_URL = `${SITE_URL}/browser-comparison-2026/methodology`;
@@ -242,7 +242,7 @@ export default function BrowserMethodologyPage() {
         <h2 id="browsmethod-5-correction-policy" className="text-2xl font-display font-bold text-text">5. Correction policy</h2>
         <p className="text-text-secondary leading-relaxed">
           Errors can be reported to{" "}
-          <a href="mailto:daniarozin@gmail.com" className="text-primary-600 hover:underline">daniarozin@gmail.com</a>.
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-600 hover:underline">{CONTACT_EMAIL}</a>.
           Please include the specific claim, your correction, and a primary source. We aim to respond
           within 48 hours and publish corrections with a visible notice and updated{" "}
           <code className="text-sm bg-surface-alt px-1 rounded">dateModified</code>.

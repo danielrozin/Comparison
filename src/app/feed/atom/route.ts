@@ -18,7 +18,7 @@
 import { NextResponse } from "next/server";
 import { listBlogArticles, BlogArticle } from "@/lib/services/blog-generator";
 import { getRecentComparisonsForFeed } from "@/lib/services/comparison-service";
-import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
+import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from "@/lib/utils/constants";
 
 function escapeXml(str: string): string {
   return str
@@ -118,7 +118,7 @@ export async function GET() {
   <author>
     <name>${escapeXml(SITE_NAME)} Editorial Team</name>
     <uri>${SITE_URL}/about</uri>
-    <email>daniarozin@gmail.com</email>
+    <email>${CONTACT_EMAIL}</email>
   </author>
   <rights>© ${new Date().getFullYear()} ${escapeXml(SITE_NAME)}. Licensed under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/</rights>
   <generator uri="${SITE_URL}" version="1.0">${escapeXml(SITE_NAME)}</generator>

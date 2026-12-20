@@ -24,6 +24,21 @@ export function MobileBottomNav() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
+  // Other fixed bottom bars (compare CTAs) read this so they sit above the
+  // nav instead of underneath it, and drop down when the nav hides.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty(
+      "--bottom-nav-offset",
+      hidden ? "env(safe-area-inset-bottom)" : "calc(3.5rem + env(safe-area-inset-bottom))",
+    );
+  }, [hidden]);
+  useEffect(() => {
+    return () => {
+      document.documentElement.style.removeProperty("--bottom-nav-offset");
+    };
+  }, []);
+
   const isHome = pathname === "/";
   const isTrending = pathname === "/trending";
   const isBlog = pathname?.startsWith("/blog") ?? false;

@@ -42,17 +42,47 @@ export function CompareNextStepCTA({
     : "Browse trending comparisons";
 
   useEffect(() => {
+    // The bar used to show for the whole 18-82% band, so on phones it sat on
+    // top of the Related Comparisons cards and, on scroll-up, on top of the
+    // bottom nav (both are fixed to the bottom edge). Now it shows only while
+    // the reader scrolls down (when the bottom nav hides) and never while the
+    // related grid or the footer is on screen.
+    let lastY = window.scrollY;
+    const visibleBlockers = new Set<Element>();
+    const blockers = Array.from(
+      document.querySelectorAll("#related-comparisons, footer"),
+    );
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) visibleBlockers.add(entry.target);
+              else visibleBlockers.delete(entry.target);
+            }
+            if (visibleBlockers.size > 0) setShowSticky(false);
+          })
+        : null;
+    blockers.forEach((el) => io?.observe(el));
+
     function onScroll() {
       const scrolled = window.scrollY;
+      const delta = scrolled - lastY;
+      lastY = scrolled;
       const docH =
         document.documentElement.scrollHeight - window.innerHeight;
       const pct = docH > 0 ? scrolled / docH : 0;
-      // After leaving hero/verdict; hide near footer / bottom related grid
-      setShowSticky(pct > 0.18 && pct < 0.82);
+      setShowSticky((prev) => {
+        if (pct <= 0.18 || pct >= 0.82 || visibleBlockers.size > 0) return false;
+        if (delta < -2) return false;
+        if (delta > 2) return true;
+        return prev;
+      });
     }
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io?.disconnect();
+    };
   }, []);
 
   // ROO-453: clean href; the source rides on data-source-page.
@@ -166,14 +196,14 @@ export function CompareNextStepCTA({
 
       {/* Sticky mobile bar — md:hidden; bounce recovery after scroll */}
       <div
-        className={`fixed bottom-0 inset-x-0 z-40 md:hidden transition-transform duration-200 ${
-          showSticky ? "translate-y-0" : "translate-y-full"
+        className={`fixed bottom-[var(--bottom-nav-offset,env(safe-area-inset-bottom))] inset-x-0 z-40 md:hidden transition-[transform,bottom] duration-300 ${
+          showSticky ? "translate-y-0" : "translate-y-[calc(100%+var(--bottom-nav-offset,0px))]"
         }`}
         data-sticky-cta={showSticky ? "on" : "off"}
         role="complementary"
         aria-label="Compare next CTA"
       >
-        <div className="mx-3 mb-3 rounded-xl border border-primary-200 bg-white/95 backdrop-blur-md shadow-lg p-3 flex items-center gap-3">
+        <div className="mx-3 mb-3 rounded-xl border border-primary-200 bg-white shadow-lg p-3 flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-primary-600">
               Compare next

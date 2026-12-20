@@ -43,6 +43,38 @@ describe("applyCompareContentOverride", () => {
     expect(out.faqs[0].question).toBe("Is Amazon Music Unlimited cheaper than YouTube Music?");
   });
 
+  it("drops duplicate rows by slug but keeps the row to show when only brackets differ", () => {
+    const entities = [
+      { id: "s", name: "Surfshark" },
+      { id: "n", name: "NordVPN" },
+    ];
+    const attr = (slug: string, name: string) => ({
+      slug,
+      name,
+      values: [
+        { entityId: "s", valueText: "$2.19", valueNumber: 2.19 },
+        { entityId: "n", valueText: "$3.99", valueNumber: 3.99 },
+      ],
+    });
+    const out = applyCompareContentOverride(
+      "nordvpn-vs-surfshark",
+      row({
+        entities,
+        attributes: [
+          attr("monthly-price-annual-plan-", "Monthly Price (Annual Plan)"),
+          attr("monthly-price-best-plan-", "Monthly Price (Best Plan)"),
+          attr("starting-monthly-price", "Starting Monthly Price"),
+          attr("starting-monthly-price-2-year-plan-", "Starting Monthly Price (2-year plan)"),
+        ],
+      } as unknown as Partial<ComparisonPageData>),
+    );
+    expect(out.attributes.map((a) => a.slug)).toEqual([
+      "monthly-price-annual-plan-",
+      "starting-monthly-price-2-year-plan-",
+    ]);
+    expect(out.attributes[0].values.map((v) => v.valueText)).toEqual(["$2.99", "$4.99"]);
+  });
+
   it("keeps the stored short answer when the override does not set one", () => {
     const out = applyCompareContentOverride("steam-vs-ea-app", row({}));
     expect(out.shortAnswer).toBe("stored short answer");

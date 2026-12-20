@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { sendNotificationEmail } from "@/lib/services/email";
+import { sendNotificationEmail, FORM_NOTIFICATION_EMAILS } from "@/lib/services/email";
 import { logAdminEvent } from "@/lib/services/admin-logger";
 
 const feedbackSchema = z.object({
@@ -21,6 +21,7 @@ export async function POST(request: NextRequest) {
     const { type, message, email, url } = parsed.data;
 
     await sendNotificationEmail({
+      recipients: FORM_NOTIFICATION_EMAILS,
       subject: `New ${type || "feedback"}: ${message.slice(0, 50)}`,
       type: type || "general",
       message,

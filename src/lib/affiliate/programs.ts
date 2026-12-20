@@ -67,6 +67,30 @@ export const AFFILIATE_PROGRAMS: AffiliateProgram[] = [
     joined: "2026-04-17",
   },
   {
+    id: "nordvpn",
+    name: "NordVPN",
+    network: "Direct",
+    status: "active",
+    commission: "100% of new monthly plans, 40% of new 1- and 2-year plans, 30% of renewals (up to $35 a sale)",
+    trackingUrl: "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=136527&url_id=902",
+    partner: "nordvpn",
+    joined: "2025-12-04",
+    notes:
+      "Nord Security affiliate program (HasOffers, aff_id 136527). Used only by the VPN deal box (src/lib/affiliate/vpn-deals.ts); no `matches`, so hero, sticky and verdict-pick buttons keep the official-site link. No brand keywords in PPC.",
+  },
+  {
+    id: "surfshark",
+    name: "Surfshark",
+    network: "Direct",
+    status: "active",
+    commission: "40% of new VPN sales (100% revenue share + $1,000 bonus at $1,000 sales through Dec 31, 2026)",
+    trackingUrl: "https://get.surfshark.net/aff_c?offer_id=2065&aff_id=42966",
+    partner: "surfshark",
+    joined: "2025-12-12",
+    notes:
+      "Surfshark affiliate program (HasOffers, aff_id 42966; VPN offer 2065 per the Dec 10, 2026 affiliate mail). Used only by the VPN deal box; no `matches`.",
+  },
+  {
     id: "expressvpn",
     name: "ExpressVPN",
     network: "Impact",

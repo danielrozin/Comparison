@@ -449,7 +449,9 @@ export default async function EntityPage({ params }: PageProps) {
               <div className="mt-2.5 flex items-center gap-3 flex-wrap">
                 <StarRating rating={rating} size="lg" reviewCount={reviewCount} inverted />
                 <span className="text-primary-200/80 text-sm font-medium">
-                  · {relatedComparisons.length} comparison{relatedComparisons.length !== 1 ? "s" : ""}
+                  {/* On phones this wraps under the stars, where a leading dot reads as a stray mark. */}
+                  <span className="hidden sm:inline" aria-hidden="true">· </span>
+                  {relatedComparisons.length} comparison{relatedComparisons.length !== 1 ? "s" : ""}
                 </span>
               </div>
             </div>
@@ -673,14 +675,14 @@ export default async function EntityPage({ params }: PageProps) {
                   href={`/compare/${comp.slug}`}
                   className="flex items-center gap-4 p-4 bg-white border border-border rounded-xl hover:border-primary-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 group"
                 >
-                  <div className="relative flex-shrink-0 h-11" style={{ width: "58px" }}>
+                  <div className="relative flex-shrink-0 h-11" style={{ width: "72px" }}>
                     <div className="absolute left-0 top-0 w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-sm font-bold text-white ring-2 ring-white shadow-sm z-10">
                       {(parts[0] || "A").charAt(0)}
                     </div>
-                    <div className="absolute left-5 top-0 w-10 h-10 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-sm font-bold text-white ring-2 ring-white shadow-sm z-0">
+                    <div className="absolute left-8 top-0 w-10 h-10 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-sm font-bold text-white ring-2 ring-white shadow-sm z-0">
                       {(parts[1] || "B").charAt(0)}
                     </div>
-                    <div className="absolute -bottom-0.5 left-[17px] z-20 w-4 h-4 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white">
+                    <div className="absolute -bottom-0.5 left-[28px] z-20 w-4 h-4 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white">
                       <span className="text-[6px] font-black text-white leading-none">VS</span>
                     </div>
                   </div>

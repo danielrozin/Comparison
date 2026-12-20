@@ -24,7 +24,7 @@
 import { Resend } from "resend";
 // Whitespace-hardened base URL (DAN-1033) — the env var has shipped with a
 // trailing space; importing the normalized constant keeps embed snippets clean.
-import { SITE_URL } from "@/lib/utils/constants";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/utils/constants";
 import { buildMemberWelcomeEmail } from "@/lib/monetization/welcome-email";
 import { resendFromAddress, resendNotificationFromAddress } from "@/lib/services/resend-from";
 import {
@@ -69,6 +69,14 @@ export function parseAdminNotificationEmails(
 const NOTIFICATION_EMAILS = parseAdminNotificationEmails(
   process.env.ADMIN_NOTIFICATION_EMAIL
 );
+// Visitor form submissions (contact, feedback and partnerships, newsletter,
+// comparison tracking, embed partners) go to the site inbox plus Daniel's
+// Gmail — founder decision, Dec 19 2026. Other admin alerts and cron reports
+// still go to NOTIFICATION_EMAILS.
+export const FORM_NOTIFICATION_EMAILS: readonly string[] = Array.from(
+  new Set([CONTACT_EMAIL, "daniarozin@gmail.com"])
+);
+
 // Outreach reply-to stays a single address (Resend replyTo / mail clients).
 const NOTIFICATION_REPLY_TO = NOTIFICATION_EMAILS[0];
 const WEB3FORMS_URL = "https://api.web3forms.com/submit";
@@ -206,12 +214,31 @@ export async function sendBatchOutreachEmails(
 
 // ─── Internal notifications (Resend primary → Web3Forms fallback) ───
 
+/**
+ * Reply-To for admin notifications: the visitor's own address, so a founder who
+ * hits Reply answers the lead instead of the no-reply sender. Only a single,
+ * plain address is accepted; anything with whitespace, line breaks, commas,
+ * angle brackets or a second @ is dropped, so a form field can never add
+ * recipients or headers.
+ */
+export function notificationReplyTo(senderEmail?: string): string | undefined {
+  if (!senderEmail) return undefined;
+  const email = senderEmail.trim();
+  if (email.length === 0 || email.length > 254) return undefined;
+  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(email)) {
+    return undefined;
+  }
+  return email;
+}
+
 export async function sendNotificationEmail(opts: {
   subject: string;
   type: string;
   message: string;
   senderEmail?: string;
   pageUrl?: string;
+  /** Who receives it; defaults to the admin list (ADMIN_NOTIFICATION_EMAIL). */
+  recipients?: readonly string[];
 }): Promise<{ success: boolean; method: string }> {
   const subject = `[A Versus B] ${opts.subject}`;
   const text = [
@@ -224,6 +251,9 @@ export async function sendNotificationEmail(opts: {
     `Time: ${new Date().toISOString()}`,
   ].join("\n");
   const context = `notification:${opts.type}`;
+  const replyTo = notificationReplyTo(opts.senderEmail);
+  const recipients =
+    opts.recipients && opts.recipients.length > 0 ? [...opts.recipients] : NOTIFICATION_EMAILS;
 
   // 1) Primary: Resend — reliably delivers to the admin mailbox. Sent from the
   //    VERIFIED notification domain (NOTIFICATION_FROM); using an unverified
@@ -245,9 +275,10 @@ export async function sendNotificationEmail(opts: {
         try {
           const { data, error } = await resend.emails.send({
             from: resendNotificationFromAddress(),
-            to: NOTIFICATION_EMAILS,
+            to: recipients,
             subject,
             text,
+            ...(replyTo ? { replyTo } : {}),
           });
           if (!error) {
             return { ok: true, rateLimited: false, id: data?.id ?? undefined };
@@ -272,7 +303,7 @@ export async function sendNotificationEmail(opts: {
 
     if (result.ok) {
       console.log(
-        `[EMAIL][resend][ok] ${context} -> ${NOTIFICATION_EMAILS.join(", ")} | id=${result.id ?? "?"}`
+        `[EMAIL][resend][ok] ${context} -> ${recipients.join(", ")} | id=${result.id ?? "?"}`
       );
       return { success: true, method: "resend" };
     }
@@ -280,7 +311,7 @@ export async function sendNotificationEmail(opts: {
       console.error(`[EMAIL][resend][throw] ${context} |`, result.errorMessage);
     } else {
       console.error(
-        `[EMAIL][resend][fail] ${context} -> ${NOTIFICATION_EMAILS.join(", ")} | ${result.errorMessage}`
+        `[EMAIL][resend][fail] ${context} -> ${recipients.join(", ")} | ${result.errorMessage}`
       );
     }
   }
@@ -298,6 +329,7 @@ export async function sendNotificationEmail(opts: {
           subject,
           from_name: "A Versus B Notifications",
           message: text,
+          ...(replyTo ? { replyto: replyTo } : {}),
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -315,7 +347,7 @@ export async function sendNotificationEmail(opts: {
 
   // 3) Last resort: log so the submission is recoverable from serverless logs.
   console.error(
-    `[EMAIL][undelivered] ${context} -> ${NOTIFICATION_EMAILS.join(", ")} | subject="${opts.subject}" message="${opts.message}" from=${opts.senderEmail || "Anonymous"} page=${opts.pageUrl || "N/A"}`
+    `[EMAIL][undelivered] ${context} -> ${recipients.join(", ")} | subject="${opts.subject}" message="${opts.message}" from=${opts.senderEmail || "Anonymous"} page=${opts.pageUrl || "N/A"}`
   );
   return { success: false, method: "undelivered" };
 }

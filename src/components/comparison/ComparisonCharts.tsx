@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useRef } from "react";
 import type { ComparisonAttribute, ComparisonEntityData } from "@/types";
+import { shownNumber } from "@/lib/utils/shown-number";
 import {
   BarChart,
   Bar,
@@ -29,6 +30,24 @@ type TabType = "bar" | "radar" | "score";
 const ENTITY_A_COLOR = "#6366f1";
 const ENTITY_B_COLOR = "#a855f7";
 
+// Defensive: numeric strings (DB decimals) are read as numbers, and
+// non-finite values are dropped so they can't break the axis domain.
+function numOf(v: unknown): number | null {
+  const n = typeof v === "string" ? Number(v) : v;
+  return typeof n === "number" && Number.isFinite(n) ? n : null;
+}
+
+type AttrValue = ComparisonAttribute["values"][number];
+
+// A row is charted only when both sides have a number and each number matches
+// what its cell shows. "Unlimited" vs 6 used to draw one full bar for the side
+// with fewer devices, and a price stored per year but shown per month drew a
+// bar twelve times too long.
+function chartNumber(v: AttrValue | undefined): number | null {
+  if (!v) return null;
+  return shownNumber(v.valueNumber, v.valueText);
+}
+
 export function ComparisonCharts({
   attributes,
   entityA,
@@ -38,23 +57,32 @@ export function ComparisonCharts({
 
   const numericAttributes = useMemo(
     () =>
-      attributes.filter((attr) =>
-        attr.values.some((v) => v.valueNumber != null)
+      attributes.filter(
+        (attr) =>
+          chartNumber(attr.values.find((v) => v.entityId === entityA.id)) != null &&
+          chartNumber(attr.values.find((v) => v.entityId === entityB.id)) != null
       ),
-    [attributes]
+    [attributes, entityA.id, entityB.id]
   );
 
   const barData = useMemo(
     () =>
       numericAttributes.map((attr) => {
         const valA =
-          attr.values.find((v) => v.entityId === entityA.id)?.valueNumber ?? 0;
+          numOf(attr.values.find((v) => v.entityId === entityA.id)?.valueNumber) ?? 0;
         const valB =
-          attr.values.find((v) => v.entityId === entityB.id)?.valueNumber ?? 0;
+          numOf(attr.values.find((v) => v.entityId === entityB.id)?.valueNumber) ?? 0;
+        // One shared axis can't hold years (2023), servers (6,500), days (30)
+        // and dollars (2.49) at once: on a 0-8,000 axis nearly every row was an
+        // invisible sliver and the chart looked empty on phones. Each row is
+        // drawn as a share of its own larger value; the tooltip and the
+        // screen-reader table keep the real numbers.
+        const max = Math.max(Math.abs(valA), Math.abs(valB));
         return {
           name: attr.name,
-          [entityA.name]: valA,
-          [entityB.name]: valB,
+          [entityA.name]: max > 0 ? Math.round((Math.abs(valA) / max) * 100) : 0,
+          [entityB.name]: max > 0 ? Math.round((Math.abs(valB) / max) * 100) : 0,
+          raw: { [entityA.name]: valA, [entityB.name]: valB } as Record<string, number>,
           unit: attr.unit || "",
         };
       }),
@@ -65,9 +93,9 @@ export function ComparisonCharts({
     () =>
       numericAttributes.map((attr) => {
         const valA =
-          attr.values.find((v) => v.entityId === entityA.id)?.valueNumber ?? 0;
+          numOf(attr.values.find((v) => v.entityId === entityA.id)?.valueNumber) ?? 0;
         const valB =
-          attr.values.find((v) => v.entityId === entityB.id)?.valueNumber ?? 0;
+          numOf(attr.values.find((v) => v.entityId === entityB.id)?.valueNumber) ?? 0;
         const max = Math.max(Math.abs(valA), Math.abs(valB), 1);
         return {
           attribute: attr.name,
@@ -88,8 +116,8 @@ export function ComparisonCharts({
       if (valObjA?.winner && !valObjB?.winner) winsA++;
       else if (valObjB?.winner && !valObjA?.winner) winsB++;
       else {
-        const numA = valObjA?.valueNumber ?? 0;
-        const numB = valObjB?.valueNumber ?? 0;
+        const numA = numOf(valObjA?.valueNumber) ?? 0;
+        const numB = numOf(valObjB?.valueNumber) ?? 0;
         if (attr.higherIsBetter === true) {
           if (numA > numB) winsA++;
           else if (numB > numA) winsB++;
@@ -209,6 +237,13 @@ export function ComparisonCharts({
   );
 }
 
+/** The real value behind a bar (bars are drawn as a share of the row max). */
+function rawOf(row: Record<string, unknown>, entityName: string): string {
+  const raw = row.raw as Record<string, number> | undefined;
+  const v = raw?.[entityName];
+  return typeof v === "number" ? v.toLocaleString("en-US") : "—";
+}
+
 /* ========== Bar Chart ========== */
 function BarChartView({
   data,
@@ -224,7 +259,7 @@ function BarChartView({
   return (
     <div>
       <p className="text-sm text-text-secondary mb-4 text-center">
-        Side-by-side comparison of numeric attributes
+        Each row shows both values as a share of the larger one. Hover or tap a bar for the real number.
       </p>
       {/* Screen-reader data table — same data as the bar chart */}
       <table className="sr-only" aria-label={`${entityAName} vs ${entityBName} numeric comparison`}>
@@ -239,8 +274,8 @@ function BarChartView({
           {data.map((row) => (
             <tr key={String(row.name)}>
               <th scope="row">{String(row.name)}</th>
-              <td>{row[entityAName] != null ? `${row[entityAName]}${row.unit ? ` ${row.unit}` : ""}` : "—"}</td>
-              <td>{row[entityBName] != null ? `${row[entityBName]}${row.unit ? ` ${row.unit}` : ""}` : "—"}</td>
+              <td>{rawOf(row, entityAName)}{row.unit ? ` ${row.unit}` : ""}</td>
+              <td>{rawOf(row, entityBName)}{row.unit ? ` ${row.unit}` : ""}</td>
             </tr>
           ))}
         </tbody>
@@ -252,7 +287,7 @@ function BarChartView({
           margin={{ top: 5, right: 30, left: 10, bottom: 5 }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-          <XAxis type="number" tick={{ fontSize: 12 }} />
+          <XAxis type="number" domain={[0, 100]} tick={false} axisLine={false} />
           <YAxis
             type="category"
             dataKey="name"
@@ -265,9 +300,10 @@ function BarChartView({
               border: "1px solid #e5e7eb",
               boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
             }}
-            formatter={(value, _name, props: { payload?: { unit?: string } }) => {
-              const unit = props?.payload?.unit ?? "";
-              return [`${value}${unit ? ` ${unit}` : ""}`, _name];
+            formatter={(_value, _name, props: { payload?: Record<string, unknown> }) => {
+              const payload = props?.payload ?? {};
+              const unit = typeof payload.unit === "string" ? payload.unit : "";
+              return [`${rawOf(payload, String(_name))}${unit ? ` ${unit}` : ""}`, _name];
             }}
           />
           <Legend wrapperStyle={{ fontSize: "13px" }} />

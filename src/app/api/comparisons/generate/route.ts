@@ -85,7 +85,14 @@ async function loadRow(slug: string): Promise<ComparisonPageData | null> {
  */
 async function captureServerEvent(
   event: string,
-  properties: { slug: string; reason: string; duration_ms: number; error_message?: string },
+  properties: {
+    slug: string;
+    reason: string;
+    duration_ms: number;
+    error_message?: string;
+    /** Set when a verified AI agent (e.g. ChatGPT's agent) started the build. */
+    verified_agent?: string;
+  },
 ) {
   try {
     getPostHogClient().capture({
@@ -274,6 +281,7 @@ export async function POST(request: NextRequest) {
       slug: genSlug,
       reason: "user_request",
       duration_ms: 0,
+      ...(bot.verifiedAgent ? { verified_agent: bot.verifiedAgent } : {}),
     });
 
     let result;
@@ -325,6 +333,7 @@ export async function POST(request: NextRequest) {
         slug: result.comparison.slug,
         reason: saved.status,
         duration_ms: Date.now() - startedAt,
+        ...(bot.verifiedAgent ? { verified_agent: bot.verifiedAgent } : {}),
       });
       if (saved.promoted) {
         await captureServerEvent("generated_page_promoted", {

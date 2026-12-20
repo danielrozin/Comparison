@@ -22,9 +22,20 @@ const SRC = join(process.cwd(), "src");
 const FORBIDDEN = [
   // Owned and parked by a third party — never ours.
   "comparison.com",
-  // Ours, but MX-less: the apex resolves to Vercel and accepts no mail.
+  // Ours: only hello@aversusb.net (the founder-chosen inbox, Dec 19 2026) may
+  // be published. Any other @aversusb.net mailbox (corrections@, ops@) has no
+  // inbox behind it.
   "@aversusb.net",
+  // A founder's other company — not a contact route for this site.
+  "adgpt.com",
 ];
+
+/** Addresses on a forbidden domain that are allowed anyway. */
+const ALLOWED = ["hello@aversusb.net"];
+
+function withoutAllowed(line: string): string {
+  return ALLOWED.reduce((acc, a) => acc.split(a).join(""), line);
+}
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -37,6 +48,18 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("published contact address", () => {
+  it("defaults to the site inbox", () => {
+    if (!process.env.NEXT_PUBLIC_CONTACT_EMAIL) {
+      expect(CONTACT_EMAIL).toBe("hello@aversusb.net");
+    }
+  });
+
+  it("never lists the AdGPT address in the public llms files", () => {
+    for (const file of ["public/llms.txt", "public/llms-full.txt", "public/.well-known/llms.txt"]) {
+      expect(readFileSync(join(process.cwd(), file), "utf8")).not.toContain("adgpt.com");
+    }
+  });
+
   it("resolves to a single lowercase address with no whitespace", () => {
     expect(CONTACT_EMAIL).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
     expect(CONTACT_EMAIL).toBe(CONTACT_EMAIL.toLowerCase());
@@ -51,7 +74,7 @@ describe("published contact address", () => {
         return body
           .split("\n")
           .filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line))
-          .some((line) => line.includes(needle));
+          .some((line) => withoutAllowed(line).includes(needle));
       })
       .map((file) => file.replace(`${process.cwd()}/`, ""));
 

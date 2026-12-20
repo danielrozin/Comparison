@@ -18,6 +18,7 @@ import type { ComparisonPageData as Comparison, FAQData, KeyDifference } from "@
 import { FACT_FIXES_2026_11 } from "@/lib/data/compare-fact-fixes-2026-11";
 import { FACT_FIXES_2026_12 } from "@/lib/data/compare-fact-fixes-2026-12";
 import { VERDICTS_2026_12 } from "@/lib/data/compare-verdicts-2026-12";
+import { normalizeMetricLabel } from "@/lib/services/table-consistency-guard";
 
 interface AttributeValueOverride {
   valueText: string;
@@ -26,6 +27,20 @@ interface AttributeValueOverride {
 }
 
 export interface CompareContentOverride {
+  /**
+   * Key differences removed, by label (compared after normalizeMetricLabel).
+   * For stored rows with no source behind them, where patching a value would
+   * mean inventing one. The key takeaways read keyDifferences, so they drop too.
+   */
+  dropKeyDifferences?: string[];
+  /** Attribute rows removed, by row name (compared after normalizeMetricLabel). */
+  dropAttributes?: string[];
+  /**
+   * Attribute rows removed by exact slug. For pages where a duplicate and the
+   * row to keep differ only in brackets ("Monthly Price (Best Plan)" vs
+   * "Monthly Price (Annual Plan)"), which dropAttributes treats as one name.
+   */
+  dropAttributeSlugs?: string[];
   /** keyDifferences patched by label. */
   keyDifferences?: Record<string, Partial<Pick<KeyDifference, "entityAValue" | "entityBValue" | "winner">>>;
   /** attribute slug → entity name → value. */
@@ -373,11 +388,17 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
 
   const idByName = new Map(comparison.entities.map((e) => [e.name, e.id]));
 
-  const keyDifferences = (comparison.keyDifferences ?? []).map((d) =>
-    o.keyDifferences?.[d.label] ? { ...d, ...o.keyDifferences[d.label] } : d,
-  );
+  const droppedDiffs = new Set((o.dropKeyDifferences ?? []).map(normalizeMetricLabel));
+  const droppedRows = new Set((o.dropAttributes ?? []).map(normalizeMetricLabel));
+  const droppedSlugs = new Set(o.dropAttributeSlugs ?? []);
 
-  const attributes = (comparison.attributes ?? []).map((attr) => {
+  const keyDifferences = (comparison.keyDifferences ?? [])
+    .filter((d) => !droppedDiffs.has(normalizeMetricLabel(d.label)))
+    .map((d) => (o.keyDifferences?.[d.label] ? { ...d, ...o.keyDifferences[d.label] } : d));
+
+  const attributes = (comparison.attributes ?? [])
+    .filter((attr) => !droppedRows.has(normalizeMetricLabel(attr.name)) && !droppedSlugs.has(attr.slug))
+    .map((attr) => {
     const byName = o.attributes?.[attr.slug];
     if (!byName) return attr;
     return {

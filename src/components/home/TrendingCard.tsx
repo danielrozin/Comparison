@@ -51,7 +51,7 @@ export function TrendingCard({
           ? () => trackRelatedComparisonClick(trackSource, comparison.slug)
           : undefined
       }
-      className={`group relative flex flex-col bg-white border ${borderClass} rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-primary-500 focus-visible:outline-offset-2`}
+      className={`group relative flex flex-col w-full bg-white border ${borderClass} rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-primary-500 focus-visible:outline-offset-2`}
     >
       <h3 className="sr-only">{comparison.title}</h3>
       {/* Top color strip */}
@@ -146,11 +146,9 @@ export function TrendingCard({
         {/* CTA — always visible on mobile. Desktop hides it until hover
             unless emphasizeCta (ROO-47 /trending lander). */}
         <div className={emphasizeCta ? "mt-2" : "mt-2 sm:overflow-hidden sm:max-h-0 sm:group-hover:max-h-8 sm:transition-all sm:duration-200 sm:mt-0 sm:group-hover:mt-2"}>
-          <div className={`flex items-center justify-center gap-1 text-xs font-semibold text-white rounded-lg py-1.5 ${
-            isTopThree
-              ? `bg-gradient-to-r ${rankGradient}`
-              : "bg-gradient-to-r from-primary-600 to-accent-600"
-          }`}>
+          {/* Always the brand gradient: on the #2 card the silver rank colour
+              made the button look disabled. Rank colours stay on the badge. */}
+          <div className="flex items-center justify-center gap-1 text-xs font-semibold text-white rounded-lg py-1.5 bg-gradient-to-r from-primary-600 to-accent-600">
             View Comparison
             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />

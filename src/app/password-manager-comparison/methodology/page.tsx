@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
+import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/utils/constants";
 import { JsonLd } from "@/components/schema/JsonLd";
 
 const PAGE_URL = `${SITE_URL}/password-manager-comparison/methodology`;
@@ -256,7 +256,7 @@ export default function PasswordManagerMethodologyPage() {
         <h2 id="method-corrections-heading" className="text-2xl font-display font-bold text-text">5. Correction policy</h2>
         <p className="text-text-secondary leading-relaxed">
           If you identify an error — factual, numerical, or attributional — email{" "}
-          <a href="mailto:daniarozin@gmail.com" className="text-primary-600 hover:underline">daniarozin@gmail.com</a>{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-600 hover:underline">{CONTACT_EMAIL}</a>{" "}
           with the claim, your proposed correction, and a primary source. We aim to respond within
           48 hours and publish corrections with a visible correction notice and updated{" "}
           <code className="text-sm bg-surface-alt px-1 rounded">dateModified</code> timestamp.

@@ -3,6 +3,8 @@
  * Server-side only — never import in client components
  */
 
+import { isReliableRank } from "@/lib/dataforseo/rank-reliability";
+
 const DATAFORSEO_BASE = "https://api.dataforseo.com/v3";
 
 function getAuthHeader(): string {
@@ -209,6 +211,7 @@ export async function getKeywordIdeas(
 interface CompetitorDomainsResult {
   items: {
     domain: string;
+    /** Averaged over all shared keywords, including positions past 30 that are unreliable (rank-reliability.ts). */
     avg_position: number;
     intersections: number;
     full_domain_metrics: {
@@ -285,6 +288,8 @@ export async function getDomainKeywords(
   keyword: string;
   searchVolume: number;
   position: number;
+  /** False past position 30, where signed-out rank checks are unreliable (rank-reliability.ts). */
+  rankReliable: boolean;
   url: string;
 }[]> {
   const data = await apiRequest<DataForSEOResponse<DomainKeywordsResult>>(
@@ -308,6 +313,7 @@ export async function getDomainKeywords(
     keyword: item.keyword_data.keyword,
     searchVolume: item.keyword_data.keyword_info?.search_volume || 0,
     position: item.ranked_serp_element?.serp_item?.rank_group || 0,
+    rankReliable: isReliableRank(item.ranked_serp_element?.serp_item?.rank_group),
     url: item.ranked_serp_element?.serp_item?.url || "",
   }));
 }

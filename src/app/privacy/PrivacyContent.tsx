@@ -9,6 +9,7 @@ const SECTIONS = [
   { id: "advertising-retargeting", title: "Advertising, Retargeting and Remarketing" },
   { id: "affiliate-relationships", title: "Affiliate Relationships" },
   { id: "analytics", title: "Analytics" },
+  { id: "ai-connector", title: "AI Assistant Connector" },
   { id: "third-party-services", title: "Third-Party Services" },
   { id: "how-we-use", title: "How We Use Your Information" },
   { id: "data-sharing", title: "Data Sharing and Disclosure" },
@@ -25,8 +26,8 @@ export function PrivacyContent() {
   return (
     <LegalPageLayout
       title="Privacy Policy"
-      lastUpdated="July 2026"
-      lastUpdatedISO="2026-07"
+      lastUpdated="December 2026"
+      lastUpdatedISO="2026-12"
       sections={SECTIONS}
     >
       {/* Intro */}
@@ -182,11 +183,12 @@ export function PrivacyContent() {
       <section id="analytics" aria-labelledby="analytics-heading">
         <h2 id="analytics-heading" className="text-2xl font-display font-bold text-text mb-4">5. Analytics</h2>
         <p className="mb-4">
-          We use third-party analytics services, which may include Google Analytics, to understand
-          traffic patterns and usage behavior. These services may set their own cookies.
+          We use PostHog and Google Analytics to understand traffic patterns and usage behavior.
+          These services may set their own cookies. For visitors in the EU, no analytics cookies are
+          set until they accept them.
         </p>
         <p className="mb-4">
-          Where we use Google Analytics, we have enabled IP anonymization. You may opt out by installing the{" "}
+          We have enabled IP anonymization in Google Analytics. You may opt out by installing the{" "}
           <a href="https://tools.google.com/dlpage/gaoptout" className="text-primary-600 hover:underline" target="_blank" rel="noopener noreferrer">
             Google Analytics Opt-out Browser Add-on<span className="sr-only"> (opens in new tab)</span>
           </a>.
@@ -194,12 +196,30 @@ export function PrivacyContent() {
         <p>Analytics data is retained in aggregated, anonymized form. We do not sell analytics data to third parties.</p>
       </section>
 
+      {/* AI Assistant Connector */}
+      <section id="ai-connector" aria-labelledby="ai-connector-heading">
+        <h2 id="ai-connector-heading" className="text-2xl font-display font-bold text-text mb-4">6. AI Assistant Connector</h2>
+        <p className="mb-4">
+          {SITE_NAME} offers a read-only connector that AI assistants such as Claude and ChatGPT can use
+          to look up our comparisons. It needs no account or sign-in.
+        </p>
+        <p className="mb-4">
+          When an assistant uses the connector, we record which tool it used, which assistant called it,
+          and which {SITE_NAME} page was returned. We do not record the wording of your question or your
+          conversation, and we do not record your IP address or location from these requests.
+        </p>
+        <p>
+          Links in connector answers carry tags that tell us a visit came from an AI assistant. These
+          visits are then measured like any other visit, as described in the Analytics section above.
+        </p>
+      </section>
+
       {/* 4. Third-Party Services */}
       <section id="third-party-services" aria-labelledby="third-party-services-heading">
-        <h2 id="third-party-services-heading" className="text-2xl font-display font-bold text-text mb-4">6. Third-Party Services</h2>
+        <h2 id="third-party-services-heading" className="text-2xl font-display font-bold text-text mb-4">7. Third-Party Services</h2>
         <p className="mb-4">Our website may include integrations with or links to third-party services including:</p>
         <ul className="list-disc pl-6 space-y-1 mb-4">
-          <li>Analytics providers (e.g., Google Analytics)</li>
+          <li>Analytics providers (PostHog and Google Analytics)</li>
           <li>Content delivery networks (CDNs)</li>
           <li>Advertising networks (where applicable)</li>
           <li>Embedded media or data providers</li>
@@ -209,7 +229,7 @@ export function PrivacyContent() {
 
       {/* 5. How We Use Your Information */}
       <section id="how-we-use" aria-labelledby="how-we-use-heading">
-        <h2 id="how-we-use-heading" className="text-2xl font-display font-bold text-text mb-4">7. How We Use Your Information</h2>
+        <h2 id="how-we-use-heading" className="text-2xl font-display font-bold text-text mb-4">8. How We Use Your Information</h2>
         <p className="mb-3">We use the information we collect to:</p>
         <ul className="list-disc pl-6 space-y-1">
           <li>Operate and improve the {SITE_NAME} website and its features</li>
@@ -223,7 +243,7 @@ export function PrivacyContent() {
 
       {/* 6. Data Sharing */}
       <section id="data-sharing" aria-labelledby="data-sharing-heading">
-        <h2 id="data-sharing-heading" className="text-2xl font-display font-bold text-text mb-4">8. Data Sharing and Disclosure</h2>
+        <h2 id="data-sharing-heading" className="text-2xl font-display font-bold text-text mb-4">9. Data Sharing and Disclosure</h2>
         <p className="mb-4">We do not sell, trade, or rent your personal information. We may share information in these limited circumstances:</p>
         <ul className="list-disc pl-6 space-y-2">
           <li><strong className="text-text">Service providers:</strong> Trusted vendors who assist in operating the site, subject to confidentiality obligations.</li>
@@ -235,7 +255,7 @@ export function PrivacyContent() {
 
       {/* 7. User Rights */}
       <section id="your-rights" aria-labelledby="your-rights-heading">
-        <h2 id="your-rights-heading" className="text-2xl font-display font-bold text-text mb-4">9. Your Rights</h2>
+        <h2 id="your-rights-heading" className="text-2xl font-display font-bold text-text mb-4">10. Your Rights</h2>
         <p className="mb-4">Depending on your location, you may have certain rights regarding your personal data:</p>
         <ul className="list-disc pl-6 space-y-2 mb-4">
           <li><strong className="text-text">Right of access:</strong> Request a copy of the personal data we hold about you.</li>
@@ -253,7 +273,7 @@ export function PrivacyContent() {
 
       {/* 8. Data Retention */}
       <section id="data-retention" aria-labelledby="data-retention-heading">
-        <h2 id="data-retention-heading" className="text-2xl font-display font-bold text-text mb-4">10. Data Retention</h2>
+        <h2 id="data-retention-heading" className="text-2xl font-display font-bold text-text mb-4">11. Data Retention</h2>
         <p className="mb-4">We retain personal data only for as long as necessary:</p>
         <ul className="list-disc pl-6 space-y-1 mb-4">
           <li>Contact form submissions are retained for up to 24 months.</li>
@@ -265,7 +285,7 @@ export function PrivacyContent() {
 
       {/* 9. Security */}
       <section id="data-security" aria-labelledby="data-security-heading">
-        <h2 id="data-security-heading" className="text-2xl font-display font-bold text-text mb-4">11. Data Security</h2>
+        <h2 id="data-security-heading" className="text-2xl font-display font-bold text-text mb-4">12. Data Security</h2>
         <p>
           We implement industry-standard technical and organizational measures to protect your
           information. These include HTTPS encryption, access controls, and regular security reviews.
@@ -275,7 +295,7 @@ export function PrivacyContent() {
 
       {/* 10. Children */}
       <section id="childrens-privacy" aria-labelledby="childrens-privacy-heading">
-        <h2 id="childrens-privacy-heading" className="text-2xl font-display font-bold text-text mb-4">12. Children&apos;s Privacy</h2>
+        <h2 id="childrens-privacy-heading" className="text-2xl font-display font-bold text-text mb-4">13. Children&apos;s Privacy</h2>
         <p>
           {SITE_NAME} is not directed to children under 13, and we do not knowingly collect personal
           information from children. If you believe we have collected information from a child under 13,
@@ -286,7 +306,7 @@ export function PrivacyContent() {
 
       {/* 11. International Transfers */}
       <section id="international-transfers" aria-labelledby="international-transfers-heading">
-        <h2 id="international-transfers-heading" className="text-2xl font-display font-bold text-text mb-4">13. International Data Transfers</h2>
+        <h2 id="international-transfers-heading" className="text-2xl font-display font-bold text-text mb-4">14. International Data Transfers</h2>
         <p>
           Your information may be transferred to and processed in countries other than your own.
           We take appropriate steps to ensure compliance with applicable data protection laws.
@@ -295,7 +315,7 @@ export function PrivacyContent() {
 
       {/* 12. Changes */}
       <section id="changes" aria-labelledby="changes-heading">
-        <h2 id="changes-heading" className="text-2xl font-display font-bold text-text mb-4">14. Changes to This Policy</h2>
+        <h2 id="changes-heading" className="text-2xl font-display font-bold text-text mb-4">15. Changes to This Policy</h2>
         <p className="mb-4">
           We may update this Privacy Policy from time to time. When we make material changes, we
           will update the &ldquo;Last updated&rdquo; date at the top of this page.
@@ -305,7 +325,7 @@ export function PrivacyContent() {
 
       {/* 13. Contact */}
       <section id="contact" aria-labelledby="contact-heading">
-        <h2 id="contact-heading" className="text-2xl font-display font-bold text-text mb-4">15. Contact Us</h2>
+        <h2 id="contact-heading" className="text-2xl font-display font-bold text-text mb-4">16. Contact Us</h2>
         <p>If you have any questions about this Privacy Policy, please contact us:</p>
         <div className="mt-4 bg-surface-alt border border-border rounded-xl p-5 text-sm">
           <p className="font-semibold text-text mb-1">{SITE_NAME}</p>

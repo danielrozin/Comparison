@@ -166,18 +166,18 @@ function PopularComparisons({ items }: { items: { slug: string; title: string }[
                 href={`/compare/${item.slug}`}
                 className="flex items-center gap-3 p-3.5 bg-white border border-border rounded-xl hover:border-primary-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 group"
               >
-                <div className="relative flex flex-shrink-0">
+                <div className="relative flex flex-shrink-0 w-14 h-8">
                   <div className="w-8 h-8 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-xs font-bold text-white ring-2 ring-white shadow-sm z-10">
                     {(parts[0] || "A").charAt(0).toUpperCase()}
                   </div>
-                  <div className="absolute left-5 top-0 w-8 h-8 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-xs font-bold text-white ring-2 ring-white shadow-sm z-0">
+                  <div className="absolute left-6 top-0 w-8 h-8 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-xs font-bold text-white ring-2 ring-white shadow-sm z-0">
                     {(parts[1] || "B").charAt(0).toUpperCase()}
                   </div>
-                  <div className="absolute -bottom-1 left-4 z-20 w-4 h-4 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white" aria-hidden="true">
+                  <div className="absolute -bottom-1 left-[20px] z-20 w-4 h-4 bg-gradient-to-br from-primary-600 to-accent-500 rounded-full flex items-center justify-center ring-1 ring-white" aria-hidden="true">
                     <span className="text-[7px] font-black text-white leading-none">VS</span>
                   </div>
                 </div>
-                <span className="text-sm font-medium text-text group-hover:text-primary-700 transition-colors truncate flex-1 pl-3">
+                <span className="text-sm font-medium text-text group-hover:text-primary-700 transition-colors truncate flex-1">
                   {title}
                 </span>
                 <svg className="w-4 h-4 text-text-secondary group-hover:translate-x-0.5 transition-transform flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomBytes } from "crypto";
 import { getPrisma } from "@/lib/db/prisma";
-import { sendOutreachEmail, sendNotificationEmail } from "@/lib/services/email";
+import { sendOutreachEmail, sendNotificationEmail, FORM_NOTIFICATION_EMAILS } from "@/lib/services/email";
 import { logAdminEvent } from "@/lib/services/admin-logger";
 import { SITE_URL } from "@/lib/utils/constants";
 import {
@@ -216,6 +216,7 @@ export async function POST(request: NextRequest) {
         `[track-comparison] Resend unavailable, logging confirm URL: ${confirmUrl}`,
       );
       await sendNotificationEmail({
+        recipients: FORM_NOTIFICATION_EMAILS,
         subject: `[DEV] Tracker confirmation pending for ${email}`,
         type: "tracker_confirmation_dev",
         message: `User: ${email}\nComparison: ${comparisonSlug}\nConfirm: ${confirmUrl}`,

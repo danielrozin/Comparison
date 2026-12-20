@@ -116,7 +116,7 @@ const faqSchema = {
       name: "What cookies does A Versus B use?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A Versus B uses essential cookies for site operation, analytics cookies (PostHog) to understand how visitors use the site, and preference cookies to remember your settings. We do not use advertising or third-party tracking cookies.",
+        text: "A Versus B uses essential cookies for site operation and to remember your cookie choices, preference cookies for your settings, and analytics cookies from Google Analytics 4, PostHog and Microsoft Clarity to understand how visitors use the site. These analytics cookies are third-party cookies. We do not use advertising cookies.",
       },
     },
     {
@@ -124,7 +124,7 @@ const faqSchema = {
       name: "Does A Versus B share cookie data with third parties?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We share anonymised analytics data with PostHog, our analytics provider. We do not sell cookie data to advertisers or data brokers. Our analytics are configured to anonymise IP addresses and strip personal identifiers.",
+        text: "Analytics data is processed by our analytics providers, Google (Google Analytics 4), PostHog and Microsoft (Clarity). We do not sell cookie data to advertisers or data brokers. If you follow a link to a shop or service, that site may set its own cookies, including affiliate cookies.",
       },
     },
     {
@@ -132,7 +132,7 @@ const faqSchema = {
       name: "How can I opt out of cookies on A Versus B?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "You can disable non-essential cookies by adjusting your browser settings or using your browser's private/incognito mode. Blocking all cookies may affect site functionality such as theme preferences.",
+        text: "Use the Cookie Preferences link in the site footer to turn analytics cookies off at any time. In the EEA and the UK they are off until you accept them. You can also block cookies in your browser settings; blocking all cookies may affect features such as theme preferences.",
       },
     },
     {
@@ -140,7 +140,7 @@ const faqSchema = {
       name: "How long are cookies stored on my device?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Session cookies are deleted when you close your browser. Persistent preference cookies last up to 12 months. Analytics cookies set by PostHog expire after 12 months and are renewed on each visit.",
+        text: "Session cookies are deleted when you close your browser. Preference cookies last up to 12 months. Google Analytics cookies last up to two years, and PostHog and Microsoft Clarity cookies about one year.",
       },
     },
   ],
