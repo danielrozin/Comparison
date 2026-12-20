@@ -161,6 +161,23 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "Vercel is the native host for Next.js — it supports all framework features (ISR, Server Actions, Edge Functions) out of the box. Netlify is more framework-agnostic, with comparable DX and slightly simpler form handling. A Versus B compares them on build times, cold start latency, free tier limits, and team collaboration features.",
       },
     ],
+    "course-platforms": [
+      {
+        question: "How does A Versus B compare course platforms?",
+        answer:
+          "Course platform comparisons cover plan prices on monthly and annual billing, transaction and processor fees, product or course limits, admin seats, contact or student limits, built-in email and funnels, and free trials, with a note on which creator each plan fits.",
+      },
+      {
+        question: "Which course platform is cheapest: Teachable, Thinkific or Kajabi?",
+        answer:
+          "As of December 2026, Teachable Builder is the cheapest plan of the three with no fee on sales, at $69 a month billed annually for 10 products. Thinkific Start is $82 with unlimited courses, and Kajabi Basic is $143 with 5 products and unlimited marketing email. Teachable Starter is $29 but takes 7.5% of each sale.",
+      },
+      {
+        question: "Do Teachable, Thinkific and Kajabi have free plans?",
+        answer:
+          "No. Their free trials are 7 days on Teachable, 30 days on Thinkific and 14 days on Kajabi, as of December 2026.",
+      },
+    ],
     "email-crm": [
       {
         question: "How does A Versus B compare email marketing platforms?",

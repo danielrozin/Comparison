@@ -49,6 +49,7 @@ import { BEST_PASSWORD_MANAGERS_BLOG_SLUG, BEST_PASSWORD_MANAGERS_FAQS } from "@
 import { BEST_LIVE_TV_BLOG_SLUG, BEST_LIVE_TV_FAQS } from "@/lib/data/best-live-tv-streaming-blog";
 import { AMEX_ZELLE_BLOG_SLUG, AMEX_ZELLE_FAQS } from "@/lib/data/amex-zelle-blog";
 import { PRICE_CHECK_DEC_2026_BLOG_SLUG, PRICE_CHECK_DEC_2026_FAQS } from "@/lib/data/price-check-dec-2026-blog";
+import { COURSE_PLATFORM_COST_BLOG_SLUG, COURSE_PLATFORM_COST_FAQS } from "@/lib/data/course-platform-cost-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
@@ -76,6 +77,7 @@ export interface BlogSchemaExtras {
 export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   // Dec 2026 repo rewrites: FAQs mirror each post's visible FAQ section.
   [PRICE_CHECK_DEC_2026_BLOG_SLUG]: { faqs: PRICE_CHECK_DEC_2026_FAQS },
+  [COURSE_PLATFORM_COST_BLOG_SLUG]: { faqs: COURSE_PLATFORM_COST_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
   [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
   [CHASE_CAPITAL_ONE_BLOG_SLUG]: { faqs: CHASE_CAPITAL_ONE_FAQS },

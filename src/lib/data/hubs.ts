@@ -106,6 +106,66 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/email-hosting",
   },
 
+  "course-platforms": {
+    slug: "course-platforms",
+    title: "Course Platform Comparison: Teachable vs Thinkific vs Kajabi (December 2026)",
+    description:
+      "Compare online course platforms side by side: Teachable, Thinkific and Kajabi plan prices, transaction fees, course limits and trials, from each company's December 2026 pricing.",
+    h1: "Course Platform Comparison Hub (2026)",
+    intro:
+      "Choosing a course platform comes down to three numbers: the plan price, the fee taken from each sale, and the limit that will push you up a plan. Teachable prices by products and charges 7.5% per sale on its $29 Starter plan, but nothing on Builder at $69 a month billed annually. Thinkific gives unlimited courses on every plan from $82 a month billed annually. Kajabi starts at $143 a month billed annually and includes unlimited marketing email, landing pages and funnels, capped by contacts. Prices on this hub are US list prices read from each company in December 2026; check them again before you buy.",
+    comparisonSlugs: [
+      "teachable-vs-thinkific",
+      "kajabi-vs-teachable",
+      "kajabi-vs-thinkific",
+    ],
+    lineupBlocks: [
+      {
+        id: "course-platform-cost",
+        heading: "What each platform costs at your sales level",
+        intro:
+          "Yearly cost of Teachable, Thinkific and Kajabi entry plans at $300 to $10,000 a month in course sales, with transaction fees and the limits that force an upgrade.",
+        updated: "2026-12-20",
+        links: [],
+        articles: [
+          {
+            href: "/blog/teachable-vs-thinkific-vs-kajabi-cost",
+            label: "Teachable vs Thinkific vs Kajabi: what each costs at your sales level",
+            note: "Teachable Builder is the cheapest fee-free plan; Thinkific wins past 10 courses.",
+          },
+        ],
+        sources: [
+          { label: "Teachable: plans and pricing", url: "https://teachable.com/pricing/comparison/" },
+          { label: "Thinkific: pricing", url: "https://www.thinkific.com/pricing/" },
+          { label: "Kajabi: pricing", url: "https://kajabi.com/pricing" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the cheapest course platform with no transaction fee?",
+        a: "Of Teachable, Thinkific and Kajabi, Teachable Builder is the cheapest plan with no fee on sales: $69 a month billed annually for 10 products and 1 admin, as of December 2026. Thinkific Start is $82 with unlimited courses, and Kajabi Basic is $143 with 5 products.",
+      },
+      {
+        q: "Does Teachable charge transaction fees?",
+        a: "Only on Starter ($29 a month billed annually), which takes 7.5% of each sale. Builder and Growth charge 0%. Card processing through Teachable Payments is 2.9% + 30 cents for a US card.",
+      },
+      {
+        q: "Which course platform allows unlimited courses?",
+        a: "Thinkific allows unlimited courses on Start, Grow and Expand. Kajabi allows unlimited products only on Pro ($399 a month billed annually); Teachable allows 5, 10 or 50 products by plan.",
+      },
+      {
+        q: "Is Kajabi worth the extra cost over Teachable or Thinkific?",
+        a: "Kajabi Basic costs $888 a year more than Teachable Builder and $732 more than Thinkific Start on annual billing. It includes unlimited marketing emails, landing pages, funnels and a website, so it can pay off if it replaces a separate email tool and website.",
+      },
+      {
+        q: "Which course platform has the longest free trial?",
+        a: "Thinkific, with 30 days. Kajabi offers 14 days and Teachable 7 days. None of the three lists a free plan.",
+      },
+    ],
+    categoryAnchor: "software/course-platforms",
+  },
+
   "project-management": {
     slug: "project-management",
     title:
