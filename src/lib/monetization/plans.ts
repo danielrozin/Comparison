@@ -47,7 +47,7 @@ export const PLANS: Plan[] = [
       { interval: "month", foundingPrice: 9, regularPrice: 12, stripePriceEnv: "STRIPE_PRICE_PRO_MONTHLY", trialDays: 7 },
     ],
     features: [
-      "2 custom comparisons per month — request any matchup, built for you within 24 hours",
+      "Any matchup we haven't published, built for you in under a minute — plus 2 custom comparisons per month",
       "Priority on every comparison request you vote for",
       "Founding price locked for as long as you stay subscribed",
     ],
