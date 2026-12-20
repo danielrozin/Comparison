@@ -51,6 +51,7 @@ import { DOCTOR_VS_LAWYER_ARTICLE, DOCTOR_VS_LAWYER_BLOG_SLUG } from "@/lib/data
 import { BEST_PASSWORD_MANAGERS_ARTICLE, BEST_PASSWORD_MANAGERS_BLOG_SLUG } from "@/lib/data/best-password-managers-blog";
 import { BEST_LIVE_TV_ARTICLE, BEST_LIVE_TV_BLOG_SLUG } from "@/lib/data/best-live-tv-streaming-blog";
 import { AMEX_ZELLE_ARTICLE, AMEX_ZELLE_BLOG_SLUG } from "@/lib/data/amex-zelle-blog";
+import { COURSE_PLATFORM_COST_ARTICLE } from "@/lib/data/course-platform-cost-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -219,6 +220,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   BEST_LIVE_TV_ARTICLE,
   AMEX_ZELLE_ARTICLE,
   PRICE_CHECK_DEC_2026_ARTICLE,
+  COURSE_PLATFORM_COST_ARTICLE,
 ];
 
 /**
