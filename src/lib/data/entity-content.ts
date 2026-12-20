@@ -593,7 +593,7 @@ export const ENTITY_CONTENT: Record<string, EntityContent> = {
       { name: "CyberGhost", slug: "cyberghost", reason: "More servers, beginner-friendly" },
     ],
     faqs: [
-      { question: "How much does NordVPN cost?", answer: "NordVPN's pricing starts at $3.19/month on a 2-year plan, $4.49/month on a 1-year plan, or $12.99/month on a monthly plan. Higher tiers (Plus, Complete) add password manager and cloud storage." },
+      { question: "How much does NordVPN cost?", answer: "NordVPN's Basic plan costs $2.99/month on a 2-year plan, $4.99/month on a 1-year plan, or $14.99/month on a monthly plan, per NordVPN's pricing page in December 2026 (tax may apply). The Complete and Prime tiers cost more and add extra features." },
       { question: "Is NordVPN safe to use?", answer: "NordVPN has been independently audited multiple times (by PricewaterhouseCoopers, Deloitte, and Cure53) confirming its no-logs policy. It uses AES-256 encryption and RAM-only servers, making it one of the most secure VPN options available." },
       { question: "NordVPN vs ExpressVPN: which is better?", answer: "NordVPN is generally better value — more servers, lower price, and strong security. ExpressVPN has slightly faster speeds and more consistent performance across all locations. For most users, NordVPN offers the better price-to-performance ratio." },
     ],
