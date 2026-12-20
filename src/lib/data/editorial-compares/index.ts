@@ -158,6 +158,9 @@ import { RX_9070_GRE_VS_RX_9060_XT } from "./rx-9070-gre-vs-rx-9060-xt";
 import { DAP_VS_PORTABLE_DAC_AMP } from "./dap-vs-portable-dac-amp";
 import { REFRESH_RATE_VS_RESOLUTION } from "./refresh-rate-vs-resolution";
 import { AHREFS_VS_SEMRUSH } from "./ahrefs-vs-semrush";
+import { TEACHABLE_VS_THINKIFIC } from "./teachable-vs-thinkific";
+import { KAJABI_VS_TEACHABLE } from "./kajabi-vs-teachable";
+import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -337,6 +340,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [DAP_VS_PORTABLE_DAC_AMP.slug]: DAP_VS_PORTABLE_DAC_AMP,
   [REFRESH_RATE_VS_RESOLUTION.slug]: REFRESH_RATE_VS_RESOLUTION,
   [AHREFS_VS_SEMRUSH.slug]: AHREFS_VS_SEMRUSH,
+  [TEACHABLE_VS_THINKIFIC.slug]: TEACHABLE_VS_THINKIFIC,
+  [KAJABI_VS_TEACHABLE.slug]: KAJABI_VS_TEACHABLE,
+  [KAJABI_VS_THINKIFIC.slug]: KAJABI_VS_THINKIFIC,
 };
 
 /**
