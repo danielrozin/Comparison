@@ -160,6 +160,9 @@ import { REFRESH_RATE_VS_RESOLUTION } from "./refresh-rate-vs-resolution";
 import { DELETEME_VS_INCOGNI } from "./deleteme-vs-incogni";
 import { AURA_VS_LIFELOCK } from "./aura-vs-lifelock";
 import { AURA_VS_INCOGNI } from "./aura-vs-incogni";
+import { TEACHABLE_VS_THINKIFIC } from "./teachable-vs-thinkific";
+import { KAJABI_VS_TEACHABLE } from "./kajabi-vs-teachable";
+import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -341,6 +344,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [DELETEME_VS_INCOGNI.slug]: DELETEME_VS_INCOGNI,
   [AURA_VS_LIFELOCK.slug]: AURA_VS_LIFELOCK,
   [AURA_VS_INCOGNI.slug]: AURA_VS_INCOGNI,
+  [TEACHABLE_VS_THINKIFIC.slug]: TEACHABLE_VS_THINKIFIC,
+  [KAJABI_VS_TEACHABLE.slug]: KAJABI_VS_TEACHABLE,
+  [KAJABI_VS_THINKIFIC.slug]: KAJABI_VS_THINKIFIC,
 };
 
 /**

@@ -67,6 +67,18 @@ describe('Categorizer (classifyComparison)', () => {
     expect(result.subcategory).not.toBe('Privacy & Identity Protection')
   })
 
+  it('classifies online course platforms', () => {
+    for (const [a, b] of [
+      ['Teachable', 'Thinkific'],
+      ['Kajabi', 'Teachable'],
+      ['Kajabi', 'Thinkific'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.category, `${a} vs ${b}`).toBe('technology')
+      expect(result.subcategory, `${a} vs ${b}`).toBe('Course Platforms')
+    }
+  })
+
   it('classifies gaming consoles', () => {
     const result = classifyComparison('PS5', 'Xbox')
     expect(result.category).toBe('technology')
