@@ -72,7 +72,7 @@ ${PRICE_TABLE}
 
 ${YEAR_TABLE}
 
-Teachable Starter is cheapest only while sales stay small. Builder costs $40 a month more on annual billing, and 7.5% of $533 is $40, so above roughly $533 a month in sales Builder is the cheaper Teachable plan. On monthly billing the gap is $50, which moves that point to about $667.
+Teachable Starter is cheapest only while sales stay small. Builder costs $40 a month more on annual billing, and 7.5% of $533 is $40, so past roughly $533 a month in sales Builder is the cheaper Teachable plan. On monthly billing the gap is $50, which moves that point to about $667.
 
 ## Fees on each sale
 

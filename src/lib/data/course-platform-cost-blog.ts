@@ -22,7 +22,7 @@ import type { BlogArticle } from "@/lib/services/blog-generator";
 
 export const COURSE_PLATFORM_COST_BLOG_SLUG = "teachable-vs-thinkific-vs-kajabi-cost";
 
-const PUBLISHED_AT = "2026-12-20T12:00:00Z";
+const PUBLISHED_AT = "2026-12-20T00:00:00Z";
 
 const TEACHABLE_PRICING = "https://teachable.com/pricing/comparison/";
 const THINKIFIC_PRICING = "https://www.thinkific.com/pricing/";
