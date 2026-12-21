@@ -200,7 +200,7 @@ const BUILT = buildEditorialComparison({
     { type: "external", label: "ExpressVPN: Server locations", url: EXPRESS_SERVERS, description: "227 server locations in 126 countries." },
     { type: "external", label: "ExpressVPN: How to stream content", url: EXPRESS_STREAMING, description: "Streaming apps, router app and MediaStreamer." },
   ],
-  metaTitle: "Surfshark vs ExpressVPN: Price, Devices, Routers",
+  metaTitle: "Surfshark vs ExpressVPN: Price and Devices",
 });
 
 BUILT.metadata.metaDescription =

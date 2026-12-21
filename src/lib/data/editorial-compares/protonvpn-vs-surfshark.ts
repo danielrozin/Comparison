@@ -202,7 +202,7 @@ const BUILT = buildEditorialComparison({
     { type: "external", label: "Proton VPN: Servers", url: PROTON_SERVERS, description: "22,311 servers in 149 countries." },
     { type: "external", label: "Proton VPN: Streaming guide", url: PROTON_STREAMING, description: "Streaming on paid plans, with the countries each service works from." },
   ],
-  metaTitle: "Surfshark vs Proton VPN: Price, Devices, Free Plan",
+  metaTitle: "Surfshark vs Proton VPN: Price and Free Plan",
 });
 
 BUILT.metadata.metaDescription =
