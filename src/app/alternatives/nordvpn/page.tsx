@@ -204,7 +204,7 @@ const faqPageSchema = {
       name: "Which NordVPN alternative is cheapest?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "On multi-year deals, Private Internet Access ($2.03/month on the 3-year plan) and Surfshark ($2.49/month on 24 months) are the cheapest paid options. On flat pricing without promotional renewal cliffs, Mullvad's €5/month is the best deal. For free, Proton VPN and Windscribe are the only credible long-term free tiers.",
+        text: "On multi-year deals, Surfshark ($2.09/month on 24 months, December 2026) and Private Internet Access ($2.03/month on the 3-year plan) are the cheapest paid options. On flat pricing without promotional renewal cliffs, Mullvad's €5/month is the best deal. For free, Proton VPN and Windscribe are the only credible long-term free tiers.",
       },
     },
     {
@@ -220,7 +220,7 @@ const faqPageSchema = {
       name: "Why are people leaving NordVPN in 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Three big drivers: (1) the auto-renewal cliff, where the first-year $3.39/month price reverts to $12.99/month on renewal unless re-negotiated; (2) feature bundling fatigue, where buyers want a focused VPN rather than NordVPN-Plus with NordPass and NordLocker they already own; and (3) closed-source apps at a moment when Proton VPN, Mullvad, IVPN, PIA, AirVPN, and Windscribe have all shipped credible open-source clients with reproducible builds and public audits.",
+        text: "Three big drivers: (1) the auto-renewal cliff, where NordVPN Basic at $2.99/month on 2 years renews at $139.08 a year; (2) feature bundling fatigue, where buyers want a focused VPN rather than NordVPN-Plus with NordPass and NordLocker they already own; and (3) closed-source apps at a moment when Proton VPN, Mullvad, IVPN, PIA, AirVPN, and Windscribe have all shipped credible open-source clients with reproducible builds and public audits.",
       },
     },
   ],
@@ -260,7 +260,7 @@ const collectionPageSchema = {
   isAccessibleForFree: true,
   conditionsOfAccess: "Free",
   datePublished: "2026-05-01",
-  dateModified: "2026-07-11",
+  dateModified: "2026-12-21",
   contentReferenceTime: "2026-07-11",
   thumbnailUrl: OG_IMAGE,
   image: { "@type": "ImageObject", "@id": `${PAGE_URL}#primaryImage`, url: OG_IMAGE, contentUrl: OG_IMAGE, width: 1200, height: 630, caption: "Best NordVPN Alternatives in 2026 — A Versus B" },
@@ -297,8 +297,8 @@ const TABLE_ROWS: AlternativeRow[] = [
     rank: 1,
     name: "Proton VPN",
     bestFor: "Privacy-first / Swiss jurisdiction",
-    freeTier: "Yes (unlimited data, 5 free countries)",
-    paidEntry: "Plus $4.99/mo (2-yr)",
+    freeTier: "Yes (1 device, 10 free countries)",
+    paidEntry: "Plus $3.49/mo (2-yr)",
     advantage: "Open-source apps, Secure Core multi-hop, free tier with no bandwidth cap",
   },
   {
@@ -314,7 +314,7 @@ const TABLE_ROWS: AlternativeRow[] = [
     name: "ExpressVPN",
     bestFor: "Streaming / global server presence",
     freeTier: "No",
-    paidEntry: "$6.67/mo (12-mo + 3 free)",
+    paidEntry: "Basic $2.99/mo (2-yr + 4 free)",
     advantage: "Lightway protocol, BVI jurisdiction, broader unblocking coverage",
   },
   {
@@ -322,7 +322,7 @@ const TABLE_ROWS: AlternativeRow[] = [
     name: "Surfshark",
     bestFor: "Best value / unlimited devices",
     freeTier: "No",
-    paidEntry: "$2.49/mo (24-mo + 2 free)",
+    paidEntry: "$2.09/mo (24-mo + 3 free)",
     advantage: "Unlimited simultaneous devices, cheaper 2-yr deal",
   },
   {
@@ -414,7 +414,7 @@ export default function NordVPNAlternativesPage() {
             Best NordVPN Alternatives in 2026: 8 VPNs That Are Actually Worth Switching To
           </h1>
           <p className="mt-3 text-sm text-text-secondary italic">
-            Updated May 2026 · Pricing verified against provider pages.
+            Updated December 2026 · NordVPN, Surfshark, ExpressVPN and Proton VPN prices from each provider&rsquo;s pricing page.
           </p>
         </header>
 
@@ -432,8 +432,8 @@ export default function NordVPNAlternativesPage() {
           </p>
           <p className="text-text leading-relaxed mb-4">
             The three reasons most teams and individuals start shopping in 2026 are (1) the
-            post-promo renewal pricing, where the first-year $3.39/month deal jumps to
-            $12.99/month on the first auto-renewal unless you re-negotiate, (2) the
+            post-promo renewal pricing, where NordVPN Basic at $2.99/month on the 2-year plan
+            renews at $139.08 a year after the first term, (2) the
             all-in-one bundling — Threat Protection, NordPass, NordLocker — that you may not
             want to pay for if you already own a password manager and cloud storage, and (3)
             the fact that NordVPN&rsquo;s apps remain closed-source while several smaller
@@ -568,9 +568,9 @@ export default function NordVPNAlternativesPage() {
             <li>You value the all-in-one NordVPN bundle (Threat Protection + NordPass + NordLocker)</li>
           </ul>
           <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> Free (5 countries, unlimited data) · Plus $9.99/mo
-            ($4.99/mo on 2-yr) · Proton Unlimited bundle $12.99/mo (Mail + Drive + Calendar +
-            VPN)
+            <strong>Pricing (December 2026):</strong> Free (1 device, 10 countries) · Plus $9.99/mo
+            ($3.49/mo on 2-yr) · Proton Unlimited bundle $12.99/mo, or $7.99/mo on 2-yr (Mail + Drive +
+            Calendar + VPN)
           </p>
           <p className="text-text">
             Compare:{" "}
@@ -659,13 +659,13 @@ export default function NordVPNAlternativesPage() {
           </ul>
           <h3 className="font-semibold text-text mt-4 mb-2">When to stick with NordVPN:</h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>Price is a primary factor (ExpressVPN doesn&rsquo;t deeply discount the way Nord does)</li>
+            <li>You want NordVPN&rsquo;s larger network: 6,823 servers in 150 countries</li>
             <li>You want Threat Protection / NordPass / NordLocker bundled</li>
             <li>You need P2P-optimized servers (Nord&rsquo;s P2P infrastructure is broader)</li>
           </ul>
           <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> $12.95/mo · $9.99/mo (6-mo) · $6.67/mo (12-mo + 3 free)
-            · 30-day money-back guarantee
+            <strong>Pricing (December 2026, 2-year plans + 4 months):</strong> Basic $2.99/mo · Advanced
+            $4.49/mo · Express Pro $7.49/mo · 30-day money-back guarantee for new users
           </p>
           <p className="text-text">
             Compare:{" "}
@@ -687,8 +687,8 @@ export default function NordVPNAlternativesPage() {
             <strong>Why it beats NordVPN:</strong> Surfshark allows unlimited simultaneous
             device connections on a single account, which structurally beats Nord&rsquo;s
             10-device cap for families, freelancers, and anyone with a phone + laptop + tablet
-            + TV + router setup. The 24-month plan price ($2.49/month) is meaningfully below
-            Nord&rsquo;s equivalent 2-year deal at $3.39/month. Now under the same parent group
+            + TV + router setup. The 24-month plan price ($2.09/month) is below
+            Nord&rsquo;s 2-year Basic plan at $2.99/month. Now under the same parent group
             as Nord (Nord Security merged with Surfshark in 2022), the apps remain
             independently developed and the protocol stack is competitive: WireGuard, IKEv2,
             and OpenVPN with CleanWeb (DNS-level ad/tracker blocking) covering the same ground
@@ -710,8 +710,9 @@ export default function NordVPNAlternativesPage() {
             <li>You value Nord&rsquo;s larger server fleet for less-served regions</li>
           </ul>
           <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> $15.45/mo · $3.39/mo (12-mo) · $2.49/mo (24-mo + 2 free)
-            · 30-day money-back guarantee
+            <strong>Pricing (December 2026):</strong> Starter $2.09/mo on 24 months + 3 free ($56.43 for
+            the first 27 months) · 7-day free trial on 12- and 24-month plans · 30-day money-back
+            guarantee
           </p>
           <p className="text-text">
             Compare:{" "}
@@ -1024,8 +1025,8 @@ export default function NordVPNAlternativesPage() {
                 Which NordVPN alternative is cheapest?
               </h3>
               <p className="text-text leading-relaxed">
-                On multi-year deals, Private Internet Access ($2.03/month on the 3-year plan)
-                and Surfshark ($2.49/month on 24 months) are the cheapest paid options. On flat
+                On multi-year deals, Surfshark ($2.09/month on 24 months, December 2026) and
+                Private Internet Access ($2.03/month on the 3-year plan) are the cheapest paid options. On flat
                 pricing without promotional renewal cliffs, Mullvad&rsquo;s €5/month is the
                 best deal. For free, Proton VPN and Windscribe are the only credible long-term
                 free tiers.
@@ -1050,8 +1051,8 @@ export default function NordVPNAlternativesPage() {
                 Why are people leaving NordVPN in 2026?
               </h3>
               <p className="text-text leading-relaxed">
-                Three big drivers: (1) the auto-renewal cliff, where the first-year $3.39/month
-                price reverts to $12.99/month on renewal unless re-negotiated; (2) feature
+                Three big drivers: (1) the auto-renewal cliff, where NordVPN Basic at $2.99/month
+                on 2 years renews at $139.08 a year; (2) feature
                 bundling fatigue, where buyers want a focused VPN rather than NordVPN-Plus with
                 NordPass and NordLocker they already own; and (3) closed-source apps at a moment
                 when Proton VPN, Mullvad, IVPN, PIA, AirVPN, and Windscribe have all shipped
