@@ -126,6 +126,66 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/course-platforms",
   },
 
+  "newsletter-platforms": {
+    slug: "newsletter-platforms",
+    title: "Newsletter Platform Comparison: beehiiv, Substack, Ghost & Kit (December 2026)",
+    description:
+      "Compare newsletter platforms side by side: beehiiv vs Substack, Ghost vs Substack and Kit vs Mailchimp, with fees on paid subscriptions and free plan limits from December 2026.",
+    h1: "Newsletter Platform Comparison Hub (2026)",
+    intro:
+      "Picking a newsletter platform comes down to two questions: will readers pay, and how big will the list get. Substack is free to publish and takes 10% of paid revenue. beehiiv and Ghost(Pro) take 0% of paid revenue and charge a monthly fee instead: beehiiv Lite is $49 a month billed yearly and Ghost(Pro) Publisher $29, both at 1,000 subscribers. Kit is free up to 10,000 subscribers, and Mailchimp's free plan stops at 250 contacts. Prices on this hub were read from each company in December 2026; check them again at your list size before you move.",
+    comparisonSlugs: [
+      "beehiiv-vs-substack",
+      "ghost-vs-substack",
+      "mailchimp-vs-convertkit",
+    ],
+    lineupBlocks: [
+      {
+        id: "newsletter-platform-costs",
+        heading: "What a newsletter platform costs at your size",
+        intro:
+          "Yearly cost of Substack, beehiiv, Ghost(Pro) and Kit at 1,000 subscribers and $0 to $5,000 a month in paid revenue.",
+        updated: "2026-12-21",
+        links: [],
+        articles: [
+          {
+            href: "/blog/newsletter-platform-costs-beehiiv-substack-ghost-kit",
+            label: "Best newsletter platform: what beehiiv, Substack, Ghost and Kit cost",
+            note: "Substack's 10% cut loses to Ghost past about $290 a month and to beehiiv past about $490.",
+          },
+        ],
+        sources: [
+          { label: "beehiiv: pricing", url: "https://www.beehiiv.com/pricing" },
+          { label: "Ghost: Ghost(Pro) pricing", url: "https://ghost.org/pricing" },
+          { label: "Kit: plans", url: "https://kit.com/plans" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which newsletter platform is cheapest?",
+        a: "For a free newsletter, Substack (free at any size) and Kit (free up to 10,000 subscribers). For a paid newsletter, Substack's 10% cut costs more than Ghost(Pro) Publisher ($29 a month billed yearly) once paid revenue passes about $290 a month, and more than beehiiv Lite ($49) past about $490, at the 1,000-subscriber tier.",
+      },
+      {
+        q: "How much does Substack take?",
+        a: "Substack takes 10% of paid subscription revenue, and Stripe charges a card fee and a billing fee. Publishing a free newsletter on Substack costs nothing.",
+      },
+      {
+        q: "Does beehiiv or Ghost take a percentage of paid subscriptions?",
+        a: "No. beehiiv and Ghost(Pro) both take 0% of paid subscription revenue; card processing fees still apply. beehiiv needs Lite and Ghost needs Publisher for paid subscriptions.",
+      },
+      {
+        q: "Is Kit or Mailchimp better for a newsletter?",
+        a: "Kit for most newsletters: its free plan covers up to 10,000 subscribers with no sending limit and supports paid newsletters. Mailchimp's free plan stops at 250 contacts and 500 sends a month.",
+      },
+      {
+        q: "Which newsletter platforms have a free plan?",
+        a: "Substack is free to publish at any size, Kit is free up to 10,000 subscribers, beehiiv is free up to 2,500 subscribers and Mailchimp up to 250 contacts. Ghost(Pro) starts at $18 a month billed yearly.",
+      },
+    ],
+    categoryAnchor: "software/course-platforms",
+  },
+
   "project-management": {
     slug: "project-management",
     title:

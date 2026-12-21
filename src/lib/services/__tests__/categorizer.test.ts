@@ -61,6 +61,17 @@ describe('Categorizer (classifyComparison)', () => {
     }
   })
 
+  it('classifies newsletter platforms', () => {
+    for (const [a, b] of [
+      ['beehiiv', 'Substack'],
+      ['Ghost', 'Substack'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.category, `${a} vs ${b}`).toBe('technology')
+      expect(result.subcategory, `${a} vs ${b}`).toBe('Newsletter Platforms')
+    }
+  })
+
   it('classifies gaming consoles', () => {
     const result = classifyComparison('PS5', 'Xbox')
     expect(result.category).toBe('technology')

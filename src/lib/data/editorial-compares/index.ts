@@ -160,6 +160,9 @@ import { REFRESH_RATE_VS_RESOLUTION } from "./refresh-rate-vs-resolution";
 import { TEACHABLE_VS_THINKIFIC } from "./teachable-vs-thinkific";
 import { KAJABI_VS_TEACHABLE } from "./kajabi-vs-teachable";
 import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
+import { BEEHIIV_VS_SUBSTACK } from "./beehiiv-vs-substack";
+import { GHOST_VS_SUBSTACK } from "./ghost-vs-substack";
+import { MAILCHIMP_VS_CONVERTKIT } from "./mailchimp-vs-convertkit";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -341,6 +344,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [TEACHABLE_VS_THINKIFIC.slug]: TEACHABLE_VS_THINKIFIC,
   [KAJABI_VS_TEACHABLE.slug]: KAJABI_VS_TEACHABLE,
   [KAJABI_VS_THINKIFIC.slug]: KAJABI_VS_THINKIFIC,
+  [BEEHIIV_VS_SUBSTACK.slug]: BEEHIIV_VS_SUBSTACK,
+  [GHOST_VS_SUBSTACK.slug]: GHOST_VS_SUBSTACK,
+  [MAILCHIMP_VS_CONVERTKIT.slug]: MAILCHIMP_VS_CONVERTKIT,
 };
 
 /**

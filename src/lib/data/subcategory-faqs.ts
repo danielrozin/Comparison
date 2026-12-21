@@ -156,6 +156,11 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "As of December 2026, Teachable Builder is the cheapest plan of the three with no fee on sales, at $69 a month billed annually for 10 products. Thinkific Start is $82 with unlimited courses, and Kajabi Basic is $143 with 5 products and unlimited marketing email. Teachable Starter is $29 but takes 7.5% of each sale.",
       },
       {
+        question: "Which newsletter platform takes no cut of paid subscriptions?",
+        answer:
+          "beehiiv and Ghost(Pro) take 0% of paid subscription revenue for a monthly plan fee, while Substack is free to publish and takes 10% of paid revenue, as of December 2026. Kit's Free plan supports paid newsletters for 3.5% + 30 cents per sale, card processing included.",
+      },
+      {
         question: "Do Teachable, Thinkific and Kajabi have free plans?",
         answer:
           "No. Their free trials are 7 days on Teachable, 30 days on Thinkific and 14 days on Kajabi, as of December 2026.",
