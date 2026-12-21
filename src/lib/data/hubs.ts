@@ -38,6 +38,8 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "Choosing a VPN in 2026 means weighing five things at once: connection speed, no-logs verification, streaming unlocks (Netflix, BBC iPlayer, Disney+), server-country coverage, and dollars-per-month after the introductory year. The comparisons below put each major VPN side-by-side on those exact axes, with verified speed-test data and audit dates so you can pick the one that fits your specific use case — heavy streaming, privacy-first browsing, or a budget setup for occasional travel. Start with the top three head-to-heads if you're cross-shopping a household plan, or jump to the FAQ at the bottom for quick answers on legality, kill switches, and split tunneling.",
     comparisonSlugs: [
       "nordvpn-vs-surfshark",
+      "protonvpn-vs-surfshark",
+      "expressvpn-vs-surfshark",
       "expressvpn-vs-nordvpn",
       "protonvpn-vs-mullvad",
     ],
