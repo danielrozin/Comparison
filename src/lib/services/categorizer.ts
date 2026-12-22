@@ -49,6 +49,7 @@ const TAXONOMY: {
       { name: "Streaming & Music", patterns: /spotify|apple music|tidal|youtube music|deezer|soundcloud/i, tags: ["music", "streaming"] },
       { name: "Course Platforms", patterns: /teachable|thinkific|kajabi|podia|learnworlds|online course platform/i, tags: ["online courses", "creator platforms"] },
       { name: "Newsletter Platforms", patterns: /beehiiv|substack|newsletter platform/i, tags: ["newsletters", "creator platforms"] },
+      { name: "LLC & Business Formation", patterns: /zenbusiness|legalzoom|northwest registered agent|bizee|incfile|llc formation/i, tags: ["llc", "business formation"] },
     ],
   },
   {

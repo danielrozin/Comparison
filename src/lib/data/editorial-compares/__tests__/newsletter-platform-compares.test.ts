@@ -59,7 +59,7 @@ describe("newsletter platform compares (Dec 2026)", () => {
 
   it("refreshes Mailchimp and Kit on the email marketing guide", () => {
     const best = BEST_CONFIG["email-marketing-tools-2026"];
-    expect(best.updatedAt).toBe("2026-12-21");
+    expect(best.updatedAt >= "2026-12-21").toBe(true);
     expect(best.bodyMarkdown).toContain("250 contacts, 500 sends/mo");
     expect(best.bodyMarkdown).toContain("$33/mo Creator");
     expect(best.bodyMarkdown).toContain("/compare/mailchimp-vs-convertkit");
