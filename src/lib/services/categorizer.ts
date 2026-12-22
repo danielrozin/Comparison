@@ -42,6 +42,8 @@ const TAXONOMY: {
       { name: "Programming Languages", patterns: /python|javascript|java\b|typescript|rust|go\b|swift|kotlin|ruby|php|c\+\+|c#/i, tags: ["programming", "coding"] },
       { name: "Web Frameworks", patterns: /react|angular|vue|next\.?js|svelte|django|flask|laravel|rails|express/i, tags: ["frameworks", "web development"] },
       { name: "Cloud & DevOps", patterns: /aws|azure|gcp|google cloud|docker|kubernetes|vercel|netlify|heroku|cloudflare/i, tags: ["cloud", "devops"] },
+      // Before Software & Tools, whose /zoom/ would catch "LegalZoom".
+      { name: "LLC & Business Formation", patterns: /zenbusiness|legalzoom|northwest registered agent|bizee|incfile|llc formation/i, tags: ["llc", "business formation"] },
       { name: "Software & Tools", patterns: /notion|obsidian|slack|teams|zoom|figma|sketch|canva|photoshop|wordpress|wix|shopify|vscode|cursor/i, tags: ["software", "tools", "saas"] },
       { name: "Hardware", patterns: /nvidia|amd|intel|rtx|gpu|cpu|chip|m[1-4]|snapdragon|processor|graphics card/i, tags: ["hardware", "chips"] },
       { name: "Operating Systems", patterns: /windows|macos|linux|android|ios|chrome.?os/i, tags: ["os", "operating systems"] },
@@ -49,7 +51,6 @@ const TAXONOMY: {
       { name: "Streaming & Music", patterns: /spotify|apple music|tidal|youtube music|deezer|soundcloud/i, tags: ["music", "streaming"] },
       { name: "Course Platforms", patterns: /teachable|thinkific|kajabi|podia|learnworlds|online course platform/i, tags: ["online courses", "creator platforms"] },
       { name: "Newsletter Platforms", patterns: /beehiiv|substack|newsletter platform/i, tags: ["newsletters", "creator platforms"] },
-      { name: "LLC & Business Formation", patterns: /zenbusiness|legalzoom|northwest registered agent|bizee|incfile|llc formation/i, tags: ["llc", "business formation"] },
     ],
   },
   {
