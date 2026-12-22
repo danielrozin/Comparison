@@ -6701,6 +6701,65 @@
       "youtubeVideoId": null,
       "youtubeUrl": null,
       "uploadedAt": "2026-12-16T01:01:37.126Z"
+    },
+    {
+      "slug": "israel-vs-iran-military",
+      "title": "Israel vs Iran Military",
+      "entityA": "Israel Defense Forces",
+      "entityB": "Iranian Armed Forces",
+      "category": "military",
+      "renderer": "v3",
+      "asOf": "December 2026",
+      "videoFile": "israel-vs-iran-military.mp4",
+      "durationSeconds": 41,
+      "transcript": "Israel Defense Forces or Iranian Armed Forces? The numbers settle it. Five categories. One winner. Here is how they actually compare. Iranian Armed Forces takes active military. Israel Defense Forces takes defense budget. Israel Defense Forces takes fighter jets. Iranian Armed Forces takes ballistic missiles. Israel Defense Forces takes air defense. Israel Defense Forces wins it 3 to 2.",
+      "chapters": [
+        {
+          "name": "Israel Defense Forces vs Iranian Armed Forces",
+          "startOffset": 0,
+          "endOffset": 7
+        },
+        {
+          "name": "Tale of the tape",
+          "startOffset": 7,
+          "endOffset": 12
+        },
+        {
+          "name": "Round 1: Active Military",
+          "startOffset": 12,
+          "endOffset": 17
+        },
+        {
+          "name": "Round 2: Defense Budget",
+          "startOffset": 17,
+          "endOffset": 22
+        },
+        {
+          "name": "Round 3: Fighter Jets",
+          "startOffset": 22,
+          "endOffset": 27
+        },
+        {
+          "name": "Round 4: Ballistic Missiles",
+          "startOffset": 27,
+          "endOffset": 32
+        },
+        {
+          "name": "Round 5: Air Defense",
+          "startOffset": 32,
+          "endOffset": 37
+        },
+        {
+          "name": "The verdict",
+          "startOffset": 37,
+          "endOffset": 44
+        }
+      ],
+      "youtubeTitle": "Israel Defense Forces vs Iranian Armed Forces: Full Comparison",
+      "youtubeDescription": "Israel has a qualitative military edge with advanced US-supplied technology (F-35s, Iron Dome, nuclear capability) and battle-tested forces. Iran has quantitative advantages with larger manpower, vast missile arsenals, and regional proxy networks across the Middle East.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/israel-vs-iran-military\n\nFull comparison: https://www.aversusb.net/compare/israel-vs-iran-military",
+      "youtubeVideoId": null,
+      "youtubeUrl": null,
+      "uploadedAt": "2026-12-22T12:31:55.178Z"
     }
   ]
 }
