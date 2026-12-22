@@ -166,6 +166,9 @@ import { PROTONVPN_VS_SURFSHARK } from "./protonvpn-vs-surfshark";
 import { EXPRESSVPN_VS_SURFSHARK } from "./expressvpn-vs-surfshark";
 import { GHOST_VS_SUBSTACK } from "./ghost-vs-substack";
 import { MAILCHIMP_VS_CONVERTKIT } from "./mailchimp-vs-convertkit";
+import { LEGALZOOM_VS_ZENBUSINESS } from "./legalzoom-vs-zenbusiness";
+import { NORTHWEST_VS_ZENBUSINESS } from "./northwest-registered-agent-vs-zenbusiness";
+import { BIZEE_VS_ZENBUSINESS } from "./bizee-vs-zenbusiness";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -353,6 +356,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [NORDVPN_VS_SURFSHARK.slug]: NORDVPN_VS_SURFSHARK,
   [PROTONVPN_VS_SURFSHARK.slug]: PROTONVPN_VS_SURFSHARK,
   [EXPRESSVPN_VS_SURFSHARK.slug]: EXPRESSVPN_VS_SURFSHARK,
+  [LEGALZOOM_VS_ZENBUSINESS.slug]: LEGALZOOM_VS_ZENBUSINESS,
+  [NORTHWEST_VS_ZENBUSINESS.slug]: NORTHWEST_VS_ZENBUSINESS,
+  [BIZEE_VS_ZENBUSINESS.slug]: BIZEE_VS_ZENBUSINESS,
 };
 
 /**

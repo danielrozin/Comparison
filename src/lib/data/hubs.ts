@@ -188,6 +188,66 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/course-platforms",
   },
 
+  "llc-formation": {
+    slug: "llc-formation",
+    title: "LLC Formation Services Compared: ZenBusiness, LegalZoom, Northwest & Bizee (December 2026)",
+    description:
+      "Compare LLC formation services side by side: package prices, registered agent costs and three-year totals for ZenBusiness, LegalZoom, Northwest Registered Agent and Bizee, December 2026.",
+    h1: "LLC Formation Service Comparison Hub (2026)",
+    intro:
+      "Forming an LLC costs your state's filing fee plus whatever a service adds. ZenBusiness, LegalZoom and Bizee all list a $0 basic filing and Northwest charges $39, but the real difference is the registered agent: $125 a year at Northwest after a free first year, $149 at Bizee after a free first year, $199 at ZenBusiness after a $99 first year, and $249 a year at LegalZoom. Prices on this hub are list prices read from each company in December 2026, before state fees.",
+    comparisonSlugs: [
+      "legalzoom-vs-zenbusiness",
+      "northwest-registered-agent-vs-zenbusiness",
+      "bizee-vs-zenbusiness",
+    ],
+    lineupBlocks: [
+      {
+        id: "llc-formation-cost",
+        heading: "What it really costs to form an LLC",
+        intro:
+          "State fees in California, Florida and Texas, what each service adds, and three-year totals with a registered agent.",
+        updated: "2026-12-22",
+        links: [],
+        articles: [
+          {
+            href: "/blog/how-much-does-it-cost-to-form-an-llc",
+            label: "How much does it cost to form an LLC?",
+            note: "State fee from $70 to $300, plus $0 to $299 for a service and $125 to $249 a year for an agent.",
+          },
+        ],
+        sources: [
+          { label: "ZenBusiness: LLC pricing", url: "https://www.zenbusiness.com/llc-pricing-plans/" },
+          { label: "Northwest Registered Agent: formation", url: "https://www.northwestregisteredagent.com/formation" },
+          { label: "Bizee: LLC pricing", url: "https://bizee.com/llc/pricing" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which LLC formation service is cheapest?",
+        a: "With a registered agent, Bizee Basic is cheapest in year one ($0 plus state fee) and Northwest Registered Agent over three years ($39, then $125 a year), as of December 2026. Without an agent, ZenBusiness Starter, LegalZoom Basic and Bizee Basic all file for $0 plus your state's fee.",
+      },
+      {
+        q: "How much does a registered agent cost?",
+        a: "Northwest: free for the first year, then $125 a year. Bizee: free for the first year, then $149. ZenBusiness: $99 for the first year, then $199. LegalZoom: $249 a year.",
+      },
+      {
+        q: "Is LegalZoom worth it for an LLC?",
+        a: "Mainly if you want an attorney to review your formation, which LegalZoom's Expert Service ($299 plus state fee) includes. Its registered agent is the most expensive of the four at $249 a year, and its Managed and Expert packages continue at $49 or $99 a month after 30 days unless you cancel.",
+      },
+      {
+        q: "Do I need to pay for an EIN?",
+        a: "No. The IRS issues EINs free online. Formation services include one in some packages or sell it as a $70 to $99 add-on.",
+      },
+      {
+        q: "Do formation services include the state fee?",
+        a: "No. All four add your state's filing fee, which is the same whichever service you use: for example $70 in California, $125 in Florida and $300 in Texas.",
+      },
+    ],
+    categoryAnchor: "software/business-formation",
+  },
+
   "project-management": {
     slug: "project-management",
     title:

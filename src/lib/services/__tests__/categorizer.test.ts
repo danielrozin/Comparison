@@ -72,6 +72,18 @@ describe('Categorizer (classifyComparison)', () => {
     }
   })
 
+  it('classifies LLC formation services', () => {
+    for (const [a, b] of [
+      ['LegalZoom', 'ZenBusiness'],
+      ['Northwest Registered Agent', 'ZenBusiness'],
+      ['Bizee', 'ZenBusiness'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.category, `${a} vs ${b}`).toBe('technology')
+      expect(result.subcategory, `${a} vs ${b}`).toBe('LLC & Business Formation')
+    }
+  })
+
   it('classifies gaming consoles', () => {
     const result = classifyComparison('PS5', 'Xbox')
     expect(result.category).toBe('technology')
