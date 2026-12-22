@@ -51,6 +51,7 @@ import { AMEX_ZELLE_BLOG_SLUG, AMEX_ZELLE_FAQS } from "@/lib/data/amex-zelle-blo
 import { PRICE_CHECK_DEC_2026_BLOG_SLUG, PRICE_CHECK_DEC_2026_FAQS } from "@/lib/data/price-check-dec-2026-blog";
 import { COURSE_PLATFORM_COST_BLOG_SLUG, COURSE_PLATFORM_COST_FAQS } from "@/lib/data/course-platform-cost-blog";
 import { NEWSLETTER_PLATFORM_COSTS_BLOG_SLUG, NEWSLETTER_PLATFORM_COSTS_FAQS } from "@/lib/data/newsletter-platform-costs-blog";
+import { LLC_FORMATION_COST_BLOG_SLUG, LLC_FORMATION_COST_FAQS } from "@/lib/data/llc-formation-cost-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
@@ -80,6 +81,7 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   [PRICE_CHECK_DEC_2026_BLOG_SLUG]: { faqs: PRICE_CHECK_DEC_2026_FAQS },
   [COURSE_PLATFORM_COST_BLOG_SLUG]: { faqs: COURSE_PLATFORM_COST_FAQS },
   [NEWSLETTER_PLATFORM_COSTS_BLOG_SLUG]: { faqs: NEWSLETTER_PLATFORM_COSTS_FAQS },
+  [LLC_FORMATION_COST_BLOG_SLUG]: { faqs: LLC_FORMATION_COST_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
   [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
   [CHASE_CAPITAL_ONE_BLOG_SLUG]: { faqs: CHASE_CAPITAL_ONE_FAQS },

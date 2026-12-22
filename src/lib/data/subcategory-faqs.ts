@@ -166,6 +166,23 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "No. Their free trials are 7 days on Teachable, 30 days on Thinkific and 14 days on Kajabi, as of December 2026.",
       },
     ],
+    "business-formation": [
+      {
+        question: "How does A Versus B compare LLC formation services?",
+        answer:
+          "LLC service comparisons cover package prices, what each package includes (EIN, operating agreement, processing speed), registered agent prices in the first year and after, monthly or yearly renewals, and money-back terms, with three-year totals before state fees.",
+      },
+      {
+        question: "Which LLC formation service is cheapest?",
+        answer:
+          "With a registered agent, Bizee Basic costs the least in year one ($0 plus state fee, agent free for a year, then $149 a year) and Northwest Registered Agent the least over three years ($39, then $125 a year), as of December 2026. Filing with your state yourself costs only the state fee.",
+      },
+      {
+        question: "Do LLC services include state filing fees?",
+        answer:
+          "No. ZenBusiness, LegalZoom, Northwest Registered Agent and Bizee all add your state's filing fee to their package price.",
+      },
+    ],
     "email-crm": [
       {
         question: "How does A Versus B compare email marketing platforms?",

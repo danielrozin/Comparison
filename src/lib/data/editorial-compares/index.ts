@@ -163,6 +163,9 @@ import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
 import { BEEHIIV_VS_SUBSTACK } from "./beehiiv-vs-substack";
 import { GHOST_VS_SUBSTACK } from "./ghost-vs-substack";
 import { MAILCHIMP_VS_CONVERTKIT } from "./mailchimp-vs-convertkit";
+import { LEGALZOOM_VS_ZENBUSINESS } from "./legalzoom-vs-zenbusiness";
+import { NORTHWEST_VS_ZENBUSINESS } from "./northwest-registered-agent-vs-zenbusiness";
+import { BIZEE_VS_ZENBUSINESS } from "./bizee-vs-zenbusiness";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -347,6 +350,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [BEEHIIV_VS_SUBSTACK.slug]: BEEHIIV_VS_SUBSTACK,
   [GHOST_VS_SUBSTACK.slug]: GHOST_VS_SUBSTACK,
   [MAILCHIMP_VS_CONVERTKIT.slug]: MAILCHIMP_VS_CONVERTKIT,
+  [LEGALZOOM_VS_ZENBUSINESS.slug]: LEGALZOOM_VS_ZENBUSINESS,
+  [NORTHWEST_VS_ZENBUSINESS.slug]: NORTHWEST_VS_ZENBUSINESS,
+  [BIZEE_VS_ZENBUSINESS.slug]: BIZEE_VS_ZENBUSINESS,
 };
 
 /**
