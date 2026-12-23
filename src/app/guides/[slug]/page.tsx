@@ -6,6 +6,7 @@ import { GUIDE_CONFIG } from "@/lib/data/guides";
 import { breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo/schema";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { filterLiveInternalLinks } from "@/lib/seo/resolve-internal-links";
+import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -82,7 +83,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function guideSchemas(guide: (typeof GUIDE_CONFIG)[string]) {
   const guideUrl = `${SITE_URL}/guides/${guide.slug}`;
-  const today = new Date().toISOString().slice(0, 10);
   const ogImage = `${SITE_URL}/api/og?title=${encodeURIComponent(guide.h1)}&type=hub`;
 
   const breadcrumbs = breadcrumbSchema([
@@ -107,8 +107,6 @@ function guideSchemas(guide: (typeof GUIDE_CONFIG)[string]) {
     inLanguage: "en-US",
     isAccessibleForFree: true,
     creativeWorkStatus: "Published",
-    lastReviewed: today,
-    contentReferenceTime: today,
     thumbnailUrl: ogImage,
     image: {
       "@type": "ImageObject",
@@ -157,7 +155,6 @@ function guideSchemas(guide: (typeof GUIDE_CONFIG)[string]) {
     ],
     dateCreated: "2026-01-01",
     datePublished: "2026-01-01",
-    dateModified: today,
     license: "https://creativecommons.org/licenses/by/4.0/",
     teaches: {
       "@type": "DefinedTerm",
@@ -174,7 +171,6 @@ function guideSchemas(guide: (typeof GUIDE_CONFIG)[string]) {
     title: guide.h1,
     description: guide.description,
     url: guideUrl,
-    dateModified: today,
     mainEntity: { "@type": "CollectionPage", "@id": `${guideUrl}#collectionpage` },
     speakableCssSelector: ["h1", "#guide-intro", "#guide-description"],
   });
@@ -525,7 +521,7 @@ export default async function GuidePage({ params }: PageProps) {
             Free to use with attribution (CC BY 4.0).
           </p>
           <pre className="whitespace-pre-wrap break-words rounded-xl bg-surface-alt border border-border px-4 py-3 text-xs text-text font-mono select-all leading-relaxed">
-            {`A Versus B, "${guide.h1}," aversusb.net, ${new Date().getFullYear()}. https://aversusb.net/guides/${slug}`}
+            {`A Versus B, "${guide.h1}," aversusb.net, ${TEMPLATE_CONTENT_YEAR}. https://aversusb.net/guides/${slug}`}
           </pre>
         </section>
 

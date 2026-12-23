@@ -13,6 +13,7 @@ import {
   whatsappLink,
 } from "@/lib/data/founders";
 import { sisterOrganizationSchemas } from "@/lib/data/sister-projects";
+import { ABOUT_PAGES_MODIFIED } from "@/lib/seo/content-dates";
 
 const ABOUT_TITLE = `Why We Built ${SITE_NAME} — Our Story & Founders`;
 const ABOUT_DESC = `Two founders who could not find a decent way to compare a coffee machine. Meet Daniel Rozin and Shai Goldenberg, and the curiosity that turned into ${SITE_NAME}.`;
@@ -69,7 +70,7 @@ const aboutPageSchema = {
   locale: "en_US",  inLanguage: "en-US",
   creativeWorkStatus: "Published",
   datePublished: "2024-01-01",
-  dateModified: new Date().toISOString().slice(0, 10),
+  dateModified: ABOUT_PAGES_MODIFIED,
   isAccessibleForFree: true,
   conditionsOfAccess: "Free",
   alternativeHeadline: `${SITE_NAME} — Compare Anything, Data-Driven & Free`,

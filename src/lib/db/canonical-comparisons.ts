@@ -101,5 +101,9 @@ export function excludeRedirectedComparisons<T>(rows: T[], slugOf: (row: T) => s
  * Dec 2026: 8 live same-intent duplicates (4 MacBook Air vs Pro variants, DDR5/DDR4,
  * iPhone 18 Pro/Air, Korean/Vietnam War, MacBook Pro 14 vs 16 inch) folded into
  * survivors in compare-redirects.ts. 167 − 8 = 159.
+ *
+ * Dec 23 2026: 5 more same-pair duplicates (china-vs-us, brave-vs-duckduckgo-browser,
+ * delta-vs-united-airlines, masters-vs-phd, mba-vs-masters-degree) folded into their
+ * survivors. 159 − 5 = 154.
  */
-export const CANONICAL_COMPARISON_COUNT_FALLBACK = 159;
+export const CANONICAL_COMPARISON_COUNT_FALLBACK = 154;
