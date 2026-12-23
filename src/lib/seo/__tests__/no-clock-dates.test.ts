@@ -56,7 +56,7 @@ describe("no clock-based years or modified dates", () => {
   it("entity profile schema has no clock date", () => {
     const src = read("src/lib/seo/schema.ts");
     const fn = src.slice(src.indexOf("export function profilePageSchema"));
-    const body = fn.slice(0, fn.indexOf("\nexport function", 10));
+    const body = fn.slice(0, fn.indexOf("\n}\n") + 2);
     expect(body).not.toMatch(/new Date\(\)/);
   });
 
