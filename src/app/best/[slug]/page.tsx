@@ -10,6 +10,7 @@ import { teachesDefinedTerm } from "@/lib/seo/schema";
 import { resolveCompareLinksInHtml } from "@/lib/seo/resolve-internal-links";
 import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
 import { softenTestingClaimsDeep } from "@/lib/data/best-claims";
+import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -306,7 +307,7 @@ function bestPageSchema(entry: BestEntry) {
         author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
         publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
         reviewedBy: [{ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL }],
-        alternativeHeadline: `Top ${entry.h1} — Expert Picks ${new Date().getFullYear()}`,
+        alternativeHeadline: `Top ${entry.h1} — Expert Picks ${TEMPLATE_CONTENT_YEAR}`,
         license: "https://creativecommons.org/licenses/by/4.0/",
         usageInfo: `${SITE_URL}/terms`,
         copyrightNotice: `© ${new Date().getFullYear()} ${SITE_NAME}. Licensed under CC BY 4.0.`,

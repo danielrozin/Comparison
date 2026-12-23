@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { DaysBetweenDates } from "./DaysBetweenDates";
 import { filterLiveInternalLinks } from "@/lib/seo/resolve-internal-links";
+import { TOOLS_MODIFIED } from "@/lib/seo/content-dates";
 
 const SLUG = "days-between-dates";
 const TITLE = "Days Between Dates Calculator — Count Days, Weeks & Workdays";
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = TOOLS_MODIFIED;
 
 const schema = {
   "@context": "https://schema.org",

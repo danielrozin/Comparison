@@ -8,6 +8,7 @@ import { filterLiveCompareSlugs } from "@/lib/seo/resolve-internal-links";
 import { hubSchemas } from "@/lib/seo/hub-schemas";
 import type { ComparisonPageData } from "@/types";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
+import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -62,7 +63,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       "citation_abstract": hub.description,
       "abstract": hub.description,
       "citation_publication_date": "2024-01-01",
-      "citation_online_date": new Date().toISOString().slice(0, 10),
       "DC.title": hub.title,
       "DC.description": hub.description,
       "DC.creator": SITE_NAME,
@@ -309,7 +309,7 @@ export default async function HubPage({ params }: PageProps) {
           </div>
           <p className="text-xs text-text-secondary mb-3">Free to use with attribution (CC BY 4.0).</p>
           <pre className="whitespace-pre-wrap break-words rounded-xl bg-surface-alt border border-border px-4 py-3 text-xs text-text font-mono select-all leading-relaxed">
-            {`A Versus B, "${hub.h1}," aversusb.net, ${new Date().getFullYear()}. https://aversusb.net/hub/${slug}`}
+            {`A Versus B, "${hub.h1}," aversusb.net, ${TEMPLATE_CONTENT_YEAR}. https://aversusb.net/hub/${slug}`}
           </pre>
         </section>
 

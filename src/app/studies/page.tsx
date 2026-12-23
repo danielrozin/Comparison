@@ -8,6 +8,7 @@ import {
   getB2BSaaSStudy,
   getFinanceStudy,
 } from "@/lib/services/studies-service";
+import { STUDIES_MODIFIED, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 export const revalidate = 86400;
 
@@ -130,7 +131,7 @@ export default async function StudiesIndexPage() {
     { name: "Studies", url: `${SITE_URL}/studies` },
   ]);
 
-  const studiesToday = new Date().toISOString().slice(0, 10);
+  const studiesToday = STUDIES_MODIFIED;
   const studiesOgImage = `${SITE_URL}/api/og?title=${encodeURIComponent(TITLE)}&type=studies`;
   const collectionSchema = {
     "@context": "https://schema.org",
@@ -172,7 +173,7 @@ export default async function StudiesIndexPage() {
     educationalLevel: "General",
     teaches: teachesDefinedTerm("Original data studies on which brands, SaaS tools, and investment products are compared most frequently by consumers", `${SITE_URL}/studies`),
     educationalUse: "research",
-    keywords: `comparison data study, brand comparison report, SaaS comparison data ${new Date().getFullYear()}, comparison trends`,
+    keywords: `comparison data study, brand comparison report, SaaS comparison data ${TEMPLATE_CONTENT_YEAR}, comparison trends`,
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "p:first-of-type", ".faq-answer"] },
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL },

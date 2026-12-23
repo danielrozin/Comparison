@@ -4,12 +4,13 @@ import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { RequestForm } from "@/components/requests/RequestForm";
 import { RequestList } from "@/components/requests/RequestList";
 import { JsonLd } from "@/components/schema/JsonLd";
+import { ABOUT_PAGES_MODIFIED } from "@/lib/seo/content-dates";
 
 const REQ_TITLE = `Request a Comparison | ${SITE_NAME}`;
 const REQ_DESC = "Suggest comparisons you'd like to see on A Versus B. Vote on existing requests to help us prioritize what to build next.";
 const REQ_URL = `${SITE_URL}/requests`;
 const REQ_OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent("Request a Comparison")}&type=home`;
-const REQ_TODAY = new Date().toISOString().split("T")[0];
+const REQ_TODAY = ABOUT_PAGES_MODIFIED;
 
 export const metadata: Metadata = {
   // ROO-241: title already carries the brand; skip the layout template.
