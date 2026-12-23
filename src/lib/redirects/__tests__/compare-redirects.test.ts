@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
 
-import { COMPARE_REDIRECTS, getConsolidatedCompareSlug } from "../compare-redirects";
+import {
+  COMPARE_REDIRECTS,
+  getConsolidatedCompareSlug,
+  isRedirectedCompareSlug,
+  REDIRECTED_COMPARE_SLUGS,
+} from "../compare-redirects";
 import { ORDERING_CONSOLIDATIONS_DAN1800 } from "../compare-ordering-redirects.dan1800.generated";
 import { RIVALRY_CONSOLIDATIONS_DAN2078 } from "../compare-rivalry-redirects.dan2078.generated";
 import { DEAD_REDIRECT_SOURCES_DAN2045 } from "../compare-dead-redirects.dan2045.generated";
@@ -344,5 +349,38 @@ describe("duplicate-slug 301s (Oct 2026)", () => {
   ])("%s redirects to %s", (from, to) => {
     expect(getConsolidatedCompareSlug(from)).toBe(to);
     expect(getConsolidatedCompareSlug(to)).toBeNull();
+  });
+});
+
+describe("Dec 23 2026 same-pair duplicates", () => {
+  const MERGES: Record<string, string> = {
+    "china-vs-us": "usa-vs-china",
+    "brave-vs-duckduckgo-browser": "brave-vs-duckduckgo",
+    "delta-vs-united-airlines": "delta-vs-united",
+    "masters-vs-phd": "phd-vs-masters-degree",
+    "mba-vs-masters-degree": "mba-vs-masters",
+  };
+
+  it("folds each duplicate into its survivor in one hop", () => {
+    for (const [from, to] of Object.entries(MERGES)) {
+      expect(getConsolidatedCompareSlug(from), from).toBe(to);
+      expect(getConsolidatedCompareSlug(to), to).toBeNull();
+      expect(isRedirectedCompareSlug(to), to).toBe(false);
+    }
+  });
+
+  it("drops the duplicates from the published corpus (sitemap, related links)", () => {
+    for (const from of Object.keys(MERGES)) {
+      expect(REDIRECTED_COMPARE_SLUGS, from).toContain(from);
+    }
+  });
+
+  it("sends the old Delta 404 variants straight to the survivor", () => {
+    expect(getConsolidatedCompareSlug("delta-vs-united-airlines-which-is-better-2026")).toBe("delta-vs-united");
+  });
+
+  it("leaves Real Madrid vs Barcelona alone until Search Console settles it", () => {
+    expect(getConsolidatedCompareSlug("real-madrid-vs-barcelona")).toBeNull();
+    expect(getConsolidatedCompareSlug("real-madrid-vs-barcelona-total-trophies-comparison-2026")).toBeNull();
   });
 });

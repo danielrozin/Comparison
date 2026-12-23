@@ -44,11 +44,11 @@ export const NOT_FOUND_CLEANUP_CONSOLIDATIONS: Record<string, string> = {
   "us-vs-china-economic-comparison-2026": "us-economy-vs-china-economy",
   "china-vs-usa-economy": "us-economy-vs-china-economy",
   "united-airlines-vs-delta-airlines-comparison-2026":
-    "delta-vs-united-airlines",
+    "delta-vs-united",
   "united-airlines-vs-delta-air-lines-comparison-2026":
-    "delta-vs-united-airlines",
-  "delta-vs-united-airlines-which-is-better-2026": "delta-vs-united-airlines",
-  "united-vs-delta-airlines-comparison-2026": "delta-vs-united-airlines",
+    "delta-vs-united",
+  "delta-vs-united-airlines-which-is-better-2026": "delta-vs-united",
+  "united-vs-delta-airlines-comparison-2026": "delta-vs-united",
   "american-express-merchant-acceptance-rates-vs-mastercard-2025-2026":
     "american-express-vs-mastercard",
   "american-express-merchant-acceptance-rate-vs-mastercard-2025-2026":
