@@ -84,6 +84,19 @@ describe('Categorizer (classifyComparison)', () => {
     }
   })
 
+  it('classifies budgeting apps as finance, not AI', () => {
+    for (const [a, b] of [
+      ['YNAB', 'Monarch Money'],
+      ['Monarch Money', 'Rocket Money'],
+      ['Monarch Money', 'Copilot Money'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.category, `${a} vs ${b}`).toBe('finance')
+      expect(result.subcategory, `${a} vs ${b}`).toBe('Budgeting Apps')
+    }
+    expect(classifyComparison('GitHub Copilot', 'Cursor').subcategory).toBe('AI & ML')
+  })
+
   it('classifies gaming consoles', () => {
     const result = classifyComparison('PS5', 'Xbox')
     expect(result.category).toBe('technology')

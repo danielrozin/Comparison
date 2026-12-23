@@ -38,7 +38,7 @@ const TAXONOMY: {
       { name: "Smartphones", patterns: /iphone|samsung|galaxy|pixel|oneplus|xiaomi|huawei|phone|smartphone|mobile/i, tags: ["phones", "mobile"] },
       { name: "Computers", patterns: /macbook|laptop|desktop|pc|imac|dell|lenovo|thinkpad|surface|chromebook/i, tags: ["computers", "laptops"] },
       { name: "Gaming", patterns: /ps5|xbox|playstation|nintendo|switch|steam deck|gaming|console|pc gaming/i, tags: ["gaming", "consoles"] },
-      { name: "AI & ML", patterns: /chatgpt|claude|gemini|gpt|llm|ai\b|artificial intelligence|copilot|midjourney|dall.e|stable diffusion|openai|anthropic|perplexity/i, tags: ["ai", "machine learning"] },
+      { name: "AI & ML", patterns: /chatgpt|claude|gemini|gpt|llm|ai\b|artificial intelligence|copilot(?! money)|midjourney|dall.e|stable diffusion|openai|anthropic|perplexity/i, tags: ["ai", "machine learning"] },
       { name: "Programming Languages", patterns: /python|javascript|java\b|typescript|rust|go\b|swift|kotlin|ruby|php|c\+\+|c#/i, tags: ["programming", "coding"] },
       { name: "Web Frameworks", patterns: /react|angular|vue|next\.?js|svelte|django|flask|laravel|rails|express/i, tags: ["frameworks", "web development"] },
       { name: "Cloud & DevOps", patterns: /aws|azure|gcp|google cloud|docker|kubernetes|vercel|netlify|heroku|cloudflare/i, tags: ["cloud", "devops"] },
@@ -94,6 +94,7 @@ const TAXONOMY: {
   {
     category: "finance",
     subcategories: [
+      { name: "Budgeting Apps", patterns: /ynab|monarch money|rocket money|copilot money|everydollar|budgeting app/i, tags: ["budgeting", "personal finance apps"] },
       { name: "Investing", patterns: /stock|etf|mutual fund|index fund|bond|dividend|s&p|nasdaq|dow jones|vanguard|fidelity|schwab|robinhood/i, tags: ["investing", "stocks"] },
       { name: "Crypto", patterns: /bitcoin|ethereum|solana|cardano|dogecoin|crypto|blockchain|coinbase|binance|defi|nft/i, tags: ["crypto", "blockchain"] },
       { name: "Banking", patterns: /chase|bank of america|wells fargo|citi|capital one|credit union|savings account|checking account/i, tags: ["banking", "banks"] },

@@ -39,6 +39,34 @@ export const GUIDE_CONFIG: Record<string, GuideEntry> = {
           "A written budget is the single highest-impact personal finance habit — but the tool matters. Some apps pull in transactions automatically; others focus on envelope budgeting or zero-based planning. The comparisons below rank the top budgeting apps on features, price, and real user experience so you can pick one and actually stick with it.",
         links: [
           {
+            slug: "how-much-do-budgeting-apps-cost",
+            type: "blog",
+            title: "How Much Do Budgeting Apps Cost?",
+            excerpt:
+              "YNAB, Monarch, Copilot, Rocket Money and EveryDollar side by side: yearly and monthly prices and free trials, read from each company in December 2026.",
+          },
+          {
+            slug: "ynab-vs-monarch-money",
+            type: "compare",
+            title: "YNAB vs Monarch Money",
+            excerpt:
+              "Both $14.99 a month; yearly, YNAB is $109 and Monarch Core $99.99. Zero-based budgeting against a flex budget.",
+          },
+          {
+            slug: "monarch-money-vs-rocket-money",
+            type: "compare",
+            title: "Monarch Money vs Rocket Money",
+            excerpt:
+              "A full household budget for $99.99 a year, or a free app built around cancelling subscriptions.",
+          },
+          {
+            slug: "monarch-money-vs-copilot-money",
+            type: "compare",
+            title: "Monarch Money vs Copilot Money",
+            excerpt:
+              "Monarch runs on Android too; Copilot is for Apple devices and the web, at $109 a year for up to 3 people.",
+          },
+          {
             slug: "best-budgeting-app-2026",
             type: "blog",
             title: "Best Budgeting App in 2026: YNAB, Monarch, Copilot & More Compared",
@@ -261,7 +289,7 @@ export const GUIDE_CONFIG: Record<string, GuideEntry> = {
     faqs: [
       {
         q: "What's the best budgeting method for beginners in 2026?",
-        a: "The 50/30/20 rule is the easiest starting point: 50% of take-home pay to needs, 30% to wants, 20% to savings and debt repayment. It doesn't require tracking every transaction. Once you're consistent, zero-based budgeting (every dollar assigned a job) adds more precision. Apps like YNAB enforce zero-based; Monarch Money makes 50/30/20 easy to visualize.",
+        a: "The 50/30/20 rule is the easiest starting point: 50% of take-home pay to needs, 30% to wants, 20% to savings and debt repayment. It doesn't require tracking every transaction. Once you're consistent, zero-based budgeting (every dollar assigned a job) adds more precision. YNAB is built on zero-based budgeting ($109 a year). Monarch Money's flex budget splits spending into fixed, non-monthly and flexible buckets, so you track one number for day-to-day spending ($99.99 a year for Core). Prices as of December 2026.",
       },
       {
         q: "Should I have a checking account at a big bank or an online bank?",
