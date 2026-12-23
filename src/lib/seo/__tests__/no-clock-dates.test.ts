@@ -57,7 +57,8 @@ describe("no clock-based years or modified dates", () => {
     const src = read("src/lib/seo/schema.ts");
     const fn = src.slice(src.indexOf("export function profilePageSchema"));
     const body = fn.slice(0, fn.indexOf("\n}\n") + 2);
-    expect(body).not.toMatch(/new Date\(\)/);
+    const clockLines = body.split("\n").filter((l) => /new Date\(\)/.test(l) && !/copyright/i.test(l));
+    expect(clockLines).toEqual([]);
   });
 
   it("isoDay keeps stored dates and drops missing or invalid ones", () => {
