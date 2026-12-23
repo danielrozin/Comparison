@@ -19,6 +19,7 @@ import { LAST_UPDATED as LLM_COMPARISONS_LAST_UPDATED } from "@/app/llm-comparis
 import { LAST_UPDATED as PASSWORD_MANAGER_LAST_UPDATED } from "@/app/password-manager-comparison/last-updated";
 import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
 import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
+import { IDLE_ALTERNATIVES_NOINDEX } from "@/lib/seo/alternatives-noindex.generated";
 
 function repoOverrideUpdatedAt(slug: string): string | undefined {
   const updatedAt = findRepoBlogOverride(slug)?.updatedAt;
@@ -400,7 +401,8 @@ export default async function sitemap({
         images: [`${SITE_URL}/api/og?title=${encodeURIComponent(e.name)}&type=entity`],
       }));
 
-      const alternativesPages: MetadataRoute.Sitemap = entities.map((e) => ({
+      // Noindexed idle alternatives pages stay out of the sitemap (see the generated list).
+      const alternativesPages: MetadataRoute.Sitemap = entities.filter((e) => !IDLE_ALTERNATIVES_NOINDEX.has(e.slug)).map((e) => ({
         url: `${SITE_URL}/alternatives/${e.slug}`,
         lastModified: e.updatedAt,
         changeFrequency: "weekly" as const,

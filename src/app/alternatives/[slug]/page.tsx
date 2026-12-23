@@ -18,6 +18,7 @@ import {
   alternativesDescription,
   type AlternativeRow,
 } from "@/lib/seo/alternatives-list";
+import { IDLE_ALTERNATIVES_NOINDEX } from "@/lib/seo/alternatives-noindex.generated";
 
 /** In-repo guides linked from an alternatives page (ROO-183). */
 const ALTERNATIVES_GUIDES: Record<string, { href: string; label: string; blurb: string }> = {
@@ -125,11 +126,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: metaTitle,
     description: metaDesc,
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" as const , "max-video-preview": -1 },
-    },
+    // Dec 2026: alternatives pages with no Google visits in 90 days stay open to
+    // readers but ask search engines not to index them (see the generated list).
+    robots: IDLE_ALTERNATIVES_NOINDEX.has(slug)
+      ? { index: false, follow: true, googleBot: { index: false, follow: true } }
+      : {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" as const , "max-video-preview": -1 },
+        },
     alternates: {
       canonical: `${SITE_URL}/alternatives/${slug}`,
       languages: {
