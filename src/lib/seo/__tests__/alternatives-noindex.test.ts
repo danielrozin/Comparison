@@ -8,8 +8,8 @@ const HAND_BUILT = ["canva", "chatgpt", "figma", "google-workspace", "grammarly"
 const VISITED = ["adidas", "samsung-galaxy-s26", "xbox-series-x", "home-depot", "playstation-5", "uber", "zoom", "slack"];
 
 describe("idle alternatives noindex list", () => {
-  it("has the 630 pages from the Dec 23 PostHog pull", () => {
-    expect(IDLE_ALTERNATIVES_NOINDEX.size).toBe(630);
+  it("has the 626 pages from the Dec 23 PostHog pull", () => {
+    expect(IDLE_ALTERNATIVES_NOINDEX.size).toBe(626);
   });
 
   it("never lists a hand-built alternatives route", () => {
@@ -18,6 +18,10 @@ describe("idle alternatives noindex list", () => {
 
   it("never lists a page that had Google visits", () => {
     for (const s of VISITED) expect(IDLE_ALTERNATIVES_NOINDEX.has(s), s).toBe(false);
+  });
+
+  it("keeps pages that earn or were just refreshed indexed", () => {
+    for (const s of ["shopify", "squarespace", "wordpress", "surfshark"]) expect(IDLE_ALTERNATIVES_NOINDEX.has(s), s).toBe(false);
   });
 
   it("is noindex,follow on the page and left out of the sitemap", () => {

@@ -4,11 +4,15 @@
  * Every /alternatives/[slug] page mirrors an /entity/[slug] page from the same
  * entity list (674 + 674 pages from two templates). Reports on Google's
  * November 2026 core update say folders of one template repeated thousands of
- * times lost the most. These 630 pages had no Google (Organic Search)
+ * times lost the most. These 626 pages had no Google (Organic Search)
  * visit as an entry page in PostHog between Sep 24 and Dec 23, 2026, so they
  * are noindex,follow: readers and links still reach them, search engines are
  * asked not to index them. Hand-built alternatives routes (chatgpt, notion, ...)
  * are not in this list.
+ *
+ * Kept indexed although idle: shopify, squarespace and wordpress (their rows
+ * carry the Wix affiliate link) and surfshark (VPN money category, entity facts
+ * refreshed Dec 21 in #634).
  *
  * Generated from PostHog sessions and the live sitemap; regenerate rather than
  * hand-edit. A page that starts getting Google visits can be taken off the list.
@@ -509,7 +513,6 @@ export const IDLE_ALTERNATIVES_NOINDEX: ReadonlySet<string> = new Set([
   "shark-flexstyle",
   "shein",
   "shirt-dress-shirt-button-up-shirt",
-  "shopify",
   "simplisafe-contracts",
   "sketch",
   "skillshare-classes",
@@ -528,7 +531,6 @@ export const IDLE_ALTERNATIVES_NOINDEX: ReadonlySet<string> = new Set([
   "spotify",
   "sprouts-farmers-market-locations",
   "square",
-  "squarespace",
   "stanford",
   "star-trek",
   "star-wars",
@@ -544,7 +546,6 @@ export const IDLE_ALTERNATIVES_NOINDEX: ReadonlySet<string> = new Set([
   "stock-market",
   "streaming-stick-fire-tv-google-tv-roku",
   "stripe",
-  "surfshark",
   "sydney-sweeney",
   "t-90-main-battle-tank-effectiveness",
   "t-shirt",
@@ -628,7 +629,6 @@ export const IDLE_ALTERNATIVES_NOINDEX: ReadonlySet<string> = new Set([
   "wix",
   "woled-white-oled",
   "woocommerce",
-  "wordpress",
   "wordpress-self-hosted",
   "ww1",
   "ww2",
