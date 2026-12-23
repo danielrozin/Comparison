@@ -29,6 +29,20 @@ vi.mock("@/lib/db/prisma", () => ({
 
 import { blogReadMinutes, listBlogArticles } from "../blog-generator";
 
+/**
+ * The newest repo-only post. Database rows are dated one minute apart just below it, so exactly the
+ * newest repo post sits above them however many repo posts exist. Fixed fixture dates broke once
+ * enough newer repo posts filled page 1 on their own.
+ */
+const NEWEST_REPO_ONLY_AT = (() => {
+  const overrides = new Set(listRepoBlogOverrideSlugs());
+  return Math.max(
+    ...listRepoBlogArticles()
+      .filter((article) => !overrides.has(article.slug) && article.status === "published")
+      .map((article) => new Date(article.publishedAt!).getTime()),
+  );
+})();
+
 function dbPost(index: number) {
   return {
     id: `db-${index}`,
@@ -44,7 +58,7 @@ function dbPost(index: number) {
     sourceQuery: null,
     sourceImpressions: null,
     status: "published",
-    publishedAt: new Date(Date.UTC(2026, 9, 2) - index * 24 * 60 * 60 * 1000),
+    publishedAt: new Date(NEWEST_REPO_ONLY_AT - (index + 1) * 60 * 1000),
     createdAt: new Date("2026-01-01T00:00:00Z"),
     updatedAt: new Date("2026-01-01T00:00:00Z"),
     viewCount: 0,
