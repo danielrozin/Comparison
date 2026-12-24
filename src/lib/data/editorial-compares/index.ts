@@ -161,6 +161,9 @@ import { TEACHABLE_VS_THINKIFIC } from "./teachable-vs-thinkific";
 import { KAJABI_VS_TEACHABLE } from "./kajabi-vs-teachable";
 import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
 import { BEEHIIV_VS_SUBSTACK } from "./beehiiv-vs-substack";
+import { NORDVPN_VS_SURFSHARK } from "./nordvpn-vs-surfshark";
+import { PROTONVPN_VS_SURFSHARK } from "./protonvpn-vs-surfshark";
+import { EXPRESSVPN_VS_SURFSHARK } from "./expressvpn-vs-surfshark";
 import { GHOST_VS_SUBSTACK } from "./ghost-vs-substack";
 import { MAILCHIMP_VS_CONVERTKIT } from "./mailchimp-vs-convertkit";
 import { LEGALZOOM_VS_ZENBUSINESS } from "./legalzoom-vs-zenbusiness";
@@ -353,6 +356,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [BEEHIIV_VS_SUBSTACK.slug]: BEEHIIV_VS_SUBSTACK,
   [GHOST_VS_SUBSTACK.slug]: GHOST_VS_SUBSTACK,
   [MAILCHIMP_VS_CONVERTKIT.slug]: MAILCHIMP_VS_CONVERTKIT,
+  [NORDVPN_VS_SURFSHARK.slug]: NORDVPN_VS_SURFSHARK,
+  [PROTONVPN_VS_SURFSHARK.slug]: PROTONVPN_VS_SURFSHARK,
+  [EXPRESSVPN_VS_SURFSHARK.slug]: EXPRESSVPN_VS_SURFSHARK,
   [LEGALZOOM_VS_ZENBUSINESS.slug]: LEGALZOOM_VS_ZENBUSINESS,
   [NORTHWEST_VS_ZENBUSINESS.slug]: NORTHWEST_VS_ZENBUSINESS,
   [BIZEE_VS_ZENBUSINESS.slug]: BIZEE_VS_ZENBUSINESS,
