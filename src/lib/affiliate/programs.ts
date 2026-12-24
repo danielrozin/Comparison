@@ -113,7 +113,7 @@ export const AFFILIATE_PROGRAMS: AffiliateProgram[] = [
     matches:
       /^hostinger(\s+(web hosting|vps|ai builder|horizons|email|business email|mail|reach|domains|n8n(\s+hosting)?|cloud( hosting)?|ecommerce))?$/i,
     partner: "hostinger",
-    hubs: ["web-hosting", "domain-registrars", "website-builders", "vps-hosting", "ai-app-builders", "email-hosting"],
+    hubs: ["web-hosting", "domain-registrars", "website-builders", "ai-app-builders", "vps-hosting", "email-marketing", "email-hosting"],
     sendReferrer: true,
     notes:
       "Applied 2026-12-24, under review. Terms read 2026-12-24 (hostinger.com/legal/affiliate-program-agreement): links only on sites listed in the affiliate profile, no cloaked or masked links, approved materials only, no ads on the Hostinger name, no coupons without approval.",
