@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { COMPARE_CONTENT_OVERRIDES } from "@/lib/data/compare-content-overrides";
 
 // Dec 24, 2026: four top landing pages still stated old figures in places the
@@ -13,6 +15,12 @@ describe("Dec 24, 2026 fixes", () => {
     expect(nfl).not.toMatch(/18\.6B|10\.3B|115M/);
     expect(ufc.length).toBeLessThanOrEqual(200);
     expect(nfl.length).toBeLessThanOrEqual(200);
+  });
+
+  it("updates the NFL vs NBA revenue page title", () => {
+    const src = readFileSync(path.resolve(process.cwd(), "src/pages/compare/[slug].tsx"), "utf8");
+    expect(src).toContain("NFL vs NBA Revenue: $23.5B vs $13.7B Explained");
+    expect(src).not.toContain("$18.6B vs $10.3B Explained");
   });
 
   it("fixes Tyson's record and Ali's third title in the analysis, keeping the Nov round", () => {
