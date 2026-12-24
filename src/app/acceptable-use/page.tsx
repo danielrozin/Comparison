@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { JsonLd } from "@/components/schema/JsonLd";
 import { AcceptableUseContent } from "./AcceptableUseContent";
+import { LEGAL_PAGES_MODIFIED } from "@/lib/seo/content-dates";
 
 const AUP_TITLE = `Acceptable Use Policy — ${SITE_NAME}`;
 const AUP_DESC = `Read the ${SITE_NAME} Acceptable Use Policy. Understand the rules for using our platform responsibly, including permitted uses, prohibited conduct, and enforcement.`;
 const AUP_URL = `${SITE_URL}/acceptable-use`;
 const AUP_OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent("Acceptable Use Policy")}&type=home`;
-const AUP_TODAY = new Date().toISOString().split("T")[0];
+const AUP_TODAY = LEGAL_PAGES_MODIFIED;
 
 export const metadata: Metadata = {
   // ROO-241: title already carries the brand; skip the layout template.

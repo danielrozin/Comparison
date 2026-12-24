@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { JsonLd } from "@/components/schema/JsonLd";
 import { DisclaimerContent } from "./DisclaimerContent";
+import { LEGAL_PAGES_MODIFIED } from "@/lib/seo/content-dates";
 
 const PAGE_URL = `${SITE_URL}/disclaimer`;
 
@@ -39,7 +40,7 @@ const webPageSchema = {
   conditionsOfAccess: "Free",
   creativeWorkStatus: "Published",
   datePublished: "2024-01-01",
-  dateModified: new Date().toISOString().slice(0, 10),
+  dateModified: LEGAL_PAGES_MODIFIED,
   license: "https://creativecommons.org/licenses/by/4.0/",
   usageInfo: `${SITE_URL}/terms`,
   copyrightNotice: `© ${new Date().getFullYear()} ${SITE_NAME}. Licensed under CC BY 4.0.`,

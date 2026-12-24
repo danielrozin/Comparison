@@ -1,8 +1,10 @@
 /**
  * Pro custom-compare gate (ROO-49).
  *
- * A custom comparison is the paid promise on /pricing: "2 custom comparisons
- * per month — request any matchup, built for you within 24 hours."
+ * A custom comparison is part of the Pro line on /pricing ("plus 2 custom
+ * comparisons per month"). The instant build (under a minute) is the
+ * on-demand generator; this queue is the hand-researched request, which
+ * still promises publication within 24 hours below.
  * Community suggestions on /requests stay free. This path is the fast lane.
  *
  * Access is the Postgres `pro_members` row (`lookupMember`). `active` is

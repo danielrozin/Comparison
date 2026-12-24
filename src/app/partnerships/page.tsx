@@ -3,12 +3,13 @@ import Link from "next/link";
 import { SITE_NAME, SITE_URL, CATEGORIES } from "@/lib/utils/constants";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
 import { PartnershipForm } from "./PartnershipForm";
+import { PARTNERSHIPS_MODIFIED } from "@/lib/seo/content-dates";
 
 const PARTNER_TITLE = `Partner With ${SITE_NAME} — Sponsored Comparisons & Data Partnerships`;
 const PARTNER_DESC = `Partner with ${SITE_NAME} to reach people at the moment they compare products. Sponsored comparisons, featured placements, and custom data solutions for brands.`;
 const PARTNER_URL = `${SITE_URL}/partnerships`;
 const PARTNER_OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent("Partner With A Versus B")}&type=home`;
-const PARTNER_TODAY = new Date().toISOString().split("T")[0];
+const PARTNER_TODAY = PARTNERSHIPS_MODIFIED;
 
 export const metadata: Metadata = {
   // ROO-241: title already carries the brand; skip the layout template.

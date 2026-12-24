@@ -45,7 +45,6 @@ export const metadata: Metadata = {
 
 export default function GuidesIndexPage() {
   const guides = Object.values(GUIDE_CONFIG);
-  const today = new Date().toISOString().slice(0, 10);
 
   const breadcrumbs = breadcrumbSchema([
     { name: "Home", url: SITE_URL },
@@ -112,7 +111,6 @@ export default function GuidesIndexPage() {
     name: "Topic Guides — A Versus B",
     description: PAGE_DESC,
     url: `${SITE_URL}/guides`,
-    dateModified: today,
     isPartOf: {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
@@ -145,7 +143,6 @@ export default function GuidesIndexPage() {
     },
     inLanguage: "en-US",
     genre: "Topic Guide Index",
-    contentReferenceTime: today,
     hasPart: [
       { "@id": `${guidesUrl}#faqpage`, name: "Topic Guides — FAQ" },
     ],

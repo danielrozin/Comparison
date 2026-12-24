@@ -38,6 +38,8 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "Choosing a VPN in 2026 means weighing five things at once: connection speed, no-logs verification, streaming unlocks (Netflix, BBC iPlayer, Disney+), server-country coverage, and dollars-per-month after the introductory year. The comparisons below put each major VPN side-by-side on those exact axes, with verified speed-test data and audit dates so you can pick the one that fits your specific use case — heavy streaming, privacy-first browsing, or a budget setup for occasional travel. Start with the top three head-to-heads if you're cross-shopping a household plan, or jump to the FAQ at the bottom for quick answers on legality, kill switches, and split tunneling.",
     comparisonSlugs: [
       "nordvpn-vs-surfshark",
+      "protonvpn-vs-surfshark",
+      "expressvpn-vs-surfshark",
       "expressvpn-vs-nordvpn",
       "protonvpn-vs-mullvad",
     ],
@@ -124,6 +126,187 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       },
     ],
     categoryAnchor: "software/course-platforms",
+  },
+
+  "newsletter-platforms": {
+    slug: "newsletter-platforms",
+    title: "Newsletter Platform Comparison: beehiiv, Substack, Ghost & Kit (December 2026)",
+    description:
+      "Compare newsletter platforms side by side: beehiiv vs Substack, Ghost vs Substack and Kit vs Mailchimp, with fees on paid subscriptions and free plan limits from December 2026.",
+    h1: "Newsletter Platform Comparison Hub (2026)",
+    intro:
+      "Picking a newsletter platform comes down to two questions: will readers pay, and how big will the list get. Substack is free to publish and takes 10% of paid revenue. beehiiv and Ghost(Pro) take 0% of paid revenue and charge a monthly fee instead: beehiiv Lite is $49 a month billed yearly and Ghost(Pro) Publisher $29, both at 1,000 subscribers. Kit is free up to 10,000 subscribers, and Mailchimp's free plan stops at 250 contacts. Prices on this hub were read from each company in December 2026; check them again at your list size before you move.",
+    comparisonSlugs: [
+      "beehiiv-vs-substack",
+      "ghost-vs-substack",
+      "mailchimp-vs-convertkit",
+    ],
+    lineupBlocks: [
+      {
+        id: "newsletter-platform-costs",
+        heading: "What a newsletter platform costs at your size",
+        intro:
+          "Yearly cost of Substack, beehiiv, Ghost(Pro) and Kit at 1,000 subscribers and $0 to $5,000 a month in paid revenue.",
+        updated: "2026-12-21",
+        links: [],
+        articles: [
+          {
+            href: "/blog/newsletter-platform-costs-beehiiv-substack-ghost-kit",
+            label: "Best newsletter platform: what beehiiv, Substack, Ghost and Kit cost",
+            note: "Substack's 10% cut loses to Ghost past about $290 a month and to beehiiv past about $490.",
+          },
+        ],
+        sources: [
+          { label: "beehiiv: pricing", url: "https://www.beehiiv.com/pricing" },
+          { label: "Ghost: Ghost(Pro) pricing", url: "https://ghost.org/pricing" },
+          { label: "Kit: plans", url: "https://kit.com/plans" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which newsletter platform is cheapest?",
+        a: "For a free newsletter, Substack (free at any size) and Kit (free up to 10,000 subscribers). For a paid newsletter, Substack's 10% cut costs more than Ghost(Pro) Publisher ($29 a month billed yearly) once paid revenue passes about $290 a month, and more than beehiiv Lite ($49) past about $490, at the 1,000-subscriber tier.",
+      },
+      {
+        q: "How much does Substack take?",
+        a: "Substack takes 10% of paid subscription revenue, and Stripe charges a card fee and a billing fee. Publishing a free newsletter on Substack costs nothing.",
+      },
+      {
+        q: "Does beehiiv or Ghost take a percentage of paid subscriptions?",
+        a: "No. beehiiv and Ghost(Pro) both take 0% of paid subscription revenue; card processing fees still apply. beehiiv needs Lite and Ghost needs Publisher for paid subscriptions.",
+      },
+      {
+        q: "Is Kit or Mailchimp better for a newsletter?",
+        a: "Kit for most newsletters: its free plan covers up to 10,000 subscribers with no sending limit and supports paid newsletters. Mailchimp's free plan stops at 250 contacts and 500 sends a month.",
+      },
+      {
+        q: "Which newsletter platforms have a free plan?",
+        a: "Substack is free to publish at any size, Kit is free up to 10,000 subscribers, beehiiv is free up to 2,500 subscribers and Mailchimp up to 250 contacts. Ghost(Pro) starts at $18 a month billed yearly.",
+      },
+    ],
+    categoryAnchor: "software/course-platforms",
+  },
+
+  "llc-formation": {
+    slug: "llc-formation",
+    title: "LLC Formation Services Compared: ZenBusiness, LegalZoom, Northwest & Bizee (December 2026)",
+    description:
+      "Compare LLC formation services side by side: package prices, registered agent costs and three-year totals for ZenBusiness, LegalZoom, Northwest Registered Agent and Bizee, December 2026.",
+    h1: "LLC Formation Service Comparison Hub (2026)",
+    intro:
+      "Forming an LLC costs your state's filing fee plus whatever a service adds. ZenBusiness, LegalZoom and Bizee all list a $0 basic filing and Northwest charges $39, but the real difference is the registered agent: $125 a year at Northwest after a free first year, $149 at Bizee after a free first year, $199 at ZenBusiness after a $99 first year, and $249 a year at LegalZoom. Prices on this hub are list prices read from each company in December 2026, before state fees.",
+    comparisonSlugs: [
+      "legalzoom-vs-zenbusiness",
+      "northwest-registered-agent-vs-zenbusiness",
+      "bizee-vs-zenbusiness",
+    ],
+    lineupBlocks: [
+      {
+        id: "llc-formation-cost",
+        heading: "What it really costs to form an LLC",
+        intro:
+          "State fees in California, Florida and Texas, what each service adds, and three-year totals with a registered agent.",
+        updated: "2026-12-22",
+        links: [],
+        articles: [
+          {
+            href: "/blog/how-much-does-it-cost-to-form-an-llc",
+            label: "How much does it cost to form an LLC?",
+            note: "State fee from $70 to $300, plus $0 to $299 for a service and $125 to $249 a year for an agent.",
+          },
+        ],
+        sources: [
+          { label: "ZenBusiness: LLC pricing", url: "https://www.zenbusiness.com/llc-pricing-plans/" },
+          { label: "Northwest Registered Agent: formation", url: "https://www.northwestregisteredagent.com/formation" },
+          { label: "Bizee: LLC pricing", url: "https://bizee.com/llc/pricing" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which LLC formation service is cheapest?",
+        a: "With a registered agent, Bizee Basic is cheapest in year one ($0 plus state fee) and Northwest Registered Agent over three years ($39, then $125 a year), as of December 2026. Without an agent, ZenBusiness Starter, LegalZoom Basic and Bizee Basic all file for $0 plus your state's fee.",
+      },
+      {
+        q: "How much does a registered agent cost?",
+        a: "Northwest: free for the first year, then $125 a year. Bizee: free for the first year, then $149. ZenBusiness: $99 for the first year, then $199. LegalZoom: $249 a year.",
+      },
+      {
+        q: "Is LegalZoom worth it for an LLC?",
+        a: "Mainly if you want an attorney to review your formation, which LegalZoom's Expert Service ($299 plus state fee) includes. Its registered agent is the most expensive of the four at $249 a year, and its Managed and Expert packages continue at $49 or $99 a month after 30 days unless you cancel.",
+      },
+      {
+        q: "Do I need to pay for an EIN?",
+        a: "No. The IRS issues EINs free online. Formation services include one in some packages or sell it as a $70 to $99 add-on.",
+      },
+      {
+        q: "Do formation services include the state fee?",
+        a: "No. All four add your state's filing fee, which is the same whichever service you use: for example $70 in California, $125 in Florida and $300 in Texas.",
+      },
+    ],
+    categoryAnchor: "software/business-formation",
+  },
+
+  "budgeting-apps": {
+    slug: "budgeting-apps",
+    title: "Budgeting Apps Compared: YNAB, Monarch, Copilot & Rocket Money (December 2026)",
+    description:
+      "Compare budgeting apps side by side: yearly and monthly prices, free trials, devices and partner sharing for YNAB, Monarch Money, Copilot and Rocket Money, December 2026.",
+    h1: "Budgeting App Comparison Hub (2026)",
+    intro:
+      "Most budgeting apps cost $80 to $110 a year if you pay yearly. Monarch Core is $99.99, YNAB and Copilot are $109, and EveryDollar Premium is $79.99, while Rocket Money has a free plan and a Premium tier where you choose a price, typically $7 to $14 a month. The bigger differences are how each one budgets, which devices it runs on and who can share it. Prices on this hub are list prices read from each company in December 2026, before tax.",
+    comparisonSlugs: [
+      "ynab-vs-monarch-money",
+      "monarch-money-vs-rocket-money",
+      "monarch-money-vs-copilot-money",
+    ],
+    lineupBlocks: [
+      {
+        id: "budgeting-app-costs",
+        heading: "What budgeting apps really cost",
+        intro:
+          "Yearly and monthly prices, free trials, and what twelve monthly payments add up to for YNAB, Monarch, Copilot, Rocket Money and EveryDollar.",
+        updated: "2026-12-23",
+        links: [],
+        articles: [
+          {
+            href: "/blog/how-much-do-budgeting-apps-cost",
+            label: "How much do budgeting apps cost?",
+            note: "Free to $199.99 a year; paying monthly costs about $180 a year at YNAB or Monarch.",
+          },
+        ],
+        sources: [
+          { label: "YNAB: Pricing", url: "https://www.ynab.com/pricing" },
+          { label: "Monarch: Pricing", url: "https://www.monarch.com/pricing" },
+          { label: "Copilot Money: Pricing", url: "https://copilot.money/pricing/" },
+          { label: "Rocket Money: How much does Rocket Money cost?", url: "https://www.rocketmoney.com/learn/personal-finance/how-much-does-rocket-money-cost" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which budgeting app is cheapest?",
+        a: "Rocket Money's free plan costs nothing. Among paid plans billed yearly, EveryDollar Premium ($79.99) and Monarch Core ($99.99) cost the least, then YNAB and Copilot at $109, as of December 2026.",
+      },
+      {
+        q: "Which budgeting app is best for couples?",
+        a: "All four let a partner in. YNAB covers up to six people on one subscription, Copilot up to 3, Monarch adds household members for free, and Rocket Money includes partner sharing on Premium.",
+      },
+      {
+        q: "Which budgeting apps work on Android?",
+        a: "YNAB, Monarch and Rocket Money have Android apps. Copilot lists iPhone, iPad, Mac and the web, with no Android app.",
+      },
+      {
+        q: "What is zero-based budgeting?",
+        a: "Giving every dollar you have a job before you spend it, until nothing is left unassigned. YNAB is built on it, and EveryDollar uses it too. Monarch offers a looser flex budget instead.",
+      },
+      {
+        q: "Can a budgeting app cancel my subscriptions?",
+        a: "Rocket Money Premium has its team cancel subscriptions for you. Monarch and Copilot detect recurring charges so you can cancel them yourself.",
+      },
+    ],
+    categoryAnchor: null,
   },
 
   "project-management": {
