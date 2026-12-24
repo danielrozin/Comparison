@@ -103,4 +103,32 @@ describe("analysis blocks stay legacy unless a heading opts in", () => {
     expect(table.querySelectorAll("th[scope='row']")).toHaveLength(1);
     expect(screen.getByText("Drafted with AI from web research.")).toBeInTheDocument();
   });
+
+  it("renders bold, links and notes instead of raw marks", () => {
+    renderAnalysis(
+      [
+        "Direct answer.",
+        "## Who should pick which",
+        "- **Pick Alpha if** you want the lower price.\n- **Pick Beta if** you need support.",
+        "*Table: list prices.*",
+        "See the [Alpha hub](/hub/alpha) and [Beta's prices](https://beta.example/pricing).",
+      ].join("\n\n"),
+    );
+
+    const section = document.querySelector("#expert-analysis")!;
+    expect(section.textContent).not.toMatch(/\*|\]\(/);
+    expect(section.querySelector("strong")?.textContent).toBe("Pick Alpha if");
+    expect(section.querySelector("em")?.textContent).toBe("Table: list prices.");
+    expect(screen.getByRole("link", { name: "Alpha hub" })).toHaveAttribute("href", "/hub/alpha");
+    expect(screen.getByRole("link", { name: "Beta's prices" })).toHaveAttribute("rel", expect.stringContaining("nofollow"));
+  });
+
+  it("leaves no raw marks on any structured page", () => {
+    for (const page of listEditorialComparisons()) {
+      if (!/^##\s+\S/m.test(page.expertAnalysis ?? "")) continue;
+      renderAnalysis(page.expertAnalysis!, page.slug);
+      expect(document.querySelector("#expert-analysis")?.textContent, page.slug).not.toMatch(/\*\*|\]\(/);
+      cleanup();
+    }
+  });
 });

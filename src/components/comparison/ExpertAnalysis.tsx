@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
@@ -143,7 +144,7 @@ function AnalysisBlock({ text, structured }: { text: string; structured: boolean
     return (
       <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-text">
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>{renderInline(item)}</li>
         ))}
       </ul>
     );
@@ -172,11 +173,11 @@ function AnalysisBlock({ text, structured }: { text: string; structured: boolean
                 {row.map((cell, index) =>
                   index === 0 ? (
                     <th key={`${row[0]}-label`} scope="row" className="px-3 py-2 text-left font-medium">
-                      {cell}
+                      {renderInline(cell)}
                     </th>
                   ) : (
                     <td key={`${row[0]}-${index}`} className="px-3 py-2 text-left">
-                      {cell}
+                      {renderInline(cell)}
                     </td>
                   ),
                 )}
@@ -188,7 +189,35 @@ function AnalysisBlock({ text, structured }: { text: string; structured: boolean
     );
   }
 
-  return <p className="text-base leading-relaxed text-text">{text}</p>;
+  return <p className="text-base leading-relaxed text-text">{renderInline(text)}</p>;
+}
+
+/**
+ * Bold, links and a whole-line note inside a structured analysis. Without this the
+ * reader saw the raw marks: "**Pick Kit if**" and "[title](/compare/...)".
+ */
+function renderInline(text: string): ReactNode {
+  const note = /^\*([^*]+)\*$/.exec(text.trim());
+  if (note) return <em>{note[1]}</em>;
+
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\((?:\/|https:\/\/)[^)\s]+\))/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(part);
+    if (bold) return <strong key={i}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+    if (!link) return part;
+    const className = "text-primary-700 underline hover:text-primary-800";
+    return link[2].startsWith("/") ? (
+      <Link key={i} href={link[2]} className={className}>
+        {link[1]}
+      </Link>
+    ) : (
+      <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer nofollow" className={className}>
+        {link[1]}
+      </a>
+    );
+  });
 }
 
 /** First three blocks stay open. A later specification table stays open with them, including the heading directly before that table. */
