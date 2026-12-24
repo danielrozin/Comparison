@@ -1,5 +1,6 @@
 import type { ComparisonPageData } from "@/types";
 import { SIGNAL_VS_WHATSAPP } from "./signal-vs-whatsapp";
+import { CHATGPT_VS_CLAUDE } from "./chatgpt-vs-claude";
 import { SIGNAL_VS_TELEGRAM } from "./signal-vs-telegram";
 import { WHATSAPP_VS_TELEGRAM } from "./whatsapp-vs-telegram";
 import { IPHONE_17_VS_17_PRO_VS_16_PRO } from "./iphone-17-vs-iphone-17-pro-vs-iphone-16-pro";
@@ -157,7 +158,7 @@ import { ULTRASONIC_VS_EVAPORATIVE_VS_STEAM_HUMIDIFIER } from "./ultrasonic-vs-e
 import { RX_9070_GRE_VS_RX_9060_XT } from "./rx-9070-gre-vs-rx-9060-xt";
 import { DAP_VS_PORTABLE_DAC_AMP } from "./dap-vs-portable-dac-amp";
 import { REFRESH_RATE_VS_RESOLUTION } from "./refresh-rate-vs-resolution";
-import { CHATGPT_VS_CLAUDE } from "./chatgpt-vs-claude";
+import { AHREFS_VS_SEMRUSH } from "./ahrefs-vs-semrush";
 import { DELETEME_VS_INCOGNI } from "./deleteme-vs-incogni";
 import { AURA_VS_LIFELOCK } from "./aura-vs-lifelock";
 import { AURA_VS_INCOGNI } from "./aura-vs-incogni";
@@ -355,6 +356,7 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [RX_9070_GRE_VS_RX_9060_XT.slug]: RX_9070_GRE_VS_RX_9060_XT,
   [DAP_VS_PORTABLE_DAC_AMP.slug]: DAP_VS_PORTABLE_DAC_AMP,
   [REFRESH_RATE_VS_RESOLUTION.slug]: REFRESH_RATE_VS_RESOLUTION,
+  [AHREFS_VS_SEMRUSH.slug]: AHREFS_VS_SEMRUSH,
   [DELETEME_VS_INCOGNI.slug]: DELETEME_VS_INCOGNI,
   [AURA_VS_LIFELOCK.slug]: AURA_VS_LIFELOCK,
   [AURA_VS_INCOGNI.slug]: AURA_VS_INCOGNI,
