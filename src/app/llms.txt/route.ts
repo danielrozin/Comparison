@@ -156,7 +156,7 @@ export async function GET() {
   lines.push("");
   lines.push("Every page includes Schema.org JSON-LD. Schema types by page:")
   lines.push("- /compare/{slug}: Article (+ TechArticle/NewsArticle additionalType), FAQPage (QAPage additionalType), Dataset (DataFeed), DefinedTermSet (attribute vocabulary), WebPage (mainEntity↔Article bidirectional), BreadcrumbList (WebPage-typed items), ItemList, HowTo, SportsEvent (sports category), AggregateRating, Review, SpeakableSpecification");
-  lines.push("- /entity/{slug}: ProfilePage, AggregateRating, BreadcrumbList, FAQPage (QAPage additionalType), ItemList (comparisons list), SpeakableSpecification");
+  lines.push("- /entity/{slug}: ProfilePage, BreadcrumbList, FAQPage (QAPage additionalType), ItemList (comparisons list), SpeakableSpecification");
   lines.push("- /best/{slug}: ItemList, FAQPage (QAPage additionalType), BreadcrumbList, Article (CollectionPage additionalType), SpeakableSpecification");
   lines.push("- /blog/{slug}: Article (BlogPosting + optional NewsArticle), FAQPage (QAPage additionalType), BreadcrumbList, HowTo (how-to guides), SpeakableSpecification");
   lines.push("- /category/{slug}: CollectionPage, ItemList, BreadcrumbList, Dataset (DataCatalog member), SpeakableSpecification");
