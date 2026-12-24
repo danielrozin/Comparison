@@ -157,6 +157,9 @@ import { ULTRASONIC_VS_EVAPORATIVE_VS_STEAM_HUMIDIFIER } from "./ultrasonic-vs-e
 import { RX_9070_GRE_VS_RX_9060_XT } from "./rx-9070-gre-vs-rx-9060-xt";
 import { DAP_VS_PORTABLE_DAC_AMP } from "./dap-vs-portable-dac-amp";
 import { REFRESH_RATE_VS_RESOLUTION } from "./refresh-rate-vs-resolution";
+import { DELETEME_VS_INCOGNI } from "./deleteme-vs-incogni";
+import { AURA_VS_LIFELOCK } from "./aura-vs-lifelock";
+import { AURA_VS_INCOGNI } from "./aura-vs-incogni";
 import { TEACHABLE_VS_THINKIFIC } from "./teachable-vs-thinkific";
 import { KAJABI_VS_TEACHABLE } from "./kajabi-vs-teachable";
 import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
@@ -350,6 +353,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [RX_9070_GRE_VS_RX_9060_XT.slug]: RX_9070_GRE_VS_RX_9060_XT,
   [DAP_VS_PORTABLE_DAC_AMP.slug]: DAP_VS_PORTABLE_DAC_AMP,
   [REFRESH_RATE_VS_RESOLUTION.slug]: REFRESH_RATE_VS_RESOLUTION,
+  [DELETEME_VS_INCOGNI.slug]: DELETEME_VS_INCOGNI,
+  [AURA_VS_LIFELOCK.slug]: AURA_VS_LIFELOCK,
+  [AURA_VS_INCOGNI.slug]: AURA_VS_INCOGNI,
   [TEACHABLE_VS_THINKIFIC.slug]: TEACHABLE_VS_THINKIFIC,
   [KAJABI_VS_TEACHABLE.slug]: KAJABI_VS_TEACHABLE,
   [KAJABI_VS_THINKIFIC.slug]: KAJABI_VS_THINKIFIC,
