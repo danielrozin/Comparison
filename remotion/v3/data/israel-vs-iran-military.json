@@ -1,0 +1,145 @@
+{
+  "title": "Israel vs Iran Military",
+  "entityA": "Israel Defense Forces",
+  "entityB": "Iranian Armed Forces",
+  "category": "military",
+  "shortAnswer": "Israel has a qualitative military edge with advanced US-supplied technology (F-35s, Iron Dome, nuclear capability) and battle-tested forces. Iran has quantitative advantages with larger manpower, vast missile arsenals, and regional proxy networks across the Middle East.",
+  "stats": [
+    {
+      "label": "Active Military",
+      "valueA": "170,000",
+      "valueB": "610,000",
+      "winner": "b"
+    },
+    {
+      "label": "Defense Budget",
+      "valueA": "$24B",
+      "valueB": "$10B",
+      "winner": "a"
+    },
+    {
+      "label": "Fighter Jets",
+      "valueA": "345 (incl. F-35s)",
+      "valueB": "186 (mostly legacy)",
+      "winner": "a"
+    },
+    {
+      "label": "Ballistic Missiles",
+      "valueA": "~100",
+      "valueB": "3,000+",
+      "winner": "b"
+    },
+    {
+      "label": "Air Defense",
+      "valueA": "Multi-layered (Iron Dome/Arrow)",
+      "valueB": "S-300 + indigenous",
+      "winner": "a"
+    }
+  ],
+  "verdict": "Israel dominates in technology, air power, and intelligence. Iran relies on missile quantity, proxy warfare, and strategic depth. In a direct conventional war, Israel's tech superiority would likely prevail, but Iran's asymmetric capabilities make any conflict extremely costly.",
+  "slug": "israel-vs-iran-military",
+  "imageA": null,
+  "imageB": null,
+  "lines": {
+    "hook": "Israel Defense Forces or Iranian Armed Forces? The numbers settle it.",
+    "tape": "Five categories. One winner. Here is how they actually compare.",
+    "rounds": [
+      "Iranian Armed Forces takes active military.",
+      "Israel Defense Forces takes defense budget.",
+      "Israel Defense Forces takes fighter jets.",
+      "Iranian Armed Forces takes ballistic missiles.",
+      "Israel Defense Forces takes air defense."
+    ],
+    "verdict": "Israel Defense Forces wins it 3 to 2."
+  },
+  "audio": {
+    "cold": "video-assets/israel-vs-iran-military/audio/cold.mp3",
+    "tape": "video-assets/israel-vs-iran-military/audio/tape.mp3",
+    "rounds": [
+      "video-assets/israel-vs-iran-military/audio/round-1.mp3",
+      "video-assets/israel-vs-iran-military/audio/round-2.mp3",
+      "video-assets/israel-vs-iran-military/audio/round-3.mp3",
+      "video-assets/israel-vs-iran-military/audio/round-4.mp3",
+      "video-assets/israel-vs-iran-military/audio/round-5.mp3"
+    ],
+    "verdict": "video-assets/israel-vs-iran-military/audio/verdict.mp3"
+  },
+  "timings": {
+    "cold": 203,
+    "tape": 165,
+    "rounds": [
+      150,
+      150,
+      150,
+      150,
+      150
+    ],
+    "verdict": 195,
+    "leadInFrames": 9
+  },
+  "transcript": "Israel Defense Forces or Iranian Armed Forces? The numbers settle it. Five categories. One winner. Here is how they actually compare. Iranian Armed Forces takes active military. Israel Defense Forces takes defense budget. Israel Defense Forces takes fighter jets. Iranian Armed Forces takes ballistic missiles. Israel Defense Forces takes air defense. Israel Defense Forces wins it 3 to 2.",
+  "chapters": [
+    {
+      "id": "cold",
+      "kind": "cold",
+      "text": "Israel Defense Forces or Iranian Armed Forces? The numbers settle it.",
+      "startOffset": 0,
+      "endOffset": 6.77
+    },
+    {
+      "id": "tape",
+      "kind": "tape",
+      "text": "Five categories. One winner. Here is how they actually compare.",
+      "startOffset": 6.77,
+      "endOffset": 12.259999999999998
+    },
+    {
+      "id": "round-1",
+      "kind": "round",
+      "text": "Iranian Armed Forces takes active military.",
+      "startOffset": 12.259999999999998,
+      "endOffset": 17.259999999999998
+    },
+    {
+      "id": "round-2",
+      "kind": "round",
+      "text": "Israel Defense Forces takes defense budget.",
+      "startOffset": 17.259999999999998,
+      "endOffset": 22.259999999999998
+    },
+    {
+      "id": "round-3",
+      "kind": "round",
+      "text": "Israel Defense Forces takes fighter jets.",
+      "startOffset": 22.259999999999998,
+      "endOffset": 27.259999999999998
+    },
+    {
+      "id": "round-4",
+      "kind": "round",
+      "text": "Iranian Armed Forces takes ballistic missiles.",
+      "startOffset": 27.259999999999998,
+      "endOffset": 32.26
+    },
+    {
+      "id": "round-5",
+      "kind": "round",
+      "text": "Israel Defense Forces takes air defense.",
+      "startOffset": 32.26,
+      "endOffset": 37.26
+    },
+    {
+      "id": "verdict",
+      "kind": "verdict",
+      "text": "Israel Defense Forces wins it 3 to 2.",
+      "startOffset": 37.26,
+      "endOffset": 43.76
+    }
+  ],
+  "youtubeTitle": "Israel Defense Forces vs Iranian Armed Forces: Full Comparison",
+  "youtubeDescription": "Israel has a qualitative military edge with advanced US-supplied technology (F-35s, Iron Dome, nuclear capability) and battle-tested forces. Iran has quantitative advantages with larger manpower, vast missile arsenals, and regional proxy networks across the Middle East.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/israel-vs-iran-military",
+  "asOf": "December 2026",
+  "narrationSrc": null,
+  "musicSrc": null,
+  "attribution": []
+}

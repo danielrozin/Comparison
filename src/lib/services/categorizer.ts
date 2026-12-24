@@ -38,16 +38,19 @@ const TAXONOMY: {
       { name: "Smartphones", patterns: /iphone|samsung|galaxy|pixel|oneplus|xiaomi|huawei|phone|smartphone|mobile/i, tags: ["phones", "mobile"] },
       { name: "Computers", patterns: /macbook|laptop|desktop|pc|imac|dell|lenovo|thinkpad|surface|chromebook/i, tags: ["computers", "laptops"] },
       { name: "Gaming", patterns: /ps5|xbox|playstation|nintendo|switch|steam deck|gaming|console|pc gaming/i, tags: ["gaming", "consoles"] },
-      { name: "AI & ML", patterns: /chatgpt|claude|gemini|gpt|llm|ai\b|artificial intelligence|copilot|midjourney|dall.e|stable diffusion|openai|anthropic|perplexity/i, tags: ["ai", "machine learning"] },
+      { name: "AI & ML", patterns: /chatgpt|claude|gemini|gpt|llm|ai\b|artificial intelligence|copilot(?! money)|midjourney|dall.e|stable diffusion|openai|anthropic|perplexity/i, tags: ["ai", "machine learning"] },
       { name: "Programming Languages", patterns: /python|javascript|java\b|typescript|rust|go\b|swift|kotlin|ruby|php|c\+\+|c#/i, tags: ["programming", "coding"] },
       { name: "Web Frameworks", patterns: /react|angular|vue|next\.?js|svelte|django|flask|laravel|rails|express/i, tags: ["frameworks", "web development"] },
       { name: "Cloud & DevOps", patterns: /aws|azure|gcp|google cloud|docker|kubernetes|vercel|netlify|heroku|cloudflare/i, tags: ["cloud", "devops"] },
+      // Before Software & Tools, whose /zoom/ would catch "LegalZoom".
+      { name: "LLC & Business Formation", patterns: /zenbusiness|legalzoom|northwest registered agent|bizee|incfile|llc formation/i, tags: ["llc", "business formation"] },
       { name: "Software & Tools", patterns: /notion|obsidian|slack|teams|zoom|figma|sketch|canva|photoshop|wordpress|wix|shopify|vscode|cursor/i, tags: ["software", "tools", "saas"] },
       { name: "Hardware", patterns: /nvidia|amd|intel|rtx|gpu|cpu|chip|m[1-4]|snapdragon|processor|graphics card/i, tags: ["hardware", "chips"] },
       { name: "Operating Systems", patterns: /windows|macos|linux|android|ios|chrome.?os/i, tags: ["os", "operating systems"] },
       { name: "Browsers", patterns: /chrome|firefox|safari|edge|brave|opera|browser/i, tags: ["browsers", "web"] },
       { name: "Streaming & Music", patterns: /spotify|apple music|tidal|youtube music|deezer|soundcloud/i, tags: ["music", "streaming"] },
       { name: "Course Platforms", patterns: /teachable|thinkific|kajabi|podia|learnworlds|online course platform/i, tags: ["online courses", "creator platforms"] },
+      { name: "Newsletter Platforms", patterns: /beehiiv|substack|newsletter platform/i, tags: ["newsletters", "creator platforms"] },
     ],
   },
   {
@@ -91,6 +94,7 @@ const TAXONOMY: {
   {
     category: "finance",
     subcategories: [
+      { name: "Budgeting Apps", patterns: /ynab|monarch money|rocket money|copilot money|everydollar|budgeting app/i, tags: ["budgeting", "personal finance apps"] },
       { name: "Investing", patterns: /stock|etf|mutual fund|index fund|bond|dividend|s&p|nasdaq|dow jones|vanguard|fidelity|schwab|robinhood/i, tags: ["investing", "stocks"] },
       { name: "Crypto", patterns: /bitcoin|ethereum|solana|cardano|dogecoin|crypto|blockchain|coinbase|binance|defi|nft/i, tags: ["crypto", "blockchain"] },
       { name: "Banking", patterns: /chase|bank of america|wells fargo|citi|capital one|credit union|savings account|checking account/i, tags: ["banking", "banks"] },

@@ -252,7 +252,7 @@ export const FACT_FIXES_2026_12: Record<string, CompareContentOverride> = {
   "nordvpn-vs-surfshark": {
     checkedOn: DEC_18_2026_CHECK_DATE,
     shortAnswer:
-      "NordVPN offers stronger encryption (AES-256) and faster speeds (avg 650 Mbps) with a larger server network (6,500+ servers), while Surfshark provides better value with unlimited simultaneous connections at a lower price ($2.99/month vs $4.99/month on 1-year plans, $2.09 vs $2.99 on 2-year plans) and more advanced privacy features like Nexus protocol.",
+      "NordVPN offers stronger encryption (AES-256) and faster speeds (avg 650 Mbps) with a larger server network (6,800+ servers), while Surfshark provides better value with unlimited simultaneous connections at a lower price ($2.99/month vs $4.99/month on 1-year plans, $2.09 vs $2.99 on 2-year plans) and more advanced privacy features like Nexus protocol.",
     metaDescription:
       "Compare Surfshark (from $2.09/mo, unlimited devices) vs NordVPN (from $2.99/mo, 10 devices). Prices, speed and features side by side.",
     keyDifferences: {
@@ -263,6 +263,12 @@ export const FACT_FIXES_2026_12: Record<string, CompareContentOverride> = {
       },
       "Simultaneous Connections": {
         entityBValue: "10",
+      },
+      // Dec 21 2026: server counts read on each brand's own servers page.
+      "Global Server Count": {
+        entityAValue: "4,500+",
+        entityBValue: "6,800+",
+        winner: "b",
       },
     },
     dropAttributeSlugs: [
@@ -321,22 +327,34 @@ export const FACT_FIXES_2026_12: Record<string, CompareContentOverride> = {
       "simultaneous-connections": {
         NordVPN: { valueText: "10", valueNumber: 10, winner: false },
       },
+      "global-server-count": {
+        Surfshark: { valueText: "4,500+ servers", valueNumber: 4500, winner: false },
+        NordVPN: { valueText: "6,823", valueNumber: 6823, winner: true },
+      },
     },
     prosCons: {
       Surfshark: {
         "Lowest-priced annual plan at $2.19/month after discount":
           "Lower price: $2.99/month on the 1-year plan and $2.09/month on the 2-year plan",
+        "Smaller server network (3,200+ vs competitors with 6,500+) may cause occasional congestion":
+          "Smaller server network: 4,500+ servers, against NordVPN's 6,800+",
       },
       NordVPN: {
         "Limited to 6 simultaneous connections (restrictive for multi-device users)":
           "Limited to 10 devices at once, while Surfshark allows unlimited",
         "Higher cost at $3.99/month on annual plan ($1.80 more per month than Surfshark)":
           "Higher cost: $4.99/month on the 1-year plan, $2.00 more per month than Surfshark",
+        "Largest global server network with 6,500+ servers across 111 countries":
+          "Larger server network: 6,823 servers covering 150 countries, per NordVPN",
       },
     },
     expertAnalysisReplacements: {
       "Pricing is approximately $3.09-5.99/month on 2-year plans.":
         "Its Basic plan costs $2.99/month on the 2-year plan and $4.99/month on the 1-year plan (US prices checked December 18, 2026, each with 3 extra months).",
+      "Its network spans over 6,300 servers across 111 countries (as of 2025),":
+        "NordVPN lists 6,823 servers covering 150 countries on its servers page (checked December 21, 2026),",
+      "Surfshark's network spans approximately 3,200+ servers across 100+ countries.":
+        "Surfshark lists 4,500+ servers in 100 countries on its servers page (checked December 21, 2026).",
     },
     sources: [
       {
@@ -347,8 +365,16 @@ export const FACT_FIXES_2026_12: Record<string, CompareContentOverride> = {
         claim: "Surfshark Starter: $2.09/mo ($56.43 for the first 27 months) or $2.99/mo ($44.85 for the first 15 months); unlimited devices",
         url: "https://surfshark.com/pricing",
       },
+      {
+        claim: "NordVPN: 6,823 servers covering 150 countries (servers page, checked Dec 21 2026)",
+        url: "https://nordvpn.com/servers/",
+      },
+      {
+        claim: "Surfshark: 4,500+ servers, 130+ locations in 100 countries (servers page, data as of Dec 21 2026)",
+        url: "https://surfshark.com/servers",
+      },
     ],
-    retiredClaims: ["$2.19/month", "$3.99/month", "$1.80 more", "$47.88", "$26.28", "$3.09-5.99", "6 simultaneous connections", "6 devices"],
+    retiredClaims: ["$2.19/month", "$3.99/month", "$1.80 more", "$47.88", "$26.28", "$3.09-5.99", "6 simultaneous connections", "6 devices", "3,200+", "6,500+", "6,300 servers", "111 countries"],
   },
 
   // Dec 18 2026 (UX and conversion plan): the page names no winner but its

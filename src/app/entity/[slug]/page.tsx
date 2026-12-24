@@ -12,6 +12,7 @@ import { prisma } from "@/lib/db/prisma";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { categoryPagePath } from "@/lib/seo/category-page-path";
 import { entityPageRobotsStatus, isEntityPageIndexable, resolveEntityPageStatuses, shouldEntityPage404 } from "@/lib/seo/entity-page-indexable";
+import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -80,7 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // e.g. Browns) wins outright; then curated DB metaTitle (DAN-1169); then a
   // generated "vs Every Rival" pattern that gives the long tail a "vs" token +
   // freshness year instead of the old thin "— All Comparisons".
-  const year = new Date().getFullYear();
+  const year = TEMPLATE_CONTENT_YEAR;
   const title =
     ENTITY_LEDE[slug]?.title ||
     dbMetaTitle ||
@@ -182,12 +183,14 @@ export default async function EntityPage({ params }: PageProps) {
   let alternativesStatusPublished: boolean | null = null;
   let entityLookupFailed = false;
   let entityRowStatus: string | null = null;
+  let entityUpdatedAt: string | undefined;
   try {
     const entityRow = await prisma.entity.findUnique({
       where: { slug },
-      select: { status: true },
+      select: { status: true, updatedAt: true },
     });
     entityRowStatus = entityRow?.status ?? null;
+    entityUpdatedAt = isoDay(entityRow?.updatedAt);
     alternativesStatusPublished = entityRow?.status === "published";
   } catch {
     // DB unavailable — allow render; worst case a draft renders once.
@@ -292,6 +295,7 @@ export default async function EntityPage({ params }: PageProps) {
         comparisonCount: relatedComparisons.length,
         topComparisons: relatedComparisons.slice(0, 10),
         alternativesLive,
+        updatedAt: entityUpdatedAt,
       }),
       // hasPart — formal ProfilePage→FAQPage edge. Google and AI answer engines
       // use hasPart to discover which structured FAQ content belongs to this profile,
@@ -727,7 +731,7 @@ export default async function EntityPage({ params }: PageProps) {
           </div>
           <p className="text-xs text-text-secondary mb-3">Free to use with attribution (CC BY 4.0).</p>
           <pre className="whitespace-pre-wrap break-words rounded-xl bg-surface-alt border border-border px-4 py-3 text-xs text-text font-mono select-all leading-relaxed">
-            {`A Versus B, "${name} Comparisons," aversusb.net, ${new Date().getFullYear()}. https://aversusb.net/entity/${slug}`}
+            {`A Versus B, "${name} Comparisons," aversusb.net, ${TEMPLATE_CONTENT_YEAR}. https://aversusb.net/entity/${slug}`}
           </pre>
         </section>
 

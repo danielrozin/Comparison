@@ -161,6 +161,15 @@ import { AHREFS_VS_SEMRUSH } from "./ahrefs-vs-semrush";
 import { TEACHABLE_VS_THINKIFIC } from "./teachable-vs-thinkific";
 import { KAJABI_VS_TEACHABLE } from "./kajabi-vs-teachable";
 import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
+import { BEEHIIV_VS_SUBSTACK } from "./beehiiv-vs-substack";
+import { GHOST_VS_SUBSTACK } from "./ghost-vs-substack";
+import { MAILCHIMP_VS_CONVERTKIT } from "./mailchimp-vs-convertkit";
+import { LEGALZOOM_VS_ZENBUSINESS } from "./legalzoom-vs-zenbusiness";
+import { NORTHWEST_VS_ZENBUSINESS } from "./northwest-registered-agent-vs-zenbusiness";
+import { BIZEE_VS_ZENBUSINESS } from "./bizee-vs-zenbusiness";
+import { YNAB_VS_MONARCH_MONEY } from "./ynab-vs-monarch-money";
+import { MONARCH_MONEY_VS_ROCKET_MONEY } from "./monarch-money-vs-rocket-money";
+import { MONARCH_MONEY_VS_COPILOT_MONEY } from "./monarch-money-vs-copilot-money";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -343,6 +352,15 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [TEACHABLE_VS_THINKIFIC.slug]: TEACHABLE_VS_THINKIFIC,
   [KAJABI_VS_TEACHABLE.slug]: KAJABI_VS_TEACHABLE,
   [KAJABI_VS_THINKIFIC.slug]: KAJABI_VS_THINKIFIC,
+  [BEEHIIV_VS_SUBSTACK.slug]: BEEHIIV_VS_SUBSTACK,
+  [GHOST_VS_SUBSTACK.slug]: GHOST_VS_SUBSTACK,
+  [MAILCHIMP_VS_CONVERTKIT.slug]: MAILCHIMP_VS_CONVERTKIT,
+  [LEGALZOOM_VS_ZENBUSINESS.slug]: LEGALZOOM_VS_ZENBUSINESS,
+  [NORTHWEST_VS_ZENBUSINESS.slug]: NORTHWEST_VS_ZENBUSINESS,
+  [BIZEE_VS_ZENBUSINESS.slug]: BIZEE_VS_ZENBUSINESS,
+  [YNAB_VS_MONARCH_MONEY.slug]: YNAB_VS_MONARCH_MONEY,
+  [MONARCH_MONEY_VS_ROCKET_MONEY.slug]: MONARCH_MONEY_VS_ROCKET_MONEY,
+  [MONARCH_MONEY_VS_COPILOT_MONEY.slug]: MONARCH_MONEY_VS_COPILOT_MONEY,
 };
 
 /**
