@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { LoanPayoffCalculator } from "./LoanPayoffCalculator";
 import { filterLiveInternalLinks } from "@/lib/seo/resolve-internal-links";
+import { TOOLS_MODIFIED } from "@/lib/seo/content-dates";
 
 const SLUG = "loan-payoff-calculator";
 const TITLE = "Free Loan Payoff Calculator — See Exactly When You'll Be Debt-Free";
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = TOOLS_MODIFIED;
 
 const schema = {
   "@context": "https://schema.org",

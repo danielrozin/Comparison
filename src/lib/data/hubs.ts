@@ -248,6 +248,67 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/business-formation",
   },
 
+  "budgeting-apps": {
+    slug: "budgeting-apps",
+    title: "Budgeting Apps Compared: YNAB, Monarch, Copilot & Rocket Money (December 2026)",
+    description:
+      "Compare budgeting apps side by side: yearly and monthly prices, free trials, devices and partner sharing for YNAB, Monarch Money, Copilot and Rocket Money, December 2026.",
+    h1: "Budgeting App Comparison Hub (2026)",
+    intro:
+      "Most budgeting apps cost $80 to $110 a year if you pay yearly. Monarch Core is $99.99, YNAB and Copilot are $109, and EveryDollar Premium is $79.99, while Rocket Money has a free plan and a Premium tier where you choose a price, typically $7 to $14 a month. The bigger differences are how each one budgets, which devices it runs on and who can share it. Prices on this hub are list prices read from each company in December 2026, before tax.",
+    comparisonSlugs: [
+      "ynab-vs-monarch-money",
+      "monarch-money-vs-rocket-money",
+      "monarch-money-vs-copilot-money",
+    ],
+    lineupBlocks: [
+      {
+        id: "budgeting-app-costs",
+        heading: "What budgeting apps really cost",
+        intro:
+          "Yearly and monthly prices, free trials, and what twelve monthly payments add up to for YNAB, Monarch, Copilot, Rocket Money and EveryDollar.",
+        updated: "2026-12-23",
+        links: [],
+        articles: [
+          {
+            href: "/blog/how-much-do-budgeting-apps-cost",
+            label: "How much do budgeting apps cost?",
+            note: "Free to $199.99 a year; paying monthly costs about $180 a year at YNAB or Monarch.",
+          },
+        ],
+        sources: [
+          { label: "YNAB: Pricing", url: "https://www.ynab.com/pricing" },
+          { label: "Monarch: Pricing", url: "https://www.monarch.com/pricing" },
+          { label: "Copilot Money: Pricing", url: "https://copilot.money/pricing/" },
+          { label: "Rocket Money: How much does Rocket Money cost?", url: "https://www.rocketmoney.com/learn/personal-finance/how-much-does-rocket-money-cost" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which budgeting app is cheapest?",
+        a: "Rocket Money's free plan costs nothing. Among paid plans billed yearly, EveryDollar Premium ($79.99) and Monarch Core ($99.99) cost the least, then YNAB and Copilot at $109, as of December 2026.",
+      },
+      {
+        q: "Which budgeting app is best for couples?",
+        a: "All four let a partner in. YNAB covers up to six people on one subscription, Copilot up to 3, Monarch adds household members for free, and Rocket Money includes partner sharing on Premium.",
+      },
+      {
+        q: "Which budgeting apps work on Android?",
+        a: "YNAB, Monarch and Rocket Money have Android apps. Copilot lists iPhone, iPad, Mac and the web, with no Android app.",
+      },
+      {
+        q: "What is zero-based budgeting?",
+        a: "Giving every dollar you have a job before you spend it, until nothing is left unassigned. YNAB is built on it, and EveryDollar uses it too. Monarch offers a looser flex budget instead.",
+      },
+      {
+        q: "Can a budgeting app cancel my subscriptions?",
+        a: "Rocket Money Premium has its team cancel subscriptions for you. Monarch and Copilot detect recurring charges so you can cancel them yourself.",
+      },
+    ],
+    categoryAnchor: null,
+  },
+
   "project-management": {
     slug: "project-management",
     title:

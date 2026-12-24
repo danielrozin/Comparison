@@ -176,6 +176,19 @@ const MANUAL_CONSOLIDATIONS: Record<string, string> = {
   "iphone-18-pro-vs-iphone-air": "iphone-air-vs-iphone-18-pro",
   "korean-war-vs-vietnam-war": "vietnam-war-vs-korean-war",
   "macbook-pro-14-vs-16-inch": "macbook-pro-14-vs-macbook-pro-16",
+
+  // Dec 23 2026 (look-alike pages; reports on Google's November 2026 update say
+  // folders of one template repeated, "X versus Y" pages included, lost most).
+  // Same-pair pages that were all live and self-canonical. No Search Console
+  // export was at hand, so the survivor is the page with more Google visits in
+  // PostHog since Jul 2026 (organic / all sessions), then the fuller page.
+  // Real Madrid vs Barcelona is left alone: the rivalry layer's GSC impressions
+  // favour real-madrid-vs-barcelona, PostHog visits favour the trophies page.
+  "china-vs-us": "usa-vs-china", // 0/3 vs 227/614
+  "brave-vs-duckduckgo-browser": "brave-vs-duckduckgo", // 0/3 vs 20/95
+  "delta-vs-united-airlines": "delta-vs-united", // 2/48 vs 10/65; GSC 148 impressions (DAN-2078)
+  "masters-vs-phd": "phd-vs-masters-degree", // 2/59 vs 4/126
+  "mba-vs-masters-degree": "mba-vs-masters", // 1/44 vs 2/70; survivor also has the YouTube video
 };
 
 // DAN-1265: entity-alias duplicates — same comparison, different entity naming.

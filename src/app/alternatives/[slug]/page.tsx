@@ -18,6 +18,7 @@ import {
   alternativesDescription,
   type AlternativeRow,
 } from "@/lib/seo/alternatives-list";
+import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 /** In-repo guides linked from an alternatives page (ROO-183). */
 const ALTERNATIVES_GUIDES: Record<string, { href: string; label: string; blurb: string }> = {
@@ -55,18 +56,24 @@ export async function generateStaticParams() {
  * answers; without a DB, curated ENTITY_CONTENT counts. "unknown" means
  * neither could answer.
  */
-async function alternativesEntityStatus(slug: string): Promise<"published" | "missing" | "unknown"> {
+async function alternativesEntityStatus(
+  slug: string,
+): Promise<{ status: "published" | "missing" | "unknown"; updatedAt?: string }> {
   const curated = Boolean(ENTITY_CONTENT[slug]);
   try {
     const prisma = getPrisma();
-    if (!prisma) return curated ? "published" : "unknown";
+    if (!prisma) return { status: curated ? "published" : "unknown" };
     const entityRow = await prisma.entity.findUnique({
       where: { slug },
-      select: { status: true },
+      select: { status: true, updatedAt: true },
     });
-    return entityRow?.status === "published" ? "published" : "missing";
+    return {
+      status: entityRow?.status === "published" ? "published" : "missing",
+      // The same stored date the sitemap sends as this page's lastmod.
+      updatedAt: isoDay(entityRow?.updatedAt),
+    };
   } catch {
-    return curated ? "published" : "unknown";
+    return { status: curated ? "published" : "unknown" };
   }
 }
 
@@ -111,7 +118,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const name = humanizeEntityName(slug);
   // Unknown slugs 404 in the page below; keep them out of the index and do
   // not emit invented publish/modified dates for them.
-  const status = await alternativesEntityStatus(slug);
+  const { status, updatedAt: entityUpdatedAt } = await alternativesEntityStatus(slug);
   const rows = status === "missing" ? [] : await loadAlternatives(slug, name);
   if (status === "missing" || (status === "unknown" && rows.length === 0)) {
     return {
@@ -120,7 +127,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
   const ogImage = `${SITE_URL}/api/og?title=${encodeURIComponent(`Alternatives to ${name}`)}&type=alternatives`;
-  const metaTitle = alternativesTitle(name, rows, new Date().getFullYear());
+  const metaTitle = alternativesTitle(name, rows, TEMPLATE_CONTENT_YEAR);
   const metaDesc = alternativesDescription(name, rows);
   return {
     title: metaTitle,
@@ -151,7 +158,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: SITE_NAME,
       locale: "en_US",
       publishedTime: "2024-01-01T00:00:00Z",
-      modifiedTime: new Date().toISOString(),
+      ...(entityUpdatedAt && { modifiedTime: entityUpdatedAt }),
       images: [{ url: ogImage, width: 1200, height: 630, alt: `Alternatives to ${name} — comparison guide` }],
     },
     twitter: {
@@ -168,7 +175,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       "citation_abstract": metaDesc,
       "abstract": metaDesc,
       "citation_publication_date": "2024-01-01",
-      "citation_online_date": new Date().toISOString().slice(0, 10),
+      ...(entityUpdatedAt && { "citation_online_date": entityUpdatedAt }),
       "DC.title": `Best Alternatives to ${name} in 2026`,
       "DC.description": metaDesc,
       "DC.creator": SITE_NAME,
@@ -196,7 +203,7 @@ export default async function AlternativesPage({ params }: PageProps) {
 
   // DAN-2551: gate on entity status. Draft/archived entities are not canonical
   // pages — same reasoning as the /entity gate added in the same PR.
-  const status = await alternativesEntityStatus(slug);
+  const { status, updatedAt: entityUpdatedAt } = await alternativesEntityStatus(slug);
   if (status === "missing") notFound();
 
   const rows = await loadAlternatives(slug, name);
@@ -273,7 +280,6 @@ export default async function AlternativesPage({ params }: PageProps) {
         ]
       : [];
 
-  const today = new Date().toISOString().slice(0, 10);
   const altPageUrl = `${SITE_URL}/alternatives/${slug}`;
   const altOgImage = `${SITE_URL}/api/og?title=${encodeURIComponent(`Alternatives to ${name}`)}&type=alternatives`;
   const alternativesArticleSchema = {
@@ -295,9 +301,8 @@ export default async function AlternativesPage({ params }: PageProps) {
     isAccessibleForFree: true,
     conditionsOfAccess: "Free",
     interactivityType: "expositive",
-    dateModified: today,
-    lastReviewed: today,
-    contentReferenceTime: today,
+    // Real dates only: the entity row's stored updatedAt, never the clock.
+    ...(entityUpdatedAt && { dateModified: entityUpdatedAt, contentReferenceTime: entityUpdatedAt }),
     thumbnailUrl: altOgImage,
     image: {
       "@type": "ImageObject",
@@ -308,7 +313,7 @@ export default async function AlternativesPage({ params }: PageProps) {
       height: 630,
       caption: `Alternatives to ${name} — comparison guide`,
     },
-    keywords: `${name} alternatives, ${name} competitors, best ${name} alternatives ${new Date().getFullYear()}`,
+    keywords: `${name} alternatives, ${name} competitors, best ${name} alternatives ${TEMPLATE_CONTENT_YEAR}`,
     author: contentAuthorArray(),
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png` } },
     reviewedBy: [{ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL }],
@@ -317,7 +322,7 @@ export default async function AlternativesPage({ params }: PageProps) {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", "h2", "#alternatives-intro", ".faq-answer"],
     },
-    alternativeHeadline: `Best ${name} Alternatives in ${new Date().getFullYear()}`,
+    alternativeHeadline: `Best ${name} Alternatives in ${TEMPLATE_CONTENT_YEAR}`,
     license: "https://creativecommons.org/licenses/by/4.0/",
     usageInfo: `${SITE_URL}/terms`,
     copyrightNotice: `© ${new Date().getFullYear()} ${SITE_NAME}. Licensed under CC BY 4.0.`,
@@ -411,10 +416,10 @@ export default async function AlternativesPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(webPageSchema({
             title: `Alternatives to ${name}`,
-            description: `${rows.length} alternatives to ${name} — compare side-by-side and find the best option for ${new Date().getFullYear()}.`,
+            description: `${rows.length} alternatives to ${name} — compare side-by-side and find the best option for ${TEMPLATE_CONTENT_YEAR}.`,
             url: altPageUrl,
-            dateModified: today,
-            keywords: `${name} alternatives, ${name} competitors, best ${name} alternatives ${new Date().getFullYear()}`,
+            dateModified: entityUpdatedAt,
+            keywords: `${name} alternatives, ${name} competitors, best ${name} alternatives ${TEMPLATE_CONTENT_YEAR}`,
             mainEntity: { "@type": "Article", "@id": `${altPageUrl}#article` },
             speakableCssSelector: ["h1", "h2", "#alternatives-intro"],
           })),
@@ -472,7 +477,7 @@ export default async function AlternativesPage({ params }: PageProps) {
             </div>
             <div>
               <h1 id="alternatives-heading" className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight">
-                Best {name} Alternatives ({new Date().getFullYear()})
+                Best {name} Alternatives ({TEMPLATE_CONTENT_YEAR})
               </h1>
               <div className="flex flex-wrap items-center gap-2 mt-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 border border-white/15 rounded-full text-xs font-semibold text-white backdrop-blur-sm">

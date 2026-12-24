@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
+import { ABOUT_PAGES_MODIFIED } from "@/lib/seo/content-dates";
 
 // WebAPI + DataFeed schema for GEO: AI answer engines like Perplexity and
 // ChatGPT browse structured schema to discover machine-readable data sources.
@@ -26,7 +27,7 @@ const apiSchema = {
   usageInfo: `${SITE_URL}/terms`,
   creativeWorkStatus: "Published",
   datePublished: "2024-06-01",
-  dateModified: new Date().toISOString().slice(0, 10),
+  dateModified: ABOUT_PAGES_MODIFIED,
   copyrightNotice: `© ${new Date().getFullYear()} ${SITE_NAME}. Licensed under CC BY 4.0.`,
   copyrightHolder: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
   acquireLicensePage: `${SITE_URL}/terms`,
@@ -75,7 +76,7 @@ const DEV_TITLE = `${SITE_NAME} Developer API — Comparison Data REST API`;
 const DEV_DESC = `Access ${SITE_NAME}'s comparison data via our REST API. Free tier with 100 requests/day, Pro and Enterprise plans available. JSON endpoints for ${CANONICAL_COMPARISON_COUNT_FALLBACK} comparisons, entity profiles, and search.`;
 const DEV_URL = `${SITE_URL}/developers`;
 const DEV_OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent("Developer API")}&type=home`;
-const DEV_TODAY = new Date().toISOString().split("T")[0];
+const DEV_TODAY = ABOUT_PAGES_MODIFIED;
 
 export const metadata: Metadata = {
   // ROO-241: title already carries the brand; skip the layout template.

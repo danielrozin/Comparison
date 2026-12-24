@@ -7,6 +7,7 @@ import { StarRating } from "@/components/ui/StarRating";
 import { Pagination } from "@/components/ui/Pagination";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
+import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 const ITEMS_PER_PAGE = 16;
 
@@ -142,7 +143,7 @@ export default async function ReviewsPage({ searchParams }: PageProps) {
       height: 630,
       caption: "SmartReview — Product Reviews & Ratings by A Versus B",
     },
-    keywords: `product reviews, software reviews, SmartScore, review aggregator, best software ${new Date().getFullYear()}`,
+    keywords: `product reviews, software reviews, SmartScore, review aggregator, best software ${TEMPLATE_CONTENT_YEAR}`,
     alternativeHeadline: "Product & Software Review Aggregator — SmartScore by A Versus B",
     accessMode: ["textual"],
     accessModeSufficient: [{ "@type": "ItemList", itemListElement: ["textual"] }],

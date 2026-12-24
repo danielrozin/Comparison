@@ -169,6 +169,9 @@ import { MAILCHIMP_VS_CONVERTKIT } from "./mailchimp-vs-convertkit";
 import { LEGALZOOM_VS_ZENBUSINESS } from "./legalzoom-vs-zenbusiness";
 import { NORTHWEST_VS_ZENBUSINESS } from "./northwest-registered-agent-vs-zenbusiness";
 import { BIZEE_VS_ZENBUSINESS } from "./bizee-vs-zenbusiness";
+import { YNAB_VS_MONARCH_MONEY } from "./ynab-vs-monarch-money";
+import { MONARCH_MONEY_VS_ROCKET_MONEY } from "./monarch-money-vs-rocket-money";
+import { MONARCH_MONEY_VS_COPILOT_MONEY } from "./monarch-money-vs-copilot-money";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -359,6 +362,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [LEGALZOOM_VS_ZENBUSINESS.slug]: LEGALZOOM_VS_ZENBUSINESS,
   [NORTHWEST_VS_ZENBUSINESS.slug]: NORTHWEST_VS_ZENBUSINESS,
   [BIZEE_VS_ZENBUSINESS.slug]: BIZEE_VS_ZENBUSINESS,
+  [YNAB_VS_MONARCH_MONEY.slug]: YNAB_VS_MONARCH_MONEY,
+  [MONARCH_MONEY_VS_ROCKET_MONEY.slug]: MONARCH_MONEY_VS_ROCKET_MONEY,
+  [MONARCH_MONEY_VS_COPILOT_MONEY.slug]: MONARCH_MONEY_VS_COPILOT_MONEY,
 };
 
 /**
