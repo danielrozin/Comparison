@@ -12,6 +12,10 @@ const BOXING = "Professional Boxing";
 
 export const UFC_VS_BOXING: Record<string, CompareContentOverride> = {
   "ufc-vs-boxing": {
+    // The stored meta description (shown in the page's WebPage structured data)
+    // still said boxing earns $7.4B and UFC "grows 340% faster" (Dec 24, 2026).
+    metaDescription:
+      "UFC vs Boxing: UFC made $1.5 billion in 2025 and dropped pay-per-view in 2026, while boxing's biggest fights still pay more per night. Compare safety, earnings and audiences.",
     verdict:
       "Boxing still pays its biggest stars more per fight, draws the largest one-night audiences and has a longer history, making it ideal for traditionalists and those seeking hand-striking purity. UFC offers a steadier year-round schedule, growing revenue ($1.5 billion in 2025, up 7%) and more diverse technical action, making it better for viewers seeking varied striking and grappling. Choose boxing for legacy prestige and lucrative mega-fights; choose UFC for year-round competitive excitement and global growth momentum.",
 

@@ -275,7 +275,8 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
       "NFL vs NBA viewership: Super Bowl vs Finals audiences, regular-season TV ratings and global reach compared with data. See the numbers.",
   },
   "nfl-vs-nba-revenue": {
-    title: "NFL vs NBA Revenue: $18.6B vs $10.3B Explained",
+    // Dec 24, 2026: was "$18.6B vs $10.3B" (2023 figures); page now cites 2025 and 2025-26.
+    title: "NFL vs NBA Revenue: $23.5B vs $13.7B Explained",
     description:
       "Which league makes more money? NFL vs NBA revenue, TV deals, salary caps and team values compared side by side. See the full breakdown.",
   },
