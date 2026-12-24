@@ -13,10 +13,9 @@ import {
 import { getFeaturedForCategory } from "@/lib/data/featured-comparisons";
 import { breadcrumbSchema, faqSchema, teachesDefinedTerm } from "@/lib/seo/schema";
 import { getCategoryFaqs } from "@/lib/data/category-faqs";
-import { StarRating } from "@/components/ui/StarRating";
 import { Pagination } from "@/components/ui/Pagination";
 import { CategoryFilters } from "@/components/ui/CategoryFilters";
-import type { SortOption, RatingFilter } from "@/components/ui/CategoryFilters";
+import type { SortOption } from "@/components/ui/CategoryFilters";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { CategoryIcon } from "@/lib/utils/category-icons";
 import { newestChangeDate, hubDateModified, hubCopyrightNotice } from "@/lib/seo/hub-dates";
@@ -104,46 +103,18 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   };
 }
 
-// Generate a deterministic rating from a slug (seeded pseudo-random, 3.2-4.9 range)
-function getComparisonRating(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 31 + slug.charCodeAt(i)) & 0x7fffffff;
-  }
-  return 3.2 + (hash % 17) / 10;
-}
-
-function getReviewCount(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 37 + slug.charCodeAt(i)) & 0x7fffffff;
-  }
-  return 12 + (hash % 200);
-}
-
 function sortComparisons<T extends { slug: string; title: string }>(
   comparisons: T[],
   sort: SortOption
 ): T[] {
   const sorted = [...comparisons];
   switch (sort) {
-    case "rating":
-      return sorted.sort((a, b) => getComparisonRating(b.slug) - getComparisonRating(a.slug));
     case "alphabetical":
       return sorted.sort((a, b) => a.title.localeCompare(b.title));
     case "trending":
     default:
       return sorted; // already sorted by viewCount from DB
   }
-}
-
-function filterByRating<T extends { slug: string }>(
-  comparisons: T[],
-  ratingFilter: RatingFilter
-): T[] {
-  if (ratingFilter === "all") return comparisons;
-  const threshold = ratingFilter === "4+" ? 4 : 3;
-  return comparisons.filter((c) => getComparisonRating(c.slug) >= threshold);
 }
 
 export default async function CategoryPage({ params, searchParams }: PageProps) {
@@ -154,8 +125,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   const sp = await searchParams;
 
   const page = Math.max(1, parseInt(sp.page || "1", 10) || 1);
-  const sort = (sp.sort as SortOption) || "trending";
-  const ratingFilter = (sp.rating as RatingFilter) || "all";
+  const sort: SortOption = sp.sort === "alphabetical" ? "alphabetical" : "trending";
 
   const { comparisons: dbComparisons, total: dbTotal } = await getComparisonsByCategory(slug, 500);
   const allComparisons = mergeEditorialCategoryComparisons(slug, dbComparisons);
@@ -165,7 +135,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   const hasSubcategories = activeSubcategories.length > 0;
 
   // Apply filters and sorting
-  const filtered = filterByRating(allComparisons, ratingFilter);
+  const filtered = allComparisons;
   const sorted = sortComparisons(filtered, sort);
   const total = sorted.length;
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
@@ -400,8 +370,6 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
 
   const renderComparisonCard = (comp: { slug: string; title: string }) => {
     const parts = comp.title.split(/\s+vs\.?\s+/i);
-    const rating = getComparisonRating(comp.slug);
-    const reviewCount = getReviewCount(comp.slug);
     return (
       <li key={comp.slug} className="flex">
       <Link
@@ -411,7 +379,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
         {/* Hover accent top strip */}
         <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-400 to-accent-400 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
 
-        <div className="flex items-center gap-3 mb-3">
+        <div className="flex items-center gap-3">
           {/* Entity initials with VS badge */}
           {/* w-16 holds both circles (the second used to spill 8px into the
               title), and the second sits far enough right to show its letter. */}
@@ -435,9 +403,6 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           <svg className="w-4 h-4 text-primary-400 opacity-0 group-hover:opacity-100 flex-shrink-0 transition-all duration-150 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
           </svg>
-        </div>
-        <div className="mt-auto pt-2">
-          <StarRating rating={rating} size="sm" reviewCount={reviewCount} />
         </div>
       </Link>
       </li>
@@ -694,7 +659,6 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
           <CategoryFilters
             basePath={basePath}
             currentSort={sort}
-            currentRating={ratingFilter}
             totalResults={total}
           />
         </Suspense>
