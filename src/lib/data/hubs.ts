@@ -368,6 +368,70 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: null,
   },
 
+  "vps-hosting": {
+    slug: "vps-hosting",
+    title: "VPS Hosting Compared: Hostinger, DigitalOcean, Hetzner & n8n Hosting (December 2026)",
+    description:
+      "Compare VPS hosting on two-year cost, memory, renewals and backups: Hostinger, DigitalOcean and Hetzner, plus hosting n8n yourself, December 2026 prices.",
+    h1: "VPS Hosting Comparison Hub (2026)",
+    intro:
+      "A VPS gives you your own virtual server with root access, and the work of looking after it. For 8 GB of memory, Hostinger charges $8.99 a month if you pay two years up front, then $14.99. DigitalOcean charges $48 a month with twice the vCPU and bills by the second. Hetzner charges €8.99 in Europe, though that server was sold out on 24 December 2026, and €62.99 in the US. Prices are before tax.",
+    comparisonSlugs: ["digitalocean-vs-hostinger", "hetzner-vs-hostinger", "hostinger-vs-n8n-cloud"],
+    faqs: [
+      {
+        q: "Which VPS is cheapest?",
+        a: "In the US, Hostinger: 4 GB of memory from $6.49 a month on a two-year plan. In Europe, Hetzner's CX23 is €5.99 with no long term when it's in stock. For 1 GB, DigitalOcean starts at $6 a month.",
+      },
+      {
+        q: "Do I need a VPS or web hosting?",
+        a: "Web hosting is enough for most websites and looks after the server for you. Pick a VPS to run your own software, such as n8n, a bot or a custom app, or to put many projects on one server.",
+      },
+      {
+        q: "How much memory do I need?",
+        a: "2 GB runs a small app. 4 GB suits a few containers or a busy WordPress site, and 8 GB gives room for databases and automation tools side by side.",
+      },
+      {
+        q: "Are backups included with a VPS?",
+        a: "Hostinger includes weekly backups. DigitalOcean adds 20% of the server's price for weekly backups or 30% for daily ones, and Hetzner also charges extra.",
+      },
+      {
+        q: "Should I host n8n myself?",
+        a: "If you run many executions, yes. Hostinger's n8n plans have no execution limit and start at $119.76 for two years. n8n Cloud is €20 a month for 2,500 executions, with no server to look after.",
+      },
+    ],
+    categoryAnchor: "software/hosting-domains",
+  },
+
+  "email-marketing": {
+    slug: "email-marketing",
+    title: "Email Marketing Compared: Mailchimp, Hostinger Reach & Kit (December 2026)",
+    description:
+      "Compare email marketing tools on free plans, yearly cost at 500 contacts and automations: Mailchimp, Hostinger Reach and Kit, with December 2026 prices.",
+    h1: "Email Marketing Comparison Hub (2026)",
+    intro:
+      "Email marketing tools charge by the size of your list, so start with how many contacts you have. Up to 250, Mailchimp's free plan covers you with 500 sends a month. At 500, Hostinger Reach costs $29.88 for the first year and Mailchimp Essentials $156. If you write a newsletter, Kit is free up to 10,000 subscribers. Prices are US list prices from December 2026, before tax.",
+    comparisonSlugs: ["hostinger-reach-vs-mailchimp", "mailchimp-vs-convertkit"],
+    faqs: [
+      {
+        q: "Which email marketing tool has the best free plan?",
+        a: "Kit, for newsletters: up to 10,000 subscribers with no sending limit. Mailchimp is free for 250 contacts and 500 sends a month. Hostinger Reach is free for one year with 100 recipients.",
+      },
+      {
+        q: "What is the cheapest email marketing tool for a small list?",
+        a: "For 500 contacts with automations, Hostinger Reach Grow at $29.88 for the first year. If you don't need automations, Kit's free plan costs nothing.",
+      },
+      {
+        q: "Is Mailchimp still worth it?",
+        a: "Yes, if you use its integrations, reports or customer journeys. If you only send a monthly newsletter, cheaper tools do the job.",
+      },
+      {
+        q: "Can I send marketing email from my normal inbox?",
+        a: "Not to a list. Ordinary mailboxes have low sending limits and no unsubscribe link, which the law in many countries requires. Use an email marketing tool instead.",
+      },
+    ],
+    categoryAnchor: "software/email-crm",
+  },
+
   "project-management": {
     slug: "project-management",
     title:
