@@ -248,6 +248,65 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/business-formation",
   },
 
+  "language-learning": {
+    slug: "language-learning",
+    title: "Language Learning Apps Compared: Duolingo, Babbel & Rosetta Stone (December 2026)",
+    description:
+      "Compare language learning apps side by side: prices, free options, lifetime plans, languages and teaching method for Duolingo, Babbel and Rosetta Stone, December 2026.",
+    h1: "Language Learning App Comparison Hub (2026)",
+    intro:
+      "Duolingo's courses are free, Babbel is $107.40 a year for one language or $299.99 once for all 14, and Rosetta Stone is $159 a year with all 25 of its languages included. The bigger difference is how each one teaches: short game-style practice, structured lessons that explain the grammar, or immersion from the first lesson. Prices on this hub are list prices read from each company in December 2026.",
+    comparisonSlugs: [
+      "duolingo-vs-babbel",
+      "babbel-vs-rosetta-stone",
+      "duolingo-vs-rosetta-stone",
+    ],
+    lineupBlocks: [
+      {
+        id: "babbel-cost",
+        heading: "What Babbel really costs",
+        intro: "Babbel's plans, when the lifetime plan pays off, and how its price compares with Rosetta Stone and Duolingo.",
+        updated: "2026-12-24",
+        links: [],
+        articles: [
+          {
+            href: "/blog/how-much-does-babbel-cost",
+            label: "How much does Babbel cost?",
+            note: "$107.40 a year or $299.99 lifetime; lifetime comes out ahead in the third year.",
+          },
+        ],
+        sources: [
+          { label: "Babbel: Babbel review", url: "https://www.babbel.com/babbel-review" },
+          { label: "Rosetta Stone: Plans and pricing", url: "https://www.rosettastone.com/buy" },
+          { label: "Duolingo Blog: Is Duolingo free?", url: "https://blog.duolingo.com/is-duolingo-free/" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which language learning app is cheapest?",
+        a: "Duolingo, because every course is free. Among paid plans, Babbel's 12-month plan ($107.40) costs less than Rosetta Stone's yearly plan ($159), as of December 2026.",
+      },
+      {
+        q: "Which app has the most languages?",
+        a: "Of these three, Rosetta Stone teaches 25 languages and includes all of them in every plan. Babbel teaches 14, and its $299.99 lifetime plan covers all of them. Duolingo offers many courses and also teaches chess.",
+      },
+      {
+        q: "Which app explains grammar best?",
+        a: "Babbel's lessons break down each new grammar rule as it comes up. Rosetta Stone teaches by immersion, and Duolingo mainly through practice, with explanations of your mistakes on Duolingo Max.",
+      },
+      {
+        q: "Do any of these apps have a lifetime plan?",
+        a: "Babbel sells lifetime access to all its languages for $299.99 once. Rosetta Stone also offers a lifetime plan but doesn't publish its price on its plans page. Duolingo has no lifetime plan.",
+      },
+      {
+        q: "Can I try them before paying?",
+        a: "Yes. Duolingo's courses are free, Babbel's first lesson is free in every language, and Rosetta Stone lets you try a lesson.",
+      },
+    ],
+    categoryAnchor: "software/language-learning",
+  },
+
   "budgeting-apps": {
     slug: "budgeting-apps",
     title: "Budgeting Apps Compared: YNAB, Monarch, Copilot & Rocket Money (December 2026)",

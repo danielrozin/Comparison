@@ -53,6 +53,7 @@ import { COURSE_PLATFORM_COST_BLOG_SLUG, COURSE_PLATFORM_COST_FAQS } from "@/lib
 import { NEWSLETTER_PLATFORM_COSTS_BLOG_SLUG, NEWSLETTER_PLATFORM_COSTS_FAQS } from "@/lib/data/newsletter-platform-costs-blog";
 import { LLC_FORMATION_COST_BLOG_SLUG, LLC_FORMATION_COST_FAQS } from "@/lib/data/llc-formation-cost-blog";
 import { BUDGETING_APP_COSTS_BLOG_SLUG, BUDGETING_APP_COSTS_FAQS } from "@/lib/data/budgeting-app-costs-blog";
+import { BABBEL_COST_BLOG_SLUG, BABBEL_COST_FAQS } from "@/lib/data/babbel-cost-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
@@ -84,6 +85,7 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   [NEWSLETTER_PLATFORM_COSTS_BLOG_SLUG]: { faqs: NEWSLETTER_PLATFORM_COSTS_FAQS },
   [LLC_FORMATION_COST_BLOG_SLUG]: { faqs: LLC_FORMATION_COST_FAQS },
   [BUDGETING_APP_COSTS_BLOG_SLUG]: { faqs: BUDGETING_APP_COSTS_FAQS },
+  [BABBEL_COST_BLOG_SLUG]: { faqs: BABBEL_COST_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
   [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
   [CHASE_CAPITAL_ONE_BLOG_SLUG]: { faqs: CHASE_CAPITAL_ONE_FAQS },
