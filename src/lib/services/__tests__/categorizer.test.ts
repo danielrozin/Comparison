@@ -49,6 +49,24 @@ describe('Categorizer (classifyComparison)', () => {
     expect(result.tags).toContain('programming')
   })
 
+  it('classifies data removal and identity theft protection services', () => {
+    for (const [a, b] of [
+      ['DeleteMe', 'Incogni'],
+      ['Aura', 'LifeLock'],
+      ['Aura', 'Incogni'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.category, `${a} vs ${b}`).toBe('technology')
+      expect(result.subcategory, `${a} vs ${b}`).toBe('Privacy & Identity Protection')
+      expect(result.tags).toContain('identity protection')
+    }
+  })
+
+  it('does not treat words that contain "aura" as Aura', () => {
+    const result = classifyComparison('Restaurant POS', 'Laura Mercier')
+    expect(result.subcategory).not.toBe('Privacy & Identity Protection')
+  })
+
   it('classifies online course platforms', () => {
     for (const [a, b] of [
       ['Teachable', 'Thinkific'],
