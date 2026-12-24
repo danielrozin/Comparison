@@ -204,7 +204,7 @@ const faqPageSchema = {
       name: "Which NordVPN alternative is cheapest?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "On multi-year deals, Surfshark ($2.09/month on 24 months, December 2026) and Private Internet Access ($2.03/month on the 3-year plan) are the cheapest paid options. On flat pricing without promotional renewal cliffs, Mullvad's €5/month is the best deal. For free, Proton VPN and Windscribe are the only credible long-term free tiers.",
+        text: "On multi-year deals, Surfshark ($2.09/month on the 2-year plan, December 2026) and Private Internet Access ($2.03/month on the 3-year plan) are the cheapest paid options. On flat pricing without promotional renewal cliffs, Mullvad's €5/month is the best deal. For free, Proton VPN and Windscribe are the only credible long-term free tiers.",
       },
     },
     {
@@ -1025,7 +1025,7 @@ export default function NordVPNAlternativesPage() {
                 Which NordVPN alternative is cheapest?
               </h3>
               <p className="text-text leading-relaxed">
-                On multi-year deals, Surfshark ($2.09/month on 24 months, December 2026) and
+                On multi-year deals, Surfshark ($2.09/month on the 2-year plan, December 2026) and
                 Private Internet Access ($2.03/month on the 3-year plan) are the cheapest paid options. On flat
                 pricing without promotional renewal cliffs, Mullvad&rsquo;s €5/month is the
                 best deal. For free, Proton VPN and Windscribe are the only credible long-term
