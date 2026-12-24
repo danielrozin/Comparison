@@ -105,6 +105,27 @@ export function CookieConsentBanner() {
     setShowPreferences(true);
   }, []);
 
+  // While the bar is open, pad the bottom of the page by the bar's height so
+  // the last cards and the footer can still scroll into view above it.
+  const barOpen = visible && !showPreferences;
+  useEffect(() => {
+    const el = barOpen
+      ? document.querySelector<HTMLElement>('[role="dialog"][aria-label="Cookie consent"]')
+      : null;
+    if (!barOpen || !el || typeof ResizeObserver === "undefined") return;
+    const body = document.body;
+    const apply = () => {
+      body.style.paddingBottom = `${el.getBoundingClientRect().height}px`;
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      body.style.paddingBottom = "";
+    };
+  }, [barOpen]);
+
   useEffect(() => {
     if (!visible) return;
     const onKey = (e: KeyboardEvent) => {
@@ -177,48 +198,46 @@ export function CookieConsentBanner() {
           </div>
         </div>
 
-        <div className="hidden md:block mx-auto max-w-3xl px-6 pb-6">
-          <div className="pointer-events-auto rounded-xl border border-border bg-surface shadow-2xl shadow-black/10">
-            <div className="p-6">
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 text-lg" aria-hidden="true">🍪</div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-text">We value your privacy</p>
-                  <p className="mt-1 text-sm text-text-secondary leading-relaxed">
-                    We use cookies to improve your experience, analyze traffic, and personalize content.
-                    You can choose which cookies to allow.{" "}
-                    <a
-                      href="/cookie-policy"
-                      className="text-primary-600 underline underline-offset-2 hover:text-primary-700 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
-                    >
-                      Cookie Policy
-                    </a>
-                  </p>
-                </div>
-              </div>
-              <div className="mt-4 flex flex-row items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleAcceptAll}
-                  className="inline-flex items-center justify-center min-h-11 px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
-                >
-                  Accept All
-                </button>
-                <button
-                  type="button"
-                  onClick={handleRejectAll}
-                  className="inline-flex items-center justify-center min-h-11 px-4 py-2 text-sm font-medium text-text border border-border rounded-lg hover:bg-surface-alt transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
-                >
-                  Reject All
-                </button>
-                <button
-                  type="button"
-                  onClick={handleManageClick}
-                  className="inline-flex items-center justify-center min-h-11 px-4 py-2 text-sm font-medium text-text-secondary hover:text-text transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-lg"
-                >
-                  Manage Preferences
-                </button>
-              </div>
+        {/* Dec 2026: one slim row on tablets and desktops (about 68px) in
+            place of the 170px card that sat over the comparison cards. */}
+        <div
+          data-cookie-bar="slim"
+          className="hidden md:block pointer-events-auto border-t border-border bg-surface shadow-[0_-4px_16px_rgba(0,0,0,0.08)]"
+        >
+          <div className="mx-auto flex max-w-5xl items-center gap-4 px-6 py-3">
+            <p className="min-w-0 flex-1 text-sm leading-snug text-text-secondary">
+              <span className="font-semibold text-text">We value your privacy.</span>{" "}
+              We use cookies to improve your experience, analyze traffic, and personalize content.
+              You can choose which cookies to allow.{" "}
+              <a
+                href="/cookie-policy"
+                className="text-primary-600 underline underline-offset-2 hover:text-primary-700 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
+              >
+                Cookie Policy
+              </a>
+            </p>
+            <div className="flex shrink-0 items-center gap-2" data-cookie-actions="slim">
+              <button
+                type="button"
+                onClick={handleAcceptAll}
+                className="inline-flex items-center justify-center min-h-11 whitespace-nowrap px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+              >
+                Accept All
+              </button>
+              <button
+                type="button"
+                onClick={handleRejectAll}
+                className="inline-flex items-center justify-center min-h-11 whitespace-nowrap px-4 py-2 text-sm font-medium text-text border border-border rounded-lg hover:bg-surface-alt transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+              >
+                Reject All
+              </button>
+              <button
+                type="button"
+                onClick={handleManageClick}
+                className="inline-flex items-center justify-center min-h-11 whitespace-nowrap px-3 py-2 text-sm font-medium text-text-secondary hover:text-text transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-lg"
+              >
+                Settings
+              </button>
             </div>
           </div>
         </div>

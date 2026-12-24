@@ -19,6 +19,7 @@ import { LAST_UPDATED as LLM_COMPARISONS_LAST_UPDATED } from "@/app/llm-comparis
 import { LAST_UPDATED as PASSWORD_MANAGER_LAST_UPDATED } from "@/app/password-manager-comparison/last-updated";
 import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
 import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
+import { PRIVACY_MODIFIED, COOKIE_POLICY_MODIFIED, PARTNERSHIPS_MODIFIED } from "@/lib/seo/content-dates";
 
 function repoOverrideUpdatedAt(slug: string): string | undefined {
   const updatedAt = findRepoBlogOverride(slug)?.updatedAt;
@@ -121,18 +122,18 @@ export default async function sitemap({
       { url: `${SITE_URL}/trending`, lastModified: listingDate, changeFrequency: "daily", priority: 0.9 },
       { url: `${SITE_URL}/about`, lastModified: ABOUT_DATE, changeFrequency: "monthly", priority: 0.5 },
       { url: `${SITE_URL}/contact`, lastModified: ABOUT_DATE, changeFrequency: "monthly", priority: 0.4 },
-      { url: `${SITE_URL}/partnerships`, lastModified: ABOUT_DATE, changeFrequency: "monthly", priority: 0.5 },
+      { url: `${SITE_URL}/partnerships`, lastModified: PARTNERSHIPS_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
       { url: `${SITE_URL}/search`, lastModified: maxComparisonDate, changeFrequency: "weekly", priority: 0.6 },
       { url: `${SITE_URL}/developers`, lastModified: ABOUT_DATE, changeFrequency: "monthly", priority: 0.6 },
       { url: `${SITE_URL}/connectors`, lastModified: ABOUT_DATE, changeFrequency: "monthly", priority: 0.6 },
       { url: `${SITE_URL}/reviews`, lastModified: maxReviewDate, changeFrequency: "weekly", priority: 0.7 },
       { url: `${SITE_URL}/feed`, lastModified: maxComparisonDate, changeFrequency: "daily", priority: 0.3 },
       { url: `${SITE_URL}/changelog`, lastModified: CHANGELOG_DATE, changeFrequency: "weekly", priority: 0.5 },
-      { url: `${SITE_URL}/privacy`, lastModified: LEGAL_DATE, changeFrequency: "yearly", priority: 0.2 },
+      { url: `${SITE_URL}/privacy`, lastModified: PRIVACY_MODIFIED, changeFrequency: "yearly", priority: 0.2 },
       { url: `${SITE_URL}/terms`, lastModified: LEGAL_DATE, changeFrequency: "yearly", priority: 0.2 },
       { url: `${SITE_URL}/disclaimer`, lastModified: LEGAL_DATE, changeFrequency: "yearly", priority: 0.2 },
       { url: `${SITE_URL}/acceptable-use`, lastModified: LEGAL_DATE, changeFrequency: "yearly", priority: 0.2 },
-      { url: `${SITE_URL}/cookie-policy`, lastModified: LEGAL_DATE, changeFrequency: "yearly", priority: 0.2 },
+      { url: `${SITE_URL}/cookie-policy`, lastModified: COOKIE_POLICY_MODIFIED, changeFrequency: "yearly", priority: 0.2 },
       { url: `${SITE_URL}/site-map`, lastModified: maxComparisonDate, changeFrequency: "daily", priority: 0.6 },
       { url: `${SITE_URL}/studies`, lastModified: STUDIES_DATE, changeFrequency: "weekly", priority: 0.7 },
       { url: `${SITE_URL}/studies/most-compared-brands-2026`, lastModified: STUDIES_DATE, changeFrequency: "weekly", priority: 0.8 },

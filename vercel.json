@@ -41,10 +41,6 @@
       "schedule": "0 10 * * 3"
     },
     {
-      "path": "/api/cron/survey-thresholds",
-      "schedule": "0 9 * * *"
-    },
-    {
       "path": "/api/cron/promote-provisional",
       "schedule": "15 */4 * * *"
     }

@@ -736,7 +736,7 @@ Browser built-ins (Chrome, Safari, Firefox, Edge password managers) are fine for
 
 const EMAIL_MARKETING_TOOLS_BODY = `Email marketing ROI in 2026 is still one of the highest in digital marketing — estimates from Litmus and HubSpot consistently show $36–$42 returned per dollar spent — but the platform you use to achieve that ROI matters more than it used to. In the past 12 months, the deliverability gap between platforms widened: Google and Yahoo's 2024 sender policy changes (DKIM, SPF, DMARC requirements, 0.1% spam rate threshold) hit poorly configured senders hard, and the platforms best positioned to help — Klaviyo for e-commerce, ActiveCampaign for B2B automation — have pulled further ahead of the mid-tier tools.
 
-This guide covers the seven best email marketing platforms across all use cases: e-commerce, SaaS/B2B, creators and newsletters, and nonprofits. Pricing reflects July 2026 published rates.
+This guide covers the seven best email marketing platforms across all use cases: e-commerce, SaaS/B2B, creators and newsletters, and nonprofits. Pricing reflects July 2026 published rates; Mailchimp and Kit prices were re-checked on their own pricing pages on December 21, 2026, and Klaviyo, Brevo, GetResponse and Constant Contact on December 22, 2026.
 
 **Skip ahead:** [TL;DR table ↓](#tldr) · [the 7 platforms ↓](#the-list) · [decision guide ↓](#decision-guide) · [FAQ ↓](#faq)
 
@@ -744,12 +744,12 @@ This guide covers the seven best email marketing platforms across all use cases:
 
 | # | Platform | Best for | Free tier | Starting paid | Deliverability |
 |---|---------|----------|-----------|---------------|----------------|
-| 1 | **Mailchimp** | All-in-one for small businesses | 500 contacts, 1K sends/mo | $13/mo Essentials | Good |
+| 1 | **Mailchimp** | All-in-one for small businesses | 250 contacts, 500 sends/mo | From $13/mo Essentials (first 12 months) | Good |
 | 2 | **Klaviyo** | E-commerce (Shopify, BigCommerce) | 250 contacts, 500 sends/mo | $20/mo | Excellent |
 | 3 | **ActiveCampaign** | B2B automation + CRM | None | $29/mo Starter | Excellent |
-| 4 | **Kit (ConvertKit)** | Creators, newsletters, solopreneurs | 10,000 subscribers | $29/mo Creator | Very good |
-| 5 | **Brevo** | High-volume senders, transactional + marketing | 300 emails/day | $25/mo Starter | Very good |
-| 6 | **GetResponse** | All-in-one with webinars + landing pages | None | $19/mo Email Marketing | Good |
+| 4 | **Kit (ConvertKit)** | Creators, newsletters, solopreneurs | 10,000 subscribers | $33/mo Creator (1,000 subscribers) | Very good |
+| 5 | **Brevo** | High-volume senders, transactional + marketing | 300 emails/day | $9/mo Starter | Very good |
+| 6 | **GetResponse** | All-in-one with webinars + landing pages | None (free trial) | $19/mo Starter | Good |
 | 7 | **Constant Contact** | Brick-and-mortar, events, nonprofits | None | $12/mo Lite | Good |
 
 ## How we evaluated them {#methodology}
@@ -760,9 +760,9 @@ We scored each platform on: **deliverability** (inbox placement rates from Email
 
 ### 1. Mailchimp {#mailchimp}
 
-**Best for:** Small businesses, side projects, and teams that want an all-in-one tool without specialist knowledge. **Price:** Free (500 contacts / 1,000 sends/mo), $13/mo Essentials (5,000 sends/mo), $20/mo Standard (6,000 sends/mo with automation), $350/mo Premium (150,000 sends/mo). **Connections:** Native to most platforms via Zapier and 300+ direct integrations.
+**Best for:** Small businesses, side projects, and teams that want an all-in-one tool without specialist knowledge. **Price (December 21, 2026):** Free (250 contacts, 500 sends/mo, 1 seat), Essentials from $13/mo and Standard from $20/mo for the first 12 months, Premium from $350/mo. Paid plans send 10x, 12x or 15x your contact count each month, with 3, 5 or unlimited seats. Mailchimp does not print the price after the first 12 months, and prices rise with contacts. **Connections:** Native to most platforms via Zapier and 300+ direct integrations.
 
-**Why it wins:** Mailchimp's brand recognition reflects a genuine product lead in ease of use. The drag-and-drop editor is the best in this guide for beginners — clean, fast, and reliable on mobile preview. The free tier is the most accessible entry point for a new business: 500 contacts and 1,000 sends per month is enough to validate email as a channel before paying. The new AI-generated email copy and subject line suggestions (launched 2024, refined 2025) genuinely speed up content creation. Customer Journey Builder — Mailchimp's automation workflow tool — handles basic e-commerce triggers (welcome series, abandoned cart, post-purchase) without requiring technical setup.
+**Why it wins:** Mailchimp's brand recognition reflects a genuine product lead in ease of use. The drag-and-drop editor is the best in this guide for beginners — clean, fast, and reliable on mobile preview. The free tier lets a new business try email before paying, though it now stops at 250 contacts and 500 sends a month. The new AI-generated email copy and subject line suggestions (launched 2024, refined 2025) genuinely speed up content creation. Customer Journey Builder — Mailchimp's automation workflow tool — handles basic e-commerce triggers (welcome series, abandoned cart, post-purchase) without requiring technical setup.
 
 **Pros:** Best beginner UX; 300+ integrations; free tier with no time limit; AI copy assistance; reliable deliverability on major ISPs; website and landing page builder included. **Cons:** Pricing escalates quickly past 5,000 contacts — expensive at scale; automation is less powerful than ActiveCampaign or Klaviyo; contact counting includes unsubscribed contacts on free tier (confusing); customer support limited on free/Essentials tiers.
 
@@ -790,17 +790,17 @@ We scored each platform on: **deliverability** (inbox placement rates from Email
 
 ### 4. Kit (formerly ConvertKit) {#kit}
 
-**Best for:** Individual creators, newsletter writers, course sellers, and solopreneurs building an audience. **Price:** Free (up to 10,000 subscribers), $29/mo Creator (10,000 subscribers + automation + integrations), $59/mo Creator Pro (advanced reporting, subscriber scoring, priority support).
+**Best for:** Individual creators, newsletter writers, course sellers, and solopreneurs building an audience. **Price (December 21, 2026):** Free (up to 10,000 subscribers, 1 user, no automations or sequences), Creator $33/mo or $390/yr at 1,000 subscribers (unlimited automations and sequences, 2 users), Pro $66/mo or $790/yr at 1,000 subscribers (unlimited users). Paid plans rise with subscriber count; none has a sending limit. Paid newsletters and digital products cost 3.5% + 30c per sale, card processing included, on every plan.
 
-**Why it wins:** Kit's most unusual feature is its free tier: 10,000 subscribers with unlimited sends. No other platform in this guide comes close at that scale for free. Kit is purpose-built for creator monetization — paid newsletter subscriptions (via Stripe), digital product sales (courses, ebooks, presets), and audience segmentation by interest tags. The visual automation builder is simple but effective for the use cases creators actually need: welcome sequences, course drip sequences, and broadcast emails. In 2023 ConvertKit rebranded to Kit, reflecting its positioning as a creator business platform rather than just an email tool.
+**Why it wins:** Kit's most unusual feature is its free tier: 10,000 subscribers with unlimited sends. No other platform in this guide comes close at that scale for free. Kit is purpose-built for creator monetization — paid newsletter subscriptions (via Stripe), digital product sales (courses, ebooks, presets), and audience segmentation by interest tags. The visual automation builder is simple but effective for the use cases creators actually need: welcome sequences, course drip sequences, and broadcast emails. ConvertKit has since rebranded to Kit, reflecting its positioning as a creator business platform rather than just an email tool.
 
-**Pros:** Largest free tier by subscriber count (10,000); best for digital product + newsletter monetization; simple, clean UX; strong deliverability; subscriber tagging and segmentation. **Cons:** Limited automation depth for complex B2B use cases; template library is minimal (plain text emphasis is intentional but limiting); not e-commerce optimized; Creator Pro required for advanced reporting.
+**Pros:** Largest free tier by subscriber count (10,000); best for digital product + newsletter monetization; simple, clean UX; strong deliverability; subscriber tagging and segmentation. **Cons:** Limited automation depth for complex B2B use cases; template library is minimal (plain text emphasis is intentional but limiting); not e-commerce optimized; Pro required for advanced reporting.
 
-*Compare: [Kit vs Mailchimp](/compare/kit-vs-mailchimp)*
+*Compare: [Kit vs Mailchimp](/compare/mailchimp-vs-convertkit)*
 
 ### 5. Brevo {#brevo}
 
-**Best for:** High-volume senders who need transactional email + marketing in one platform, or teams in Europe who want GDPR-compliant European-hosted infrastructure. **Price:** Free (300 emails/day, unlimited contacts), $25/mo Starter (20,000 emails/mo), $65/mo Business (advanced automation), $55/mo Transactional (50,000 emails).
+**Best for:** High-volume senders who need transactional email + marketing in one platform, or teams in Europe who want GDPR-compliant European-hosted infrastructure. **Price (December 22, 2026):** Free (up to 300 emails/day once your account is approved), Starter $9/mo or $97/yr (from 5,000 emails/mo), Standard $18/mo or $194/yr.
 
 **Why it wins:** Brevo (formerly Sendinblue) prices by email volume rather than contact count — a meaningful advantage if you have a large list but send infrequently. The free tier allows unlimited contacts (just limited to 300 sends per day), which is unique in the category. Transactional email (order confirmations, password resets) and marketing email (campaigns, automations) are unified in one platform and one bill, which matters for small development teams who don't want to manage separate SendGrid and Mailchimp accounts. The European infrastructure and data sovereignty is relevant for EU-based businesses under GDPR.
 
@@ -810,15 +810,15 @@ We scored each platform on: **deliverability** (inbox placement rates from Email
 
 ### 6. GetResponse {#getresponse}
 
-**Best for:** Small businesses and course creators who want an email tool with built-in webinar hosting and landing pages in a single subscription. **Price:** Free (2,500 newsletters/mo, basic features), $19/mo Email Marketing (1,000 contacts + AI tools), $59/mo Marketing Automation, $119/mo E-commerce Marketing.
+**Best for:** Small businesses and course creators who want an email tool with built-in webinar hosting and landing pages in a single subscription. **Price (December 22, 2026):** Starter $19/mo ($15.58/mo billed annually), Marketer $59/mo ($48.38), Creator $69/mo ($56.58), Enterprise custom. Prices rise with list size, and GetResponse offers a free trial rather than a listed free plan.
 
-**Why it wins:** GetResponse is the only option in this guide with native webinar hosting (on the Marketing Automation plan and above — up to 1,000 attendees). If you run product demos, online courses, or live Q&A sessions as part of your marketing funnel, combining webinars and email marketing in one tool saves both cost (no Zoom Webinars subscription) and integration complexity. The AI email generator is among the more capable implementations in the category, producing coherent drafts from topic prompts.
+**Why it wins:** GetResponse is the only option in this guide with native webinar hosting (on its higher plans). If you run product demos, online courses, or live Q&A sessions as part of your marketing funnel, combining webinars and email marketing in one tool saves both cost (no Zoom Webinars subscription) and integration complexity. The AI email generator is among the more capable implementations in the category, producing coherent drafts from topic prompts.
 
 **Pros:** Native webinar hosting (unique in this guide); competitive pricing; AI email generator; conversion funnel builder; decent automation for the price. **Cons:** Deliverability lags behind Klaviyo and ActiveCampaign; template library dated; webinar hosting locked to higher tiers; e-commerce features weaker than Klaviyo or Mailchimp.
 
 ### 7. Constant Contact {#constant-contact}
 
-**Best for:** Brick-and-mortar businesses, event organizers, and nonprofits who need event management features alongside email. **Price:** $12/mo Lite (500 contacts, 5x contact sends/mo), $35/mo Standard (1,000 contacts, 10x sends/mo + automation), $80/mo Premium.
+**Best for:** Brick-and-mortar businesses, event organizers, and nonprofits who need event management features alongside email. **Price (December 22, 2026):** Lite from $12/mo ($10.20/mo billed annually, sends 10x your contacts), Standard from $35/mo ($29.75, 12x), Premium from $80/mo ($68, 24x). Your exact price depends on your contact count.
 
 **Why it wins:** Constant Contact's event management features — RSVP collection, ticketing, event email invites with map integration, and post-event follow-ups — are built into the platform without a third-party integration. For a restaurant running weekly events, a yoga studio with class registrations, or a nonprofit running fundraising galas, this matters. The social media scheduling integration and phone and chat support (available even on Lite tier) are above average for the price.
 
@@ -848,7 +848,7 @@ Klaviyo is definitively better for e-commerce businesses on Shopify or BigCommer
 
 **What's the best free email marketing tool?**
 
-Kit (10,000 subscribers free, unlimited sends) for creators and newsletters. Brevo (unlimited contacts, 300 sends/day) for businesses with large lists who send infrequently. Mailchimp (500 contacts, 1,000 sends/mo) for general small businesses needing the most beginner-friendly free experience.
+Kit (10,000 subscribers free, unlimited sends) for creators and newsletters. Brevo (unlimited contacts, 300 sends/day) for businesses with large lists who send infrequently. Mailchimp (250 contacts, 500 sends/mo) for general small businesses needing the most beginner-friendly free experience.
 
 **How do I improve email deliverability?**
 
@@ -860,7 +860,7 @@ For B2B companies with defined sales funnels and multi-step nurture sequences: y
 
 ---
 
-*Pricing verified against each vendor's published pricing page on **2026-07-11**. Deliverability benchmarks sourced from EmailToolTester (April 2026 test cycle) and Emailout.com (June 2026). Sources: Litmus Email Analytics 2026, HubSpot Email Marketing Benchmarks 2026. Have a correction? [Email ${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).*`;
+*Pricing verified against each vendor's published pricing page on **2026-07-11**; Mailchimp and Kit re-checked on **2026-12-21**; Klaviyo, Brevo, GetResponse and Constant Contact on **2026-12-22**. ActiveCampaign's figures are from July. Deliverability benchmarks sourced from EmailToolTester (April 2026 test cycle) and Emailout.com (June 2026). Sources: Litmus Email Analytics 2026, HubSpot Email Marketing Benchmarks 2026. Have a correction? [Email ${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).*`;
 
 const PROJECT_MANAGEMENT_TOOLS_BODY = `Small teams have an unusual problem with project management software: the tools designed for enterprises impose overhead that doesn't scale down well, while the lightweight tools designed for freelancers often lack the structure needed once you have 5–15 people working on multiple concurrent projects. In 2026, the best tools for small teams sit in the middle — powerful enough to handle real complexity, simple enough that a new hire doesn't need a two-hour onboarding session to figure out where to log a task.
 
@@ -1392,7 +1392,7 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
     authorName: "Daniel Rozin",
     authorUrl: "/authors/daniel-rozin",
     publishedAt: "2026-07-11",
-    updatedAt: "2026-07-11",
+    updatedAt: "2026-12-22",
     category: "software",
     bodyMarkdown: EMAIL_MARKETING_TOOLS_BODY,
     listItems: [
@@ -1415,7 +1415,7 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
       },
       {
         q: "What's the best free email marketing tool?",
-        a: "Kit (10,000 subscribers free, unlimited sends) for creators and newsletters. Brevo (unlimited contacts, 300 sends/day) for businesses with large lists who send infrequently. Mailchimp (500 contacts, 1,000 sends/mo) for general small businesses needing the most beginner-friendly free experience.",
+        a: "Kit (10,000 subscribers free, unlimited sends) for creators and newsletters. Brevo (unlimited contacts, 300 sends/day) for businesses with large lists who send infrequently. Mailchimp (250 contacts, 500 sends/mo) for general small businesses needing the most beginner-friendly free experience.",
       },
       {
         q: "How do I improve email deliverability?",

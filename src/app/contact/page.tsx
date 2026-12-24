@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { ContactForm } from "./ContactForm";
 import { JsonLd } from "@/components/schema/JsonLd";
+import { ABOUT_PAGES_MODIFIED } from "@/lib/seo/content-dates";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -39,7 +40,7 @@ const contactPageSchema = {
   conditionsOfAccess: "Free",
   creativeWorkStatus: "Published",
   datePublished: "2024-01-01",
-  dateModified: new Date().toISOString().slice(0, 10),
+  dateModified: ABOUT_PAGES_MODIFIED,
   speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2"] },
   interactivityType: "mixed",
   accessMode: ["textual"],

@@ -79,6 +79,42 @@ describe('Categorizer (classifyComparison)', () => {
     }
   })
 
+  it('classifies newsletter platforms', () => {
+    for (const [a, b] of [
+      ['beehiiv', 'Substack'],
+      ['Ghost', 'Substack'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.category, `${a} vs ${b}`).toBe('technology')
+      expect(result.subcategory, `${a} vs ${b}`).toBe('Newsletter Platforms')
+    }
+  })
+
+  it('classifies LLC formation services', () => {
+    for (const [a, b] of [
+      ['LegalZoom', 'ZenBusiness'],
+      ['Northwest Registered Agent', 'ZenBusiness'],
+      ['Bizee', 'ZenBusiness'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.category, `${a} vs ${b}`).toBe('technology')
+      expect(result.subcategory, `${a} vs ${b}`).toBe('LLC & Business Formation')
+    }
+  })
+
+  it('classifies budgeting apps as finance, not AI', () => {
+    for (const [a, b] of [
+      ['YNAB', 'Monarch Money'],
+      ['Monarch Money', 'Rocket Money'],
+      ['Monarch Money', 'Copilot Money'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.category, `${a} vs ${b}`).toBe('finance')
+      expect(result.subcategory, `${a} vs ${b}`).toBe('Budgeting Apps')
+    }
+    expect(classifyComparison('GitHub Copilot', 'Cursor').subcategory).toBe('AI & ML')
+  })
+
   it('classifies gaming consoles', () => {
     const result = classifyComparison('PS5', 'Xbox')
     expect(result.category).toBe('technology')

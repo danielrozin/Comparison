@@ -169,6 +169,7 @@ import {
   StickyCompareBar,
   QuickSectionNav,
 } from "@/components/comparison/ComparisonClientWidgets";
+import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 type Comparison = NonNullable<Awaited<ReturnType<typeof getComparisonBySlug>>>;
 
@@ -749,7 +750,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   // 4-part meta description formula: Problem · Solution · Differentiator · CTA
   // shortAnswer from DB is preferred; fallback constructs a more compelling description
   // that names the year (freshness signal) and ends with a verb-led CTA.
-  const currentYear = new Date().getFullYear();
+  const currentYear = TEMPLATE_CONTENT_YEAR;
   const fallbackDescription = enrichedComparison.shortAnswer
     || (isMultiEntity
       ? `Can't decide? See ${enrichedComparison.entities.map((e) => e.name).join(" vs ")} compared side-by-side — key differences, pros & cons, and verdict. Get the answer in seconds.`

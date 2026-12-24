@@ -5,6 +5,7 @@ import { VerdictShareButton } from "./VerdictShareButton";
 import { VerdictShareStrip } from "./VerdictShareStrip";
 import { ScoreBarPanel } from "./ScoreBarPanel";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
+import { SITE_URL } from "@/lib/utils/constants";
 
 interface VerdictCardProps {
   verdict: string;
@@ -97,7 +98,10 @@ export function verdictWinnerIdx(
   return resolveVerdictWinnerIdx(computeScores(entities, attributes), winnerName);
 }
 
-export function VerdictCard({ verdict, shortAnswer, entities, attributes, winnerName }: VerdictCardProps) {
+export function VerdictCard({ verdict, shortAnswer, entities, attributes, winnerName, comparisonSlug }: VerdictCardProps) {
+  // The page's own address, known on the server, so the X and LinkedIn links
+  // in the HTML carry it (window.location is empty during server rendering).
+  const shareUrl = comparisonSlug ? `${SITE_URL}/compare/${comparisonSlug}` : undefined;
   const entityA = entities[0];
   const entityB = entities[1];
   if (!entityA || !entityB) return null;
@@ -129,6 +133,7 @@ export function VerdictCard({ verdict, shortAnswer, entities, attributes, winner
             <VerdictShareButton
               title={`${entityA.name} vs ${entityB.name}`}
               winnerName={winnerIdx === 0 ? entityA.name : winnerIdx === 1 ? entityB.name : null}
+              url={shareUrl}
             />
           </div>
 
@@ -217,6 +222,7 @@ export function VerdictCard({ verdict, shortAnswer, entities, attributes, winner
           <VerdictShareStrip
             title={`${entityA.name} vs ${entityB.name}`}
             winnerName={winnerIdx === 0 ? entityA.name : winnerIdx === 1 ? entityB.name : null}
+            url={shareUrl}
           />
         </div>
       </div>

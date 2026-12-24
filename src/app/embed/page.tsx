@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
+import { ABOUT_PAGES_MODIFIED } from "@/lib/seo/content-dates";
 
 const EMBED_URL = `${SITE_URL}/embed`;
 const EMBED_TITLE = "Embed Comparisons on Your Site | A Versus B";
 const EMBED_DESC = "Add data-driven comparisons to your blog, review site, or content platform. Free, responsive, and always up-to-date.";
 const EMBED_OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent("Embed Comparisons")}&type=home`;
-const EMBED_TODAY = new Date().toISOString().split("T")[0];
+const EMBED_TODAY = ABOUT_PAGES_MODIFIED;
 
 export const metadata: Metadata = {
   title: EMBED_TITLE,

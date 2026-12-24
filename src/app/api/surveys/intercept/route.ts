@@ -64,6 +64,21 @@ export async function GET(request: NextRequest) {
         orderBy: { createdAt: "desc" },
         take: limit,
         skip: offset,
+        // This GET is public, so it never returns the visitor's opt-in email.
+        select: {
+          id: true,
+          comparisonSlug: true,
+          category: true,
+          deviceType: true,
+          referralSource: true,
+          q1Intent: true,
+          q2Found: true,
+          q2Missing: true,
+          q3Rating: true,
+          q4Improvement: true,
+          q5Discovery: true,
+          createdAt: true,
+        },
       }),
       prisma.interceptSurvey.count({ where }),
     ]);
