@@ -127,6 +127,17 @@ describe('Categorizer (classifyComparison)', () => {
     expect(classifyComparison('Go', 'Rust').subcategory).toBe('Programming Languages')
   })
 
+  it('classifies web hosts and registrars, not cloud platforms or languages', () => {
+    for (const [a, b] of [
+      ['Bluehost', 'Hostinger'],
+      ['Cloudflare', 'Hostinger'],
+      ['Cloudways', 'Hostinger'],
+    ]) {
+      expect(classifyComparison(a, b).subcategory, `${a} vs ${b}`).toBe('Hosting & Domains')
+    }
+    expect(classifyComparison('AWS', 'Cloudflare').subcategory).toBe('Cloud & DevOps')
+  })
+
   it('classifies gaming consoles', () => {
     const result = classifyComparison('PS5', 'Xbox')
     expect(result.category).toBe('technology')
