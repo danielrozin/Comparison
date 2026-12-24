@@ -115,6 +115,18 @@ describe('Categorizer (classifyComparison)', () => {
     expect(classifyComparison('GitHub Copilot', 'Cursor').subcategory).toBe('AI & ML')
   })
 
+  it('classifies language learning apps, not programming languages', () => {
+    for (const [a, b] of [
+      ['Duolingo', 'Babbel'],
+      ['Babbel', 'Rosetta Stone'],
+      ['Duolingo', 'Rosetta Stone'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.subcategory, `${a} vs ${b}`).toBe('Language Learning Apps')
+    }
+    expect(classifyComparison('Go', 'Rust').subcategory).toBe('Programming Languages')
+  })
+
   it('classifies gaming consoles', () => {
     const result = classifyComparison('PS5', 'Xbox')
     expect(result.category).toBe('technology')

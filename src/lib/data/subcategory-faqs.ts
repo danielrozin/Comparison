@@ -166,6 +166,23 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "No. Their free trials are 7 days on Teachable, 30 days on Thinkific and 14 days on Kajabi, as of December 2026.",
       },
     ],
+    "language-learning": [
+      {
+        question: "How does A Versus B compare language learning apps?",
+        answer:
+          "Language app comparisons cover list prices by plan length, lifetime plans, what you can use for free, how many languages each plan includes, and how each app teaches: game-style practice, structured grammar lessons or immersion.",
+      },
+      {
+        question: "Which language learning app is cheapest?",
+        answer:
+          "Duolingo, whose courses are all free. Among paid plans, Babbel's 12-month plan ($107.40) costs less than Rosetta Stone's yearly plan ($159), which includes all 25 of its languages, as of December 2026.",
+      },
+      {
+        question: "Is a lifetime language app plan worth it?",
+        answer:
+          "Babbel Lifetime ($299.99 once) costs less than three years of its 12-month plan ($322.20) and covers all 14 of its languages, so it pays off if you keep learning past the second year.",
+      },
+    ],
     "business-formation": [
       {
         question: "How does A Versus B compare LLC formation services?",

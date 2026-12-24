@@ -176,6 +176,8 @@ import { BIZEE_VS_ZENBUSINESS } from "./bizee-vs-zenbusiness";
 import { YNAB_VS_MONARCH_MONEY } from "./ynab-vs-monarch-money";
 import { MONARCH_MONEY_VS_ROCKET_MONEY } from "./monarch-money-vs-rocket-money";
 import { MONARCH_MONEY_VS_COPILOT_MONEY } from "./monarch-money-vs-copilot-money";
+import { DUOLINGO_VS_BABBEL } from "./duolingo-vs-babbel";
+import { BABBEL_VS_ROSETTA_STONE } from "./babbel-vs-rosetta-stone";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -373,6 +375,8 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [YNAB_VS_MONARCH_MONEY.slug]: YNAB_VS_MONARCH_MONEY,
   [MONARCH_MONEY_VS_ROCKET_MONEY.slug]: MONARCH_MONEY_VS_ROCKET_MONEY,
   [MONARCH_MONEY_VS_COPILOT_MONEY.slug]: MONARCH_MONEY_VS_COPILOT_MONEY,
+  [DUOLINGO_VS_BABBEL.slug]: DUOLINGO_VS_BABBEL,
+  [BABBEL_VS_ROSETTA_STONE.slug]: BABBEL_VS_ROSETTA_STONE,
 };
 
 /**

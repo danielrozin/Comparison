@@ -55,6 +55,7 @@ import { COURSE_PLATFORM_COST_ARTICLE } from "@/lib/data/course-platform-cost-bl
 import { NEWSLETTER_PLATFORM_COSTS_ARTICLE } from "@/lib/data/newsletter-platform-costs-blog";
 import { LLC_FORMATION_COST_ARTICLE } from "@/lib/data/llc-formation-cost-blog";
 import { BUDGETING_APP_COSTS_ARTICLE } from "@/lib/data/budgeting-app-costs-blog";
+import { BABBEL_COST_ARTICLE } from "@/lib/data/babbel-cost-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -227,6 +228,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   NEWSLETTER_PLATFORM_COSTS_ARTICLE,
   LLC_FORMATION_COST_ARTICLE,
   BUDGETING_APP_COSTS_ARTICLE,
+  BABBEL_COST_ARTICLE,
 ];
 
 /**

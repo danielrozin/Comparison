@@ -39,6 +39,8 @@ const TAXONOMY: {
       { name: "Computers", patterns: /macbook|laptop|desktop|pc|imac|dell|lenovo|thinkpad|surface|chromebook/i, tags: ["computers", "laptops"] },
       { name: "Gaming", patterns: /ps5|xbox|playstation|nintendo|switch|steam deck|gaming|console|pc gaming/i, tags: ["gaming", "consoles"] },
       { name: "AI & ML", patterns: /chatgpt|claude|gemini|gpt|llm|ai\b|artificial intelligence|copilot(?! money)|midjourney|dall.e|stable diffusion|openai|anthropic|perplexity/i, tags: ["ai", "machine learning"] },
+      // Before Programming Languages, whose /go\b/ would catch "Duolingo".
+      { name: "Language Learning Apps", patterns: /duolingo|babbel|rosetta stone|busuu|pimsleur|language learning app/i, tags: ["language learning", "education apps"] },
       { name: "Programming Languages", patterns: /python|javascript|java\b|typescript|rust|go\b|swift|kotlin|ruby|php|c\+\+|c#/i, tags: ["programming", "coding"] },
       { name: "Web Frameworks", patterns: /react|angular|vue|next\.?js|svelte|django|flask|laravel|rails|express/i, tags: ["frameworks", "web development"] },
       { name: "Cloud & DevOps", patterns: /aws|azure|gcp|google cloud|docker|kubernetes|vercel|netlify|heroku|cloudflare/i, tags: ["cloud", "devops"] },
