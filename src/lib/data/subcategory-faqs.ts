@@ -200,6 +200,23 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "HubSpot is the better choice for teams up to ~200 employees — simpler onboarding, generous free tier, and native marketing/sales/service alignment. Salesforce scales better for enterprise deal complexity and advanced reporting. A Versus B compares them on setup time, total cost, automation depth, and CRM customisation.",
       },
     ],
+    "seo-tools": [
+      {
+        question: "How does A Versus B compare SEO tools?",
+        answer:
+          "SEO tool comparisons cover regular list prices on monthly and yearly billing, tracked keywords and how often rankings update, projects, included users and the price of extra seats, free plans and trials, and AI search tracking, with a note on which buyer each tool fits.",
+      },
+      {
+        question: "What SEO tool comparisons are on A Versus B?",
+        answer:
+          "Semrush vs Ahrefs covers both tools' plans, rank tracking and free options. This hub lists comparisons of SEO and keyword research tools such as Semrush, Ahrefs, Moz, Similarweb, SE Ranking and Ubersuggest as they are published.",
+      },
+      {
+        question: "Is Semrush or Ahrefs cheaper to start with?",
+        answer:
+          "As of December 2026, Ahrefs Starter is $29 a month and Ahrefs Lite is $129 a month. The Semrush SEO plan is $139 a month billed monthly, or $117.33 a month billed annually. Semrush updates tracked keywords daily; Ahrefs Rank Tracker updates weekly.",
+      },
+    ],
     "finance-accounting": [
       {
         question: "How does A Versus B compare accounting software?",
