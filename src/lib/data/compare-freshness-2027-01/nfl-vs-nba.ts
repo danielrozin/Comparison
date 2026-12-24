@@ -220,6 +220,10 @@ export const NFL_VS_NBA: Record<string, CompareContentOverride> = {
 
   "nfl-vs-nba-revenue": {
     checkedOn: FRESHNESS_2027_01_CHECK_DATE,
+    // The stored meta description (shown in the WebPage structured data) still
+    // said $18.6B vs $10.3B and 115M vs 13M championship viewers (Dec 24, 2026).
+    metaDescription:
+      "NFL vs NBA revenue: about $23.5B vs $13.7B in team revenue, 17 vs 82 games, and 125.6M Super Bowl viewers vs 20.6M for the NBA Finals. Which league earns more?",
     shortAnswer:
       "The NFL generates significantly higher total revenue (about $23.5B in 2025 vs $13.7B in 2025-26) and attracts far larger audiences (125.6M Super Bowl LX viewers vs 20.6M for the 2026 NBA Finals), while the NBA features more games per season (82 vs 17) and offers year-round engagement with international expansion.",
     keyDifferences: {
