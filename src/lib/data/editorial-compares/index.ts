@@ -2,6 +2,11 @@ import type { ComparisonPageData } from "@/types";
 import { SIGNAL_VS_WHATSAPP } from "./signal-vs-whatsapp";
 import { SIGNAL_VS_TELEGRAM } from "./signal-vs-telegram";
 import { WHATSAPP_VS_TELEGRAM } from "./whatsapp-vs-telegram";
+import { HOSTINGER_VS_WIX } from "./hostinger-vs-wix";
+import { HOSTINGER_VS_SQUARESPACE } from "./hostinger-vs-squarespace";
+import { HOSTINGER_VS_SHOPIFY } from "./hostinger-vs-shopify";
+import { HOSTINGER_VS_LOVABLE } from "./hostinger-vs-lovable";
+import { BASE44_VS_LOVABLE } from "./base44-vs-lovable";
 import { IPHONE_17_VS_17_PRO_VS_16_PRO } from "./iphone-17-vs-iphone-17-pro-vs-iphone-16-pro";
 import { CARHARTT_VS_DICKIES } from "./carhartt-vs-dickies";
 import { SAMSUNG_GALAXY_S24_ULTRA_VS_S25_ULTRA } from "./samsung-galaxy-s24-ultra-vs-samsung-galaxy-s25-ultra";
@@ -198,6 +203,11 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [SIGNAL_VS_WHATSAPP.slug]: SIGNAL_VS_WHATSAPP,
   [SIGNAL_VS_TELEGRAM.slug]: SIGNAL_VS_TELEGRAM,
   [WHATSAPP_VS_TELEGRAM.slug]: WHATSAPP_VS_TELEGRAM,
+  [HOSTINGER_VS_WIX.slug]: HOSTINGER_VS_WIX,
+  [HOSTINGER_VS_SQUARESPACE.slug]: HOSTINGER_VS_SQUARESPACE,
+  [HOSTINGER_VS_SHOPIFY.slug]: HOSTINGER_VS_SHOPIFY,
+  [HOSTINGER_VS_LOVABLE.slug]: HOSTINGER_VS_LOVABLE,
+  [BASE44_VS_LOVABLE.slug]: BASE44_VS_LOVABLE,
   [IPHONE_17_VS_17_PRO_VS_16_PRO.slug]: IPHONE_17_VS_17_PRO_VS_16_PRO,
   [CARHARTT_VS_DICKIES.slug]: CARHARTT_VS_DICKIES,
   [SAMSUNG_GALAXY_S24_ULTRA_VS_S25_ULTRA.slug]: SAMSUNG_GALAXY_S24_ULTRA_VS_S25_ULTRA,

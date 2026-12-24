@@ -307,6 +307,80 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/language-learning",
   },
 
+  "website-builders": {
+    slug: "website-builders",
+    title: "Website Builders Compared: Hostinger, Wix, Squarespace & Shopify (December 2026)",
+    description:
+      "Compare website builders on yearly cost, store plans and sales fees: Hostinger AI Builder, Wix, Squarespace, Shopify and WooCommerce, with December 2026 prices.",
+    h1: "Website Builder Comparison Hub (2026)",
+    intro:
+      "Two numbers decide most website builder choices: what a year costs, and what the builder takes from each sale. A simple site is $204 a year on Wix Light and $228 on Squarespace Basic, while Hostinger Premium is $143.52 for four years and then renews at $10.99 a month. For a store, plan on $348 a year for Wix Core, Squarespace Core or Shopify Basic, or $59.88 for the first year on Hostinger Unlimited. These are US list prices from December 2026, before tax.",
+    comparisonSlugs: [
+      "hostinger-vs-wix",
+      "hostinger-vs-squarespace",
+      "hostinger-vs-shopify",
+      "hostinger-vs-lovable",
+      "shopify-vs-woocommerce",
+    ],
+    faqs: [
+      {
+        q: "Which website builder is cheapest?",
+        a: "Wix has a free plan with Wix branding. Without branding, Hostinger Premium costs least: $143.52 for four years with hosting and a first-year domain. You pay it all up front, and it renews at $10.99 a month.",
+      },
+      {
+        q: "Which website builders charge a fee on sales?",
+        a: "Squarespace Basic takes 2% of physical sales and 7% of digital ones. Shopify takes 0.6% to 2% if you don't use Shopify Payments. Hostinger and Wix take no platform fee. Card processing is extra everywhere.",
+      },
+      {
+        q: "Which builder is best for an online store?",
+        a: "Shopify if you sell every day or in person. Hostinger Unlimited if the store is small and price matters most. WooCommerce if you already use WordPress and don't mind running updates yourself.",
+      },
+      {
+        q: "Can I move my website to another builder later?",
+        a: "Usually you keep the domain and text, and rebuild the design. Hostinger's AI Builder lets you download the code, and WordPress sites can move between hosts.",
+      },
+      {
+        q: "Are AI website builders any good?",
+        a: "They're good at a first draft. Hostinger, Wix and Squarespace can all make a site from a short description, and you then edit it. Look at how many AI requests your plan includes before you rely on them.",
+      },
+    ],
+    categoryAnchor: "software/website-builders",
+  },
+
+  "ai-app-builders": {
+    slug: "ai-app-builders",
+    title: "AI App Builders Compared: Lovable, Base44 & Hostinger AI Builder (December 2026)",
+    description:
+      "Compare AI app builders on price, credits, hosting and code export: Lovable, Base44 and Hostinger AI Builder (formerly Horizons), with December 2026 prices.",
+    h1: "AI App Builder Comparison Hub (2026)",
+    intro:
+      "AI app builders turn a description into a working website or web app, and they charge in credits. The monthly price tells you little until you know what a credit covers. Lovable Pro is $25 a month for 100 credits that also pay for hosting. Base44 Starter is $20 a month, with one allowance for building and another for your app's users. Hostinger's AI Builder, formerly Horizons, starts at $2.99 a month on a four-year plan with hosting included and 250 credits given once. Prices are from December 2026, before tax.",
+    comparisonSlugs: ["base44-vs-lovable", "hostinger-vs-lovable"],
+    faqs: [
+      {
+        q: "Which AI app builder is cheapest?",
+        a: "Hostinger's AI Builder, from $2.99 a month if you pay $143.52 for 48 months, with hosting included. By the month, Base44 Starter is $20 and Lovable Pro $25.",
+      },
+      {
+        q: "Can I build an app with AI for free?",
+        a: "Yes, a small one. Lovable gives up to 30 build credits a month and Base44 25 message credits. Hostinger gives new users 500 credits once. Your own domain needs a paid plan.",
+      },
+      {
+        q: "What happens when I run out of credits?",
+        a: "You can't make more AI changes until you buy credits or they renew. On Lovable, apps that use its built-in backend also pause. On Hostinger, a published site stays online while your hosting is paid.",
+      },
+      {
+        q: "Do I own the code?",
+        a: "All three let you take it with you. Lovable syncs to Git on every plan, Base44 lists GitHub from Builder, and Hostinger lets you download the source in Agentic mode on paid plans.",
+      },
+      {
+        q: "Which one should a small business pick?",
+        a: "For a website, booking page or simple shop, Hostinger costs least to keep online. For an internal tool or customer portal that will keep changing, Base44 or Lovable give you new credits every month.",
+      },
+    ],
+    categoryAnchor: "software/ai-tools",
+  },
+
   "budgeting-apps": {
     slug: "budgeting-apps",
     title: "Budgeting Apps Compared: YNAB, Monarch, Copilot & Rocket Money (December 2026)",
