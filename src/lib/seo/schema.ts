@@ -8,6 +8,7 @@ import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
 import { resolveEntityWikipediaUrl } from "@/lib/services/wikipedia-url";
 import type { ComparisonPageData, FAQData, CitationStats } from "@/types";
+import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 // ============================================================
 // Shared author nodes — exported for reuse across all page schemas
@@ -1730,7 +1731,7 @@ export function comparisonPageSchema(
       dateModified: comparison.metadata.updatedAt,
       // temporalCoverage — "as of" window for the comparison data; AI fact-checkers use this
       // to qualify time-sensitive answers ("according to X, as of 2026, ...").
-      temporalCoverage: `2025/${new Date().getFullYear()}`,
+      temporalCoverage: `2025/${TEMPLATE_CONTENT_YEAR}`,
       // keywords — metadata for Dataset Search indexing and AI data-finder routing.
       keywords: [
         ...comparison.entities.map((e) => e.name),
@@ -2491,7 +2492,7 @@ function buildMultiEntityGraph(
       includedInDataCatalog: { "@type": "DataCatalog", "@id": `${SITE_URL}/#datacatalog`, name: `${SITE_NAME} Comparison Database`, url: SITE_URL },
       datePublished: comparison.metadata.publishedAt,
       dateModified: comparison.metadata.updatedAt,
-      temporalCoverage: `2025/${new Date().getFullYear()}`,
+      temporalCoverage: `2025/${TEMPLATE_CONTENT_YEAR}`,
       keywords: [
         ...comparison.entities.map((e) => e.name),
         `${comparison.entities.map((e) => e.name).join(" vs ")} comparison`,
@@ -3263,6 +3264,8 @@ export function profilePageSchema(entity: {
    * is published). Defaults to true for existing callers.
    */
   alternativesLive?: boolean;
+  /** The entity row's stored updatedAt (the sitemap's lastmod for this page). Left out when unknown. */
+  updatedAt?: string;
 }) {
   const url = `${SITE_URL}/entity/${entity.slug}`;
   const schemaType = entitySchemaType(entity.entityType);
@@ -3338,7 +3341,6 @@ export function profilePageSchema(entity: {
 
   // Full ISO datetime — GSC rejects date-only values for ProfilePage
   // dateCreated/dateModified ("Invalid datetime value").
-  const today = new Date().toISOString();
   const significantLinks = [
     ...(entity.alternativesLive === false ? [] : [`${SITE_URL}/alternatives/${entity.slug}`]),
     ...(entity.topComparisons ?? []).slice(0, 5).map((c) => `${SITE_URL}/compare/${c.slug}`),
@@ -3367,10 +3369,8 @@ export function profilePageSchema(entity: {
     // Without these, Google and AI crawlers treat entity pages as undated, weakening E-E-A-T signals.
     datePublished: "2024-01-01",
     dateCreated: "2024-01-01T00:00:00+00:00",
-    dateModified: today,
-    lastReviewed: today,
-    reviewedBy: [{ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL }],
-    contentReferenceTime: today,
+    // Real dates only: the entity row's stored updatedAt, never the clock.
+    ...(entity.updatedAt && { dateModified: entity.updatedAt, contentReferenceTime: entity.updatedAt }),
     locationCreated: { "@type": "Country", name: "United States" },
     inLanguage: "en-US",
     genre: "Entity Profile",

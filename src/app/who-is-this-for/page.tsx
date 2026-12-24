@@ -4,6 +4,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { JsonLd } from "@/components/schema/JsonLd";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
+import { ABOUT_PAGES_MODIFIED } from "@/lib/seo/content-dates";
 
 const WHO_TITLE = `Who Is This For? | ${SITE_NAME}`;
 const WHO_DESC = `Find out if ${SITE_NAME} is the right comparison tool for you. Structured data comparisons across 17 categories for consumers, students, sports fans, tech professionals, and business decision-makers.`;
@@ -105,7 +106,7 @@ function buildSchemas() {
     genre: "Guide",
     contentReferenceTime: "2024-01-01T00:00:00Z",
     datePublished: "2024-01-01",
-    dateModified: new Date().toISOString().slice(0, 10),
+    dateModified: ABOUT_PAGES_MODIFIED,
     thumbnailUrl: `${SITE_URL}/images/og-default.png`,
     image: {
       "@type": "ImageObject",

@@ -144,6 +144,45 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "Vercel is the native host for Next.js — it supports all framework features (ISR, Server Actions, Edge Functions) out of the box. Netlify is more framework-agnostic, with comparable DX and slightly simpler form handling. A Versus B compares them on build times, cold start latency, free tier limits, and team collaboration features.",
       },
     ],
+    "course-platforms": [
+      {
+        question: "How does A Versus B compare course platforms?",
+        answer:
+          "Course platform comparisons cover plan prices on monthly and annual billing, transaction and processor fees, product or course limits, admin seats, contact or student limits, built-in email and funnels, and free trials, with a note on which creator each plan fits.",
+      },
+      {
+        question: "Which course platform is cheapest: Teachable, Thinkific or Kajabi?",
+        answer:
+          "As of December 2026, Teachable Builder is the cheapest plan of the three with no fee on sales, at $69 a month billed annually for 10 products. Thinkific Start is $82 with unlimited courses, and Kajabi Basic is $143 with 5 products and unlimited marketing email. Teachable Starter is $29 but takes 7.5% of each sale.",
+      },
+      {
+        question: "Which newsletter platform takes no cut of paid subscriptions?",
+        answer:
+          "beehiiv and Ghost(Pro) take 0% of paid subscription revenue for a monthly plan fee, while Substack is free to publish and takes 10% of paid revenue, as of December 2026. Kit's Free plan supports paid newsletters for 3.5% + 30 cents per sale, card processing included.",
+      },
+      {
+        question: "Do Teachable, Thinkific and Kajabi have free plans?",
+        answer:
+          "No. Their free trials are 7 days on Teachable, 30 days on Thinkific and 14 days on Kajabi, as of December 2026.",
+      },
+    ],
+    "business-formation": [
+      {
+        question: "How does A Versus B compare LLC formation services?",
+        answer:
+          "LLC service comparisons cover package prices, what each package includes (EIN, operating agreement, processing speed), registered agent prices in the first year and after, monthly or yearly renewals, and money-back terms, with three-year totals before state fees.",
+      },
+      {
+        question: "Which LLC formation service is cheapest?",
+        answer:
+          "With a registered agent, Bizee Basic costs the least in year one ($0 plus state fee, agent free for a year, then $149 a year) and Northwest Registered Agent the least over three years ($39, then $125 a year), as of December 2026. Filing with your state yourself costs only the state fee.",
+      },
+      {
+        question: "Do LLC services include state filing fees?",
+        answer:
+          "No. ZenBusiness, LegalZoom, Northwest Registered Agent and Bizee all add your state's filing fee to their package price.",
+      },
+    ],
     "email-crm": [
       {
         question: "How does A Versus B compare email marketing platforms?",

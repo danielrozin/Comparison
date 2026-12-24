@@ -5,27 +5,31 @@ import { useState, useCallback } from "react";
 export function VerdictShareButton({
   title,
   winnerName,
+  url,
 }: {
   title: string;
   winnerName?: string | null;
+  /** The page's own address. Passed from the server so the X and LinkedIn
+   *  links in the HTML are complete before any script runs. */
+  url?: string;
 }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(url || window.location.href);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // clipboard unavailable — silently ignore
     }
-  }, []);
+  }, [url]);
 
   const shareText = winnerName
     ? `🏆 ${winnerName} wins in "${title}" — see the full comparison:`
     : `${title} — side-by-side comparison:`;
 
-  const pageUrl = typeof window !== "undefined" ? window.location.href : "";
+  const pageUrl = url || (typeof window !== "undefined" ? window.location.href : "");
 
   const tweetHref = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
   const linkedInHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;

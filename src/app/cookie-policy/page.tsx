@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { JsonLd } from "@/components/schema/JsonLd";
 import { CookiePolicyContent } from "./CookiePolicyContent";
+import { COOKIE_POLICY_MODIFIED } from "@/lib/seo/content-dates";
 
 const PAGE_URL = `${SITE_URL}/cookie-policy`;
 const PAGE_TITLE = `Cookie Policy — ${SITE_NAME}`;
 const PAGE_DESC = `Learn how ${SITE_NAME} uses cookies and similar tracking technologies to improve site performance, personalise content, and measure audience.`;
 const PAGE_OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent("Cookie Policy")}&type=home`;
-const PAGE_TODAY = new Date().toISOString().split("T")[0];
+const PAGE_TODAY = COOKIE_POLICY_MODIFIED;
 
 export const metadata: Metadata = {
   // ROO-241: title already carries the brand; skip the layout template.

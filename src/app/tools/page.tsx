@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { getPrisma } from "@/lib/db/prisma";
+import { TOOLS_MODIFIED } from "@/lib/seo/content-dates";
 
 const PAGE_TITLE = `Free Online Calculators & Tools — ${SITE_NAME}`;
 const PAGE_DESC =
@@ -66,7 +67,7 @@ async function getToolPages() {
 
 export default async function ToolsIndexPage() {
   const tools = await getToolPages();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = TOOLS_MODIFIED;
   const toolsUrl = `${SITE_URL}/tools`;
 
   const breadcrumbSchema = {

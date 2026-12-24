@@ -8,6 +8,7 @@ import { StarRating } from "@/components/ui/StarRating";
 import { humanizeEntityName } from "@/lib/utils/humanize";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { isEntityPageIndexable, resolveEntityPageStatuses } from "@/lib/seo/entity-page-indexable";
+import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: SITE_NAME,
       locale: "en_US",
       publishedTime: "2024-01-01T00:00:00Z",
-      modifiedTime: new Date().toISOString(),
+      ...(isoDay(agg?.lastAggregatedAt) && { modifiedTime: isoDay(agg?.lastAggregatedAt) }),
       images: [{ url: ogImage, width: 1200, height: 630, alt: `${name} reviews and SmartScore — A Versus B` }],
     },
     twitter: {
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       "citation_abstract": description,
       "abstract": description,
       "citation_publication_date": "2024-01-01",
-      "citation_online_date": new Date().toISOString().slice(0, 10),
+      ...(isoDay(agg?.lastAggregatedAt) && { "citation_online_date": isoDay(agg?.lastAggregatedAt) }),
       "DC.title": title,
       "DC.description": description,
       "DC.creator": SITE_NAME,
@@ -184,9 +185,11 @@ export default async function EntityReviewPage({ params, searchParams }: PagePro
       conditionsOfAccess: "Free",
       interactivityType: "expositive",
       // contentReferenceTime — tells LLMs the "as of" date for this review data.
-      contentReferenceTime: new Date().toISOString().slice(0, 10),
-      dateModified: new Date().toISOString().slice(0, 10),
-      lastReviewed: new Date().toISOString().slice(0, 10),
+      // Real dates only: when the review data was last aggregated, never the clock.
+      ...(isoDay(aggregation?.lastAggregatedAt) && {
+        contentReferenceTime: isoDay(aggregation?.lastAggregatedAt),
+        dateModified: isoDay(aggregation?.lastAggregatedAt),
+      }),
       thumbnailUrl: ogImage,
       image: {
         "@type": "ImageObject",
@@ -220,7 +223,7 @@ export default async function EntityReviewPage({ params, searchParams }: PagePro
       // teaches — AI routers (ChatGPT/Perplexity) use this to match "[product] reviews" queries.
       teaches: teachesDefinedTerm(`How to evaluate ${name} based on aggregated reviews and ratings`, `${SITE_URL}/reviews/${slug}`),
       educationalUse: "review",
-      keywords: `${name} reviews, ${name} rating, ${name} SmartScore, ${name} user reviews ${new Date().getFullYear()}`,
+      keywords: `${name} reviews, ${name} rating, ${name} SmartScore, ${name} user reviews ${TEMPLATE_CONTENT_YEAR}`,
       // significantLink — links to entity profile and alternatives page for AI graph traversal.
       significantLink: [
         `${SITE_URL}/entity/${slug}`,

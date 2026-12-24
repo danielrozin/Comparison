@@ -6,6 +6,7 @@ import { AI_CONTENT_LABEL, AI_DISCLOSURE } from "@/lib/editorial/blog-authorship
 import { JsonLd } from "@/components/schema/JsonLd";
 import { SoftPricingLine } from "@/components/monetization/SoftPricingLine";
 import { LAST_UPDATED } from "./last-updated";
+import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 const PAGE_URL = `${SITE_URL}/llm-comparisons`;
 // ROO-241: no single model version in the title; the table covers 12 models
@@ -113,8 +114,8 @@ const articleSchema = {
   educationalLevel: "General",
   teaches: teachesDefinedTerm("How to choose the best large language model for your use case", PAGE_URL),
   educationalUse: "comparison",
-  alternativeHeadline: `Best Large Language Models in ${new Date().getFullYear()} — LLM Comparison Guide`,
-  keywords: `LLM comparison, large language models, GPT-6, Claude Opus 5.5, Gemini 4, Grok 4.7, DeepSeek V4, AI models ${new Date().getFullYear()}`,
+  alternativeHeadline: `Best Large Language Models in ${TEMPLATE_CONTENT_YEAR} — LLM Comparison Guide`,
+  keywords: `LLM comparison, large language models, GPT-6, Claude Opus 5.5, Gemini 4, Grok 4.7, DeepSeek V4, AI models ${TEMPLATE_CONTENT_YEAR}`,
   isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL },
   potentialAction: { "@type": "ReadAction", target: PAGE_URL },
   speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "#page-intro", "#llm-answer", ".faq-answer"] },
