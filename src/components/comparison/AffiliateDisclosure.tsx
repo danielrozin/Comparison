@@ -19,3 +19,19 @@ export function AffiliateDisclosure() {
     </p>
   );
 }
+
+/** Disclosure for pages whose only paid links are partner programs (no Amazon links). */
+export function PartnerDisclosure() {
+  return (
+    <p className="text-xs text-text-secondary mt-2 leading-tight">
+      Affiliate links: we earn a commission if you buy through them, at no extra cost to you. It doesn&apos;t
+      change our verdict.{" "}
+      <a
+        href="/disclaimer"
+        className="underline hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:rounded-sm"
+      >
+        How we make money
+      </a>
+    </p>
+  );
+}

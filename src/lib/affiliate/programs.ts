@@ -6,12 +6,20 @@
  * Amazon Associates / CJ / PartnerStack / Rewardful emails and the codebase.
  * Update `status` and `trackingUrl` here when a network approves or drops us;
  * pages pick the change up on the next build. Never put API keys here.
+ *
+ * Switching a new program on (one place, no page edits):
+ *   1. Paste the approved link into `trackingUrl`.
+ *   2. Set `status` to "active".
+ * The brand's button then shows, with a disclosure, on every compare page,
+ * alternatives page, hub and best-of guide that names it (`matches`). Until both
+ * are set nothing renders, so a pending program can never leak a link.
  */
 
 export type ProgramStatus =
   | "active" // approved and wired into pages
   | "approved-unused" // approved, but no page links to it yet
-  | "pending"
+  | "pending" // applied, waiting for the network's answer
+  | "not-applied" // on the shortlist, no application sent yet
   | "declined"
   | "limited" // network access restricted
   | "idle"; // account exists, nothing joined/earning
@@ -29,6 +37,10 @@ export interface AffiliateProgram {
   matches?: RegExp;
   /** AffiliateLink.partner value used when rendering. */
   partner?: string;
+  /** Hubs (/hub/{slug}) this brand belongs in. A plan, not a render rule: links follow `matches`. */
+  hubs?: string[];
+  /** The program forbids hiding where the click came from, so the link keeps its referrer. */
+  sendReferrer?: boolean;
   joined?: string;
   notes?: string;
 }
@@ -54,6 +66,7 @@ export const AFFILIATE_PROGRAMS: AffiliateProgram[] = [
     matches: /^wix(\.com)?(\s+website builder)?$/i,
     partner: "impact",
     joined: "2026-10-08",
+    hubs: ["website-builders"],
   },
   {
     id: "invideo",
@@ -89,6 +102,72 @@ export const AFFILIATE_PROGRAMS: AffiliateProgram[] = [
     joined: "2025-12-12",
     notes:
       "Surfshark affiliate program (HasOffers, aff_id 42966; VPN offer 2065 per the Dec 10, 2026 affiliate mail). Used only by the VPN deal box; no `matches`.",
+  },
+  {
+    id: "hostinger",
+    name: "Hostinger",
+    network: "Direct",
+    status: "pending",
+    commission:
+      "Up to 40% of the first purchase on hosting, cloud, VPS and Reach (12+ months; domains and email on yearly special offers only), up to 60% on AI Builder; max $300 a sale",
+    matches:
+      /^hostinger(\s+(web hosting|vps|ai builder|horizons|email|business email|mail|reach|domains|n8n(\s+hosting)?|cloud( hosting)?|ecommerce))?$/i,
+    partner: "hostinger",
+    hubs: ["web-hosting", "domain-registrars", "website-builders", "ai-app-builders", "vps-hosting", "email-marketing", "email-hosting"],
+    sendReferrer: true,
+    notes:
+      "Applied 2026-12-24, under review. Terms read 2026-12-24 (hostinger.com/legal/affiliate-program-agreement): links only on sites listed in the affiliate profile, no cloaked or masked links, approved materials only, no ads on the Hostinger name, no coupons without approval.",
+  },
+  {
+    id: "proton",
+    name: "Proton",
+    network: "Direct",
+    status: "pending",
+    commission: "25% of net revenue on new and renewed business plans (consumer rates in the dashboard)",
+    matches: /^proton(\s?(mail|vpn|pass|drive|workspace))?$/i,
+    partner: "proton",
+    hubs: ["email-hosting", "vpn"],
+    notes: "Request sent 2026-12-24. No coupon sites, no ads on the brand name.",
+  },
+  {
+    id: "zoho",
+    name: "Zoho",
+    network: "Direct",
+    status: "not-applied",
+    commission: "15% to 20% of the first 12 months' revenue; 90-day cookie",
+    matches: /^zoho(\s+(mail|workplace|crm))?$/i,
+    partner: "zoho",
+    hubs: ["email-hosting"],
+  },
+  {
+    id: "fastmail",
+    name: "Fastmail",
+    network: "PartnerStack",
+    status: "not-applied",
+    commission: "20% for up to 2 years; 90-day cookie",
+    matches: /^fastmail$/i,
+    partner: "fastmail",
+    hubs: ["email-hosting"],
+  },
+  {
+    id: "google-workspace",
+    name: "Google Workspace",
+    network: "CJ",
+    status: "not-applied",
+    commission: "US: $9, $18 or $27 per paying user (Starter, Standard, Plus)",
+    matches: /^google workspace$/i,
+    partner: "google-workspace",
+    hubs: ["email-hosting"],
+  },
+  {
+    id: "neo",
+    name: "Neo",
+    network: "CJ",
+    status: "not-applied",
+    commission: "40% of annual plans",
+    matches: /^neo(\s+(mail|email))?$/i,
+    partner: "neo",
+    hubs: ["email-hosting"],
   },
   {
     id: "expressvpn",
@@ -144,4 +223,34 @@ export const TRACKED_PARTNERS = new Set(TRACKED_PROGRAMS.map((p) => p.partner));
 export function findTrackedProgram(entityName: string): (typeof TRACKED_PROGRAMS)[number] | null {
   const name = entityName.trim();
   return TRACKED_PROGRAMS.find((p) => p.matches.test(name)) ?? null;
+}
+
+/** `rel` for a sponsored link. Drops noreferrer for programs that must see the source. */
+export function affiliateRel(partner: string): string {
+  const keepReferrer = AFFILIATE_PROGRAMS.some((p) => p.partner === partner && p.sendReferrer);
+  return keepReferrer ? "noopener nofollow sponsored" : "noopener noreferrer nofollow sponsored";
+}
+
+export interface PartnerLink {
+  id: string;
+  name: string;
+  url: string;
+  partner: string;
+}
+
+/**
+ * Active programs for the brands named on a hub or guide, one link per program,
+ * in page order. Empty when none is approved, so callers can render nothing.
+ */
+export function partnerLinksForNames(
+  names: readonly string[],
+  find: (name: string) => { id: string; name: string; trackingUrl: string; partner: string } | null = findTrackedProgram,
+): PartnerLink[] {
+  const out: PartnerLink[] = [];
+  for (const name of names) {
+    const program = find(name);
+    if (!program || out.some((link) => link.id === program.id)) continue;
+    out.push({ id: program.id, name: program.name, url: program.trackingUrl, partner: program.partner });
+  }
+  return out;
 }

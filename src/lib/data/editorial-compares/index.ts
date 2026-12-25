@@ -2,6 +2,11 @@ import type { ComparisonPageData } from "@/types";
 import { SIGNAL_VS_WHATSAPP } from "./signal-vs-whatsapp";
 import { SIGNAL_VS_TELEGRAM } from "./signal-vs-telegram";
 import { WHATSAPP_VS_TELEGRAM } from "./whatsapp-vs-telegram";
+import { HOSTINGER_VS_WIX } from "./hostinger-vs-wix";
+import { HOSTINGER_VS_SQUARESPACE } from "./hostinger-vs-squarespace";
+import { HOSTINGER_VS_SHOPIFY } from "./hostinger-vs-shopify";
+import { HOSTINGER_VS_LOVABLE } from "./hostinger-vs-lovable";
+import { BASE44_VS_LOVABLE } from "./base44-vs-lovable";
 import { IPHONE_17_VS_17_PRO_VS_16_PRO } from "./iphone-17-vs-iphone-17-pro-vs-iphone-16-pro";
 import { CARHARTT_VS_DICKIES } from "./carhartt-vs-dickies";
 import { SAMSUNG_GALAXY_S24_ULTRA_VS_S25_ULTRA } from "./samsung-galaxy-s24-ultra-vs-samsung-galaxy-s25-ultra";
@@ -42,6 +47,12 @@ import { HOSTINGER_VS_N8N_CLOUD } from "./hostinger-vs-n8n-cloud";
 import { GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL } from "./google-workspace-vs-hostinger-email";
 import { HOSTINGER_REACH_VS_MAILCHIMP } from "./hostinger-reach-vs-mailchimp";
 import { STANLEY_VS_YETI } from "./stanley-vs-yeti";
+import { BLUEHOST_VS_HOSTINGER } from "./bluehost-vs-hostinger";
+import { GODADDY_VS_HOSTINGER } from "./godaddy-vs-hostinger";
+import { HOSTINGER_VS_SITEGROUND } from "./hostinger-vs-siteground";
+import { CLOUDWAYS_VS_HOSTINGER } from "./cloudways-vs-hostinger";
+import { HOSTINGER_VS_NAMECHEAP } from "./hostinger-vs-namecheap";
+import { CLOUDFLARE_VS_HOSTINGER } from "./cloudflare-vs-hostinger";
 import { COLEMAN_VS_YETI } from "./coleman-vs-yeti";
 import { DAMIAN_LILLARD_VS_JA_MORANT } from "./damian-lillard-vs-ja-morant";
 import { LEBRON_JAMES_VS_STEPHEN_CURRY } from "./lebron-james-vs-stephen-curry";
@@ -203,6 +214,11 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [SIGNAL_VS_WHATSAPP.slug]: SIGNAL_VS_WHATSAPP,
   [SIGNAL_VS_TELEGRAM.slug]: SIGNAL_VS_TELEGRAM,
   [WHATSAPP_VS_TELEGRAM.slug]: WHATSAPP_VS_TELEGRAM,
+  [HOSTINGER_VS_WIX.slug]: HOSTINGER_VS_WIX,
+  [HOSTINGER_VS_SQUARESPACE.slug]: HOSTINGER_VS_SQUARESPACE,
+  [HOSTINGER_VS_SHOPIFY.slug]: HOSTINGER_VS_SHOPIFY,
+  [HOSTINGER_VS_LOVABLE.slug]: HOSTINGER_VS_LOVABLE,
+  [BASE44_VS_LOVABLE.slug]: BASE44_VS_LOVABLE,
   [IPHONE_17_VS_17_PRO_VS_16_PRO.slug]: IPHONE_17_VS_17_PRO_VS_16_PRO,
   [CARHARTT_VS_DICKIES.slug]: CARHARTT_VS_DICKIES,
   [SAMSUNG_GALAXY_S24_ULTRA_VS_S25_ULTRA.slug]: SAMSUNG_GALAXY_S24_ULTRA_VS_S25_ULTRA,
@@ -243,6 +259,12 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL.slug]: GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL,
   [HOSTINGER_REACH_VS_MAILCHIMP.slug]: HOSTINGER_REACH_VS_MAILCHIMP,
   [STANLEY_VS_YETI.slug]: STANLEY_VS_YETI,
+  [BLUEHOST_VS_HOSTINGER.slug]: BLUEHOST_VS_HOSTINGER,
+  [GODADDY_VS_HOSTINGER.slug]: GODADDY_VS_HOSTINGER,
+  [HOSTINGER_VS_SITEGROUND.slug]: HOSTINGER_VS_SITEGROUND,
+  [CLOUDWAYS_VS_HOSTINGER.slug]: CLOUDWAYS_VS_HOSTINGER,
+  [HOSTINGER_VS_NAMECHEAP.slug]: HOSTINGER_VS_NAMECHEAP,
+  [CLOUDFLARE_VS_HOSTINGER.slug]: CLOUDFLARE_VS_HOSTINGER,
   [COLEMAN_VS_YETI.slug]: COLEMAN_VS_YETI,
   [DAMIAN_LILLARD_VS_JA_MORANT.slug]: DAMIAN_LILLARD_VS_JA_MORANT,
   [LEBRON_JAMES_VS_STEPHEN_CURRY.slug]: LEBRON_JAMES_VS_STEPHEN_CURRY,

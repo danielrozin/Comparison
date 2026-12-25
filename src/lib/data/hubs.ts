@@ -188,6 +188,80 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/course-platforms",
   },
 
+  "web-hosting": {
+    slug: "web-hosting",
+    title: "Web Hosting Compared: Hostinger, Bluehost, GoDaddy & More (December 2026)",
+    description:
+      "Compare web hosts on what you really pay: first-term totals, renewal prices, backups, website limits and support for Hostinger, Bluehost, GoDaddy, SiteGround, Namecheap and Cloudways.",
+    h1: "Web Hosting Comparison Hub (2026)",
+    intro:
+      "The advertised monthly price of web hosting lasts one term, and you usually pay that whole term up front. After it, Namecheap Stellar renews at $55.88 a year, Hostinger Premium at $10.99 a month, Bluehost Starter at $13.79 and SiteGround StartUp at $17.99. Cloudways starts higher, at $14 a month, but bills monthly and has no first-term discount to lose. All prices here are US list prices from December 2026, before tax.",
+    comparisonSlugs: [
+      "bluehost-vs-hostinger",
+      "godaddy-vs-hostinger",
+      "hostinger-vs-siteground",
+      "cloudways-vs-hostinger",
+      "hostinger-vs-namecheap",
+    ],
+    faqs: [
+      {
+        q: "Which web host is cheapest?",
+        a: "For the first term, Hostinger Premium: $143.52 covers 48 months and 3 websites. For the lowest renewal, Namecheap Stellar at $55.88 a year, also with 3 websites. For a single year only, SiteGround StartUp costs $35.88, then renews at $17.99 a month.",
+      },
+      {
+        q: "Why does web hosting cost more when it renews?",
+        a: "The advertised price is a discount on your first term. Bluehost Starter goes from $4.99 to $13.79 a month on a 12-month plan, and Hostinger Premium from $2.99 to $10.99. Compare the renewal price and the length of the first term, not only the headline.",
+      },
+      {
+        q: "Which hosts include daily backups?",
+        a: "SiteGround and GoDaddy back up every plan daily. Hostinger does from its Unlimited plan and weekly on Premium. Bluehost's shared plans are backed up weekly.",
+      },
+      {
+        q: "Which hosts have phone support?",
+        a: "SiteGround and GoDaddy on every shared plan, and Bluehost from its Business plan. Hostinger offers 24/7 support by chat.",
+      },
+      {
+        q: "When do I need managed cloud hosting instead?",
+        a: "When a store or client site keeps reaching its plan's limits, or downtime costs you sales. Cloudways gives you your own cloud server from $14 a month without having to run it yourself.",
+      },
+    ],
+    categoryAnchor: "software/hosting-domains",
+  },
+
+  "domain-registrars": {
+    slug: "domain-registrars",
+    title: "Domain Registrars Compared: Hostinger, Namecheap, GoDaddy & Cloudflare (December 2026)",
+    description:
+      "Compare what a .com really costs to register and renew at Hostinger, Namecheap, GoDaddy and Cloudflare, with three-year totals and privacy, December 2026.",
+    h1: "Domain Registrar Comparison Hub (2026)",
+    intro:
+      "A one-cent domain is a first-year price. What you pay every year after is the renewal: $10.97 for a .com at Cloudflare, $19.98 at Namecheap, $19.99 at Hostinger and $22.99 at GoDaddy. Verisign, which runs .com, raised its wholesale fee to $10.97 on 1 November 2026, so older price lists are out of date. Prices are before tax and the $0.20 yearly ICANN fee.",
+    comparisonSlugs: ["hostinger-vs-namecheap", "cloudflare-vs-hostinger", "godaddy-vs-hostinger"],
+    faqs: [
+      {
+        q: "Which registrar is cheapest for a .com?",
+        a: "Cloudflare, if you keep the domain: it charges the registry's price, $10.97 a year. For the first three years, Hostinger costs $39.99 in total and Cloudflare $32.91, before the ICANN fee.",
+      },
+      {
+        q: "Is a $0.01 domain really one cent?",
+        a: "Only for the first year. Hostinger's offer needs a three-year purchase that comes to $39.99, and the domain then renews at $19.99 a year.",
+      },
+      {
+        q: "Do I have to pay for WHOIS privacy?",
+        a: "Not at these four. Hostinger, Namecheap, GoDaddy and Cloudflare include it on eligible domains.",
+      },
+      {
+        q: "Should I buy my domain and hosting from the same company?",
+        a: "It's simpler, and hosts such as Hostinger include a domain free for the first year. Keeping them apart makes it easier to change hosts later, and can cost less when the domain renews.",
+      },
+      {
+        q: "Can I move my domain later?",
+        a: "Yes. You can transfer a domain to another registrar, but usually not within 60 days of registering or transferring it. A transfer normally adds a year to the registration.",
+      },
+    ],
+    categoryAnchor: "software/hosting-domains",
+  },
+
   "llc-formation": {
     slug: "llc-formation",
     title: "LLC Formation Services Compared: ZenBusiness, LegalZoom, Northwest & Bizee (December 2026)",
@@ -305,6 +379,80 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       },
     ],
     categoryAnchor: "software/language-learning",
+  },
+
+  "website-builders": {
+    slug: "website-builders",
+    title: "Website Builders Compared: Hostinger, Wix, Squarespace & Shopify (December 2026)",
+    description:
+      "Compare website builders on yearly cost, store plans and sales fees: Hostinger AI Builder, Wix, Squarespace, Shopify and WooCommerce, with December 2026 prices.",
+    h1: "Website Builder Comparison Hub (2026)",
+    intro:
+      "Two numbers decide most website builder choices: what a year costs, and what the builder takes from each sale. A simple site is $204 a year on Wix Light and $228 on Squarespace Basic, while Hostinger Premium is $143.52 for four years and then renews at $10.99 a month. For a store, plan on $348 a year for Wix Core, Squarespace Core or Shopify Basic, or $59.88 for the first year on Hostinger Unlimited. These are US list prices from December 2026, before tax.",
+    comparisonSlugs: [
+      "hostinger-vs-wix",
+      "hostinger-vs-squarespace",
+      "hostinger-vs-shopify",
+      "hostinger-vs-lovable",
+      "shopify-vs-woocommerce",
+    ],
+    faqs: [
+      {
+        q: "Which website builder is cheapest?",
+        a: "Wix has a free plan with Wix branding. Without branding, Hostinger Premium costs least: $143.52 for four years with hosting and a first-year domain. You pay it all up front, and it renews at $10.99 a month.",
+      },
+      {
+        q: "Which website builders charge a fee on sales?",
+        a: "Squarespace Basic takes 2% of physical sales and 7% of digital ones. Shopify takes 0.6% to 2% if you don't use Shopify Payments. Hostinger and Wix take no platform fee. Card processing is extra everywhere.",
+      },
+      {
+        q: "Which builder is best for an online store?",
+        a: "Shopify if you sell every day or in person. Hostinger Unlimited if the store is small and price matters most. WooCommerce if you already use WordPress and don't mind running updates yourself.",
+      },
+      {
+        q: "Can I move my website to another builder later?",
+        a: "Usually you keep the domain and text, and rebuild the design. Hostinger's AI Builder lets you download the code, and WordPress sites can move between hosts.",
+      },
+      {
+        q: "Are AI website builders any good?",
+        a: "They're good at a first draft. Hostinger, Wix and Squarespace can all make a site from a short description, and you then edit it. Look at how many AI requests your plan includes before you rely on them.",
+      },
+    ],
+    categoryAnchor: "software/website-builders",
+  },
+
+  "ai-app-builders": {
+    slug: "ai-app-builders",
+    title: "AI App Builders Compared: Lovable, Base44 & Hostinger AI Builder (December 2026)",
+    description:
+      "Compare AI app builders on price, credits, hosting and code export: Lovable, Base44 and Hostinger AI Builder (formerly Horizons), with December 2026 prices.",
+    h1: "AI App Builder Comparison Hub (2026)",
+    intro:
+      "AI app builders turn a description into a working website or web app, and they charge in credits. The monthly price tells you little until you know what a credit covers. Lovable Pro is $25 a month for 100 credits that also pay for hosting. Base44 Starter is $20 a month, with one allowance for building and another for your app's users. Hostinger's AI Builder, formerly Horizons, starts at $2.99 a month on a four-year plan with hosting included and 250 credits given once. Prices are from December 2026, before tax.",
+    comparisonSlugs: ["base44-vs-lovable", "hostinger-vs-lovable"],
+    faqs: [
+      {
+        q: "Which AI app builder is cheapest?",
+        a: "Hostinger's AI Builder, from $2.99 a month if you pay $143.52 for 48 months, with hosting included. By the month, Base44 Starter is $20 and Lovable Pro $25.",
+      },
+      {
+        q: "Can I build an app with AI for free?",
+        a: "Yes, a small one. Lovable gives up to 30 build credits a month and Base44 25 message credits. Hostinger gives new users 500 credits once. Your own domain needs a paid plan.",
+      },
+      {
+        q: "What happens when I run out of credits?",
+        a: "You can't make more AI changes until you buy credits or they renew. On Lovable, apps that use its built-in backend also pause. On Hostinger, a published site stays online while your hosting is paid.",
+      },
+      {
+        q: "Do I own the code?",
+        a: "All three let you take it with you. Lovable syncs to Git on every plan, Base44 lists GitHub from Builder, and Hostinger lets you download the source in Agentic mode on paid plans.",
+      },
+      {
+        q: "Which one should a small business pick?",
+        a: "For a website, booking page or simple shop, Hostinger costs least to keep online. For an internal tool or customer portal that will keep changing, Base44 or Lovable give you new credits every month.",
+      },
+    ],
+    categoryAnchor: "software/ai-tools",
   },
 
   "budgeting-apps": {
