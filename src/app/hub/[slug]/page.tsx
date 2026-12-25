@@ -9,6 +9,8 @@ import { hubSchemas } from "@/lib/seo/hub-schemas";
 import type { ComparisonPageData } from "@/types";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
+import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
+import { partnerLinksForNames } from "@/lib/affiliate/programs";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -103,6 +105,8 @@ export default async function HubPage({ params }: PageProps) {
     .filter((c): c is ComparisonPageData => c !== null);
 
   const schemas = hubSchemas(hub, spokes);
+  // Approved partner programs for the brands compared here (programs.ts). Usually empty.
+  const partnerLinks = partnerLinksForNames(spokes.flatMap((spoke) => spoke.entities.map((entity) => entity.name)));
 
   // ROO-275: optional dated lineup blocks; every link passes the same live gate.
   const lineupBlocks = await Promise.all(
@@ -216,6 +220,8 @@ export default async function HubPage({ params }: PageProps) {
             </ul>
           )}
         </section>
+
+        <PartnerLinksBox links={partnerLinks} page={`hub-${hub.slug}`} />
 
         {/* ROO-275: lineup blocks (links only; no FAQs, no schema) */}
         {lineupBlocks
