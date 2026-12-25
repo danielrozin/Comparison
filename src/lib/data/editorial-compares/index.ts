@@ -201,6 +201,9 @@ import { BABBEL_VS_ROSETTA_STONE } from "./babbel-vs-rosetta-stone";
 import { YNAB_VS_EVERYDOLLAR } from "./ynab-vs-everydollar";
 import { YNAB_VS_ROCKET_MONEY } from "./ynab-vs-rocket-money";
 import { COPILOT_MONEY_VS_YNAB } from "./copilot-money-vs-ynab";
+import { TRUMP_ACCOUNT_VS_529 } from "./trump-account-vs-529";
+import { IPHONE_DUO_VS_GALAXY_Z_FOLD_8 } from "./iphone-duo-vs-galaxy-z-fold-8";
+import { IPHONE_DUO_VS_IPHONE_18_PRO_MAX } from "./iphone-duo-vs-iphone-18-pro-max";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -423,6 +426,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [YNAB_VS_EVERYDOLLAR.slug]: YNAB_VS_EVERYDOLLAR,
   [YNAB_VS_ROCKET_MONEY.slug]: YNAB_VS_ROCKET_MONEY,
   [COPILOT_MONEY_VS_YNAB.slug]: COPILOT_MONEY_VS_YNAB,
+  [TRUMP_ACCOUNT_VS_529.slug]: TRUMP_ACCOUNT_VS_529,
+  [IPHONE_DUO_VS_GALAXY_Z_FOLD_8.slug]: IPHONE_DUO_VS_GALAXY_Z_FOLD_8,
+  [IPHONE_DUO_VS_IPHONE_18_PRO_MAX.slug]: IPHONE_DUO_VS_IPHONE_18_PRO_MAX,
 };
 
 /**
