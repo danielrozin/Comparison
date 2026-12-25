@@ -173,9 +173,48 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "As of December 2026, Teachable Builder is the cheapest plan of the three with no fee on sales, at $69 a month billed annually for 10 products. Thinkific Start is $82 with unlimited courses, and Kajabi Basic is $143 with 5 products and unlimited marketing email. Teachable Starter is $29 but takes 7.5% of each sale.",
       },
       {
+        question: "Which newsletter platform takes no cut of paid subscriptions?",
+        answer:
+          "beehiiv and Ghost(Pro) take 0% of paid subscription revenue for a monthly plan fee, while Substack is free to publish and takes 10% of paid revenue, as of December 2026. Kit's Free plan supports paid newsletters for 3.5% + 30 cents per sale, card processing included.",
+      },
+      {
         question: "Do Teachable, Thinkific and Kajabi have free plans?",
         answer:
           "No. Their free trials are 7 days on Teachable, 30 days on Thinkific and 14 days on Kajabi, as of December 2026.",
+      },
+    ],
+    "language-learning": [
+      {
+        question: "How does A Versus B compare language learning apps?",
+        answer:
+          "Language app comparisons cover list prices by plan length, lifetime plans, what you can use for free, how many languages each plan includes, and how each app teaches: game-style practice, structured grammar lessons or immersion.",
+      },
+      {
+        question: "Which language learning app is cheapest?",
+        answer:
+          "Duolingo, whose courses are all free. Among paid plans, Babbel's 12-month plan ($107.40) costs less than Rosetta Stone's yearly plan ($159), which includes all 25 of its languages, as of December 2026.",
+      },
+      {
+        question: "Is a lifetime language app plan worth it?",
+        answer:
+          "Babbel Lifetime ($299.99 once) costs less than three years of its 12-month plan ($322.20) and covers all 14 of its languages, so it pays off if you keep learning past the second year.",
+      },
+    ],
+    "business-formation": [
+      {
+        question: "How does A Versus B compare LLC formation services?",
+        answer:
+          "LLC service comparisons cover package prices, what each package includes (EIN, operating agreement, processing speed), registered agent prices in the first year and after, monthly or yearly renewals, and money-back terms, with three-year totals before state fees.",
+      },
+      {
+        question: "Which LLC formation service is cheapest?",
+        answer:
+          "With a registered agent, Bizee Basic costs the least in year one ($0 plus state fee, agent free for a year, then $149 a year) and Northwest Registered Agent the least over three years ($39, then $125 a year), as of December 2026. Filing with your state yourself costs only the state fee.",
+      },
+      {
+        question: "Do LLC services include state filing fees?",
+        answer:
+          "No. ZenBusiness, LegalZoom, Northwest Registered Agent and Bizee all add your state's filing fee to their package price.",
       },
     ],
     "email-crm": [
@@ -193,6 +232,23 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
         question: "Is HubSpot or Salesforce better for a growing team?",
         answer:
           "HubSpot is the better choice for teams up to ~200 employees — simpler onboarding, generous free tier, and native marketing/sales/service alignment. Salesforce scales better for enterprise deal complexity and advanced reporting. A Versus B compares them on setup time, total cost, automation depth, and CRM customisation.",
+      },
+    ],
+    "seo-tools": [
+      {
+        question: "How does A Versus B compare SEO tools?",
+        answer:
+          "SEO tool comparisons cover regular list prices on monthly and yearly billing, tracked keywords and how often rankings update, projects, included users and the price of extra seats, free plans and trials, and AI search tracking, with a note on which buyer each tool fits.",
+      },
+      {
+        question: "What SEO tool comparisons are on A Versus B?",
+        answer:
+          "Semrush vs Ahrefs covers both tools' plans, rank tracking and free options. This hub lists comparisons of SEO and keyword research tools such as Semrush, Ahrefs, Moz, Similarweb, SE Ranking and Ubersuggest as they are published.",
+      },
+      {
+        question: "Is Semrush or Ahrefs cheaper to start with?",
+        answer:
+          "As of December 2026, Ahrefs Starter is $29 a month and Ahrefs Lite is $129 a month. The Semrush SEO plan is $139 a month billed monthly, or $117.33 a month billed annually. Semrush updates tracked keywords daily; Ahrefs Rank Tracker updates weekly.",
       },
     ],
     "finance-accounting": [

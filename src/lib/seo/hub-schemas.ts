@@ -20,7 +20,6 @@ export function hubSchemas(hub: HubEntry, spokes: ComparisonPageData[]) {
   ]);
 
   const hubOgImage = `${SITE_URL}/api/og?title=${encodeURIComponent(hub.h1)}&type=hub`;
-  const hubToday = new Date().toISOString().slice(0, 10);
   const collection = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -40,8 +39,6 @@ export function hubSchemas(hub: HubEntry, spokes: ComparisonPageData[]) {
     isAccessibleForFree: true,
     conditionsOfAccess: "Free",
     interactivityType: "expositive",
-    lastReviewed: hubToday,
-    contentReferenceTime: hubToday,
     thumbnailUrl: hubOgImage,
     image: {
       "@type": "ImageObject",
@@ -177,7 +174,6 @@ export function hubSchemas(hub: HubEntry, spokes: ComparisonPageData[]) {
     // which would falsely reset content age signals and depress long-term authority.
     dateCreated: "2024-01-01",
     datePublished: "2024-01-01",
-    dateModified: hubToday,
     copyrightYear: new Date().getFullYear(),
     // discussionUrl — Reddit search for community discussions on this hub topic.
     discussionUrl: `https://www.reddit.com/search/?q=${encodeURIComponent(hub.h1.replace(/^[^:]+:\s*/, ""))}+comparison&type=link&sort=relevance`,
@@ -234,7 +230,6 @@ export function hubSchemas(hub: HubEntry, spokes: ComparisonPageData[]) {
     title: hub.h1,
     description: hub.description,
     url: hubUrl,
-    dateModified: hubToday,
     mainEntity: { "@type": "CollectionPage", "@id": `${hubUrl}#collectionpage` },
     speakableCssSelector: ["h1", "#hub-intro", "#hub-description"],
   });

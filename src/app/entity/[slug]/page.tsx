@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SITE_URL, SITE_NAME, CATEGORIES } from "@/lib/utils/constants";
 import { getComparisonsForEntity } from "@/lib/services/comparison-service";
-import { breadcrumbSchema, aggregateRatingSchema, profilePageSchema, faqSchema } from "@/lib/seo/schema";
-import { StarRating } from "@/components/ui/StarRating";
+import { breadcrumbSchema, profilePageSchema, faqSchema } from "@/lib/seo/schema";
 import { EntityCompareSearch } from "@/components/ui/EntityCompareSearch";
 import { ENTITY_CONTENT, ENTITY_LEDE, entityIntroFallback } from "@/lib/data/entity-content";
 import { humanizeEntityName } from "@/lib/utils/humanize";
@@ -12,26 +11,10 @@ import { prisma } from "@/lib/db/prisma";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { categoryPagePath } from "@/lib/seo/category-page-path";
 import { entityPageRobotsStatus, isEntityPageIndexable, resolveEntityPageStatuses, shouldEntityPage404 } from "@/lib/seo/entity-page-indexable";
+import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-}
-
-// Generate deterministic rating from slug
-function getEntityRating(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 31 + slug.charCodeAt(i)) & 0x7fffffff;
-  }
-  return 3.2 + (hash % 17) / 10;
-}
-
-function getReviewCount(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 37 + slug.charCodeAt(i)) & 0x7fffffff;
-  }
-  return 12 + (hash % 200);
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -80,7 +63,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // e.g. Browns) wins outright; then curated DB metaTitle (DAN-1169); then a
   // generated "vs Every Rival" pattern that gives the long tail a "vs" token +
   // freshness year instead of the old thin "— All Comparisons".
-  const year = new Date().getFullYear();
+  const year = TEMPLATE_CONTENT_YEAR;
   const title =
     ENTITY_LEDE[slug]?.title ||
     dbMetaTitle ||
@@ -162,8 +145,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function EntityPage({ params }: PageProps) {
   const { slug } = await params;
   const name = humanizeEntityName(slug);
-  const rating = getEntityRating(slug);
-  const reviewCount = getReviewCount(slug);
   const entityContent = ENTITY_CONTENT[slug];
 
   // DAN-2551: gate on entity status. Draft/archived entities are not canonical
@@ -182,12 +163,14 @@ export default async function EntityPage({ params }: PageProps) {
   let alternativesStatusPublished: boolean | null = null;
   let entityLookupFailed = false;
   let entityRowStatus: string | null = null;
+  let entityUpdatedAt: string | undefined;
   try {
     const entityRow = await prisma.entity.findUnique({
       where: { slug },
-      select: { status: true },
+      select: { status: true, updatedAt: true },
     });
     entityRowStatus = entityRow?.status ?? null;
+    entityUpdatedAt = isoDay(entityRow?.updatedAt);
     alternativesStatusPublished = entityRow?.status === "published";
   } catch {
     // DB unavailable — allow render; worst case a draft renders once.
@@ -275,13 +258,6 @@ export default async function EntityPage({ params }: PageProps) {
   const faqNodeId = `${SITE_URL}/entity/${slug}#faq`;
   const entityGraphItems: Record<string, unknown>[] = [
     breadcrumbSchema(breadcrumbItems),
-    aggregateRatingSchema({
-      name,
-      slug,
-      entityType: inferredEntityType,
-      ratingValue: rating,
-      reviewCount,
-    }),
     {
       ...profilePageSchema({
         name,
@@ -292,6 +268,7 @@ export default async function EntityPage({ params }: PageProps) {
         comparisonCount: relatedComparisons.length,
         topComparisons: relatedComparisons.slice(0, 10),
         alternativesLive,
+        updatedAt: entityUpdatedAt,
       }),
       // hasPart — formal ProfilePage→FAQPage edge. Google and AI answer engines
       // use hasPart to discover which structured FAQ content belongs to this profile,
@@ -447,10 +424,7 @@ export default async function EntityPage({ params }: PageProps) {
             <div className="flex-1 min-w-0 pt-1">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight leading-tight">{name}</h1>
               <div className="mt-2.5 flex items-center gap-3 flex-wrap">
-                <StarRating rating={rating} size="lg" reviewCount={reviewCount} inverted />
                 <span className="text-primary-200/80 text-sm font-medium">
-                  {/* On phones this wraps under the stars, where a leading dot reads as a stray mark. */}
-                  <span className="hidden sm:inline" aria-hidden="true">· </span>
                   {relatedComparisons.length} comparison{relatedComparisons.length !== 1 ? "s" : ""}
                 </span>
               </div>
@@ -727,7 +701,7 @@ export default async function EntityPage({ params }: PageProps) {
           </div>
           <p className="text-xs text-text-secondary mb-3">Free to use with attribution (CC BY 4.0).</p>
           <pre className="whitespace-pre-wrap break-words rounded-xl bg-surface-alt border border-border px-4 py-3 text-xs text-text font-mono select-all leading-relaxed">
-            {`A Versus B, "${name} Comparisons," aversusb.net, ${new Date().getFullYear()}. https://aversusb.net/entity/${slug}`}
+            {`A Versus B, "${name} Comparisons," aversusb.net, ${TEMPLATE_CONTENT_YEAR}. https://aversusb.net/entity/${slug}`}
           </pre>
         </section>
 

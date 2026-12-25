@@ -161,9 +161,27 @@ import { ULTRASONIC_VS_EVAPORATIVE_VS_STEAM_HUMIDIFIER } from "./ultrasonic-vs-e
 import { RX_9070_GRE_VS_RX_9060_XT } from "./rx-9070-gre-vs-rx-9060-xt";
 import { DAP_VS_PORTABLE_DAC_AMP } from "./dap-vs-portable-dac-amp";
 import { REFRESH_RATE_VS_RESOLUTION } from "./refresh-rate-vs-resolution";
+import { AHREFS_VS_SEMRUSH } from "./ahrefs-vs-semrush";
+import { DELETEME_VS_INCOGNI } from "./deleteme-vs-incogni";
+import { AURA_VS_LIFELOCK } from "./aura-vs-lifelock";
+import { AURA_VS_INCOGNI } from "./aura-vs-incogni";
 import { TEACHABLE_VS_THINKIFIC } from "./teachable-vs-thinkific";
 import { KAJABI_VS_TEACHABLE } from "./kajabi-vs-teachable";
 import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
+import { BEEHIIV_VS_SUBSTACK } from "./beehiiv-vs-substack";
+import { NORDVPN_VS_SURFSHARK } from "./nordvpn-vs-surfshark";
+import { PROTONVPN_VS_SURFSHARK } from "./protonvpn-vs-surfshark";
+import { EXPRESSVPN_VS_SURFSHARK } from "./expressvpn-vs-surfshark";
+import { GHOST_VS_SUBSTACK } from "./ghost-vs-substack";
+import { MAILCHIMP_VS_CONVERTKIT } from "./mailchimp-vs-convertkit";
+import { LEGALZOOM_VS_ZENBUSINESS } from "./legalzoom-vs-zenbusiness";
+import { NORTHWEST_VS_ZENBUSINESS } from "./northwest-registered-agent-vs-zenbusiness";
+import { BIZEE_VS_ZENBUSINESS } from "./bizee-vs-zenbusiness";
+import { YNAB_VS_MONARCH_MONEY } from "./ynab-vs-monarch-money";
+import { MONARCH_MONEY_VS_ROCKET_MONEY } from "./monarch-money-vs-rocket-money";
+import { MONARCH_MONEY_VS_COPILOT_MONEY } from "./monarch-money-vs-copilot-money";
+import { DUOLINGO_VS_BABBEL } from "./duolingo-vs-babbel";
+import { BABBEL_VS_ROSETTA_STONE } from "./babbel-vs-rosetta-stone";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -346,9 +364,27 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [RX_9070_GRE_VS_RX_9060_XT.slug]: RX_9070_GRE_VS_RX_9060_XT,
   [DAP_VS_PORTABLE_DAC_AMP.slug]: DAP_VS_PORTABLE_DAC_AMP,
   [REFRESH_RATE_VS_RESOLUTION.slug]: REFRESH_RATE_VS_RESOLUTION,
+  [AHREFS_VS_SEMRUSH.slug]: AHREFS_VS_SEMRUSH,
+  [DELETEME_VS_INCOGNI.slug]: DELETEME_VS_INCOGNI,
+  [AURA_VS_LIFELOCK.slug]: AURA_VS_LIFELOCK,
+  [AURA_VS_INCOGNI.slug]: AURA_VS_INCOGNI,
   [TEACHABLE_VS_THINKIFIC.slug]: TEACHABLE_VS_THINKIFIC,
   [KAJABI_VS_TEACHABLE.slug]: KAJABI_VS_TEACHABLE,
   [KAJABI_VS_THINKIFIC.slug]: KAJABI_VS_THINKIFIC,
+  [BEEHIIV_VS_SUBSTACK.slug]: BEEHIIV_VS_SUBSTACK,
+  [GHOST_VS_SUBSTACK.slug]: GHOST_VS_SUBSTACK,
+  [MAILCHIMP_VS_CONVERTKIT.slug]: MAILCHIMP_VS_CONVERTKIT,
+  [NORDVPN_VS_SURFSHARK.slug]: NORDVPN_VS_SURFSHARK,
+  [PROTONVPN_VS_SURFSHARK.slug]: PROTONVPN_VS_SURFSHARK,
+  [EXPRESSVPN_VS_SURFSHARK.slug]: EXPRESSVPN_VS_SURFSHARK,
+  [LEGALZOOM_VS_ZENBUSINESS.slug]: LEGALZOOM_VS_ZENBUSINESS,
+  [NORTHWEST_VS_ZENBUSINESS.slug]: NORTHWEST_VS_ZENBUSINESS,
+  [BIZEE_VS_ZENBUSINESS.slug]: BIZEE_VS_ZENBUSINESS,
+  [YNAB_VS_MONARCH_MONEY.slug]: YNAB_VS_MONARCH_MONEY,
+  [MONARCH_MONEY_VS_ROCKET_MONEY.slug]: MONARCH_MONEY_VS_ROCKET_MONEY,
+  [MONARCH_MONEY_VS_COPILOT_MONEY.slug]: MONARCH_MONEY_VS_COPILOT_MONEY,
+  [DUOLINGO_VS_BABBEL.slug]: DUOLINGO_VS_BABBEL,
+  [BABBEL_VS_ROSETTA_STONE.slug]: BABBEL_VS_ROSETTA_STONE,
 };
 
 /**

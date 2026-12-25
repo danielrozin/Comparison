@@ -169,6 +169,7 @@ import {
   StickyCompareBar,
   QuickSectionNav,
 } from "@/components/comparison/ComparisonClientWidgets";
+import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 type Comparison = NonNullable<Awaited<ReturnType<typeof getComparisonBySlug>>>;
 
@@ -274,7 +275,8 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
       "NFL vs NBA viewership: Super Bowl vs Finals audiences, regular-season TV ratings and global reach compared with data. See the numbers.",
   },
   "nfl-vs-nba-revenue": {
-    title: "NFL vs NBA Revenue: $18.6B vs $10.3B Explained",
+    // Dec 24, 2026: was "$18.6B vs $10.3B" (2023 figures); page now cites 2025 and 2025-26.
+    title: "NFL vs NBA Revenue: $23.5B vs $13.7B Explained",
     description:
       "Which league makes more money? NFL vs NBA revenue, TV deals, salary caps and team values compared side by side. See the full breakdown.",
   },
@@ -749,7 +751,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   // 4-part meta description formula: Problem · Solution · Differentiator · CTA
   // shortAnswer from DB is preferred; fallback constructs a more compelling description
   // that names the year (freshness signal) and ends with a verb-led CTA.
-  const currentYear = new Date().getFullYear();
+  const currentYear = TEMPLATE_CONTENT_YEAR;
   const fallbackDescription = enrichedComparison.shortAnswer
     || (isMultiEntity
       ? `Can't decide? See ${enrichedComparison.entities.map((e) => e.name).join(" vs ")} compared side-by-side — key differences, pros & cons, and verdict. Get the answer in seconds.`

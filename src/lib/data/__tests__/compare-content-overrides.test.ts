@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FRESHNESS_2027_01 } from "@/lib/data/compare-freshness-2027-01";
 import {
   applyCompareContentOverride,
   COMPARE_CONTENT_OVERRIDES,
@@ -44,35 +45,51 @@ describe("applyCompareContentOverride", () => {
   });
 
   it("drops duplicate rows by slug but keeps the row to show when only brackets differ", () => {
+    // The VPN page that first needed this moved to an editorial page (Dec 21 2026),
+    // so the rule is checked on a test-only override.
+    const slug = "test-drop-by-slug";
+    COMPARE_CONTENT_OVERRIDES[slug] = {
+      dropAttributeSlugs: ["monthly-price-best-plan-", "starting-monthly-price"],
+      attributes: {
+        "monthly-price-annual-plan-": {
+          Surfshark: { valueText: "$2.99", valueNumber: 2.99 },
+          NordVPN: { valueText: "$4.99", valueNumber: 4.99 },
+        },
+      },
+    };
     const entities = [
       { id: "s", name: "Surfshark" },
       { id: "n", name: "NordVPN" },
     ];
-    const attr = (slug: string, name: string) => ({
-      slug,
+    const attr = (attrSlug: string, name: string) => ({
+      slug: attrSlug,
       name,
       values: [
         { entityId: "s", valueText: "$2.19", valueNumber: 2.19 },
         { entityId: "n", valueText: "$3.99", valueNumber: 3.99 },
       ],
     });
-    const out = applyCompareContentOverride(
-      "nordvpn-vs-surfshark",
-      row({
-        entities,
-        attributes: [
-          attr("monthly-price-annual-plan-", "Monthly Price (Annual Plan)"),
-          attr("monthly-price-best-plan-", "Monthly Price (Best Plan)"),
-          attr("starting-monthly-price", "Starting Monthly Price"),
-          attr("starting-monthly-price-2-year-plan-", "Starting Monthly Price (2-year plan)"),
-        ],
-      } as unknown as Partial<ComparisonPageData>),
-    );
-    expect(out.attributes.map((a) => a.slug)).toEqual([
-      "monthly-price-annual-plan-",
-      "starting-monthly-price-2-year-plan-",
-    ]);
-    expect(out.attributes[0].values.map((v) => v.valueText)).toEqual(["$2.99", "$4.99"]);
+    try {
+      const out = applyCompareContentOverride(
+        slug,
+        row({
+          entities,
+          attributes: [
+            attr("monthly-price-annual-plan-", "Monthly Price (Annual Plan)"),
+            attr("monthly-price-best-plan-", "Monthly Price (Best Plan)"),
+            attr("starting-monthly-price", "Starting Monthly Price"),
+            attr("starting-monthly-price-2-year-plan-", "Starting Monthly Price (2-year plan)"),
+          ],
+        } as unknown as Partial<ComparisonPageData>),
+      );
+      expect(out.attributes.map((a) => a.slug)).toEqual([
+        "monthly-price-annual-plan-",
+        "starting-monthly-price-2-year-plan-",
+      ]);
+      expect(out.attributes[0].values.map((v) => v.valueText)).toEqual(["$2.99", "$4.99"]);
+    } finally {
+      delete COMPARE_CONTENT_OVERRIDES[slug];
+    }
   });
 
   it("keeps the stored short answer when the override does not set one", () => {
@@ -111,7 +128,12 @@ describe("FACT_FIXES_2026_11", () => {
   it("is merged into the overrides, cites sources and has no HTML entities", async () => {
     const { FACT_FIXES_2026_11 } = await import("@/lib/data/compare-fact-fixes-2026-11");
     for (const [slug, fix] of Object.entries(FACT_FIXES_2026_11)) {
-      expect(COMPARE_CONTENT_OVERRIDES[slug], slug).toBe(fix);
+      if (slug in FRESHNESS_2027_01) {
+        // Layered with the January 2027 round: still carries this round's corrections.
+        expect(COMPARE_CONTENT_OVERRIDES[slug].checkedOn, slug).toBe(FRESHNESS_2027_01[slug].checkedOn);
+      } else {
+        expect(COMPARE_CONTENT_OVERRIDES[slug], slug).toBe(fix);
+      }
       expect(fix.sources?.length ?? 0, slug).toBeGreaterThan(0);
       expect(JSON.stringify(fix), slug).not.toMatch(/&(amp|gt|lt|quot);/);
       for (const kd of Object.values(fix.keyDifferences ?? {})) {

@@ -52,6 +52,10 @@ import { BEST_PASSWORD_MANAGERS_ARTICLE, BEST_PASSWORD_MANAGERS_BLOG_SLUG } from
 import { BEST_LIVE_TV_ARTICLE, BEST_LIVE_TV_BLOG_SLUG } from "@/lib/data/best-live-tv-streaming-blog";
 import { AMEX_ZELLE_ARTICLE, AMEX_ZELLE_BLOG_SLUG } from "@/lib/data/amex-zelle-blog";
 import { COURSE_PLATFORM_COST_ARTICLE } from "@/lib/data/course-platform-cost-blog";
+import { NEWSLETTER_PLATFORM_COSTS_ARTICLE } from "@/lib/data/newsletter-platform-costs-blog";
+import { LLC_FORMATION_COST_ARTICLE } from "@/lib/data/llc-formation-cost-blog";
+import { BUDGETING_APP_COSTS_ARTICLE } from "@/lib/data/budgeting-app-costs-blog";
+import { BABBEL_COST_ARTICLE } from "@/lib/data/babbel-cost-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -221,6 +225,10 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   AMEX_ZELLE_ARTICLE,
   PRICE_CHECK_DEC_2026_ARTICLE,
   COURSE_PLATFORM_COST_ARTICLE,
+  NEWSLETTER_PLATFORM_COSTS_ARTICLE,
+  LLC_FORMATION_COST_ARTICLE,
+  BUDGETING_APP_COSTS_ARTICLE,
+  BABBEL_COST_ARTICLE,
 ];
 
 /**
