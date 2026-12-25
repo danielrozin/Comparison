@@ -6814,6 +6814,65 @@
       "youtubeVideoId": null,
       "youtubeUrl": null,
       "uploadedAt": "2026-12-24T12:16:59.277Z"
+    },
+    {
+      "slug": "oura-ring-vs-whoop",
+      "title": "Oura Ring 4 vs Whoop 4.0",
+      "entityA": "Oura Ring 4",
+      "entityB": "Whoop 4.0",
+      "category": "products",
+      "renderer": "v3",
+      "asOf": "December 2026",
+      "videoFile": "oura-ring-vs-whoop.mp4",
+      "durationSeconds": 40,
+      "transcript": "Oura Ring 4 or Whoop 4.0? The numbers settle it. Five categories. One winner. Here is how they actually compare. Oura Ring 4 takes form factor. Oura Ring 4 takes sleep tracking. Whoop 4.0 takes workout tracking. Oura Ring 4 takes battery life. On price model, it is dead even. Oura Ring 4 wins it 3 to 1.",
+      "chapters": [
+        {
+          "name": "Oura Ring 4 vs Whoop 4.0",
+          "startOffset": 0,
+          "endOffset": 6
+        },
+        {
+          "name": "Tale of the tape",
+          "startOffset": 6,
+          "endOffset": 12
+        },
+        {
+          "name": "Round 1: Form Factor",
+          "startOffset": 12,
+          "endOffset": 17
+        },
+        {
+          "name": "Round 2: Sleep Tracking",
+          "startOffset": 17,
+          "endOffset": 22
+        },
+        {
+          "name": "Round 3: Workout Tracking",
+          "startOffset": 22,
+          "endOffset": 27
+        },
+        {
+          "name": "Round 4: Battery Life",
+          "startOffset": 27,
+          "endOffset": 32
+        },
+        {
+          "name": "Round 5: Price Model",
+          "startOffset": 32,
+          "endOffset": 37
+        },
+        {
+          "name": "The verdict",
+          "startOffset": 37,
+          "endOffset": 43
+        }
+      ],
+      "youtubeTitle": "Oura Ring 4 vs Whoop 4.0: Full Comparison",
+      "youtubeDescription": "Oura Ring is a discreet smart ring that excels at sleep tracking and readiness scores. Whoop is a wristband focused on strain tracking and recovery for athletes. Oura for sleep and lifestyle; Whoop for athletic performance.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/oura-ring-vs-whoop\n\nFull comparison: https://www.aversusb.net/compare/oura-ring-vs-whoop",
+      "youtubeVideoId": null,
+      "youtubeUrl": null,
+      "uploadedAt": "2026-12-25T12:03:08.655Z"
     }
   ]
 }
