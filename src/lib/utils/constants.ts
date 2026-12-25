@@ -91,7 +91,7 @@ export const PRODUCT_SUBCATEGORIES: { slug: string; name: string; icon: string; 
 // Software subcategories for organizing the Software category page
 export const SOFTWARE_SUBCATEGORIES: { slug: string; name: string; icon: string; keywords: string[] }[] = [
   { slug: "vpn-security", name: "VPN & Security", icon: "🔒", keywords: ["vpn", "nordvpn", "expressvpn", "surfshark", "cyberghost", "protonvpn", "antivirus", "norton", "mcafee", "bitdefender", "kaspersky", "malwarebytes", "avast"] },
-  { slug: "hosting-domains", name: "Hosting & Domains", icon: "🌐", keywords: ["hosting", "bluehost", "hostinger", "siteground", "godaddy", "namecheap", "cloudflare", "domain", "porkbun"] },
+  { slug: "hosting-domains", name: "Hosting & Domains", icon: "🌐", keywords: ["hosting", "bluehost", "hostinger", "siteground", "godaddy", "namecheap", "cloudflare", "cloudways", "domain", "porkbun"] },
   { slug: "website-builders", name: "Website Builders & eCommerce", icon: "🏪", keywords: ["wix", "squarespace", "webflow", "wordpress", "shopify", "woocommerce", "bigcommerce", "magento", "website builder", "ecommerce"] },
   { slug: "ai-tools", name: "AI Tools", icon: "🤖", keywords: ["chatgpt", "claude", "gemini", "copilot", "perplexity", "midjourney", "dall-e", "stable diffusion", "cursor", "jasper", "grok", "deepseek", "lovable", "base44", "ai tool", "ai writing"] },
   { slug: "productivity", name: "Productivity & PM", icon: "📋", keywords: ["notion", "obsidian", "asana", "monday", "clickup", "trello", "jira", "todoist", "ticktick", "basecamp", "evernote", "onenote", "project management", "linear"] },

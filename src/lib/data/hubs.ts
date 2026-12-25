@@ -188,6 +188,80 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/course-platforms",
   },
 
+  "web-hosting": {
+    slug: "web-hosting",
+    title: "Web Hosting Compared: Hostinger, Bluehost, GoDaddy & More (December 2026)",
+    description:
+      "Compare web hosts on what you really pay: first-term totals, renewal prices, backups, website limits and support for Hostinger, Bluehost, GoDaddy, SiteGround, Namecheap and Cloudways.",
+    h1: "Web Hosting Comparison Hub (2026)",
+    intro:
+      "The advertised monthly price of web hosting lasts one term, and you usually pay that whole term up front. After it, Namecheap Stellar renews at $55.88 a year, Hostinger Premium at $10.99 a month, Bluehost Starter at $13.79 and SiteGround StartUp at $17.99. Cloudways starts higher, at $14 a month, but bills monthly and has no first-term discount to lose. All prices here are US list prices from December 2026, before tax.",
+    comparisonSlugs: [
+      "bluehost-vs-hostinger",
+      "godaddy-vs-hostinger",
+      "hostinger-vs-siteground",
+      "cloudways-vs-hostinger",
+      "hostinger-vs-namecheap",
+    ],
+    faqs: [
+      {
+        q: "Which web host is cheapest?",
+        a: "For the first term, Hostinger Premium: $143.52 covers 48 months and 3 websites. For the lowest renewal, Namecheap Stellar at $55.88 a year, also with 3 websites. For a single year only, SiteGround StartUp costs $35.88, then renews at $17.99 a month.",
+      },
+      {
+        q: "Why does web hosting cost more when it renews?",
+        a: "The advertised price is a discount on your first term. Bluehost Starter goes from $4.99 to $13.79 a month on a 12-month plan, and Hostinger Premium from $2.99 to $10.99. Compare the renewal price and the length of the first term, not only the headline.",
+      },
+      {
+        q: "Which hosts include daily backups?",
+        a: "SiteGround and GoDaddy back up every plan daily. Hostinger does from its Unlimited plan and weekly on Premium. Bluehost's shared plans are backed up weekly.",
+      },
+      {
+        q: "Which hosts have phone support?",
+        a: "SiteGround and GoDaddy on every shared plan, and Bluehost from its Business plan. Hostinger offers 24/7 support by chat.",
+      },
+      {
+        q: "When do I need managed cloud hosting instead?",
+        a: "When a store or client site keeps reaching its plan's limits, or downtime costs you sales. Cloudways gives you your own cloud server from $14 a month without having to run it yourself.",
+      },
+    ],
+    categoryAnchor: "software/hosting-domains",
+  },
+
+  "domain-registrars": {
+    slug: "domain-registrars",
+    title: "Domain Registrars Compared: Hostinger, Namecheap, GoDaddy & Cloudflare (December 2026)",
+    description:
+      "Compare what a .com really costs to register and renew at Hostinger, Namecheap, GoDaddy and Cloudflare, with three-year totals and privacy, December 2026.",
+    h1: "Domain Registrar Comparison Hub (2026)",
+    intro:
+      "A one-cent domain is a first-year price. What you pay every year after is the renewal: $10.97 for a .com at Cloudflare, $19.98 at Namecheap, $19.99 at Hostinger and $22.99 at GoDaddy. Verisign, which runs .com, raised its wholesale fee to $10.97 on 1 November 2026, so older price lists are out of date. Prices are before tax and the $0.20 yearly ICANN fee.",
+    comparisonSlugs: ["hostinger-vs-namecheap", "cloudflare-vs-hostinger", "godaddy-vs-hostinger"],
+    faqs: [
+      {
+        q: "Which registrar is cheapest for a .com?",
+        a: "Cloudflare, if you keep the domain: it charges the registry's price, $10.97 a year. For the first three years, Hostinger costs $39.99 in total and Cloudflare $32.91, before the ICANN fee.",
+      },
+      {
+        q: "Is a $0.01 domain really one cent?",
+        a: "Only for the first year. Hostinger's offer needs a three-year purchase that comes to $39.99, and the domain then renews at $19.99 a year.",
+      },
+      {
+        q: "Do I have to pay for WHOIS privacy?",
+        a: "Not at these four. Hostinger, Namecheap, GoDaddy and Cloudflare include it on eligible domains.",
+      },
+      {
+        q: "Should I buy my domain and hosting from the same company?",
+        a: "It's simpler, and hosts such as Hostinger include a domain free for the first year. Keeping them apart makes it easier to change hosts later, and can cost less when the domain renews.",
+      },
+      {
+        q: "Can I move my domain later?",
+        a: "Yes. You can transfer a domain to another registrar, but usually not within 60 days of registering or transferring it. A transfer normally adds a year to the registration.",
+      },
+    ],
+    categoryAnchor: "software/hosting-domains",
+  },
+
   "llc-formation": {
     slug: "llc-formation",
     title: "LLC Formation Services Compared: ZenBusiness, LegalZoom, Northwest & Bizee (December 2026)",

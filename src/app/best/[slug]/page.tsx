@@ -11,6 +11,8 @@ import { resolveCompareLinksInHtml } from "@/lib/seo/resolve-internal-links";
 import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
 import { softenTestingClaimsDeep } from "@/lib/data/best-claims";
 import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
+import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
+import { partnerLinksForNames } from "@/lib/affiliate/programs";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -396,6 +398,8 @@ export default async function BestPage({ params }: PageProps) {
   // DAN-2581: same render-time resolve as /blog — the curated bodyMarkdown points at
   // /compare slugs that later consolidation batches archived.
   const bodyHtml = await resolveCompareLinksInHtml(renderMarkdown(entry.bodyMarkdown));
+  // Approved partner programs for the products listed here (programs.ts). Usually empty.
+  const partnerLinks = partnerLinksForNames(entry.listItems.map((item) => item.name));
 
   return (
     <>
@@ -487,6 +491,9 @@ export default async function BestPage({ params }: PageProps) {
           className="prose-custom"
           dangerouslySetInnerHTML={{ __html: bodyHtml }}
         />
+        <div className="mt-8">
+          <PartnerLinksBox links={partnerLinks} page={`best-${slug}`} />
+        </div>
         <div className="mt-12">
           <NewsletterSignup source={`best-${slug}`} />
         </div>
