@@ -41,6 +41,11 @@ import { APPLE_WATCH_SERIES_12_VS_FITBIT_AIR } from "./apple-watch-series-12-vs-
 import { APPLE_WATCH_SERIES_12_VS_WHOOP } from "./apple-watch-series-12-vs-whoop";
 import { MAZDA_CX_5_VS_TOYOTA_RAV4 } from "./mazda-cx-5-vs-toyota-rav4";
 import { GARMIN_VS_WHOOP } from "./garmin-vs-whoop";
+import { DIGITALOCEAN_VS_HOSTINGER } from "./digitalocean-vs-hostinger";
+import { HETZNER_VS_HOSTINGER } from "./hetzner-vs-hostinger";
+import { HOSTINGER_VS_N8N_CLOUD } from "./hostinger-vs-n8n-cloud";
+import { GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL } from "./google-workspace-vs-hostinger-email";
+import { HOSTINGER_REACH_VS_MAILCHIMP } from "./hostinger-reach-vs-mailchimp";
 import { STANLEY_VS_YETI } from "./stanley-vs-yeti";
 import { BLUEHOST_VS_HOSTINGER } from "./bluehost-vs-hostinger";
 import { GODADDY_VS_HOSTINGER } from "./godaddy-vs-hostinger";
@@ -248,6 +253,11 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [APPLE_WATCH_SERIES_12_VS_WHOOP.slug]: APPLE_WATCH_SERIES_12_VS_WHOOP,
   [MAZDA_CX_5_VS_TOYOTA_RAV4.slug]: MAZDA_CX_5_VS_TOYOTA_RAV4,
   [GARMIN_VS_WHOOP.slug]: GARMIN_VS_WHOOP,
+  [DIGITALOCEAN_VS_HOSTINGER.slug]: DIGITALOCEAN_VS_HOSTINGER,
+  [HETZNER_VS_HOSTINGER.slug]: HETZNER_VS_HOSTINGER,
+  [HOSTINGER_VS_N8N_CLOUD.slug]: HOSTINGER_VS_N8N_CLOUD,
+  [GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL.slug]: GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL,
+  [HOSTINGER_REACH_VS_MAILCHIMP.slug]: HOSTINGER_REACH_VS_MAILCHIMP,
   [STANLEY_VS_YETI.slug]: STANLEY_VS_YETI,
   [BLUEHOST_VS_HOSTINGER.slug]: BLUEHOST_VS_HOSTINGER,
   [GODADDY_VS_HOSTINGER.slug]: GODADDY_VS_HOSTINGER,
