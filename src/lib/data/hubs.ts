@@ -508,6 +508,9 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "ynab-vs-monarch-money",
       "monarch-money-vs-rocket-money",
       "monarch-money-vs-copilot-money",
+      "ynab-vs-everydollar",
+      "ynab-vs-rocket-money",
+      "copilot-money-vs-ynab",
     ],
     lineupBlocks: [
       {
@@ -523,6 +526,11 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
             label: "How much do budgeting apps cost?",
             note: "Free to $199.99 a year; paying monthly costs about $180 a year at YNAB or Monarch.",
           },
+          {
+            href: "/blog/zero-based-budgeting-apps",
+            label: "Zero-based budgeting apps: YNAB, EveryDollar and the alternatives",
+            note: "YNAB $109 a year or EveryDollar free by hand; when a flex budget fits better.",
+          },
         ],
         sources: [
           { label: "YNAB: Pricing", url: "https://www.ynab.com/pricing" },
@@ -535,7 +543,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     faqs: [
       {
         q: "Which budgeting app is cheapest?",
-        a: "Rocket Money's free plan costs nothing. Among paid plans billed yearly, EveryDollar Premium ($79.99) and Monarch Core ($99.99) cost the least, then YNAB and Copilot at $109, as of December 2026.",
+        a: "Rocket Money's free plan and EveryDollar's free version cost nothing; EveryDollar's has you enter transactions yourself. Among paid plans billed yearly, EveryDollar Premium ($79.99) and Monarch Core ($99.99) cost the least, then YNAB and Copilot at $109, as of December 2026.",
       },
       {
         q: "Which budgeting app is best for couples?",
@@ -543,7 +551,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       },
       {
         q: "Which budgeting apps work on Android?",
-        a: "YNAB, Monarch and Rocket Money have Android apps. Copilot lists iPhone, iPad, Mac and the web, with no Android app.",
+        a: "YNAB, Monarch, Rocket Money and EveryDollar have Android apps. Copilot lists iPhone, iPad, Mac and the web, with no Android app.",
       },
       {
         q: "What is zero-based budgeting?",
