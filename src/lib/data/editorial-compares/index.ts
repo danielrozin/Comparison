@@ -127,6 +127,10 @@ import { AIRPODS_4_VS_AIRPODS_PRO } from "./airpods-4-vs-airpods-pro";
 import { ACTIVE_DUTY_VS_NATIONAL_GUARD } from "./active-duty-vs-national-guard";
 import { SHOPIFY_VS_WOOCOMMERCE } from "./shopify-vs-woocommerce";
 import { GOOGLE_WORKSPACE_VS_MICROSOFT_365 } from "./google-workspace-vs-microsoft-365";
+import { ZOHO_MAIL_VS_GOOGLE_WORKSPACE } from "./zoho-mail-vs-google-workspace";
+import { OUTLOOK_VS_GMAIL } from "./outlook-vs-gmail";
+import { PROTON_MAIL_VS_GMAIL } from "./proton-mail-vs-gmail";
+import { FASTMAIL_VS_PROTON_MAIL } from "./fastmail-vs-proton-mail";
 import { NEST_VS_RING } from "./nest-vs-ring";
 import { RTX_4090_VS_RTX_5080 } from "./rtx-4090-vs-rtx-5080";
 import { CARNIVAL_VS_ROYAL_CARIBBEAN } from "./carnival-vs-royal-caribbean";
@@ -339,6 +343,10 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [ACTIVE_DUTY_VS_NATIONAL_GUARD.slug]: ACTIVE_DUTY_VS_NATIONAL_GUARD,
   [SHOPIFY_VS_WOOCOMMERCE.slug]: SHOPIFY_VS_WOOCOMMERCE,
   [GOOGLE_WORKSPACE_VS_MICROSOFT_365.slug]: GOOGLE_WORKSPACE_VS_MICROSOFT_365,
+  [ZOHO_MAIL_VS_GOOGLE_WORKSPACE.slug]: ZOHO_MAIL_VS_GOOGLE_WORKSPACE,
+  [OUTLOOK_VS_GMAIL.slug]: OUTLOOK_VS_GMAIL,
+  [PROTON_MAIL_VS_GMAIL.slug]: PROTON_MAIL_VS_GMAIL,
+  [FASTMAIL_VS_PROTON_MAIL.slug]: FASTMAIL_VS_PROTON_MAIL,
   [NEST_VS_RING.slug]: NEST_VS_RING,
   [RTX_4090_VS_RTX_5080.slug]: RTX_4090_VS_RTX_5080,
   [CARNIVAL_VS_ROYAL_CARIBBEAN.slug]: CARNIVAL_VS_ROYAL_CARIBBEAN,
