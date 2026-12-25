@@ -688,6 +688,15 @@ export async function getComparisonTitlesBySlugs(
     }
   }
 
+  // Repo-only editorial pages have no row, so blog cards showed the bare slug
+  // ("trump account vs 529"). Their pages are live, so use the real title.
+  for (const slug of slugs) {
+    if (!result[slug]) {
+      const editorial = getEditorialComparison(slug);
+      if (editorial) result[slug] = editorial.title;
+    }
+  }
+
   // Fill in any missing from mock data — but only when the database did not answer.
   // With a DB configured, /compare renders published rows only, so a fixture title
   // here would name a page that 404s.

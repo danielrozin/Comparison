@@ -110,7 +110,7 @@ Local and regional sports channels depend on where you live, so enter your ZIP c
 - **Pick Hulu + Live TV if** you already pay for Disney+ or Hulu, or your household watches A&E, HISTORY or Lifetime.
 - **Pick a YouTube TV genre plan if** you'd be paying for a lot of channels you never open.
 
-See also [every live TV service compared](/blog/best-live-tv-streaming-services-plans-for-spring-2026-complete-buyers-guide), [Sling TV vs YouTube TV](/blog/sling-tv-vs-youtube-tv) and [which live sports Hulu has](/blog/does-hulu-have-live-sports).`;
+See also [every live TV service compared](/blog/best-live-tv-streaming-services-plans-for-spring-2026-complete-buyers-guide) and [Sling TV vs YouTube TV](/blog/sling-tv-vs-youtube-tv).`;
 
 const BUILT = buildEditorialComparison({
   slug: "youtube-tv-vs-hulu-live",

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { expectRoo224Page } from "./roo224-page-checks";
 import { HUB_CONFIG } from "@/lib/data/hubs";
 import { findRepoBlogArticle } from "@/lib/data/nba-season-preview-blog";
+import { getEditorialComparison } from "@/lib/data/editorial-compares";
 import { getBlogSchemaExtras } from "@/lib/data/blog-schema-extras";
 import { TAX_BRACKETS_BLOG_SLUG, TAX_BRACKETS_FAQS } from "@/lib/data/tax-brackets-blog";
 
@@ -13,7 +14,7 @@ describe("trending pages (Dec 25 2026)", () => {
     expectRoo224Page("trump-account-vs-529", {
       category: "finance",
       updatedAt: UPDATED,
-      related: ["roth-ira-vs-401k", "hysa-vs-cd"],
+      related: ["hysa-vs-cd", "ynab-vs-monarch-money"],
       sourceHosts:
         /^https:\/\/(www\.irs\.gov|content\.govdelivery\.com|www\.fidelity\.com|www\.investor\.gov|www\.savingforcollege\.com|edsource\.org)\//,
       facts: ["$1,000", "$5,000", "$2,500", "$20,000", "$35,000", "December 2028", "not tax advice"],
@@ -63,6 +64,21 @@ describe("trending pages (Dec 25 2026)", () => {
     expect((89.99 * 12).toFixed(2)).toBe("1079.88");
     expect((99.99 * 12).toFixed(2)).toBe("1199.88");
     expect(text).not.toMatch(/\$7[267]\.99|\$84\.99|50 hours/);
+  });
+
+  it("never links the Roth IRA vs 401(k) fixture, which has no live page", () => {
+    for (const text of [
+      JSON.stringify(getEditorialComparison("trump-account-vs-529")),
+      JSON.stringify(findRepoBlogArticle(TAX_BRACKETS_BLOG_SLUG)),
+    ]) {
+      expect(text).not.toContain("roth-ira-vs-401k");
+    }
+  });
+
+  it("gives blog cards the real title of a repo-only compare", async () => {
+    const { getComparisonTitlesBySlugs } = await import("@/lib/services/comparison-service");
+    const titles = await getComparisonTitlesBySlugs(["trump-account-vs-529"]);
+    expect(titles["trump-account-vs-529"]).toBe(getEditorialComparison("trump-account-vs-529")!.title);
   });
 
   it("lists both Duo pages on the phone hub", () => {

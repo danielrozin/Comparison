@@ -138,7 +138,7 @@ The IRS published the 2027 figures on [November 5, 2026](${IRS_2027}). They can 
 
 ## Where to go next
 
-Ready to file for 2026? See [FreeTaxUSA vs TurboTax](/blog/freetaxusa-vs-turbotax). Saving for a child? See [Trump Account vs 529](/compare/trump-account-vs-529). For retirement, see [Roth IRA vs 401(k)](/compare/roth-ira-vs-401k).
+Ready to file for 2026? See [FreeTaxUSA vs TurboTax](/blog/freetaxusa-vs-turbotax). Saving for a child? See [Trump Account vs 529](/compare/trump-account-vs-529). For cash you won't need for a while, see [HYSA vs CD](/compare/hysa-vs-cd).
 
 This is general information and not tax advice.`;
 
@@ -154,7 +154,7 @@ export const TAX_BRACKETS_ARTICLE: BlogArticle = {
   metaTitle: "2027 Tax Brackets vs 2026: What Changed",
   metaDescription:
     "2027 tax brackets and standard deduction next to 2026: $16,600 single, $33,200 joint, $24,925 head of household, which year to use, and worked examples.",
-  relatedComparisonSlugs: ["trump-account-vs-529", "roth-ira-vs-401k"],
+  relatedComparisonSlugs: ["trump-account-vs-529", "hysa-vs-cd"],
   status: "published",
   publishedAt: PUBLISHED_AT,
   createdAt: PUBLISHED_AT,

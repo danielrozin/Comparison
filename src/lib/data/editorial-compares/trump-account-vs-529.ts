@@ -98,7 +98,7 @@ Financial aid is the open question. By late October 2026 the Education Departmen
 - **Put your own savings in a 529 if** the money is for school, or your state gives you a deduction.
 - **Add your own money to a Trump Account if** you want a long-term nest egg that isn't tied to education.
 
-This is general information and not tax advice. See also [Roth IRA vs 401(k)](/compare/roth-ira-vs-401k), [HYSA vs CD](/compare/hysa-vs-cd) and [the 2027 tax brackets](/blog/tax-brackets-standard-deduction-by-year).`;
+This is general information and not tax advice. See also [HYSA vs CD](/compare/hysa-vs-cd) and [the 2027 tax brackets](/blog/tax-brackets-standard-deduction-by-year).`;
 
 const BUILT = buildEditorialComparison({
   slug: "trump-account-vs-529",
@@ -200,8 +200,8 @@ const BUILT = buildEditorialComparison({
     },
   ],
   relatedComparisons: [
-    { slug: "roth-ira-vs-401k", title: "Roth IRA vs 401(k)", category: "finance" },
     { slug: "hysa-vs-cd", title: "HYSA vs CD", category: "finance" },
+    { slug: "ynab-vs-monarch-money", title: "YNAB vs Monarch Money", category: "finance" },
   ],
   expertAnalysis: EXPERT_ANALYSIS,
   quickAnswer: {
