@@ -198,6 +198,9 @@ import { MONARCH_MONEY_VS_ROCKET_MONEY } from "./monarch-money-vs-rocket-money";
 import { MONARCH_MONEY_VS_COPILOT_MONEY } from "./monarch-money-vs-copilot-money";
 import { DUOLINGO_VS_BABBEL } from "./duolingo-vs-babbel";
 import { BABBEL_VS_ROSETTA_STONE } from "./babbel-vs-rosetta-stone";
+import { YNAB_VS_EVERYDOLLAR } from "./ynab-vs-everydollar";
+import { YNAB_VS_ROCKET_MONEY } from "./ynab-vs-rocket-money";
+import { COPILOT_MONEY_VS_YNAB } from "./copilot-money-vs-ynab";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -417,6 +420,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [MONARCH_MONEY_VS_COPILOT_MONEY.slug]: MONARCH_MONEY_VS_COPILOT_MONEY,
   [DUOLINGO_VS_BABBEL.slug]: DUOLINGO_VS_BABBEL,
   [BABBEL_VS_ROSETTA_STONE.slug]: BABBEL_VS_ROSETTA_STONE,
+  [YNAB_VS_EVERYDOLLAR.slug]: YNAB_VS_EVERYDOLLAR,
+  [YNAB_VS_ROCKET_MONEY.slug]: YNAB_VS_ROCKET_MONEY,
+  [COPILOT_MONEY_VS_YNAB.slug]: COPILOT_MONEY_VS_YNAB,
 };
 
 /**

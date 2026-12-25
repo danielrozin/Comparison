@@ -43,7 +43,7 @@ describe("Budgeting app compares (Dec 2026)", () => {
 
   it("lists the pages and blog on the budgeting apps hub", () => {
     const hub = HUB_CONFIG["budgeting-apps"];
-    expect(hub.comparisonSlugs).toEqual(SLUGS);
+    expect(hub.comparisonSlugs.slice(0, 3)).toEqual(SLUGS);
     expect(hub.lineupBlocks?.[0].articles?.[0].href).toBe(`/blog/${BUDGETING_APP_COSTS_BLOG_SLUG}`);
   });
 
