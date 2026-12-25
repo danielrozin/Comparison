@@ -204,6 +204,7 @@ import { COPILOT_MONEY_VS_YNAB } from "./copilot-money-vs-ynab";
 import { TRUMP_ACCOUNT_VS_529 } from "./trump-account-vs-529";
 import { IPHONE_DUO_VS_GALAXY_Z_FOLD_8 } from "./iphone-duo-vs-galaxy-z-fold-8";
 import { IPHONE_DUO_VS_IPHONE_18_PRO_MAX } from "./iphone-duo-vs-iphone-18-pro-max";
+import { YOUTUBE_TV_VS_HULU_LIVE } from "./youtube-tv-vs-hulu-live";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -429,6 +430,7 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [TRUMP_ACCOUNT_VS_529.slug]: TRUMP_ACCOUNT_VS_529,
   [IPHONE_DUO_VS_GALAXY_Z_FOLD_8.slug]: IPHONE_DUO_VS_GALAXY_Z_FOLD_8,
   [IPHONE_DUO_VS_IPHONE_18_PRO_MAX.slug]: IPHONE_DUO_VS_IPHONE_18_PRO_MAX,
+  [YOUTUBE_TV_VS_HULU_LIVE.slug]: YOUTUBE_TV_VS_HULU_LIVE,
 };
 
 /**

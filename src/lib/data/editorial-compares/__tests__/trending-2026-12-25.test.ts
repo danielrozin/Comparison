@@ -45,6 +45,26 @@ describe("trending pages (Dec 25 2026)", () => {
     });
   });
 
+  it("YouTube TV vs Hulu + Live TV keeps its first publish date and adds up", () => {
+    const page = expectRoo224Page("youtube-tv-vs-hulu-live", {
+      category: "entertainment",
+      updatedAt: UPDATED,
+      related: ["disney-plus-vs-hulu", "hulu-vs-peacock", "apple-tv-plus-vs-disney-plus"],
+      sourceHosts:
+        /^https:\/\/(tv\.youtube\.com|support\.google\.com|www\.disneyplus\.com|help\.disneyplus\.com|www\.hulu\.com)\//,
+      facts: ["$89.99", "$99.99", "$109.99", "$74.99", "$54.99", "January 6, 2027", "A&E, HISTORY"],
+    });
+    expect(page.metadata.publishedAt).toBe("2026-03-27T15:04:53.801Z");
+    const text = JSON.stringify(page);
+    expect(text).toContain(`$${(89.99 + 21.99).toFixed(2)}`);
+    expect(text).toContain(`$${(89.99 + 21.99 - 99.99).toFixed(2)} a month`);
+    expect(text).toContain("$1,079.88");
+    expect(text).toContain("$1,199.88");
+    expect((89.99 * 12).toFixed(2)).toBe("1079.88");
+    expect((99.99 * 12).toFixed(2)).toBe("1199.88");
+    expect(text).not.toMatch(/\$7[267]\.99|\$84\.99|50 hours/);
+  });
+
   it("lists both Duo pages on the phone hub", () => {
     const slugs = HUB_CONFIG["phone-laptop"].comparisonSlugs;
     expect(slugs).toContain("iphone-duo-vs-galaxy-z-fold-8");
