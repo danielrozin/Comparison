@@ -43,6 +43,8 @@ const TAXONOMY: {
       { name: "Language Learning Apps", patterns: /duolingo|babbel|rosetta stone|busuu|pimsleur|language learning app/i, tags: ["language learning", "education apps"] },
       { name: "Programming Languages", patterns: /python|javascript|java\b|typescript|rust|go\b|swift|kotlin|ruby|php|c\+\+|c#/i, tags: ["programming", "coding"] },
       { name: "Web Frameworks", patterns: /react|angular|vue|next\.?js|svelte|django|flask|laravel|rails|express/i, tags: ["frameworks", "web development"] },
+      // Before Cloud & DevOps and Software & Tools, whose patterns catch "Cloudflare" and "Wix".
+      { name: "Hosting & Domains", patterns: /hostinger|bluehost|siteground|cloudways|godaddy|namecheap|web hosting|domain registrar/i, tags: ["web hosting", "domains"] },
       { name: "Cloud & DevOps", patterns: /aws|azure|gcp|google cloud|docker|kubernetes|vercel|netlify|heroku|cloudflare/i, tags: ["cloud", "devops"] },
       // Before Software & Tools, whose /zoom/ would catch "LegalZoom".
       { name: "LLC & Business Formation", patterns: /zenbusiness|legalzoom|northwest registered agent|bizee|incfile|llc formation/i, tags: ["llc", "business formation"] },
