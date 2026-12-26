@@ -9,8 +9,9 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const revalidate = 86400;
-export const dynamicParams = true;
+// Rendered per request, see reviews/category/[slug]: the list of tools comes
+// only from the database, and an empty list would turn every visit into a 500.
+export const dynamic = "force-dynamic";
 
 async function getToolPage(slug: string) {
   try {
@@ -21,20 +22,6 @@ async function getToolPage(slug: string) {
     return article;
   } catch {
     return null;
-  }
-}
-
-export async function generateStaticParams() {
-  try {
-    const prisma = getPrisma();
-    if (!prisma) return [];
-    const pages = await prisma.blogArticle.findMany({
-      where: { status: "published", category: "tools" },
-      select: { slug: true },
-    });
-    return pages.map((p) => ({ slug: p.slug }));
-  } catch {
-    return [];
   }
 }
 
