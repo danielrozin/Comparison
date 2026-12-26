@@ -66,11 +66,15 @@ async function fetchFromWikipedia(entityName: string): Promise<string | null> {
       signal: AbortSignal.timeout(5000),
     });
 
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn(`[image-service] Wikipedia answered ${res.status} for "${entityName}"`);
+      return null;
+    }
 
     const data = await res.json();
     return data?.thumbnail?.source || null;
-  } catch {
+  } catch (e) {
+    console.warn(`[image-service] Wikipedia lookup failed for "${entityName}":`, e instanceof Error ? e.name : e);
     return null;
   }
 }
