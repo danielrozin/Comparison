@@ -29,6 +29,7 @@ import { CHEAPEST_CAR_INSURANCE_ARTICLE, CHEAPEST_CAR_INSURANCE_BLOG_SLUG } from
 import { KDENLIVE_SHOTCUT_RESOLVE_ARTICLE } from "@/lib/data/kdenlive-shotcut-resolve-blog";
 import { FREE_WORD_ALTERNATIVE_MAC_ARTICLE } from "@/lib/data/free-word-alternative-mac-blog";
 import { BEST_STREAMING_2026_ARTICLE, BEST_STREAMING_2026_BLOG_SLUG } from "@/lib/data/best-streaming-2026-blog";
+import { DISNEY_PLUS_VS_PEACOCK_ARTICLE, DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG } from "@/lib/data/disney-plus-vs-peacock-blog";
 import { BEST_FOOD_DELIVERY_ARTICLE, BEST_FOOD_DELIVERY_BLOG_SLUG } from "@/lib/data/best-food-delivery-apps-blog";
 import { CHASE_CAPITAL_ONE_ARTICLE, CHASE_CAPITAL_ONE_BLOG_SLUG } from "@/lib/data/chase-capital-one-blog";
 import { MARCUS_HYSA_ARTICLE, MARCUS_HYSA_BLOG_SLUG } from "@/lib/data/marcus-hysa-blog";
@@ -59,6 +60,7 @@ import { BABBEL_COST_ARTICLE } from "@/lib/data/babbel-cost-blog";
 import { PS5_OR_XBOX_ARTICLE } from "@/lib/data/ps5-or-xbox-blog";
 import { ZERO_BASED_BUDGETING_ARTICLE } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_ARTICLE } from "@/lib/data/tax-brackets-blog";
+import { HULU_LIVE_SPORTS_ARTICLE, HULU_LIVE_SPORTS_BLOG_SLUG } from "@/lib/data/hulu-live-sports-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -205,6 +207,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   KDENLIVE_SHOTCUT_RESOLVE_ARTICLE,
   FREE_WORD_ALTERNATIVE_MAC_ARTICLE,
   BEST_STREAMING_2026_ARTICLE,
+  DISNEY_PLUS_VS_PEACOCK_ARTICLE,
   BEST_FOOD_DELIVERY_ARTICLE,
   CHASE_CAPITAL_ONE_ARTICLE,
   MARCUS_HYSA_ARTICLE,
@@ -235,6 +238,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   PS5_OR_XBOX_ARTICLE,
   ZERO_BASED_BUDGETING_ARTICLE,
   TAX_BRACKETS_ARTICLE,
+  HULU_LIVE_SPORTS_ARTICLE,
 ];
 
 /**
@@ -258,6 +262,7 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   MARVEL_MOVIES_RANKED_BLOG_SLUG,
   // Dec 2026: top-traffic keeper rewrites (answer-first, sourced, FAQ).
   BEST_STREAMING_2026_BLOG_SLUG,
+  DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG,
   BEST_FOOD_DELIVERY_BLOG_SLUG,
   CHASE_CAPITAL_ONE_BLOG_SLUG,
   MARCUS_HYSA_BLOG_SLUG,
@@ -279,6 +284,7 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   BEST_PASSWORD_MANAGERS_BLOG_SLUG,
   BEST_LIVE_TV_BLOG_SLUG,
   AMEX_ZELLE_BLOG_SLUG,
+  HULU_LIVE_SPORTS_BLOG_SLUG,
 ]);
 
 export function findRepoBlogOverride(slug: string): BlogArticle | null {

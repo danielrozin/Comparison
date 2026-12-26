@@ -1,0 +1,166 @@
+import { buildEditorialComparison, textAttr } from "./helpers";
+import type { EditorialComparison } from "./types";
+
+/**
+ * Shared facts for the streaming compares refreshed on 26 December 2026.
+ * One place per US price, so the next rise is one edit here plus the tests.
+ * All prices are monthly, before tax, read on 26 December 2026 at the provider's own page
+ * unless a comment says otherwise. Peacock's prices began August 18, 2026; Disney+ and Hulu's
+ * September 23, 2026; YouTube TV's December 3, 2026.
+ */
+export const P = {
+  netflixAds: "$8.99",
+  netflixStandard: "$19.99",
+  netflixPremium: "$26.99",
+  hboAds: "$10.99",
+  hboStandard: "$18.49",
+  hboPremium: "$22.99",
+  disneyAds: "$12.49",
+  disneyPremium: "$21.49",
+  huluAds: "$12.49",
+  huluPremium: "$21.49",
+  duoAds: "$12.99",
+  duoPremium: "$21.99",
+  trioHboAds: "$21.99",
+  trioHboNoAds: "$34.99",
+  huluLive: "$99.99",
+  peacockSelect: "$8.99",
+  peacockPremium: "$12.99",
+  peacockPlus: "$19.99",
+  paramountEssential: "$8.99",
+  paramountPremium: "$13.99",
+  prime: "$14.99",
+  primeUltra: "$4.99",
+  appleTv: "$14.99",
+  appleTvPeacock: "$17.99",
+  youtubeTv: "$89.99",
+} as const;
+
+export const STREAMING_UPDATED = "2026-12-26T00:00:00Z";
+
+interface Source {
+  name: string;
+  url: string;
+  description: string;
+}
+
+export const SRC = {
+  netflixPlans: { name: "Netflix Help Center: plans and prices", url: "https://help.netflix.com/node/24926", description: "Three plans, devices at once, picture quality, downloads and extra members." },
+  netflixLive: { name: "Netflix Help Center: live events", url: "https://help.netflix.com/node/129840", description: "WWE Raw, NFL games and other live events, included with every plan." },
+  netflixNfl: { name: "Netflix Tudum: NFL on Netflix in 2026", url: "https://www.netflix.com/tudum/articles/nfl-games-on-netflix", description: "Five regular-season games, with two on Christmas Day." },
+  netflixMlb: { name: "Netflix Tudum: baseball on Netflix", url: "https://www.netflix.com/tudum/articles/mlb-netflix-opening-day-home-run-derby-field-of-dreams", description: "Opening Night, the Home Run Derby and one special game a year, 2026 to 2028." },
+  hboPlans: { name: "HBO Max Help Center: plans and prices", url: "https://help.hbomax.com/Answer/Detail/000002547", description: "Basic with Ads, Standard and Premium, monthly and yearly, with devices and downloads." },
+  hboInfo: { name: "HBO Max: what each plan includes", url: "https://hbomax.com/information", description: "Live sports by plan, and which leagues HBO Max carries." },
+  hboName: { name: "Variety: Max becomes HBO Max again", url: "https://variety.com/2025/tv/news/hbo-max-returns-max-name-change-1236450130/", description: "The July 2025 name change." },
+  disneyPrice: { name: "Disney+ Help Center: prices and bundles", url: "https://help.disneyplus.com/article/disneyplus-price", description: "Disney+ with ads, Premium, yearly price and bundles." },
+  disneyStreams: { name: "Disney+ Help Center: devices at once", url: "https://help.disneyplus.com/en-US/article/disneyplus-concurrent-streams", description: "Four devices on Disney+ in the U.S." },
+  disneyDownloads: { name: "Disney+ Help Center: downloads", url: "https://help.disneyplus.com/en-US/article/disneyplus-downloads", description: "Which Disney+ and Hulu plans allow downloads." },
+  disneySuperBowl: { name: "Disney+: how to watch the 2027 Super Bowl", url: "https://www.disneyplus.com/explore/articles/how-to-watch-the-super-bowl-2027", description: "February 14, 2027, open to all Disney+ subscribers." },
+  disneyHboBundle: { name: "Disney+: Disney+, Hulu and HBO Max bundle", url: "https://www.disneyplus.com/welcome/disney-hulu-hbo-max-bundle", description: "Bundle price with ads and without." },
+  huluPrice: { name: "Hulu Help Center: what Hulu costs", url: "https://help.hulu.com/article/hulu-how-much-does-hulu-cost", description: "Hulu alone, bundles and Live TV, prices from September 23, 2026." },
+  huluStreams: { name: "Hulu Help Center: devices at once", url: "https://help.hulu.com/article/hulu-streams", description: "Two screens on a standard Hulu plan." },
+  huluBundle: { name: "Hulu: Disney+, Hulu and ESPN bundles", url: "https://www.hulu.com/disney-hulu-espn-select-bundle", description: "Most new episodes arrive the day after they air." },
+  peacockPlans: { name: "Peacock: what each plan includes", url: "https://www.peacocktv.com/upsell", description: "What Select leaves out, and downloads on Premium Plus." },
+  peacockPrice: { name: "Peacock Help: plans and prices", url: "https://www.peacocktv.com/help/article/how-much-does-a-peacock-subscription-cost", description: "Select, Premium and Premium Plus, monthly and yearly." },
+  peacockStreams: { name: "Peacock Help: devices at once", url: "https://www.peacocktv.com/help/article/how-many-streams-can-i-view-concurrently", description: "Up to three streams at once." },
+  peacockSports: { name: "NBCUniversal: fall 2026 sports", url: "https://www.nbcuniversal.com/article/how-watch-everything-2026-fall-sports-lineup-across-nbcuniversal", description: "NFL, NBA, college football and Premier League on Peacock." },
+  peacockNba: { name: "Peacock: NBA games", url: "https://www.peacocktv.com/sports/nba", description: "About 100 NBA games in the 2026-27 season." },
+  peacockShows: { name: "NBCUniversal: new NBC and Peacock shows", url: "https://www.nbcuniversal.com/article/nbc-and-peacock-kick-fall-three-new-series", description: "New NBC series stream on Peacock the next day, September 2026." },
+  paramountHome: { name: "Paramount+: plans", url: "https://www.paramountplus.com/", description: "Essential and Premium prices, three devices, Showtime and sports." },
+  paramountCbs: { name: "Paramount+: how to watch CBS shows", url: "https://www.paramountplus.com/sneak-peak/how-to-watch-cbs-shows-on-paramount-plus/", description: "CBS episodes the next day, NFL on CBS, and the live CBS station on Premium." },
+  // Yearly prices only: Paramount+'s own plan list gives monthly prices.
+  paramountYearly: { name: "TechRadar: Paramount+ yearly prices", url: "https://www.techradar.com/deals/paramount-plus-cost-price-plans-deals", description: "$89.99 and $139.99 a year since January 2026." },
+  primeUltra: { name: "Amazon: Prime Video Ultra", url: "https://www.aboutamazon.com/news/entertainment/prime-video-ultra-ad-free-streaming-subscription", description: "Prime price, the $4.99 ad-free add-on, devices, downloads and 4K, April 2026." },
+  primeSports: { name: "Amazon: live sports on Prime Video", url: "https://aboutamazon.com/news/entertainment/live-sports-streaming-prime-video", description: "Thursday Night Football, NBA and other sports included with Prime, updated December 9, 2026." },
+  primeNba: { name: "Amazon: NBA on Prime", url: "https://www.aboutamazon.com/md/news/entertainment/stream-nba-prime-video", description: "67 regular-season NBA games in 2026-27." },
+  appleTv: { name: "Apple: Apple TV", url: "https://www.apple.com/apple-tv/", description: "$14.99 a month, no ads, Formula 1, MLS and baseball, and the Peacock bundle." },
+  appleStreams: { name: "Apple Support: streams and downloads", url: "https://support.apple.com/118239", description: "Six streams at once for most Apple TV titles." },
+  appleRise: { name: "MacRumors: Apple TV price increase", url: "https://macrumors.com/2026/08/28/apple-tv-price-increase/", description: "From $12.99 to $14.99 a month in August 2026." },
+  youtubePlans: { name: "YouTube TV: plans, prices and channels", url: "https://tv.youtube.com/learn/explore-plans/", description: "$89.99 main plan, new customer offer, genre plans and channels." },
+  youtubePrice: { name: "YouTube TV Help: December 2026 price change", url: "https://support.google.com/youtubetv/answer/9285852", description: "New members from December 3, 2026; existing members from January 6, 2027." },
+  youtubeWelcome: { name: "YouTube TV: what's included", url: "https://tv.youtube.com/welcome/", description: "Unlimited DVR, six accounts and three streams." },
+} satisfies Record<string, Source>;
+
+interface Side {
+  slug: string;
+  name: string;
+  shortDesc: string;
+  pros: string[];
+  cons: string[];
+  bestFor: string;
+}
+
+interface StreamingCompare {
+  slug: string;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  publishedAt: string;
+  shortAnswer: string;
+  verdict: string;
+  winnerReason: string;
+  keyFact: string;
+  a: Side;
+  b: Side;
+  /** label, side A, side B */
+  differences: [string, string, string][];
+  /** slug, name, group, side A, side B */
+  rows: [string, string, string, string, string][];
+  /** Markdown after the short answer. */
+  analysis: string;
+  faqs: { question: string; answer: string }[];
+  related: { slug: string; title: string }[];
+  sources: (keyof typeof SRC)[];
+  dataPoints: number;
+}
+
+/** One streaming service against another: no winner, sources listed once and reused. */
+export function streamingCompare(o: StreamingCompare): EditorialComparison {
+  const sources: Source[] = o.sources.map((key) => SRC[key]);
+  const side = (s: Side, position: number) => ({
+    id: s.slug,
+    slug: s.slug,
+    name: s.name,
+    shortDesc: s.shortDesc,
+    imageUrl: null,
+    entityType: "product",
+    position,
+    pros: s.pros,
+    cons: s.cons,
+    bestFor: s.bestFor,
+  });
+  const built = buildEditorialComparison({
+    slug: o.slug,
+    title: o.title,
+    shortAnswer: o.shortAnswer,
+    verdict: `${o.verdict}\n\nU.S. prices as of December 2026.`,
+    category: "entertainment",
+    publishedAt: o.publishedAt,
+    updatedAt: STREAMING_UPDATED,
+    entities: [side(o.a, 0), side(o.b, 1)],
+    keyDifferences: o.differences.map(([label, entityAValue, entityBValue]) => ({
+      label,
+      entityAValue,
+      entityBValue,
+      winner: "tie" as const,
+    })),
+    attributes: o.rows.map(([slug, name, group, a, b]) => textAttr(slug, name, group, o.a.slug, o.b.slug, a, b)),
+    faqs: o.faqs,
+    relatedComparisons: o.related.map((r) => ({ ...r, category: "entertainment" })),
+    expertAnalysis: `${o.shortAnswer}\n\n${o.analysis.trim()}`,
+    quickAnswer: { tldr: o.shortAnswer, winnerName: null, winnerReason: o.winnerReason, keyFact: o.keyFact },
+    citationStats: {
+      sourceCount: sources.length,
+      dataPointCount: o.dataPoints,
+      reviewsAnalyzed: null,
+      preferencePercent: null,
+      preferenceEntity: null,
+      lastResearched: STREAMING_UPDATED.slice(0, 10),
+      sources: sources.map(({ name, url }) => ({ name, url })),
+    },
+    resources: sources.map(({ name, url, description }) => ({ type: "external" as const, label: name, url, description })),
+    metaTitle: o.metaTitle,
+  });
+  built.metadata.metaDescription = o.metaDescription;
+  return built;
+}

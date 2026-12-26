@@ -70,6 +70,15 @@ import { VENMO_VS_ZELLE } from "./venmo-vs-zelle";
 import { KINDLE_VS_KOBO } from "./kindle-vs-kobo";
 import { KINDLE_VS_IPAD } from "./kindle-vs-ipad";
 import { APPLE_TV_PLUS_VS_DISNEY_PLUS } from "./apple-tv-plus-vs-disney-plus";
+import { AMAZON_VS_HULU } from "./amazon-vs-hulu";
+import { HULU_VS_PARAMOUNT_PLUS } from "./hulu-vs-paramount-plus";
+import { DISNEY_PLUS_VS_PEACOCK } from "./disney-plus-vs-peacock";
+import { HBO_MAX_VS_PEACOCK } from "./hbo-max-vs-peacock";
+import { HBO_MAX_VS_NETFLIX } from "./hbo-max-vs-netflix";
+import { NETFLIX_VS_APPLE_TV_PLUS } from "./netflix-vs-apple-tv-plus";
+import { NETFLIX_VS_YOUTUBE_TV } from "./netflix-vs-youtube-tv";
+import { DISNEY_VS_HBO_MAX } from "./disney-vs-hbo-max";
+import { NETFLIX_VS_PEACOCK } from "./netflix-vs-peacock";
 import { CNN_VS_FOX_NEWS } from "./cnn-vs-fox-news";
 import { APPLE_MUSIC_VS_YOUTUBE_MUSIC } from "./apple-music-vs-youtube-music";
 import { GOOGLE_FLIGHTS_VS_SKYSCANNER } from "./google-flights-vs-skyscanner";
@@ -210,6 +219,8 @@ import { TRUMP_ACCOUNT_VS_529 } from "./trump-account-vs-529";
 import { IPHONE_DUO_VS_GALAXY_Z_FOLD_8 } from "./iphone-duo-vs-galaxy-z-fold-8";
 import { IPHONE_DUO_VS_IPHONE_18_PRO_MAX } from "./iphone-duo-vs-iphone-18-pro-max";
 import { YOUTUBE_TV_VS_HULU_LIVE } from "./youtube-tv-vs-hulu-live";
+import { DISNEY_PLUS_VS_HULU } from "./disney-plus-vs-hulu";
+import { HULU_VS_PEACOCK } from "./hulu-vs-peacock";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -298,6 +309,15 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [KINDLE_VS_KOBO.slug]: KINDLE_VS_KOBO,
   [KINDLE_VS_IPAD.slug]: KINDLE_VS_IPAD,
   [APPLE_TV_PLUS_VS_DISNEY_PLUS.slug]: APPLE_TV_PLUS_VS_DISNEY_PLUS,
+  [AMAZON_VS_HULU.slug]: AMAZON_VS_HULU,
+  [HULU_VS_PARAMOUNT_PLUS.slug]: HULU_VS_PARAMOUNT_PLUS,
+  [DISNEY_PLUS_VS_PEACOCK.slug]: DISNEY_PLUS_VS_PEACOCK,
+  [HBO_MAX_VS_PEACOCK.slug]: HBO_MAX_VS_PEACOCK,
+  [HBO_MAX_VS_NETFLIX.slug]: HBO_MAX_VS_NETFLIX,
+  [NETFLIX_VS_APPLE_TV_PLUS.slug]: NETFLIX_VS_APPLE_TV_PLUS,
+  [NETFLIX_VS_YOUTUBE_TV.slug]: NETFLIX_VS_YOUTUBE_TV,
+  [DISNEY_VS_HBO_MAX.slug]: DISNEY_VS_HBO_MAX,
+  [NETFLIX_VS_PEACOCK.slug]: NETFLIX_VS_PEACOCK,
   [CNN_VS_FOX_NEWS.slug]: CNN_VS_FOX_NEWS,
   [APPLE_MUSIC_VS_YOUTUBE_MUSIC.slug]: APPLE_MUSIC_VS_YOUTUBE_MUSIC,
   [GOOGLE_FLIGHTS_VS_SKYSCANNER.slug]: GOOGLE_FLIGHTS_VS_SKYSCANNER,
@@ -441,6 +461,8 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [IPHONE_DUO_VS_GALAXY_Z_FOLD_8.slug]: IPHONE_DUO_VS_GALAXY_Z_FOLD_8,
   [IPHONE_DUO_VS_IPHONE_18_PRO_MAX.slug]: IPHONE_DUO_VS_IPHONE_18_PRO_MAX,
   [YOUTUBE_TV_VS_HULU_LIVE.slug]: YOUTUBE_TV_VS_HULU_LIVE,
+  [DISNEY_PLUS_VS_HULU.slug]: DISNEY_PLUS_VS_HULU,
+  [HULU_VS_PEACOCK.slug]: HULU_VS_PEACOCK,
 };
 
 /**

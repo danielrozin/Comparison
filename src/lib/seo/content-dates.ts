@@ -23,6 +23,27 @@ export function isoDay(value: Date | string | null | undefined): string | undefi
   return Number.isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
 }
 
+/**
+ * The date line a page shows: "Published" while the page is unchanged since it
+ * went live (stored dates less than a day apart), otherwise "Updated". A page
+ * that was generated earlier but only went public on its update date reads as
+ * published that day, not as an update.
+ */
+export function pageDateLine(
+  publishedAt: string | null | undefined,
+  updatedAt: string | null | undefined,
+): { label: "Published" | "Updated"; iso: string } | null {
+  const upd = updatedAt ? new Date(updatedAt).getTime() : NaN;
+  const pub = publishedAt ? new Date(publishedAt).getTime() : NaN;
+  if (Number.isNaN(upd)) {
+    return Number.isNaN(pub) ? null : { label: "Published", iso: new Date(pub).toISOString() };
+  }
+  if (!Number.isNaN(pub) && upd - pub < 24 * 60 * 60 * 1000) {
+    return { label: "Published", iso: new Date(pub).toISOString() };
+  }
+  return { label: "Updated", iso: new Date(upd).toISOString() };
+}
+
 // Hand-built pages: the day their text last changed (sitemap.ts sends the same dates).
 /** Terms, disclaimer and acceptable use. */
 export const LEGAL_PAGES_MODIFIED = "2026-07-11";

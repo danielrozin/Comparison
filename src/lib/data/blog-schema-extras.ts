@@ -27,6 +27,7 @@ import { MARVEL_MOVIES_RANKED_FAQS } from "@/lib/data/marvel-movies-ranked-blog"
 import { KDENLIVE_SHOTCUT_RESOLVE_FAQS } from "@/lib/data/kdenlive-shotcut-resolve-blog";
 import { FREE_WORD_ALTERNATIVE_MAC_FAQS } from "@/lib/data/free-word-alternative-mac-blog";
 import { BEST_STREAMING_2026_BLOG_SLUG, BEST_STREAMING_2026_FAQS } from "@/lib/data/best-streaming-2026-blog";
+import { DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG, DISNEY_PLUS_VS_PEACOCK_FAQS } from "@/lib/data/disney-plus-vs-peacock-blog";
 import { BEST_FOOD_DELIVERY_BLOG_SLUG, BEST_FOOD_DELIVERY_FAQS } from "@/lib/data/best-food-delivery-apps-blog";
 import { CHASE_CAPITAL_ONE_BLOG_SLUG, CHASE_CAPITAL_ONE_FAQS } from "@/lib/data/chase-capital-one-blog";
 import { MARCUS_HYSA_BLOG_SLUG, MARCUS_HYSA_FAQS } from "@/lib/data/marcus-hysa-blog";
@@ -57,6 +58,7 @@ import { BABBEL_COST_BLOG_SLUG, BABBEL_COST_FAQS } from "@/lib/data/babbel-cost-
 import { PS5_OR_XBOX_BLOG_SLUG, PS5_OR_XBOX_FAQS } from "@/lib/data/ps5-or-xbox-blog";
 import { ZERO_BASED_BUDGETING_BLOG_SLUG, ZERO_BASED_BUDGETING_FAQS } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_BLOG_SLUG, TAX_BRACKETS_FAQS } from "@/lib/data/tax-brackets-blog";
+import { HULU_LIVE_SPORTS_BLOG_SLUG, HULU_LIVE_SPORTS_FAQS } from "@/lib/data/hulu-live-sports-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
@@ -92,7 +94,9 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   [PS5_OR_XBOX_BLOG_SLUG]: { faqs: PS5_OR_XBOX_FAQS },
   [ZERO_BASED_BUDGETING_BLOG_SLUG]: { faqs: ZERO_BASED_BUDGETING_FAQS },
   [TAX_BRACKETS_BLOG_SLUG]: { faqs: TAX_BRACKETS_FAQS },
+  [HULU_LIVE_SPORTS_BLOG_SLUG]: { faqs: HULU_LIVE_SPORTS_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
+  [DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG]: { faqs: DISNEY_PLUS_VS_PEACOCK_FAQS },
   [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
   [CHASE_CAPITAL_ONE_BLOG_SLUG]: { faqs: CHASE_CAPITAL_ONE_FAQS },
   [MARCUS_HYSA_BLOG_SLUG]: { faqs: MARCUS_HYSA_FAQS },

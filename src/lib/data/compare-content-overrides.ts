@@ -375,12 +375,25 @@ const BASE_OVERRIDES: Record<string, CompareContentOverride> = {
   },
 };
 
+/** Date the Nov 2026 fact-check rounds (PRs #573–#575) were researched and shipped. */
+export const NOV_2026_CHECK_DATE = "2026-11-30";
+
 // January 2027 freshness round, layered onto each page's earlier corrections
 // (see merge-compare-override.ts) instead of replacing them.
 export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> = layerCompareOverrides(
   BASE_OVERRIDES,
   FRESHNESS_2027_01,
 );
+
+/**
+ * ISO day of the last recorded fact check for a compare page (the date its
+ * "Sources checked" box shows), or null when no checked source is logged.
+ */
+export function compareFactCheckDate(slug: string): string | null {
+  const override = COMPARE_CONTENT_OVERRIDES[slug];
+  if (!override?.sources?.some((source) => /^https?:\/\//.test(source.url))) return null;
+  return override.checkedOn ?? NOV_2026_CHECK_DATE;
+}
 
 function patchList(list: string[], map: Record<string, string>): string[] {
   return (list ?? []).map((item) => map[item] ?? item);
