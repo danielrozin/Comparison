@@ -385,27 +385,10 @@ export function dataCatalogSchema(numberOfItems = CANONICAL_COMPARISON_COUNT_FAL
         },
         {
           "@type": "DataDownload",
-          encodingFormat: "application/ld+json",
-          contentUrl: `${SITE_URL}/api/knowledge-graph/{slug}`,
-          name: "A Versus B Knowledge Graph API",
-          description: "Per-comparison JSON-LD @graph with typed Article, Entity, Dataset, and FAQPage nodes",
-          potentialAction: { "@type": "ReadAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/api/knowledge-graph/{slug}`, "http://schema.org/urlTemplate": `${SITE_URL}/api/knowledge-graph/{slug}` } },
-        },
-        {
-          "@type": "DataDownload",
-          encodingFormat: "application/json",
-          contentUrl: `${SITE_URL}/api/answer/{slug}`,
-          name: "A Versus B AI Answer API",
-          description: "Pre-packaged, citation-ready answer with shortAnswer, verdict, keyDifferences, winner, and confidence",
-          potentialAction: { "@type": "ReadAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/api/answer/{slug}` } },
-        },
-        {
-          "@type": "DataDownload",
           encodingFormat: "application/json",
           contentUrl: `${SITE_URL}/api/sitemap`,
           name: "A Versus B JSON Sitemap (Comparisons)",
           description: "Paginated JSON DataFeed sitemap of all comparison pages with shortAnswer, answerUrl, knowledgeGraphUrl, and category; blog variant at ?type=blog",
-          potentialAction: { "@type": "ReadAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/api/sitemap?type=comparisons&limit={limit}&offset={offset}` } },
         },
         {
           "@type": "DataDownload",
@@ -413,14 +396,13 @@ export function dataCatalogSchema(numberOfItems = CANONICAL_COMPARISON_COUNT_FAL
           contentUrl: `${SITE_URL}/api/sitemap?type=blog`,
           name: "A Versus B JSON Sitemap (Blog)",
           description: "Paginated JSON DataFeed sitemap of all published blog articles with excerpt, tags, and jsonUrl for per-article API access",
-          potentialAction: { "@type": "ReadAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/api/sitemap?type=blog&limit={limit}&offset={offset}` } },
         },
         {
           "@type": "DataDownload",
           encodingFormat: "application/json",
           contentUrl: `${SITE_URL}/api/openapi`,
           name: "A Versus B OpenAPI Specification",
-          description: "OpenAPI 3.0.3 machine-readable API schema for all public endpoints",
+          description: "OpenAPI 3.0.3 machine-readable API schema for all public endpoints, including the per-comparison answer and knowledge graph endpoints",
           potentialAction: { "@type": "ReadAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/api/openapi` } },
         },
         {
@@ -428,8 +410,7 @@ export function dataCatalogSchema(numberOfItems = CANONICAL_COMPARISON_COUNT_FAL
           encodingFormat: "application/json",
           contentUrl: `${SITE_URL}/api/v1/best`,
           name: "A Versus B Best-of Lists API",
-          description: "Paginated index of all best-of list pages with ItemList JSON-LD per slug at /api/v1/best/{slug}",
-          potentialAction: { "@type": "ReadAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/api/v1/best/{slug}` } },
+          description: "Paginated index of all best-of list pages with ItemList JSON-LD per slug",
         },
         {
           "@type": "DataDownload",
@@ -508,15 +489,6 @@ export function webSiteSchema(numberOfItems = CANONICAL_COMPARISON_COUNT_FALLBAC
         },
         "query-input": "required name=search_term_string",
         result: { "@type": "ItemList", description: "Comparisons, entity profiles, and blog articles" },
-      },
-      {
-        "@type": "ReadAction",
-        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/compare/{slug}` },
-      },
-      {
-        "@type": "CompareAction",
-        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/compare/{entity-a}-vs-{entity-b}` },
-        description: "Compare any two entities side-by-side",
       },
     ],
     // about — explicit topic list for AI topical authority signals.
@@ -766,15 +738,6 @@ export function webApplicationSchema() {
         "query-input": "required name=search_term_string",
       },
       {
-        "@type": "ReadAction",
-        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/compare/{slug}` },
-      },
-      {
-        "@type": "CompareAction",
-        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/compare/{entity-a}-vs-{entity-b}` },
-        description: "Compare any two entities side-by-side",
-      },
-      {
         "@type": "SubscribeAction",
         target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/contact` },
         description: "Subscribe to comparison updates and newsletter",
@@ -877,18 +840,68 @@ export interface ComparisonVoteData {
 }
 
 /**
- * itemReviewed for the per-entity pros/cons Review nodes on comparison pages.
+ * Action that tells assistants where to look up comparisons for an entity.
  *
- * These reviews carry no star rating. When itemReviewed is a type Google's
- * review snippets support (Organization, SoftwareApplication, Product, ...),
- * Google validates the node as a review snippet and marks it invalid for the
- * missing reviewRating: 122 invalid review snippets in Search Console on
- * Dec 13 2026. A plain Thing with no @id (an @id would merge it with the typed
- * entity node in Article.about) keeps the pros/cons for AI readers without
- * claiming a rated review.
+ * Uses the site search template on purpose. `{search_term_string}` is the one
+ * placeholder Google treats as a template. Any other placeholder in a
+ * urlTemplate or contentUrl (`/compare/slack-vs-{other}`, `/api/answer/{slug}`)
+ * is requested literally: Search Console listed them among 3,971 not-found
+ * pages on Dec 21 2026.
  */
-export function unratedReviewSubject(e: { slug: string; name: string }) {
-  return { "@type": "Thing", name: e.name, url: `${SITE_URL}/entity/${e.slug}` };
+export function entityCompareSearchAction(name: string) {
+  return {
+    "@type": "SearchAction",
+    name: `Compare ${name} with others`,
+    target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
+    "query-input": "required name=search_term_string",
+  };
+}
+
+/**
+ * The verdict and each side's pros and cons, as named parts of the Article.
+ *
+ * These used to be `Review` nodes. They carry no star rating, so Google
+ * validated every one as a review snippet and rejected it: 122 invalid items
+ * on Dec 13 2026, 234 on Dec 25, after itemReviewed had already been changed to
+ * a plain Thing. A WebPageElement keeps the same text for AI readers and is not
+ * a rich result type, so there is nothing to reject.
+ */
+export function editorialPartNodes(
+  comparison: Pick<ComparisonPageData, "verdict" | "entities">,
+  url: string,
+): Record<string, unknown>[] {
+  const nodes: Record<string, unknown>[] = [];
+  if (comparison.verdict) {
+    nodes.push({
+      "@type": "WebPageElement",
+      "@id": `${url}#verdict-text`,
+      name: "Verdict",
+      text: comparison.verdict,
+      about: { "@type": "Thing", name: comparison.entities.map((e) => e.name).join(" vs ") },
+    });
+  }
+  const notes = (name: string, items: string[]) => ({
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item })),
+  });
+  for (const e of comparison.entities) {
+    if (e.pros.length === 0 && e.cons.length === 0) continue;
+    nodes.push({
+      "@type": "WebPageElement",
+      "@id": `${url}#pros-cons-${e.slug}`,
+      name: e.pros.length > 0 && e.cons.length > 0
+        ? `${e.name}: pros and cons`
+        : `${e.name}: ${e.pros.length > 0 ? "strengths" : "weaknesses"}`,
+      about: { "@type": "Thing", name: e.name },
+      ...(e.bestFor && { text: e.bestFor }),
+      mainEntity: [
+        ...(e.pros.length > 0 ? [notes(`${e.name} pros`, e.pros)] : []),
+        ...(e.cons.length > 0 ? [notes(`${e.name} cons`, e.cons)] : []),
+      ],
+    });
+  }
+  return nodes;
 }
 
 /**
@@ -1263,63 +1276,6 @@ export function comparisonPageSchema(
       audienceType: "Consumers, Researchers, Decision Makers, Students",
       geographicArea: { "@type": "AdministrativeArea", name: "Worldwide" },
     },
-    // review — array of Review nodes:
-    // 1. Pair-level review: verdict for the full comparison (gates on verdict existing).
-    // 2. Per-entity reviews: structured pros/cons from entity data, enabling AI answer
-    //    engines (Google Shopping, ChatGPT, Perplexity) to extract "pros and cons of X"
-    //    directly from the comparison page without parsing HTML.
-    ...(() => {
-      const reviews: Record<string, unknown>[] = [];
-      if (comparison.verdict) {
-        reviews.push({
-          "@type": "Review",
-          "@id": `${url}#review`,
-          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
-          reviewBody: comparison.verdict,
-          // reviewAspect — what dimension of the subject is covered; AI product-search engines
-          // (Google Shopping, Perplexity product-mode) use this to categorise Review nodes and
-          // surface the correct review type for "X vs Y overall" queries.
-          reviewAspect: "Overall Comparison",
-          datePublished: comparison.metadata.updatedAt,
-          url,
-          itemReviewed: {
-            "@type": "Thing",
-            name: comparison.entities.map((e) => e.name).join(" vs "),
-          },
-        });
-      }
-      for (const e of comparison.entities) {
-        if (e.pros.length === 0 && e.cons.length === 0) continue;
-        reviews.push({
-          "@type": "Review",
-          "@id": `${url}#review-${e.slug}`,
-          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
-          // reviewAspect — entity-level aspect reviewed; routes "pros and cons of X" AI queries
-          // to this Review node rather than the pair-level verdict Review above.
-          reviewAspect: e.pros.length > 0 && e.cons.length > 0
-            ? "Pros and Cons"
-            : e.pros.length > 0 ? "Strengths" : "Weaknesses",
-          datePublished: comparison.metadata.updatedAt,
-          url,
-          itemReviewed: unratedReviewSubject(e),
-          ...(e.pros.length > 0 && {
-            positiveNotes: {
-              "@type": "ItemList",
-              itemListElement: e.pros.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p })),
-            },
-          }),
-          ...(e.cons.length > 0 && {
-            negativeNotes: {
-              "@type": "ItemList",
-              itemListElement: e.cons.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c })),
-            },
-          }),
-          ...(e.bestFor && { reviewBody: e.bestFor }),
-        });
-      }
-      if (reviews.length === 0) return {};
-      return { review: reviews.length === 1 ? reviews[0] : reviews };
-    })(),
     // significantLink — entity ProfilePages so AI agents can follow the graph
     // from comparison article to dedicated entity profiles and alternatives pages.
     significantLink: comparison.entities.flatMap((e) => [
@@ -1413,6 +1369,8 @@ export function comparisonPageSchema(
           url: `${SITE_URL}/entity/${e.slug}`,
           name: `${e.name} — Comparisons & Profile`,
         })),
+        // Verdict and pros/cons text, for AI readers. See editorialPartNodes.
+        ...editorialPartNodes(comparison, url),
       ];
       return parts.length > 0 ? { hasPart: parts } : {};
     })(),
@@ -2136,50 +2094,6 @@ function buildMultiEntityGraph(
     ethicsPolicy: `${SITE_URL}/disclaimer`,
     correctionsPolicy: `${SITE_URL}/how-we-write-verdicts`,
     audience: { "@type": "Audience", audienceType: "Consumers, Researchers, Decision Makers, Students", geographicArea: { "@type": "AdministrativeArea", name: "Worldwide" } },
-    // review[] — pair-level verdict + per-entity pros/cons Reviews (parity with 2-entity schema).
-    ...(() => {
-      const multiReviews: Record<string, unknown>[] = [];
-      if (comparison.verdict) {
-        multiReviews.push({
-          "@type": "Review",
-          "@id": `${url}#review`,
-          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
-          reviewBody: comparison.verdict,
-          datePublished: comparison.metadata.updatedAt,
-          url,
-          itemReviewed: {
-            "@type": "Thing",
-            name: comparison.entities.map((e) => e.name).join(" vs "),
-          },
-        });
-      }
-      for (const e of comparison.entities) {
-        if (e.pros.length === 0 && e.cons.length === 0) continue;
-        multiReviews.push({
-          "@type": "Review",
-          "@id": `${url}#review-${e.slug}`,
-          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
-          datePublished: comparison.metadata.updatedAt,
-          url,
-          itemReviewed: unratedReviewSubject(e),
-          ...(e.pros.length > 0 && {
-            positiveNotes: {
-              "@type": "ItemList",
-              itemListElement: e.pros.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p })),
-            },
-          }),
-          ...(e.cons.length > 0 && {
-            negativeNotes: {
-              "@type": "ItemList",
-              itemListElement: e.cons.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c })),
-            },
-          }),
-          ...(e.bestFor && { reviewBody: e.bestFor }),
-        });
-      }
-      if (multiReviews.length === 0) return {};
-      return { review: multiReviews.length === 1 ? multiReviews[0] : multiReviews };
-    })(),
     isAccessibleForFree: true,
     conditionsOfAccess: "Free",
     // interactivityType — multi-entity pages are read-only expositive content.
@@ -2242,6 +2156,8 @@ function buildMultiEntityGraph(
           url: `${SITE_URL}/entity/${e.slug}`,
           name: `${e.name} — Comparisons & Profile`,
         })),
+        // Verdict and pros/cons text, for AI readers. See editorialPartNodes.
+        ...editorialPartNodes(comparison, url),
       ];
       return parts.length > 0 ? { hasPart: parts } : {};
     })(),
@@ -2990,20 +2906,10 @@ export function entityPageSchema(entity: {
     // thumbnailUrl — AI image crawlers (Google Lens, Perplexity visual mode) prefer
     // thumbnailUrl over bare image URL for Knowledge Panel candidate images.
     ...(entity.imageUrl && { thumbnailUrl: entity.imageUrl }),
-    // potentialAction — CompareAction signals to AI assistants that this entity
-    // can be compared against others via the search URL pattern.
-    potentialAction: {
-      "@type": "CompareAction",
-      name: `Compare ${entity.name} with others`,
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/compare/${entity.slug}-vs-{other}`,
-        actionPlatform: [
-          "http://schema.org/DesktopWebPlatform",
-          "http://schema.org/MobileWebPlatform",
-        ],
-      },
-    },
+    // potentialAction — how an assistant finds comparisons for this entity.
+    // No `/compare/x-vs-{other}` template here: Googlebot requests an unknown
+    // placeholder literally and each one is a 404 (see entityCompareSearchAction).
+    potentialAction: entityCompareSearchAction(entity.name),
     sameAs: entityWikipediaSameAs(entity.name, entity.slug),
   };
 }
@@ -3297,13 +3203,7 @@ export function profilePageSchema(entity: {
     ...(subjectOf.length > 0 && { subjectOf }),
     potentialAction: [
       { "@type": "ReadAction", target: { "@type": "EntryPoint", urlTemplate: url } },
-      // CompareAction — tells AI assistants (ChatGPT, Perplexity, Google AI Overviews) that
-      // this entity can be compared vs others, routing comparison-intent queries here.
-      {
-        "@type": "CompareAction",
-        name: `Compare ${entity.name} with others`,
-        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/compare/${entity.slug}-vs-{other}`, actionPlatform: ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"] },
-      },
+      entityCompareSearchAction(entity.name),
     ],
     // Type-specific enrichment. Product is intentionally absent: see
     // entitySchemaType("product"). SoftwareApplication keeps its own fields.
@@ -3391,11 +3291,6 @@ export function profilePageSchema(entity: {
     keywords: `${entity.name} comparison, ${entity.name} vs, best ${entity.name} alternatives 2026`,
     potentialAction: [
       { "@type": "ReadAction", target: { "@type": "EntryPoint", urlTemplate: url } },
-      {
-        "@type": "CompareAction",
-        name: `Compare ${entity.name} with others`,
-        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/compare/${entity.slug}-vs-{other}`, actionPlatform: ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"] },
-      },
       // SearchAction — tells AI assistants (ChatGPT, Perplexity, Google AI Overviews) that
       // they can search our catalog for this entity's comparisons. Routes "[entity] vs what"
       // and "find all [entity] comparisons" queries to our search endpoint.
@@ -3481,7 +3376,9 @@ export function profilePageSchema(entity: {
     // a primary assertion rather than a derivative of a trusted source.
     ...(wikiSameAs.length > 0 && {
       isBasedOn: wikiSameAs.map((src) => ({
-        "@type": src.includes("dbpedia") ? "Dataset" : "Article",
+        // WebPage, not Dataset: a Dataset node without description, license and
+        // creator is an invalid item in Search Console, and it is not our dataset.
+        "@type": src.includes("dbpedia") ? "WebPage" : "Article",
         "@id": src,
         url: src,
         name: src.includes("dbpedia")
