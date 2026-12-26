@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headerSafe } from "@/lib/utils/header-safe";
+import { livePageVersion } from "@/lib/comparison/live-page";
 import { getPublishedComparisonBySlug } from "@/lib/services/comparison-service";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { comparisonRobotsTag } from "@/lib/seo/comparison-robots-tag";
@@ -415,9 +416,7 @@ export async function GET(
     "@graph": graph,
   };
 
-  const etag = updatedAt
-    ? `"kg-${slug}-${new Date(updatedAt).getTime()}"`
-    : `"kg-${slug}"`;
+  const etag = `"kg-${slug}-${livePageVersion(comparison)}"`;
 
   // Conditional GET support — AI crawlers polling for changes can send If-None-Match
   const ifNoneMatch = request.headers.get("if-none-match");

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 import { isRedirectedBlogSlug } from "@/lib/redirects/blog-redirects";
+import { toLiveCard } from "@/lib/comparison/live-page";
 import { getPrisma } from "@/lib/db/prisma";
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { SITE_URL } from "@/lib/utils/constants";
@@ -220,7 +221,7 @@ export async function GET(request: NextRequest) {
 
   const hasMore = offset + limit < total;
 
-  const urls = comparisons.map((c) => ({
+  const urls = comparisons.map(toLiveCard).map((c) => ({
     url: `${SITE_URL}/compare/${c.slug}`,
     slug: c.slug,
     title: c.title,

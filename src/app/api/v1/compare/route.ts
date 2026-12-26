@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headerSafe } from "@/lib/utils/header-safe";
-import { getComparisonBySlug, searchComparisons } from "@/lib/services/comparison-service";
+import { livePageVersion } from "@/lib/comparison/live-page";
+import { getPublishedComparisonBySlug, resolveLiveComparison, searchComparisons } from "@/lib/services/comparison-service";
+import { findInLiveCatalog } from "@/lib/services/live-catalog";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
 // GET /api/v1/compare?a={entityA}&b={entityB}
@@ -67,18 +69,26 @@ export async function GET(request: NextRequest) {
   let found = null;
   let foundSlug = null;
 
+  // The page either address opens, redirects included.
   for (const slug of candidateSlugs) {
-    const comparison = await getComparisonBySlug(slug);
+    const comparison = await resolveLiveComparison(slug);
     if (comparison) {
       found = comparison;
-      foundSlug = slug;
+      foundSlug = comparison.slug;
       break;
     }
   }
 
+  // Then by the names people use ("Hulu Live TV" for youtube-tv-vs-hulu-live).
+  const byName = found ? null : await findInLiveCatalog(a, b, 5);
+  if (byName?.match) {
+    found = await getPublishedComparisonBySlug(byName.match.slug);
+    foundSlug = found?.slug ?? null;
+  }
+
   if (found && foundSlug) {
     const comparisonUrl = `${SITE_URL}/compare/${foundSlug}`;
-    const etag = `"compare-${foundSlug}-${found.metadata.updatedAt}"`;
+    const etag = `"compare-${foundSlug}-${livePageVersion(found)}"`;
 
     const ifNoneMatch = request.headers.get("if-none-match");
     if (ifNoneMatch === etag) {
@@ -143,7 +153,8 @@ export async function GET(request: NextRequest) {
 
   // Not found — search for suggestions
   const query = `${a} vs ${b}`;
-  const suggestions = await searchComparisons(query, 5);
+  const matches = await searchComparisons(query, 5);
+  const suggestions = matches.length > 0 ? matches : byName?.closest ?? [];
 
   return NextResponse.json(
     {

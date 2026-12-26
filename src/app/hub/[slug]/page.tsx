@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { HUB_CONFIG } from "@/lib/data/hubs";
 import { getComparisonBySlug } from "@/lib/services/comparison-service";
-import { applyCompareContentOverride } from "@/lib/data/compare-content-overrides";
+import { toLivePage } from "@/lib/comparison/live-page";
 import { filterLiveCompareSlugs } from "@/lib/seo/resolve-internal-links";
 import { hubSchemas } from "@/lib/seo/hub-schemas";
 import type { ComparisonPageData } from "@/types";
@@ -108,7 +108,7 @@ export default async function HubPage({ params }: PageProps) {
   const spokes = spokeResults
     .map((r) => (r.status === "fulfilled" ? r.value : null))
     .filter((c): c is ComparisonPageData => c !== null)
-    .map((c) => applyCompareContentOverride(c.slug, c));
+    .map(toLivePage);
 
   const schemas = hubSchemas(hub, spokes);
   // Approved partner programs for the brands compared here (programs.ts). Usually empty.

@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { toLiveCard } from "@/lib/comparison/live-page";
+import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { getPrisma } from "@/lib/db/prisma";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
@@ -86,13 +88,14 @@ export async function GET(request: NextRequest) {
   const includeBest = type === "all" || type === "best";
 
   const [compChanges, blogChanges, bestChanges] = await Promise.all([
+    // Live pages only: archived and draft rows change too, and their links are 404s.
     includeComp ? prisma.comparison.findMany({
-      where: {
+      where: canonicalComparisonWhere({
         OR: [
           { createdAt: { gte: since } },
           { updatedAt: { gte: since } },
         ],
-      },
+      }),
       select: {
         slug: true,
         title: true,
@@ -146,7 +149,7 @@ export async function GET(request: NextRequest) {
     }) : Promise.resolve([]),
   ]);
 
-  const compItems = compChanges.map((c) => ({
+  const compItems = compChanges.map(toLiveCard).map((c) => ({
     type: "comparison" as const,
     slug: c.slug,
     title: c.title,

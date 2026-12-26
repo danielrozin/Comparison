@@ -31,10 +31,16 @@ function fakeData(): McpDataSource {
     searchComparisons: vi.fn(async () => [
       { slug: "notion-vs-obsidian", title: "Notion vs Obsidian", category: "software" },
     ]),
-    getAlternatives: vi.fn(async (slug: string) =>
-      slug === "notion"
-        ? [{ name: "Obsidian", slug: "obsidian", comparisonSlug: "notion-vs-obsidian", comparisonTitle: "Notion vs Obsidian" }]
-        : [],
+    findComparison: vi.fn(async () => ({ slug: null, closest: [] })),
+    getAlternatives: vi.fn(async (item: string) =>
+      item === "Notion"
+        ? {
+            pageSlug: "notion",
+            alternatives: [
+              { name: "Obsidian", slug: "obsidian", comparisonSlug: "notion-vs-obsidian", comparisonTitle: "Notion vs Obsidian" },
+            ],
+          }
+        : { pageSlug: null, alternatives: [] },
     ),
     listBestPages: vi.fn(async () => [
       { slug: "best-password-managers-2026", title: "Best Password Managers in 2026", category: "software" },
