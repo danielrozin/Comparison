@@ -1,5 +1,6 @@
 import type { ComparisonPageData } from "@/types";
 import { SIGNAL_VS_WHATSAPP } from "./signal-vs-whatsapp";
+import { CHATGPT_VS_CLAUDE } from "./chatgpt-vs-claude";
 import { SIGNAL_VS_TELEGRAM } from "./signal-vs-telegram";
 import { WHATSAPP_VS_TELEGRAM } from "./whatsapp-vs-telegram";
 import { HOSTINGER_VS_WIX } from "./hostinger-vs-wix";
@@ -223,6 +224,7 @@ export { EDITORIAL_COMPARE_PUBLISHED_AT, EDITORIAL_COMPARE_UPDATED_AT } from "./
  */
 const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [SIGNAL_VS_WHATSAPP.slug]: SIGNAL_VS_WHATSAPP,
+  [CHATGPT_VS_CLAUDE.slug]: CHATGPT_VS_CLAUDE,
   [SIGNAL_VS_TELEGRAM.slug]: SIGNAL_VS_TELEGRAM,
   [WHATSAPP_VS_TELEGRAM.slug]: WHATSAPP_VS_TELEGRAM,
   [HOSTINGER_VS_WIX.slug]: HOSTINGER_VS_WIX,
