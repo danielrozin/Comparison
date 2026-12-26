@@ -1,0 +1,41 @@
+/**
+ * Pictures chosen by hand, by entity slug.
+ *
+ * Pages in this repo carry no picture of their own (`imageUrl: null`), so
+ * without an entry here they depend on a live Wikipedia lookup every time the
+ * page is rebuilt. Wikipedia often answers that lookup with a 429 (too many
+ * requests), and it finds nothing when a name is shared: "Apple TV" is a
+ * disambiguation page there, with no picture. Either way the page falls back to
+ * initials.
+ *
+ * Add the slug here when a comparison moves from the database into the repo and
+ * its old page showed a picture. A picture set on the page itself still wins.
+ * Hosts must be allowed in next.config (images.remotePatterns).
+ */
+const WIKIMEDIA = "https://thumb.wikimedia.org/wikipedia";
+const HULU = `${WIKIMEDIA}/commons/thumb/f/f9/Hulu_logo_%282018%29.svg/330px-Hulu_logo_%282018%29.svg.png`;
+const XBOX_SERIES = `${WIKIMEDIA}/commons/thumb/9/90/Xbox_Series_X_S_color.svg/330px-Xbox_Series_X_S_color.svg.png`;
+
+const ENTITY_PICTURES: ReadonlyMap<string, string> = new Map([
+  // Streaming services
+  ["amazon-prime-video", `${WIKIMEDIA}/commons/thumb/7/78/Amazon_Prime_Video_example_screenshot.png/330px-Amazon_Prime_Video_example_screenshot.png`],
+  ["apple-tv-plus", `${WIKIMEDIA}/en/thumb/a/ae/Apple_TV_%28logo%29.svg/330px-Apple_TV_%28logo%29.svg.png`],
+  ["disney-plus", `${WIKIMEDIA}/commons/thumb/6/64/Disney%2B_2024.svg/330px-Disney%2B_2024.svg.png`],
+  ["hbo-max", `${WIKIMEDIA}/commons/thumb/b/b3/HBO_Max_%282025%29.svg/330px-HBO_Max_%282025%29.svg.png`],
+  ["hulu", HULU],
+  ["netflix", `${WIKIMEDIA}/en/thumb/3/3c/Netflix_UI_for_Web.png/330px-Netflix_UI_for_Web.png`],
+  ["paramount-plus", `${WIKIMEDIA}/commons/thumb/a/a5/Paramount_Plus.svg/330px-Paramount_Plus.svg.png`],
+
+  // Consoles and tablets. ps5-pro is left out on purpose: the picture its old
+  // page showed is the standard PS5.
+  ["ipad", `${WIKIMEDIA}/commons/thumb/1/1a/IPad_mini_Air_Pro.png/330px-IPad_mini_Air_Pro.png`],
+  ["ipad-air", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/IPad_Air_2020_%2851012790753%29.jpg/330px-IPad_Air_2020_%2851012790753%29.jpg"],
+  ["ipad-pro", `${WIKIMEDIA}/commons/thumb/c/cb/Wikipedia_on_iPad_Pro.jpg/330px-Wikipedia_on_iPad_Pro.jpg`],
+  ["ps5", `${WIKIMEDIA}/commons/thumb/7/77/Black_and_white_Playstation_5_base_edition_with_controller.png/330px-Black_and_white_Playstation_5_base_edition_with_controller.png`],
+  ["xbox-series-s", XBOX_SERIES],
+  ["xbox-series-x", XBOX_SERIES],
+]);
+
+export function getEntityPicture(slug: string): string | null {
+  return ENTITY_PICTURES.get(slug) ?? null;
+}

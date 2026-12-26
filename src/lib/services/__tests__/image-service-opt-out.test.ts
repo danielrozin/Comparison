@@ -53,7 +53,7 @@ describe("entities that opt out of the automatic picture", () => {
   });
 
   it("other entities still get their picture", async () => {
-    const [hulu] = await enrichEntitiesWithImages([entity("hulu", "Hulu")]);
-    expect(hulu.imageUrl).toBe("https://upload.wikimedia.org/cached-photo.jpg");
+    const [spotify] = await enrichEntitiesWithImages([entity("spotify", "Spotify")]);
+    expect(spotify.imageUrl).toBe("https://upload.wikimedia.org/cached-photo.jpg");
   });
 });
