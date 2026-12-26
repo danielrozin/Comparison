@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { HUB_CONFIG } from "@/lib/data/hubs";
 import { getComparisonBySlug } from "@/lib/services/comparison-service";
+import { applyCompareContentOverride } from "@/lib/data/compare-content-overrides";
 import { filterLiveCompareSlugs } from "@/lib/seo/resolve-internal-links";
 import { hubSchemas } from "@/lib/seo/hub-schemas";
 import type { ComparisonPageData } from "@/types";
@@ -100,9 +101,14 @@ export default async function HubPage({ params }: PageProps) {
   const spokeResults = await Promise.allSettled(
     liveSlugs.map((s) => getComparisonBySlug(s))
   );
+  // The compare page applies hand-checked corrections (compare-content-overrides.ts)
+  // on top of the stored row; the hub cards show the same short answer, so apply
+  // them here too. Without this, ps5-pro-vs-xbox-series-x's card still quoted the
+  // row's old "$499 vs $699" while the page itself said $799.99 vs $899.99.
   const spokes = spokeResults
     .map((r) => (r.status === "fulfilled" ? r.value : null))
-    .filter((c): c is ComparisonPageData => c !== null);
+    .filter((c): c is ComparisonPageData => c !== null)
+    .map((c) => applyCompareContentOverride(c.slug, c));
 
   const schemas = hubSchemas(hub, spokes);
   // Approved partner programs for the brands compared here (programs.ts). Usually empty.

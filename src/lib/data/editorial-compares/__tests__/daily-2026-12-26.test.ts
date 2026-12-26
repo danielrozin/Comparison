@@ -4,6 +4,7 @@ import { HUB_CONFIG } from "@/lib/data/hubs";
 import { findRepoBlogArticle } from "@/lib/data/nba-season-preview-blog";
 import { PS5_OR_XBOX_BLOG_SLUG } from "@/lib/data/ps5-or-xbox-blog";
 import { getEditorialComparison } from "../index";
+import { THIN_COMPARE_NOINDEX_SLUGS } from "@/lib/seo/thin-compare-noindex";
 
 /** Daily build, 26 December 2026: consoles, iPads and the Harry Potter series. */
 const UPDATED = "2026-12-26T00:00:00Z";
@@ -22,6 +23,8 @@ describe("Daily build (Dec 26 2026)", () => {
       facts: ["$649.99", "$599.99", "$899.99", "$79", "2 TB", "45%", "April 2, 2026"],
     });
     expect(page.metadata.publishedAt).toBe("2026-05-07T06:40:38.199Z");
+    // It had been noindexed as thin in the Dec 15 audit; it now has sourced content.
+    expect(THIN_COMPARE_NOINDEX_SLUGS.has("ps5-vs-ps5-pro")).toBe(false);
     const text = JSON.stringify(page);
     for (const stale of ["$499", "$399", "$799", "16.7", "8K", "825 GB usable"]) expect(text).not.toContain(stale);
   });
