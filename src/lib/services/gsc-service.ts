@@ -53,6 +53,9 @@ export interface GSCStats {
 // Token cache
 // ---------------------------------------------------------------------------
 
+/** Google answers in a second or two. Without a limit, one stalled call holds a job to its end. */
+const GOOGLE_TIMEOUT_MS = 20_000;
+
 let cachedToken: { token: string; expiresAt: number } | null = null;
 
 // ---------------------------------------------------------------------------
@@ -121,6 +124,7 @@ async function getAccessToken(): Promise<string | null> {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${jwt}`,
+      signal: AbortSignal.timeout(GOOGLE_TIMEOUT_MS),
     });
 
     if (!res.ok) {
@@ -218,6 +222,7 @@ export async function fetchGSCQueries(days = 28): Promise<GSCQuery[]> {
           rowLimit: 1000,
           dimensionFilterGroups: [],
         }),
+        signal: AbortSignal.timeout(GOOGLE_TIMEOUT_MS),
       }
     );
 

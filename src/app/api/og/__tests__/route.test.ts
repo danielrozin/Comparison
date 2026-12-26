@@ -69,6 +69,17 @@ describe("GET /api/og", () => {
     expect(drawn.texts[1]).toContain("Pokémon guide");
   }, 3_000);
 
+  it("keeps the letters of a name it cannot draw as written", async () => {
+    // U+0099 is what a wrongly decoded apostrophe leaves behind.
+    const query = `a=${encodeURIComponent("Škoda\u0099")}&b=${encodeURIComponent("Citroën")}&type=comparison`;
+    const pending = Promise.resolve(get(query)).then((response) => response.arrayBuffer());
+    await vi.advanceTimersByTimeAsync(10_000);
+    await pending;
+    expect(drawn.texts[1]).toContain("Skoda");
+    expect(drawn.texts[1]).toContain("Citroën");
+    expect(drawn.texts[1]).not.toMatch(/[\u007f-\u009f]/);
+  }, 3_000);
+
   it("falls back to the site line when nothing is left to draw", async () => {
     const pending = Promise.resolve(get(`title=${encodeURIComponent("ポケモン")}&type=blog`)).then((response) =>
       response.arrayBuffer(),

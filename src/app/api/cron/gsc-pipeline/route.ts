@@ -8,10 +8,19 @@ import { sendNotificationEmail } from "@/lib/services/email";
 export const maxDuration = 300;
 
 /**
+ * One comparison can take 17s of web search, two model calls of up to 45s and
+ * a save. None is started unless that still fits, with time left for the report.
+ */
+const ONE_COMPARISON_MAX_MS = 120_000;
+const REPORT_RESERVE_MS = 20_000;
+const LAST_START_MS = maxDuration * 1000 - ONE_COMPARISON_MAX_MS - REPORT_RESERVE_MS;
+
+/**
  * GET /api/cron/gsc-pipeline
  *
- * Daily cron (8am UTC): fetches GSC data, creates comparison pages + blog articles,
- * runs technical SEO analysis, and sends a summary email report.
+ * Daily cron (8am UTC): fetches GSC data, creates comparison pages, runs
+ * technical SEO analysis, and sends a summary email report. Blog topics are
+ * counted for the report only: posts are written and sourced by hand.
  */
 export async function GET(request: NextRequest) {
   // Verify cron secret
@@ -34,11 +43,9 @@ export async function GET(request: NextRequest) {
 
   const startTime = Date.now();
   const MAX_COMPARISONS = 10;
-  const MAX_BLOG_ARTICLES = 10;
 
   const report = {
     comparisonsCreated: [] as string[],
-    blogArticlesCreated: [] as string[],
     errors: [] as string[],
     totalOpportunities: 0,
     comparisonOpportunities: 0,
@@ -101,7 +108,13 @@ export async function GET(request: NextRequest) {
         `Generation frozen (DAN-2157): ${comparisonOpps.length} comparison opportunities collected but not generated. Set GENERATION_FREEZE=false to re-enable.`
       );
     } else {
-      for (const opp of comparisonOpps.slice(0, MAX_COMPARISONS)) {
+      const batch = comparisonOpps.slice(0, MAX_COMPARISONS);
+      for (const [index, opp] of batch.entries()) {
+        const left = batch.length - index;
+        if (Date.now() - startTime > LAST_START_MS) {
+          report.errors.push(`Out of time: ${left} comparison(s) left for the next run`);
+          break;
+        }
         try {
           const slug = `${slugify(opp.entityA!)}-vs-${slugify(opp.entityB!)}`;
           const result = await generateComparison(
@@ -116,32 +129,16 @@ export async function GET(request: NextRequest) {
             report.errors.push(
               `Comparison gen failed: ${opp.query} — ${result.error || "unknown"}`
             );
+            // The model provider refused the call (key, credit or outage), so
+            // the rest would each wait for a search and then fail the same way.
+            if (result.errorStage === "anthropic") {
+              report.errors.push(`Stopped: the AI provider refused the call, ${left - 1} comparison(s) not tried`);
+              break;
+            }
           }
         } catch (err) {
           report.errors.push(
             `Comparison error: ${opp.query} — ${err instanceof Error ? err.message : String(err)}`
-          );
-        }
-      }
-    }
-
-    // --- Generate blog articles ---
-    if (!generationFrozen) {
-      for (const opp of blogOpps.slice(0, MAX_BLOG_ARTICLES)) {
-        try {
-          const { generateBlogArticle } = await import(
-            "@/lib/services/blog-generator"
-          );
-          const article = await generateBlogArticle(opp.query, {
-            query: opp.query,
-            impressions: opp.impressions,
-          });
-          if (article) {
-            report.blogArticlesCreated.push(opp.query);
-          }
-        } catch (err) {
-          report.errors.push(
-            `Blog skipped: "${opp.query}" — ${err instanceof Error ? err.message : String(err)}`
           );
         }
       }
@@ -159,7 +156,7 @@ ${report.topIssues.length > 0 ? `\nTop Issues:\n${report.topIssues.map((i) => ` 
         : "\nTechnical SEO: No critical issues found!";
 
       await sendNotificationEmail({
-        subject: `GSC Pipeline: ${report.comparisonsCreated.length} comparisons + ${report.blogArticlesCreated.length} blogs | ${report.technicalIssues.critical} critical issues`,
+        subject: `GSC Pipeline: ${report.comparisonsCreated.length} comparisons | ${report.technicalIssues.critical} critical issues`,
         type: "gsc-pipeline",
         message: [
           `GSC Pipeline completed in ${(durationMs / 1000).toFixed(1)}s`,
@@ -167,7 +164,6 @@ ${report.topIssues.length > 0 ? `\nTop Issues:\n${report.topIssues.map((i) => ` 
           `Comparison opportunities: ${report.comparisonOpportunities}`,
           `Blog opportunities: ${report.blogOpportunities}`,
           `Comparisons created: ${report.comparisonsCreated.length} — ${report.comparisonsCreated.join(", ") || "none"}`,
-          `Blog articles created: ${report.blogArticlesCreated.length} — ${report.blogArticlesCreated.join(", ") || "none"}`,
           techSection,
           report.errors.length > 0
             ? `\nErrors (${report.errors.length}): ${report.errors.join("; ")}`
