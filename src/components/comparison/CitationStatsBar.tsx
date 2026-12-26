@@ -101,9 +101,9 @@ export function CitationStatsBar({ stats }: CitationStatsBarProps) {
               </div>
             ))}
 
-            {/* Research date */}
+            {/* Research date: when the sources were last gathered, not a content update. */}
             <time dateTime={new Date(stats.lastResearched).toISOString()} className="text-xs text-indigo-400/80 ml-auto hidden sm:block whitespace-nowrap">
-              Updated {researchDate}
+              Sources checked {researchDate}
             </time>
           </div>
 
