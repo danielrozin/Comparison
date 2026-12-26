@@ -29,6 +29,8 @@ const SLUGS = [
   "best-keurig-pods-2026-ranked-flavor-value-compatibility",
   "does-target-accept-apple-pay",
   "does-walmart-take-apple-pay",
+  // Old streaming prices, Dec 26
+  "does-hulu-have-live-sports",
 ];
 
 describe("Dec 2026 keeper rewrites", () => {

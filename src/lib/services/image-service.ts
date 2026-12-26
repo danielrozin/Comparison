@@ -10,6 +10,25 @@ const CACHE_PREFIX = "image:v2:";
 const NEG_CACHE_VALUE = "__none__";
 
 /**
+ * Entities that must not get an automatic picture, by entity slug. The lookup
+ * takes the lead image of the Wikipedia article with the entity's name, and for
+ * these that image is about something else:
+ * - trump-account: a news photo of the president at the launch event, on a
+ *   neutral savings-account page.
+ * - peacock: bird feathers, not the streaming service.
+ * They show the letter tile, unless a page sets its own picture.
+ */
+const NO_AUTO_IMAGE_SLUGS: ReadonlySet<string> = new Set(["trump-account", "peacock"]);
+
+/** Hosts the automatic lookup returns; a stored URL there wasn't chosen by hand. */
+const AUTO_IMAGE_HOST = /^https?:\/\/([a-z0-9-]+\.)*(wikimedia\.org|wikipedia\.org|clearbit\.com)\//i;
+
+/** True when `imageUrl` came from the automatic lookup and the entity opts out of it. */
+function isBlockedAutoImage(slug: string, imageUrl: string | null): boolean {
+  return NO_AUTO_IMAGE_SLUGS.has(slug) && !!imageUrl && AUTO_IMAGE_HOST.test(imageUrl);
+}
+
+/**
  * Fetch logo from Clearbit Logo API (best for brands/companies).
  * Returns URL or null.
  */
@@ -88,6 +107,9 @@ export async function fetchEntityImage(
   entityType: string,
   slug?: string
 ): Promise<string | null> {
+  // Before the cache: a picture cached earlier must not come back.
+  if (slug && NO_AUTO_IMAGE_SLUGS.has(slug)) return null;
+
   const cacheKey = `${CACHE_PREFIX}${slug || entityName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
   // Check cache first (includes negative results)
@@ -163,7 +185,10 @@ export async function enrichEntitiesWithImages<
     entityType: string;
     imageUrl: string | null;
   },
->(entities: T[]): Promise<T[]> {
+>(input: T[]): Promise<T[]> {
+  const entities = input.map((e) =>
+    isBlockedAutoImage(e.slug, e.imageUrl) ? { ...e, imageUrl: null } : e
+  );
   const needImages = entities.filter(
     (e) => !e.imageUrl || e.imageUrl.includes("ui-avatars.com")
   );
