@@ -52,10 +52,12 @@ function page(slug: string, publishedAt: string, updatedAt: string): ComparisonP
     keyDifferences: [],
     attributes: [],
     entities: [
-      { id: "a", name: "A", slug: "a" },
-      { id: "b", name: "B", slug: "b" },
+      { id: "a", name: "A", slug: "a", shortDesc: "A", imageUrl: null, entityType: "product", pros: [], cons: [], bestFor: "" },
+      { id: "b", name: "B", slug: "b", shortDesc: "B", imageUrl: null, entityType: "product", pros: [], cons: [], bestFor: "" },
     ],
     faqs: [],
+    relatedComparisons: [],
+    relatedBlogPosts: [],
     category: "technology",
     metadata: { metaTitle: "A vs B", metaDescription: "A vs B", publishedAt, updatedAt },
   } as unknown as ComparisonPageData;
