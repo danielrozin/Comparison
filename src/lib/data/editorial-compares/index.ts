@@ -119,6 +119,7 @@ import { GA4_VS_PLAUSIBLE_ANALYTICS } from "./ga4-vs-plausible-analytics";
 import { GOOGLE_ANALYTICS_VS_MICROSOFT_CLARITY } from "./google-analytics-vs-microsoft-clarity";
 import { ANDROID_VS_LINEAGEOS } from "./android-vs-lineageos";
 import { OPEN_SOURCE_VS_PROPRIETARY_SOFTWARE } from "./open-source-vs-proprietary-software";
+import { CHESS_COM_VS_LICHESS } from "./chess-com-vs-lichess";
 import { DOCTOR_VS_LAWYER } from "./doctor-vs-lawyer";
 import { PRIVATE_SCHOOL_VS_PUBLIC_SCHOOL } from "./private-school-vs-public-school";
 import { MEXICO_VS_UNITED_STATES } from "./mexico-vs-united-states";
@@ -353,6 +354,7 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [GOOGLE_ANALYTICS_VS_MICROSOFT_CLARITY.slug]: GOOGLE_ANALYTICS_VS_MICROSOFT_CLARITY,
   [ANDROID_VS_LINEAGEOS.slug]: ANDROID_VS_LINEAGEOS,
   [OPEN_SOURCE_VS_PROPRIETARY_SOFTWARE.slug]: OPEN_SOURCE_VS_PROPRIETARY_SOFTWARE,
+  [CHESS_COM_VS_LICHESS.slug]: CHESS_COM_VS_LICHESS,
   [DOCTOR_VS_LAWYER.slug]: DOCTOR_VS_LAWYER,
   [PRIVATE_SCHOOL_VS_PUBLIC_SCHOOL.slug]: PRIVATE_SCHOOL_VS_PUBLIC_SCHOOL,
   [MEXICO_VS_UNITED_STATES.slug]: MEXICO_VS_UNITED_STATES,
