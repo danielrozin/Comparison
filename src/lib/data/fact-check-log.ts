@@ -5,7 +5,7 @@
 // this module exposes them so pages can render "Sources checked" and /corrections
 // can list every correction we made.
 
-import { COMPARE_CONTENT_OVERRIDES } from "@/lib/data/compare-content-overrides";
+import { COMPARE_CONTENT_OVERRIDES, NOV_2026_CHECK_DATE } from "@/lib/data/compare-content-overrides";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 import { findRepoBlogOverride, listRepoBlogOverrideSlugs } from "@/lib/data/nba-season-preview-blog";
 import type { FactCheckCredit } from "@/lib/data/compare-content-overrides";
@@ -25,8 +25,7 @@ export interface FactCheckEntry {
   credit?: FactCheckCredit;
 }
 
-/** Date the Nov 2026 fact-check rounds (PRs #573–#575) were researched and shipped. */
-export const NOV_2026_CHECK_DATE = "2026-11-30";
+export { NOV_2026_CHECK_DATE };
 
 // Page H1s at the time of the check, so the log reads as page names, not slugs.
 const TITLES: Record<string, string> = {

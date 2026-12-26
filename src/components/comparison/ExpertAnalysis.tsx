@@ -3,20 +3,24 @@ import Link from "next/link";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
 import { SITE_URL } from "@/lib/utils/constants";
+import { pageDateLine } from "@/lib/seo/content-dates";
 
 interface ExpertAnalysisProps {
   analysis: string;
   entityAName: string;
   entityBName: string;
   updatedAt: string;
+  /** When set, a page unchanged since it went live reads "Published" instead of "Updated". */
+  publishedAt?: string | null;
   /** Compare slug. Daniel's byline renders only when this slug is on HUMAN_REVIEWED_SLUGS. */
   slug?: string;
   /** Overrides the default "Analysis: A vs B" heading (used for 3-way pages). */
   heading?: string;
 }
 
-export function ExpertAnalysis({ analysis, entityAName, entityBName, updatedAt, slug, heading }: ExpertAnalysisProps) {
+export function ExpertAnalysis({ analysis, entityAName, entityBName, updatedAt, publishedAt, slug, heading }: ExpertAnalysisProps) {
   if (!analysis) return null;
+  const dateLine = pageDateLine(publishedAt, updatedAt) ?? { label: "Updated", iso: updatedAt };
 
   const humanReviewed = isHumanReviewedSlug(slug);
   const paragraphs = analysis.split(/\n\n+/).filter(Boolean);
@@ -67,10 +71,10 @@ export function ExpertAnalysis({ analysis, entityAName, entityBName, updatedAt, 
                 </>
               )}
               <time
-                dateTime={updatedAt}
+                dateTime={dateLine.iso}
                 className="text-xs text-text-secondary"
               >
-                Updated {new Date(updatedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+                {dateLine.label} {new Date(dateLine.iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
               </time>
             </div>
           </div>
