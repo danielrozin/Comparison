@@ -58,7 +58,7 @@ import { generateResources } from "@/lib/services/resources";
 import { getPartnerReviews } from "@/lib/data/partner-reviews";
 import { enrichEntitiesWithAffiliateLinks } from "@/lib/services/affiliate";
 import { applyAffiliateCompareRule, classifyAffiliateCompare } from "@/lib/affiliate/buyable-compare";
-import { enrichEntitiesWithImages } from "@/lib/services/image-service";
+import { enrichEntitiesWithImages, isBlockedAutoImage } from "@/lib/services/image-service";
 import {
   parseComparisonSlug,
   sortComparisonSlug,
@@ -695,7 +695,10 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   });
   const mergedEntities = applyAffiliateCompareRule(entitiesWithAffiliates, affiliateClass).map((e, i) => ({
     ...e,
-    imageUrl: entitiesWithImages[i]?.imageUrl || e.imageUrl,
+    // Without the check, `||` would bring back a stored picture the entity opted out of.
+    imageUrl:
+      entitiesWithImages[i]?.imageUrl ||
+      (isBlockedAutoImage(e.slug, e.imageUrl) ? null : e.imageUrl),
   }));
 
   // Same robots status the entity page uses. Only published entities may be
@@ -1176,6 +1179,7 @@ export default function ComparisonPage(props: Props) {
       {isHumanReviewedSlug(slug) && (
       <AuthorByline
         updatedAt={comparison.metadata.updatedAt}
+        publishedAt={comparison.metadata.publishedAt}
         isHumanReviewed
         wordCount={[
           comparison.shortAnswer,
@@ -1459,6 +1463,7 @@ export default function ComparisonPage(props: Props) {
               entityAName={comparison.entities[0]?.name ?? ""}
               entityBName={comparison.entities[1]?.name ?? ""}
               updatedAt={comparison.metadata.updatedAt}
+              publishedAt={comparison.metadata.publishedAt}
             />
           )}
 
@@ -1627,6 +1632,7 @@ function MultiEntityLayout({
       {isHumanReviewedSlug(slug) && (
       <AuthorByline
         updatedAt={comparison.metadata.updatedAt}
+        publishedAt={comparison.metadata.publishedAt}
         isHumanReviewed
         wordCount={[
           comparison.shortAnswer,
@@ -1756,6 +1762,7 @@ function MultiEntityLayout({
               heading={`Analysis: ${comparison.entities.map((entity) => entity.name).join(" vs ")}`}
               slug={comparison.slug}
               updatedAt={comparison.metadata.updatedAt}
+              publishedAt={comparison.metadata.publishedAt}
             />
           )}
 
