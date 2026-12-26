@@ -27,6 +27,7 @@ import { MARVEL_MOVIES_RANKED_FAQS } from "@/lib/data/marvel-movies-ranked-blog"
 import { KDENLIVE_SHOTCUT_RESOLVE_FAQS } from "@/lib/data/kdenlive-shotcut-resolve-blog";
 import { FREE_WORD_ALTERNATIVE_MAC_FAQS } from "@/lib/data/free-word-alternative-mac-blog";
 import { BEST_STREAMING_2026_BLOG_SLUG, BEST_STREAMING_2026_FAQS } from "@/lib/data/best-streaming-2026-blog";
+import { DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG, DISNEY_PLUS_VS_PEACOCK_FAQS } from "@/lib/data/disney-plus-vs-peacock-blog";
 import { BEST_FOOD_DELIVERY_BLOG_SLUG, BEST_FOOD_DELIVERY_FAQS } from "@/lib/data/best-food-delivery-apps-blog";
 import { CHASE_CAPITAL_ONE_BLOG_SLUG, CHASE_CAPITAL_ONE_FAQS } from "@/lib/data/chase-capital-one-blog";
 import { MARCUS_HYSA_BLOG_SLUG, MARCUS_HYSA_FAQS } from "@/lib/data/marcus-hysa-blog";
@@ -93,6 +94,7 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   [TAX_BRACKETS_BLOG_SLUG]: { faqs: TAX_BRACKETS_FAQS },
   [HULU_LIVE_SPORTS_BLOG_SLUG]: { faqs: HULU_LIVE_SPORTS_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
+  [DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG]: { faqs: DISNEY_PLUS_VS_PEACOCK_FAQS },
   [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
   [CHASE_CAPITAL_ONE_BLOG_SLUG]: { faqs: CHASE_CAPITAL_ONE_FAQS },
   [MARCUS_HYSA_BLOG_SLUG]: { faqs: MARCUS_HYSA_FAQS },

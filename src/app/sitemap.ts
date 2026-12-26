@@ -139,7 +139,7 @@ export default async function sitemap({
       { url: `${SITE_URL}/studies/most-compared-brands-2026`, lastModified: STUDIES_DATE, changeFrequency: "weekly", priority: 0.8 },
       { url: `${SITE_URL}/studies/b2b-saas-comparison-report-2026`, lastModified: STUDIES_DATE, changeFrequency: "weekly", priority: 0.8 },
       { url: `${SITE_URL}/studies/investing-comparison-report-2026`, lastModified: STUDIES_DATE, changeFrequency: "weekly", priority: 0.8 },
-      { url: `${SITE_URL}/studies/streaming-prices-december-2026`, lastModified: "2026-12-03", changeFrequency: "monthly", priority: 0.8 },
+      { url: `${SITE_URL}/studies/streaming-prices-december-2026`, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.8 },
       { url: `${SITE_URL}/corrections`, lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.5 },
       // Curated comparison landing pages
       { url: `${SITE_URL}/llm-comparisons`, lastModified: LLM_COMPARISONS_LAST_UPDATED, changeFrequency: "weekly", priority: 0.9 },

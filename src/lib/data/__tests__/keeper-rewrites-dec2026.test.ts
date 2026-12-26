@@ -5,6 +5,7 @@ import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 
 const SLUGS = [
   "best-streaming-services-of-2026-top-picks-for-movies-tv-sports",
+  "disney-plus-vs-peacock-2026-which-streaming-service-is-worth-it",
   "best-food-delivery-apps-2026-a-complete-comparison",
   "is-chase-owned-by-capital-one-the-relationship-explained",
   "marcus-goldman-sachs-hysa-rate-2026",
