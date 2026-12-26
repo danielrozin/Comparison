@@ -5,6 +5,8 @@ import { findRepoBlogArticle } from "@/lib/data/nba-season-preview-blog";
 import { PS5_OR_XBOX_BLOG_SLUG } from "@/lib/data/ps5-or-xbox-blog";
 import { getEditorialComparison } from "../index";
 import { THIN_COMPARE_NOINDEX_SLUGS } from "@/lib/seo/thin-compare-noindex";
+import { getSharedNamePicture } from "@/lib/data/shared-name-pictures";
+import { getEntityPicture } from "@/lib/data/entity-pictures";
 
 /** Daily build, 26 December 2026: consoles, iPads and the Harry Potter series. */
 const UPDATED = "2026-12-26T00:00:00Z";
@@ -70,7 +72,19 @@ describe("Daily build (Dec 26 2026)", () => {
       sourceHosts: HP_HOSTS,
       facts: ["December 25, 2026", "February 7, 2027", "152 minutes", "Nick Frost", "Warwick Davis", "Peeves", "eight episodes"],
     });
-    for (const entity of page.entities) expect(entity.imageUrl).toBeNull();
+    for (const entity of page.entities) {
+      expect(entity.imageUrl).toBeNull();
+      // The automatic lookup must never fill in a cast photo.
+      expect(getSharedNamePicture(entity.name)).toBeNull();
+      expect(getEntityPicture(entity.slug)).toBeNull();
+    }
+  });
+
+  it("console and iPad sides have hand-picked pictures, except the PS5 Pro", () => {
+    for (const slug of ["ps5", "xbox-series-x", "xbox-series-s", "ipad", "ipad-air", "ipad-pro"]) {
+      expect(getEntityPicture(slug)).toMatch(/^https:\/\//);
+    }
+    expect(getEntityPicture("ps5-pro")).toBeNull();
   });
 
   it("adds the console pages and post to a game consoles hub", () => {
