@@ -67,9 +67,6 @@ type WikipediaPicture = { url: string | null; failed: boolean };
 async function fetchFromWikipedia(entityName: string): Promise<WikipediaPicture> {
   try {
     const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(entityName)}`;
-    // Wikipedia throttles this placeholder contact (429). Naming the site here
-    // makes lookups succeed again, but by name alone: "Paddle" (payments) came
-    // back as a boat paddle. Review the names first, then change it.
     const res = await fetch(url, {
       headers: { "User-Agent": "ComparisonApp/1.0 (contact@example.com)" },
       signal: AbortSignal.timeout(5000),
