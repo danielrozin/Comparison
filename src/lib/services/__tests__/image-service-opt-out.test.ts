@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const redisGet = vi.fn(async () => "https://upload.wikimedia.org/cached-photo.jpg");
 vi.mock("@/lib/services/redis", () => ({ getRedis: () => ({ get: redisGet, set: vi.fn() }) }));
 
-const { enrichEntitiesWithImages, fetchEntityImage } = await import("@/lib/services/image-service");
+const { enrichEntitiesWithImages, fetchEntityImage, isBlockedAutoImage } = await import("@/lib/services/image-service");
 
 const entity = (slug: string, name: string, imageUrl: string | null = null) => ({
   slug,
@@ -42,6 +42,14 @@ describe("entities that opt out of the automatic picture", () => {
     expect(auto.imageUrl).toBeNull();
     expect(own.imageUrl).toBe("https://www.aversusb.net/images/peacock-logo.png");
     expect(other.imageUrl).toBe("https://upload.wikimedia.org/hulu-logo.png");
+  });
+
+  it("only blocks automatic pictures, and only for the listed entities", () => {
+    const wiki = "https://upload.wikimedia.org/x.jpg";
+    expect(isBlockedAutoImage("trump-account", wiki)).toBe(true);
+    expect(isBlockedAutoImage("trump-account", null)).toBe(false);
+    expect(isBlockedAutoImage("peacock", "https://www.aversusb.net/images/peacock-logo.png")).toBe(false);
+    expect(isBlockedAutoImage("hulu", wiki)).toBe(false);
   });
 
   it("other entities still get their picture", async () => {

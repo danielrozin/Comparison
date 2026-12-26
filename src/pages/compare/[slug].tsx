@@ -58,7 +58,7 @@ import { generateResources } from "@/lib/services/resources";
 import { getPartnerReviews } from "@/lib/data/partner-reviews";
 import { enrichEntitiesWithAffiliateLinks } from "@/lib/services/affiliate";
 import { applyAffiliateCompareRule, classifyAffiliateCompare } from "@/lib/affiliate/buyable-compare";
-import { enrichEntitiesWithImages } from "@/lib/services/image-service";
+import { enrichEntitiesWithImages, isBlockedAutoImage } from "@/lib/services/image-service";
 import {
   parseComparisonSlug,
   sortComparisonSlug,
@@ -695,7 +695,10 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   });
   const mergedEntities = applyAffiliateCompareRule(entitiesWithAffiliates, affiliateClass).map((e, i) => ({
     ...e,
-    imageUrl: entitiesWithImages[i]?.imageUrl || e.imageUrl,
+    // Without the check, `||` would bring back a stored picture the entity opted out of.
+    imageUrl:
+      entitiesWithImages[i]?.imageUrl ||
+      (isBlockedAutoImage(e.slug, e.imageUrl) ? null : e.imageUrl),
   }));
 
   // Same robots status the entity page uses. Only published entities may be

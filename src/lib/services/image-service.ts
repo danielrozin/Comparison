@@ -24,7 +24,7 @@ const NO_AUTO_IMAGE_SLUGS: ReadonlySet<string> = new Set(["trump-account", "peac
 const AUTO_IMAGE_HOST = /^https?:\/\/([a-z0-9-]+\.)*(wikimedia\.org|wikipedia\.org|clearbit\.com)\//i;
 
 /** True when `imageUrl` came from the automatic lookup and the entity opts out of it. */
-function isBlockedAutoImage(slug: string, imageUrl: string | null): boolean {
+export function isBlockedAutoImage(slug: string, imageUrl: string | null): boolean {
   return NO_AUTO_IMAGE_SLUGS.has(slug) && !!imageUrl && AUTO_IMAGE_HOST.test(imageUrl);
 }
 
