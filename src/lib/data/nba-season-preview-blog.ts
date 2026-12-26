@@ -57,6 +57,7 @@ import { NEWSLETTER_PLATFORM_COSTS_ARTICLE } from "@/lib/data/newsletter-platfor
 import { LLC_FORMATION_COST_ARTICLE } from "@/lib/data/llc-formation-cost-blog";
 import { BUDGETING_APP_COSTS_ARTICLE } from "@/lib/data/budgeting-app-costs-blog";
 import { BABBEL_COST_ARTICLE } from "@/lib/data/babbel-cost-blog";
+import { PS5_OR_XBOX_ARTICLE } from "@/lib/data/ps5-or-xbox-blog";
 import { ZERO_BASED_BUDGETING_ARTICLE } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_ARTICLE } from "@/lib/data/tax-brackets-blog";
 import { HULU_LIVE_SPORTS_ARTICLE, HULU_LIVE_SPORTS_BLOG_SLUG } from "@/lib/data/hulu-live-sports-blog";
@@ -234,6 +235,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   LLC_FORMATION_COST_ARTICLE,
   BUDGETING_APP_COSTS_ARTICLE,
   BABBEL_COST_ARTICLE,
+  PS5_OR_XBOX_ARTICLE,
   ZERO_BASED_BUDGETING_ARTICLE,
   TAX_BRACKETS_ARTICLE,
   HULU_LIVE_SPORTS_ARTICLE,

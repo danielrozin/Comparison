@@ -207,6 +207,11 @@ import { MONARCH_MONEY_VS_ROCKET_MONEY } from "./monarch-money-vs-rocket-money";
 import { MONARCH_MONEY_VS_COPILOT_MONEY } from "./monarch-money-vs-copilot-money";
 import { DUOLINGO_VS_BABBEL } from "./duolingo-vs-babbel";
 import { BABBEL_VS_ROSETTA_STONE } from "./babbel-vs-rosetta-stone";
+import { PS5_VS_PS5_PRO } from "./ps5-vs-ps5-pro";
+import { XBOX_SERIES_X_VS_XBOX_SERIES_S } from "./xbox-series-x-vs-xbox-series-s";
+import { IPAD_VS_IPAD_AIR } from "./ipad-vs-ipad-air";
+import { IPAD_AIR_VS_IPAD_PRO } from "./ipad-air-vs-ipad-pro";
+import { HARRY_POTTER_SERIES_VS_MOVIES } from "./harry-potter-series-vs-movies";
 import { YNAB_VS_EVERYDOLLAR } from "./ynab-vs-everydollar";
 import { YNAB_VS_ROCKET_MONEY } from "./ynab-vs-rocket-money";
 import { COPILOT_MONEY_VS_YNAB } from "./copilot-money-vs-ynab";
@@ -444,6 +449,11 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [MONARCH_MONEY_VS_COPILOT_MONEY.slug]: MONARCH_MONEY_VS_COPILOT_MONEY,
   [DUOLINGO_VS_BABBEL.slug]: DUOLINGO_VS_BABBEL,
   [BABBEL_VS_ROSETTA_STONE.slug]: BABBEL_VS_ROSETTA_STONE,
+  [PS5_VS_PS5_PRO.slug]: PS5_VS_PS5_PRO,
+  [XBOX_SERIES_X_VS_XBOX_SERIES_S.slug]: XBOX_SERIES_X_VS_XBOX_SERIES_S,
+  [IPAD_VS_IPAD_AIR.slug]: IPAD_VS_IPAD_AIR,
+  [IPAD_AIR_VS_IPAD_PRO.slug]: IPAD_AIR_VS_IPAD_PRO,
+  [HARRY_POTTER_SERIES_VS_MOVIES.slug]: HARRY_POTTER_SERIES_VS_MOVIES,
   [YNAB_VS_EVERYDOLLAR.slug]: YNAB_VS_EVERYDOLLAR,
   [YNAB_VS_ROCKET_MONEY.slug]: YNAB_VS_ROCKET_MONEY,
   [COPILOT_MONEY_VS_YNAB.slug]: COPILOT_MONEY_VS_YNAB,

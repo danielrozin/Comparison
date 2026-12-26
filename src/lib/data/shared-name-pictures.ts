@@ -44,6 +44,10 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["ps5 pro", null], // the standard PS5
   ["ultrasonic humidifier", null], // a furnace humidifier
   ["wegovy", null], // an Ozempic pen, the drug it is compared with
+
+  // Never a cast photo: many of the HBO series' actors are children
+  ["harry potter hbo series", null],
+  ["harry potter movies", null],
 ]);
 
 /**

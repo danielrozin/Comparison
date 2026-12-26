@@ -178,7 +178,6 @@ export const THIN_COMPARE_NOINDEX_SLUGS: ReadonlySet<string> = new Set([
   "pinecone-vs-weaviate",
   "prebiotic-vs-probiotic",
   "prefect-vs-temporal",
-  "ps5-vs-ps5-pro",
   "quickbooks-desktop-vs-quickbooks-online",
   "quickbooks-vs-wave",
   "react-vs-svelte",
