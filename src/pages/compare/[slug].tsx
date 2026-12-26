@@ -76,6 +76,7 @@ import { VerdictPickButton } from "@/components/comparison/VerdictPickButton";
 import { VpnDealBox } from "@/components/comparison/VpnDealBox";
 import { FocusedCompareSlot } from "@/components/comparison/FocusedCompareSlot";
 import { CompareChangeAlert } from "@/components/comparison/CompareChangeAlert";
+import { compareCtaIntent, showsProLines } from "@/lib/monetization/compare-cta-intent";
 import { KeyDifferencesSummary } from "@/components/comparison/KeyDifferencesSummary";
 import { ShortAnswerBlock } from "@/components/comparison/ShortAnswerBlock";
 import { applyCompareContentOverride } from "@/lib/data/compare-content-overrides";
@@ -1115,6 +1116,8 @@ export default function ComparisonPage(props: Props) {
   }
 
   const { comparison, slug, sidebarComparisons, nextStepChips, underVerdictChips, videoMeta, hasSelfHostedVideo, jsonLd, claimReviewJsonLd } = props;
+  // Fix 6 (Dec 2026): Pro lines only where a membership fits the reader.
+  const showProLines = showsProLines(compareCtaIntent(comparison.entities, comparison.category));
 
   const winnerSide = (() => {
     const wn = comparison.quickAnswer?.winnerName;
@@ -1162,13 +1165,15 @@ export default function ComparisonPage(props: Props) {
             slug={slug}
             chips={topNextStepChips(underVerdictChips, nextStepChips)}
           />
-          <SoftPricingLine
-            src={`compare-${slug}`}
-            placement="under-verdict-pro"
-            lead=""
-            label={UNDER_VERDICT_PRO_LABEL}
-            className="hidden sm:block text-center leading-snug break-words"
-          />
+          {showProLines && (
+            <SoftPricingLine
+              src={`compare-${slug}`}
+              placement="under-verdict-pro"
+              lead=""
+              label={UNDER_VERDICT_PRO_LABEL}
+              className="hidden sm:block text-center leading-snug break-words"
+            />
+          )}
         </div>
       </div>
 
@@ -1321,7 +1326,7 @@ export default function ComparisonPage(props: Props) {
       )}
 
       {/* Trial offer right after the reader has the answer. */}
-      {(comparison.verdict || comparison.shortAnswer) && (
+      {showProLines && (comparison.verdict || comparison.shortAnswer) && (
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-1">
           <SoftPricingLine
             src={`compare-${slug}`}
@@ -1573,6 +1578,8 @@ function MultiEntityLayout({
   smartReviews: SmartReviewEntry[];
   jsonLd: string;
 }) {
+  // Fix 6 (Dec 2026): Pro lines only where a membership fits the reader.
+  const showProLines = showsProLines(compareCtaIntent(comparison.entities, comparison.category));
   const n = comparison.entities.length;
   return (
     <>
@@ -1593,13 +1600,15 @@ function MultiEntityLayout({
             slug={slug}
             chips={topNextStepChips(underVerdictChips, nextStepChips)}
           />
-          <SoftPricingLine
-            src={`compare-${slug}`}
-            placement="under-verdict-pro"
-            lead=""
-            label={UNDER_VERDICT_PRO_LABEL}
-            className="hidden sm:block text-center leading-snug break-words"
-          />
+          {showProLines && (
+            <SoftPricingLine
+              src={`compare-${slug}`}
+              placement="under-verdict-pro"
+              lead=""
+              label={UNDER_VERDICT_PRO_LABEL}
+              className="hidden sm:block text-center leading-snug break-words"
+            />
+          )}
         </div>
       </div>
 
@@ -1724,13 +1733,15 @@ function MultiEntityLayout({
                 <h2 className="text-2xl font-display font-bold text-text">Verdict</h2>
               </div>
               <p className="text-base text-text leading-relaxed whitespace-pre-line">{comparison.verdict}</p>
-              <SoftPricingLine
-                src={`compare-${slug}`}
-                placement="verdict-trial"
-                lead=""
-                label={VERDICT_TRIAL_LABEL}
-                className="mt-4 leading-snug break-words"
-              />
+              {showProLines && (
+                <SoftPricingLine
+                  src={`compare-${slug}`}
+                  placement="verdict-trial"
+                  lead=""
+                  label={VERDICT_TRIAL_LABEL}
+                  className="mt-4 leading-snug break-words"
+                />
+              )}
             </section>
           )}
 
