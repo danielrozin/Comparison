@@ -54,6 +54,7 @@ import { NEWSLETTER_PLATFORM_COSTS_BLOG_SLUG, NEWSLETTER_PLATFORM_COSTS_FAQS } f
 import { LLC_FORMATION_COST_BLOG_SLUG, LLC_FORMATION_COST_FAQS } from "@/lib/data/llc-formation-cost-blog";
 import { BUDGETING_APP_COSTS_BLOG_SLUG, BUDGETING_APP_COSTS_FAQS } from "@/lib/data/budgeting-app-costs-blog";
 import { BABBEL_COST_BLOG_SLUG, BABBEL_COST_FAQS } from "@/lib/data/babbel-cost-blog";
+import { PS5_OR_XBOX_BLOG_SLUG, PS5_OR_XBOX_FAQS } from "@/lib/data/ps5-or-xbox-blog";
 import { ZERO_BASED_BUDGETING_BLOG_SLUG, ZERO_BASED_BUDGETING_FAQS } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_BLOG_SLUG, TAX_BRACKETS_FAQS } from "@/lib/data/tax-brackets-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
@@ -88,6 +89,7 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   [LLC_FORMATION_COST_BLOG_SLUG]: { faqs: LLC_FORMATION_COST_FAQS },
   [BUDGETING_APP_COSTS_BLOG_SLUG]: { faqs: BUDGETING_APP_COSTS_FAQS },
   [BABBEL_COST_BLOG_SLUG]: { faqs: BABBEL_COST_FAQS },
+  [PS5_OR_XBOX_BLOG_SLUG]: { faqs: PS5_OR_XBOX_FAQS },
   [ZERO_BASED_BUDGETING_BLOG_SLUG]: { faqs: ZERO_BASED_BUDGETING_FAQS },
   [TAX_BRACKETS_BLOG_SLUG]: { faqs: TAX_BRACKETS_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },

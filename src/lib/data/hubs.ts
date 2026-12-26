@@ -565,6 +565,114 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: null,
   },
 
+  "game-consoles": {
+    slug: "game-consoles",
+    title: "Game Consoles Compared: PS5, PS5 Pro, Xbox Series X & Series S (December 2026)",
+    description:
+      "Compare PS5, PS5 Pro, Xbox Series X and Xbox Series S side by side: December 2026 US prices, disc drives, storage, 4K vs 1440p and which console fits you.",
+    h1: "Game Console Comparison Hub (2026)",
+    intro:
+      "New consoles cost $499.99 to $899.99 in the US after Sony raised prices on April 2, 2026 and Xbox on August 1, 2026. The Xbox Series S is the cheapest at $499.99 and aims at 1440p. For a 4K TV, the PS5 is $649.99 with a disc drive, the Xbox Series X $799.99, and the PS5 Pro $899.99 with no drive. Prices on this hub are list prices read from Sony and Microsoft in December 2026.",
+    comparisonSlugs: [
+      "ps5-vs-ps5-pro",
+      "xbox-series-x-vs-xbox-series-s",
+      "ps5-vs-xbox-series-x",
+      "ps5-pro-vs-xbox-series-x",
+    ],
+    lineupBlocks: [
+      {
+        id: "which-console",
+        heading: "PS5 or Xbox: which console to buy",
+        intro: "Every PS5 and Xbox at December 2026 prices, with the disc drive, storage and screen each one suits.",
+        updated: "2026-12-26",
+        links: [],
+        articles: [
+          {
+            href: "/blog/ps5-or-xbox",
+            label: "PS5 or Xbox: which console should you buy?",
+            note: "From the $499.99 Series S to the $899.99 PS5 Pro, and which fits your TV and budget.",
+          },
+        ],
+        sources: [
+          { label: "PlayStation Blog: New price changes (March 27, 2026)", url: "https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/" },
+          { label: "Xbox Wire: Updated Xbox console prices (June 25, 2026)", url: "https://news.xbox.com/en-us/2026/06/25/xbox-console-price-update/" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the cheapest new console?",
+        a: "The Xbox Series S at $499.99 with 512GB. It's all-digital and aimed at 1440p screens. The cheapest PlayStation is the PS5 Digital Edition at $599.99. US list prices as of December 2026.",
+      },
+      {
+        q: "Which consoles play discs?",
+        a: "The PS5 ($649.99) and the Xbox Series X ($799.99) have disc drives. The PS5 Digital Edition and PS5 Pro can add Sony's $79 Disc Drive. The Series S and Series X Digital Edition can't play discs.",
+      },
+      {
+        q: "Is the PS5 Pro worth it?",
+        a: "On a 4K TV, for big new games, it can be: Sony says it renders up to 45% faster than the PS5 and it adds AI upscaling and 2TB. At $899.99 it costs $250 more than the PS5, and the drive is extra.",
+      },
+      {
+        q: "Why did console prices go up in 2026?",
+        a: "Sony raised PS5 prices from April 2, 2026, and Xbox raised its console prices from August 1, 2026, by $100 on 512GB models and $150 on 1TB models.",
+      },
+    ],
+    categoryAnchor: "technology/gaming-tech",
+  },
+
+  "streaming-services": {
+    slug: "streaming-services",
+    title: "Streaming Services Compared: HBO Max, Netflix, Disney+, Hulu & Live TV (2026)",
+    description:
+      "Compare streaming services side by side: HBO Max, Netflix, Disney+, Hulu, Peacock and live TV services like YouTube TV, plus what's new, like HBO's Harry Potter series.",
+    h1: "Streaming Service Comparison Hub (2026)",
+    intro:
+      "The comparisons below put the big streaming services side by side on price, what each library holds, ads, screens and live TV. Prices change often, so each page gives the month it was read. New this month: HBO's Harry Potter series, which streams on every HBO Max plan.",
+    comparisonSlugs: [
+      "hbo-max-vs-netflix",
+      "disney-plus-vs-hulu",
+      "disney-vs-netflix",
+      "hulu-vs-peacock",
+      "apple-tv-plus-vs-disney-plus",
+      "youtube-tv-vs-hulu-live",
+    ],
+    lineupBlocks: [
+      {
+        id: "harry-potter-series",
+        heading: "New on HBO Max: the Harry Potter series",
+        intro:
+          "HBO's Harry Potter and the Philosopher's Stone premiered on December 25, 2026, with new episodes on Sundays until February 7, 2027. How it compares with the 2001 film, and who plays whom.",
+        updated: "2026-12-26",
+        links: [
+          {
+            slug: "harry-potter-series-vs-movies",
+            label: "Harry Potter series vs movies",
+            note: "Eight episodes vs a 152-minute film, the new cast and what the film cut.",
+          },
+        ],
+        sources: [
+          { label: "HBO Max Help: Harry Potter on HBO Max", url: "https://help.hbomax.com/VC/Answer/Detail/000002823" },
+          { label: "Harry Potter: Every actor confirmed for the HBO series", url: "https://www.harrypotter.com/features/every-actor-confirmed-for-hbo-original-series-harry-potter" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Where can I watch the new Harry Potter series?",
+        a: "On HBO and HBO Max. Every HBO Max plan includes it, and new episodes come out on Sundays until February 7, 2027.",
+      },
+      {
+        q: "Which streaming services include live TV?",
+        a: "YouTube TV and Hulu + Live TV carry live channels, including local networks and sports, in one monthly plan. The YouTube TV vs Hulu + Live TV comparison has current prices and channels.",
+      },
+      {
+        q: "How do I pick a streaming service?",
+        a: "Start with the shows and sports you watch most, then compare the price of the plan you'd actually use, with or without ads, and how many screens you need at once.",
+      },
+    ],
+    categoryAnchor: "entertainment/streaming-services",
+  },
+
   "vps-hosting": {
     slug: "vps-hosting",
     title: "VPS Hosting Compared: Hostinger, DigitalOcean, Hetzner & n8n Hosting (December 2026)",
@@ -687,6 +795,8 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "samsung-galaxy-s25-ultra-vs-galaxy-s25-plus",
       "iphone-duo-vs-galaxy-z-fold-8",
       "iphone-duo-vs-iphone-18-pro-max",
+      "ipad-vs-ipad-air",
+      "ipad-air-vs-ipad-pro",
     ],
     lineupBlocks: [
       {
@@ -743,6 +853,34 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
             label: "Apple Newsroom: Apple unveils iPhone Duo (September 9, 2026)",
             url: "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/",
           },
+        ],
+      },
+      {
+        id: "ipad-lineup",
+        heading: "iPad lineup: iPad, iPad Air and iPad Pro",
+        intro:
+          "Apple's iPads start at $449 for the iPad with A16, $749 for the iPad Air with M4 and $1,199 for the iPad Pro with M5, at December 2026 US prices. Apple Intelligence needs an M1 or later chip on a full-size iPad, so it runs on the Air and Pro but not the A16 iPad.",
+        updated: "2026-12-26",
+        links: [
+          {
+            slug: "ipad-vs-ipad-air",
+            label: "iPad vs iPad Air",
+            note: "$449 vs $749: Apple Intelligence, M4 and Apple Pencil Pro for $300 more.",
+          },
+          {
+            slug: "ipad-air-vs-ipad-pro",
+            label: "iPad Air vs iPad Pro",
+            note: "$749 vs $1,199: the OLED ProMotion screen, Thunderbolt and Face ID.",
+          },
+          {
+            slug: "ipad-air-vs-ipad-mini",
+            label: "iPad Air vs iPad mini",
+            note: "The full-size Air or the 8.5-inch mini.",
+          },
+        ],
+        sources: [
+          { label: "Apple: Buy iPad", url: "https://www.apple.com/shop/buy-ipad" },
+          { label: "Apple Support: Get started with Apple Intelligence", url: "https://support.apple.com/en-us/121115" },
         ],
       },
     ],
