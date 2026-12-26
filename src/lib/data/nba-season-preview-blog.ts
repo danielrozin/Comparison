@@ -58,6 +58,7 @@ import { BUDGETING_APP_COSTS_ARTICLE } from "@/lib/data/budgeting-app-costs-blog
 import { BABBEL_COST_ARTICLE } from "@/lib/data/babbel-cost-blog";
 import { ZERO_BASED_BUDGETING_ARTICLE } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_ARTICLE } from "@/lib/data/tax-brackets-blog";
+import { HULU_LIVE_SPORTS_ARTICLE, HULU_LIVE_SPORTS_BLOG_SLUG } from "@/lib/data/hulu-live-sports-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -233,6 +234,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   BABBEL_COST_ARTICLE,
   ZERO_BASED_BUDGETING_ARTICLE,
   TAX_BRACKETS_ARTICLE,
+  HULU_LIVE_SPORTS_ARTICLE,
 ];
 
 /**
@@ -277,6 +279,7 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   BEST_PASSWORD_MANAGERS_BLOG_SLUG,
   BEST_LIVE_TV_BLOG_SLUG,
   AMEX_ZELLE_BLOG_SLUG,
+  HULU_LIVE_SPORTS_BLOG_SLUG,
 ]);
 
 export function findRepoBlogOverride(slug: string): BlogArticle | null {
