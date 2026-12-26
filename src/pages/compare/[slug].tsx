@@ -359,7 +359,7 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
   // "hulu live vs youtube tv" ~4,800/mo at 16. The stored Norton/McAfee meta
   // description still quoted the retired 99.7% vs 98.5% detection figures; this
   // one uses only the AV-TEST result checked in the Nov 2026 fact-fix round.
-  // The YouTube TV/Hulu description states no prices until they are checked.
+  // The YouTube TV/Hulu prices match the repo page, sourced 25 December 2026.
   "mcafee-vs-norton": {
     title: "Norton vs McAfee 2026: Which Antivirus Is Better?",
     description:
@@ -368,7 +368,7 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
   "youtube-tv-vs-hulu-live": {
     title: "Hulu Live TV vs YouTube TV 2026: Which Is Worth It?",
     description:
-      "Hulu + Live TV or YouTube TV? Compare monthly price, channels, cloud DVR, live sports and the streaming apps each plan includes, then see which to pick.",
+      "YouTube TV is $89.99 a month and Hulu + Live TV is $99.99 with Disney+, Hulu and ESPN Select. Compare channels, DVR, screens and the January 2027 price rise.",
   },
 };
 

@@ -685,15 +685,27 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "macbook-air-vs-dell-xps",
       "iphone-16-pro-vs-iphone-16-pro-max",
       "samsung-galaxy-s25-ultra-vs-galaxy-s25-plus",
+      "iphone-duo-vs-galaxy-z-fold-8",
+      "iphone-duo-vs-iphone-18-pro-max",
     ],
     lineupBlocks: [
       {
         id: "iphone-2026-lineup",
         heading: "iPhone 2026 lineup: 17 Pro Max, 18 Pro Max and iPhone Duo",
         intro:
-          "Apple announced iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo, its first foldable iPhone, on September 9, 2026. iPhone 18 Pro and iPhone 18 Pro Max went on sale on September 18, 2026, and iPhone Duo goes on sale on October 23, 2026. These comparisons put the 2026 Pro models next to last year's iPhone 17 Pro and iPhone 17 Pro Max.",
-        updated: "2026-10-19",
+          "Apple announced iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo, its first foldable iPhone, on September 9, 2026. iPhone 18 Pro and iPhone 18 Pro Max went on sale on September 18, 2026, and iPhone Duo on October 23, 2026. These comparisons put the 2026 models next to each other, last year's iPhone 17 Pro line and Samsung's Galaxy Z Fold8.",
+        updated: "2026-12-25",
         links: [
+          {
+            slug: "iphone-duo-vs-iphone-18-pro-max",
+            label: "iPhone Duo vs iPhone 18 Pro Max",
+            note: "The folding screen for $700 more, or the longer battery life and 4x zoom.",
+          },
+          {
+            slug: "iphone-duo-vs-galaxy-z-fold-8",
+            label: "iPhone Duo vs Galaxy Z Fold8",
+            note: "Two passport-shaped foldables with 7.6-inch inner screens.",
+          },
           {
             slug: "iphone-17-pro-max-vs-iphone-18-pro-max",
             label: "iPhone 17 Pro Max vs iPhone 18 Pro Max",

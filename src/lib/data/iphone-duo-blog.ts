@@ -5,6 +5,8 @@
  * iPhone Duo" (9 September 2026) and "Open up to new possibilities with iPhone
  * Duo" (15 October 2026), apple.com/iphone-duo, apple.com/iphone-duo/specs,
  * apple.com/iphone-18-pro/specs and the apple.com/iphone lineup.
+ * Refreshed 25 December 2026: on sale since 23 October; Apple Pencil (USB-C) support arrived with iOS 27.2
+ * (support.apple.com/en-us/108937); all four U.S. Apple Store prices re-read; links to the two Duo compares.
  * No hands-on, durability or rumor claims. No flip-style iPhone exists in
  * Apple's lineup, so none is described. Price is a dated launch MSRP with a
  * link to Apple's store page. No byline, no human-review flag.
@@ -15,6 +17,7 @@ import type { BlogArticle } from "@/lib/services/blog-generator";
 export const IPHONE_DUO_BLOG_SLUG = "iphone-duo-features";
 
 const PUBLISHED_AT = "2026-10-19T00:00:00Z";
+const UPDATED_AT = "2026-12-25T00:00:00Z";
 
 const NEWS_UNVEIL = "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/";
 const NEWS_PREORDER = "https://www.apple.com/newsroom/2026/10/open-up-to-new-possibilities-with-iphone-duo/";
@@ -30,7 +33,7 @@ export const IPHONE_DUO_FAQS = [
   {
     question: "Is iPhone Duo the iPhone Fold?",
     answer:
-      "Yes. iPhone Duo is the foldable iPhone people search for as the iPhone Fold. Apple announced it on September 9, 2026 as the first foldable iPhone, and it goes on sale on October 23, 2026.",
+      "Yes. iPhone Duo is the foldable iPhone people search for as the iPhone Fold. Apple announced it on September 9, 2026 as the first foldable iPhone, and it went on sale on October 23, 2026.",
   },
   {
     question: "Is there an iPhone Flip?",
@@ -40,12 +43,12 @@ export const IPHONE_DUO_FAQS = [
   {
     question: "How much does iPhone Duo cost?",
     answer:
-      "iPhone Duo has a $1,999 launch price (MSRP) for 256GB, per Apple Newsroom, September 2026. It also comes in 512GB, 1TB and 2TB.",
+      "iPhone Duo has a $1,999 launch price (MSRP) for 256GB, per Apple Newsroom, September 2026. Apple still listed that price in December 2026, with $2,199 for 512GB, $2,599 for 1TB and $3,199 for 2TB (MSRP).",
   },
   {
     question: "When can I buy iPhone Duo?",
     answer:
-      "Pre-orders opened on October 16, 2026, and iPhone Duo goes on sale on October 23, 2026 in more than 70 countries and regions, including the U.S. Apple says 28 more countries and regions follow on October 30.",
+      "Now. iPhone Duo went on sale on October 23, 2026 in more than 70 countries and regions, including the U.S., and Apple named 28 more for October 30.",
   },
   {
     question: "Does iPhone Duo have Face ID?",
@@ -61,13 +64,13 @@ export const IPHONE_DUO_FAQS = [
 
 const FAQ_SECTION = IPHONE_DUO_FAQS.map((faq) => `### ${faq.question}\n\n${faq.answer}`).join("\n\n");
 
-const CONTENT = `**Updated Oct 2026.** The "iPhone fold" is iPhone Duo. Apple announced it on September 9, 2026 as the first foldable iPhone, opened pre-orders on October 16, and puts it on sale on October 23, 2026. It folds like a book, with a 7.6-inch inner display and a 5.4-inch outer display. It is not a flip phone, and Apple has not announced a flip-style iPhone.
+const CONTENT = `**Updated Dec 2026.** The "iPhone fold" is iPhone Duo. Apple announced it on September 9, 2026 as the first foldable iPhone, and it has been on sale since October 23, 2026. It folds like a book, with a 7.6-inch inner display and a 5.4-inch outer display. It is not a flip phone, and Apple has not announced a flip-style iPhone.
 
 ## Key takeaways
 
-- iPhone Duo is Apple's first foldable iPhone. Apple announced it on September 9, 2026, and it goes on sale on October 23, 2026.
+- iPhone Duo is Apple's first foldable iPhone. Apple announced it on September 9, 2026, and it went on sale on October 23, 2026.
 - iPhone Duo folds like a book: a 7.6-inch inner display opens out, and a 5.4-inch outer display works when it is closed.
-- Apple has not announced a flip-style iPhone. In October 2026, iPhone Duo is the only foldable model in Apple's iPhone lineup.
+- Apple has not announced a flip-style iPhone. In December 2026, iPhone Duo is the only foldable model in Apple's iPhone lineup.
 - iPhone Duo uses the A20 Pro chip, the same chip as iPhone 18 Pro, and Apple rates it for up to 31 hours of video playback on the inner display and up to 44 hours on the outer display.
 - iPhone Duo has two rear cameras (48MP Fusion Main with optical-quality 2x, and 48MP Fusion Ultra Wide) and no separate telephoto camera.
 - iPhone Duo has a $1,999 launch price (MSRP) for 256GB, per Apple Newsroom, September 2026. [See vendor page for current price](${DUO_BUY}).
@@ -91,7 +94,7 @@ const CONTENT = `**Updated Oct 2026.** The "iPhone fold" is iPhone Duo. Apple an
 
 ## When did Apple announce iPhone Duo, and when can you buy it?
 
-Apple announced iPhone Duo on September 9, 2026, alongside iPhone 18 Pro and iPhone 18 Pro Max. Pre-orders opened at 5 a.m. PT on Friday, October 16, 2026, and it goes on sale on Friday, October 23, 2026.
+Apple announced iPhone Duo on September 9, 2026, alongside iPhone 18 Pro and iPhone 18 Pro Max. Pre-orders opened on Friday, October 16, 2026, and it went on sale on Friday, October 23, 2026.
 
 - **First wave:** more than 70 countries and regions, including the U.S., the UK, Canada, Australia, Germany, France, India, Japan and China.
 - **Second wave:** 28 more countries and regions from Friday, October 30, 2026.
@@ -121,7 +124,7 @@ iPhone Duo has two Super Retina XDR OLED displays that share the same aspect rat
 - **Outer:** 5.4 inches, 1398 x 2034 pixels at 460 ppi.
 - **Both:** ProMotion up to 120Hz, Always-On, Dynamic Island, 1000 nits typical, 1600 nits HDR peak and 3000 nits outdoor peak brightness.
 - **Front camera under the screen:** the inner display hides a FaceTime camera that records 1080p video.
-- **Apple Pencil:** Apple says support for Apple Pencil (USB-C) arrives later in 2026, so it is not part of the launch feature set.
+- **Apple Pencil:** iPhone Duo works with Apple Pencil (USB-C) from iOS 27.2. Apple says hover is not supported.
 
 ## What chip, battery and charging does iPhone Duo have?
 
@@ -185,15 +188,14 @@ Both use the A20 Pro chip and come in the same four storage sizes. iPhone 18 Pro
 
 *Table: iPhone Duo vs iPhone 18 Pro Max from Apple's tech specs and launch announcements, October 2026.*
 
-[See vendor page for current price](${DUO_BUY}). Choosing between Pro Max generations instead? See [iPhone 17 Pro Max vs iPhone 18 Pro Max](/compare/iphone-17-pro-max-vs-iphone-18-pro-max).
+[See vendor page for current price](${DUO_BUY}). The full side by side is in [iPhone Duo vs iPhone 18 Pro Max](/compare/iphone-duo-vs-iphone-18-pro-max), and Samsung's closest rival is in [iPhone Duo vs Galaxy Z Fold8](/compare/iphone-duo-vs-galaxy-z-fold-8). Choosing between Pro Max generations instead? See [iPhone 17 Pro Max vs iPhone 18 Pro Max](/compare/iphone-17-pro-max-vs-iphone-18-pro-max).
 
 ## What has Apple not announced?
 
-Apple has announced one foldable iPhone, in one size, and nothing beyond it. In October 2026:
+Apple has announced one foldable iPhone, in one size, and nothing beyond it. In December 2026:
 
 - **No flip-style iPhone.** Apple's current lineup is iPhone Duo, iPhone 18 Pro, iPhone 18 Pro Max, iPhone Air, iPhone 17, iPhone 17e and iPhone 16.
 - **No second foldable model.** iPhone Duo comes in one size, with a choice of storage and two colors.
-- **Apple Pencil support is still to come.** Apple says it arrives later in 2026.
 - **Battery hours are Apple's ratings.** Apple says real-world results vary with use and settings.
 
 ## FAQ
@@ -202,6 +204,8 @@ ${FAQ_SECTION}
 
 ## Compare further
 
+- [iPhone Duo vs iPhone 18 Pro Max](/compare/iphone-duo-vs-iphone-18-pro-max)
+- [iPhone Duo vs Galaxy Z Fold8](/compare/iphone-duo-vs-galaxy-z-fold-8)
 - [iPhone 17 Pro Max vs iPhone 18 Pro Max](/compare/iphone-17-pro-max-vs-iphone-18-pro-max)
 - [Galaxy Z Fold 7 vs Galaxy S26 Ultra](/compare/galaxy-z-fold-7-vs-samsung-galaxy-s26-ultra)
 
@@ -222,17 +226,22 @@ export const IPHONE_DUO_ARTICLE: BlogArticle = {
   slug: IPHONE_DUO_BLOG_SLUG,
   title: "iPhone Duo: Apple's First Foldable iPhone, Explained",
   excerpt:
-    "iPhone Duo is Apple's first foldable iPhone, announced September 9, 2026 and on sale October 23. It folds like a book; Apple has not announced a flip iPhone.",
+    "iPhone Duo is Apple's first foldable iPhone, announced September 9, 2026 and on sale since October 23. It folds like a book; Apple has not announced a flip iPhone.",
   content: CONTENT,
   category: "technology",
   tags: ["iPhone Duo", "iPhone fold", "foldable iPhone", "iPhone flip", "apple", "iOS 27"],
   metaTitle: "iPhone Duo Features: Apple's Foldable iPhone",
   metaDescription:
-    "iPhone Duo is Apple's first foldable iPhone: 7.6-inch inner and 5.4-inch outer displays, A20 Pro, on sale October 23, 2026. Apple has no flip iPhone.",
-  relatedComparisonSlugs: ["iphone-17-pro-max-vs-iphone-18-pro-max", "galaxy-z-fold-7-vs-samsung-galaxy-s26-ultra"],
+    "iPhone Duo is Apple's first foldable iPhone: 7.6-inch inner and 5.4-inch outer displays, A20 Pro, Apple Pencil support and prices. There is no flip model.",
+  relatedComparisonSlugs: [
+    "iphone-duo-vs-iphone-18-pro-max",
+    "iphone-duo-vs-galaxy-z-fold-8",
+    "iphone-17-pro-max-vs-iphone-18-pro-max",
+    "galaxy-z-fold-7-vs-samsung-galaxy-s26-ultra",
+  ],
   status: "published",
   publishedAt: PUBLISHED_AT,
   createdAt: PUBLISHED_AT,
-  updatedAt: PUBLISHED_AT,
+  updatedAt: UPDATED_AT,
   viewCount: 0,
 };

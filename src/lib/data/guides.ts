@@ -254,6 +254,18 @@ export const GUIDE_CONFIG: Record<string, GuideEntry> = {
             "type": "blog",
             "title": "FreeTaxUSA vs TurboTax",
             "excerpt": "What each tax filing service costs and what you get."
+          },
+          {
+            "slug": "tax-brackets-standard-deduction-by-year",
+            "type": "blog",
+            "title": "2027 Tax Brackets and Standard Deduction vs 2026",
+            "excerpt": "Every federal bracket for both years, which one to use when you file, and what the change is worth."
+          },
+          {
+            "slug": "trump-account-vs-529",
+            "type": "compare",
+            "title": "Trump Account vs 529 Plan",
+            "excerpt": "Who gets the $1,000 deposit, how each account is taxed for college, and why many families use both."
           }
         ]
       },
