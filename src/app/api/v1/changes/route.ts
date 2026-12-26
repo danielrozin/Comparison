@@ -149,7 +149,7 @@ export async function GET(request: NextRequest) {
     }) : Promise.resolve([]),
   ]);
 
-  const compItems = compChanges.map(toLiveCard).map((c) => ({
+  const compItems = compChanges.map((c) => toLiveCard(c)).map((c) => ({
     type: "comparison" as const,
     slug: c.slug,
     title: c.title,
