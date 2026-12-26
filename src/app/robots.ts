@@ -1,5 +1,23 @@
 import type { MetadataRoute } from "next";
 
+/** Paths no search crawler should request. Shared by the `*` and Googlebot groups. */
+const SEARCH_DISALLOW = [
+  "/api/",
+  "/admin/",
+  "/embed/",
+  "/developers/dashboard",
+  "/survey",
+  "/*?*sort=",
+  // ROO-453: no `?page=` / `&page=` rule. Hub pagination
+  // (/blog?page=2, /category/*?page=2) is how Googlebot and bingbot
+  // reach older compares and posts; each paginated page carries a
+  // self-referencing canonical, so it is not a duplicate of page 1.
+  "/*?*ref=",
+  "/*?*utm_",
+  "/*?*fbclid=",
+  "/*?*gclid=",
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -42,22 +60,23 @@ export default function robots(): MetadataRoute.Robots {
         // The more specific Allow lines do not make a parent Disallow safe:
         // many crawlers ignore Allow or skip longest-match, and `/_next/data/`
         // (Pages Router JSON for /compare/[slug]) was never covered by them.
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/embed/",
-          "/developers/dashboard",
-          "/survey",
-          "/*?*sort=",
-          // ROO-453: no `?page=` / `&page=` rule. Hub pagination
-          // (/blog?page=2, /category/*?page=2) is how Googlebot and bingbot
-          // reach older compares and posts; each paginated page carries a
-          // self-referencing canonical, so it is not a duplicate of page 1.
-          "/*?*ref=",
-          "/*?*utm_",
-          "/*?*fbclid=",
-          "/*?*gclid=",
-        ],
+        disallow: SEARCH_DISALLOW,
+      },
+
+      // Googlebot has its own group so it skips the JSON API. The `*` group allows
+      // /api/v1/, /api/comparisons/, /api/answer/ and others for AI agents. For
+      // Google those answers can never be a search result, yet they were 18% of
+      // its 133,720 requests in the 90 days to Dec 25 2026, while real hub pages
+      // sat in "Discovered, currently not indexed". Page content is rendered on
+      // the server, so nothing Google indexes needs these endpoints.
+      //
+      // A named group replaces `*` entirely, so it must repeat every disallow:
+      // never reduce it to `Allow: /`. /api/og stays open for preview images.
+      // Google-Extended (Gemini) and every AI bot keep their own open groups below.
+      {
+        userAgent: "Googlebot",
+        allow: ["/", "/api/og", "/_next/static/", "/_next/image"],
+        disallow: SEARCH_DISALLOW,
       },
 
       // === LLM / AI Training Crawlers — explicitly welcomed ===
@@ -77,7 +96,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "PerplexityBot", allow: "/" },
       { userAgent: "Perplexity-User", allow: "/" },
 
-      // NOTE: classic search-engine bots (Googlebot, bingbot, DuckDuckBot,
+      // NOTE: the other classic search-engine bots (bingbot, DuckDuckBot,
       // Applebot, YandexBot, BaiduSpider, …) intentionally have NO dedicated
       // group. A robots.txt group like "User-Agent: Googlebot / Allow: /"
       // OVERRIDES the * group entirely — meaning none of the disallows above
