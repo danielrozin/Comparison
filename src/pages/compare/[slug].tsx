@@ -1179,6 +1179,7 @@ export default function ComparisonPage(props: Props) {
       {isHumanReviewedSlug(slug) && (
       <AuthorByline
         updatedAt={comparison.metadata.updatedAt}
+        publishedAt={comparison.metadata.publishedAt}
         isHumanReviewed
         wordCount={[
           comparison.shortAnswer,
@@ -1462,6 +1463,7 @@ export default function ComparisonPage(props: Props) {
               entityAName={comparison.entities[0]?.name ?? ""}
               entityBName={comparison.entities[1]?.name ?? ""}
               updatedAt={comparison.metadata.updatedAt}
+              publishedAt={comparison.metadata.publishedAt}
             />
           )}
 
@@ -1630,6 +1632,7 @@ function MultiEntityLayout({
       {isHumanReviewedSlug(slug) && (
       <AuthorByline
         updatedAt={comparison.metadata.updatedAt}
+        publishedAt={comparison.metadata.publishedAt}
         isHumanReviewed
         wordCount={[
           comparison.shortAnswer,
@@ -1759,6 +1762,7 @@ function MultiEntityLayout({
               heading={`Analysis: ${comparison.entities.map((entity) => entity.name).join(" vs ")}`}
               slug={comparison.slug}
               updatedAt={comparison.metadata.updatedAt}
+              publishedAt={comparison.metadata.publishedAt}
             />
           )}
 
