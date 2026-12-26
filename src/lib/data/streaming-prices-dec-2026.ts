@@ -1,9 +1,9 @@
-// US streaming prices as checked on 2026-11-30 (fact-check round PR #574).
+// US streaming prices, first checked on 2026-11-30 (PR #574), read again on 2026-12-26 at the providers' own pages.
 // Every figure here appears with the same source in compare-fact-fixes-2026-11.ts
 // or compare-content-overrides.ts. Do not add a price without a source URL.
 // All math on the study page is derived from these rows, never hand-typed.
 
-export const PRICES_CHECKED_ON = "2026-11-30";
+export const PRICES_CHECKED_ON = "2026-12-26";
 
 export interface StreamingPlan {
   name: string;
@@ -32,8 +32,8 @@ export const STREAMING_SERVICES: StreamingService[] = [
     ],
     note: "Prices since March 2026. 4K is only on Premium.",
     source: {
-      label: "applescoop.org",
-      url: "https://applescoop.org/story/netflix-plans-prices-2026-standard-with-ads-standard-premium",
+      label: "help.netflix.com",
+      url: "https://help.netflix.com/node/24926",
     },
     comparePages: [{ slug: "netflix-vs-peacock-comparison-2026", label: "Netflix vs Peacock" }],
   },
@@ -45,7 +45,7 @@ export const STREAMING_SERVICES: StreamingService[] = [
       { name: "Premium", monthly: 21.49 },
     ],
     note: "Prices since the September 2026 increase.",
-    source: { label: "howtogeek.com", url: "https://www.howtogeek.com/disney-plus-price-increase-again/" },
+    source: { label: "help.disneyplus.com", url: "https://help.disneyplus.com/article/disneyplus-price" },
     comparePages: [
       { slug: "disney-plus-vs-paramount-plus", label: "Disney+ vs Paramount+" },
       { slug: "disney-vs-hbo-max", label: "Disney+ vs HBO Max" },
@@ -62,8 +62,8 @@ export const STREAMING_SERVICES: StreamingService[] = [
     ],
     note: "2026 plan prices.",
     source: {
-      label: "applescoop.org",
-      url: "https://applescoop.org/story/hbo-max-plans-prices-2026-basic-ads-standard-premium",
+      label: "help.hbomax.com",
+      url: "https://help.hbomax.com/Answer/Detail/000002547",
     },
     comparePages: [{ slug: "disney-vs-hbo-max", label: "Disney+ vs HBO Max" }],
   },
@@ -93,7 +93,7 @@ export const STREAMING_SERVICES: StreamingService[] = [
       { name: "Premium Plus", monthly: 19.99, annual: 199.99 },
     ],
     note: "Prices since August 18, 2026.",
-    source: { label: "deadline.com", url: "https://deadline.com/2026/08/peacock-raises-prices-across-plans-1237044536/" },
+    source: { label: "peacocktv.com", url: "https://www.peacocktv.com/help/article/how-much-does-a-peacock-subscription-cost" },
     comparePages: [
       { slug: "paramount-vs-peacock", label: "Paramount+ vs Peacock" },
       { slug: "netflix-vs-peacock-comparison-2026", label: "Netflix vs Peacock" },
