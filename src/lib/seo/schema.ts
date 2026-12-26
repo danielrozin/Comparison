@@ -9,6 +9,7 @@ import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparis
 import { resolveEntityWikipediaUrl } from "@/lib/services/wikipedia-url";
 import type { ComparisonPageData, FAQData, CitationStats } from "@/types";
 import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
+import { compareFactCheckDate } from "@/lib/data/compare-content-overrides";
 
 // ============================================================
 // Shared author nodes — exported for reuse across all page schemas
@@ -993,32 +994,23 @@ export function comparisonPageSchema(
     dateModified: comparison.metadata.updatedAt,
     // Daniel is the author only for slugs on HUMAN_REVIEWED_SLUGS.
     author: comparisonArticleAuthor(comparison.slug),
-    // correction — when updatedAt is materially later than publishedAt, emit a CorrectionComment.
-    // Google E-E-A-T evaluators treat this as content-maintenance evidence (editorial accountability).
-    // AI crawlers (Perplexity, ChatGPT) also weight this positively as a source-reliability signal.
+    // correction — only for a recorded fact check ("Sources checked" on the page),
+    // dated to that check. A stored update date alone is no evidence of a fact
+    // update: the publish job and bulk syncs move it too (Dec 26, 2026).
     ...(() => {
-      try {
-        const pub = comparison.metadata.publishedAt ? new Date(comparison.metadata.publishedAt).getTime() : 0;
-        const upd = comparison.metadata.updatedAt ? new Date(comparison.metadata.updatedAt).getTime() : 0;
-        if (upd > pub + 60_000) {
-          const reviewed = isHumanReviewedSlug(comparison.slug);
-          const updatedOn = new Date(comparison.metadata.updatedAt).toISOString().slice(0, 10);
-          return {
-            correction: {
-              "@type": "CorrectionComment",
-              "@id": `${url}#correction`,
-              name: `Updated: ${comparison.title}`,
-              text: reviewed
-                ? `This comparison was reviewed and updated on ${updatedOn} to reflect the latest specifications and data. For corrections, contact ${SITE_URL}/contact.`
-                : `This comparison was updated on ${updatedOn} to reflect the latest specifications and data. For corrections, contact ${SITE_URL}/contact.`,
-              dateCreated: new Date(comparison.metadata.updatedAt).toISOString(),
-              url: `${SITE_URL}/how-we-write-verdicts`,
-              author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
-            },
-          };
-        }
-      } catch { /* ignore date parse errors */ }
-      return {};
+      const checkedOn = compareFactCheckDate(comparison.slug);
+      if (!checkedOn) return {};
+      return {
+        correction: {
+          "@type": "CorrectionComment",
+          "@id": `${url}#correction`,
+          name: `Fact check: ${comparison.title}`,
+          text: `Figures on this page were checked against the cited sources on ${checkedOn}. For corrections, contact ${SITE_URL}/contact.`,
+          dateCreated: checkedOn,
+          url: `${SITE_URL}/corrections`,
+          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
+        },
+      };
     })(),
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo.png` },
@@ -2083,31 +2075,23 @@ function buildMultiEntityGraph(
     dateCreated: comparison.metadata.publishedAt,
     dateModified: comparison.metadata.updatedAt,
     author: comparisonArticleAuthor(comparison.slug),
-    // correction — CorrectionComment when updatedAt materially exceeds publishedAt.
-    // Parity with 2-entity path; Google E-E-A-T and AI source-reliability weighting.
+    // correction — only for a recorded fact check ("Sources checked" on the page),
+    // dated to that check. A stored update date alone is no evidence of a fact
+    // update: the publish job and bulk syncs move it too (Dec 26, 2026).
     ...(() => {
-      try {
-        const pub = comparison.metadata.publishedAt ? new Date(comparison.metadata.publishedAt).getTime() : 0;
-        const upd = comparison.metadata.updatedAt ? new Date(comparison.metadata.updatedAt).getTime() : 0;
-        if (upd > pub + 60_000) {
-          const reviewed = isHumanReviewedSlug(comparison.slug);
-          const updatedOn = new Date(comparison.metadata.updatedAt).toISOString().slice(0, 10);
-          return {
-            correction: {
-              "@type": "CorrectionComment",
-              "@id": `${url}#correction`,
-              name: `Updated: ${comparison.title}`,
-              text: reviewed
-                ? `This comparison was reviewed and updated on ${updatedOn} to reflect the latest specifications and data. For corrections, contact ${SITE_URL}/contact.`
-                : `This comparison was updated on ${updatedOn} to reflect the latest specifications and data. For corrections, contact ${SITE_URL}/contact.`,
-              dateCreated: new Date(comparison.metadata.updatedAt).toISOString(),
-              url: `${SITE_URL}/how-we-write-verdicts`,
-              author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
-            },
-          };
-        }
-      } catch { /* ignore date parse errors */ }
-      return {};
+      const checkedOn = compareFactCheckDate(comparison.slug);
+      if (!checkedOn) return {};
+      return {
+        correction: {
+          "@type": "CorrectionComment",
+          "@id": `${url}#correction`,
+          name: `Fact check: ${comparison.title}`,
+          text: `Figures on this page were checked against the cited sources on ${checkedOn}. For corrections, contact ${SITE_URL}/contact.`,
+          dateCreated: checkedOn,
+          url: `${SITE_URL}/corrections`,
+          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
+        },
+      };
     })(),
     publisher: {
       "@type": "Organization",

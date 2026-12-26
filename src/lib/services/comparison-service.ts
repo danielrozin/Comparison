@@ -1527,12 +1527,17 @@ export async function applyProvisionalPromotion(input: {
   const prisma = getPrismaClient();
   if (!prisma) return false;
   try {
+    // A promoted page goes public now, so that is its publish date. Without
+    // this it kept the date it was generated (hidden from Google) and showed
+    // the promotion as an "update" (Dec 26, 2026).
+    const now = new Date();
     const updated = await prisma.comparison.updateMany({
       where: { slug: input.slug, status: "provisional" },
       data: {
         status: input.status,
         contentScore: input.contentScore,
         content: input.content as Prisma.InputJsonValue,
+        ...(input.status === "published" ? { publishedAt: now, updatedAt: now } : {}),
       },
     });
     if (updated.count === 0) return false;
