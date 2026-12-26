@@ -1,9 +1,12 @@
 /**
  * Image Service — fetches entity images from free APIs
- * Sources: Wikipedia API → Clearbit (brands) → null fallback (shows initials)
+ * Sources: hand-picked (entity-pictures) → Wikipedia API → Clearbit (brands) →
+ * null fallback (shows initials)
  */
 
+import { getEntityPicture } from "@/lib/data/entity-pictures";
 import { getRedis } from "@/lib/services/redis";
+import { getSharedNamePicture } from "@/lib/data/shared-name-pictures";
 
 const CACHE_TTL = 60 * 60 * 24 * 7; // 7 days in seconds
 const CACHE_PREFIX = "image:v2:";
@@ -23,9 +26,13 @@ const NO_AUTO_IMAGE_SLUGS: ReadonlySet<string> = new Set(["trump-account", "peac
 /** Hosts the automatic lookup returns; a stored URL there wasn't chosen by hand. */
 const AUTO_IMAGE_HOST = /^https?:\/\/([a-z0-9-]+\.)*(wikimedia\.org|wikipedia\.org|clearbit\.com)\//i;
 
-/** True when `imageUrl` came from the automatic lookup and the entity opts out of it. */
-export function isBlockedAutoImage(slug: string, imageUrl: string | null): boolean {
-  return NO_AUTO_IMAGE_SLUGS.has(slug) && !!imageUrl && AUTO_IMAGE_HOST.test(imageUrl);
+/**
+ * True when `imageUrl` came from the automatic lookup and must not be used: the
+ * entity opts out, or its name belongs to something else on Wikipedia.
+ */
+export function isBlockedAutoImage(slug: string, imageUrl: string | null, name = slug): boolean {
+  if (!imageUrl || !AUTO_IMAGE_HOST.test(imageUrl)) return false;
+  return NO_AUTO_IMAGE_SLUGS.has(slug) || getSharedNamePicture(name) !== undefined;
 }
 
 /**
@@ -54,11 +61,15 @@ async function fetchFromClearbit(entityName: string): Promise<string | null> {
   return null;
 }
 
+/** The article's lead picture, or null when it has none. `failed` means we never got an answer. */
+type WikipediaPicture = { url: string | null; failed: boolean };
+
 /**
- * Fetch an image URL for an entity from Wikipedia.
- * Returns the thumbnail URL or null if not found.
+ * Fetch an image URL for an entity from Wikipedia. A lookup that fails (rate
+ * limit, server error, timeout) is logged and reported apart from an article
+ * without a picture, because only the second is worth remembering.
  */
-async function fetchFromWikipedia(entityName: string): Promise<string | null> {
+async function fetchFromWikipedia(entityName: string): Promise<WikipediaPicture> {
   try {
     const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(entityName)}`;
     const res = await fetch(url, {
@@ -66,12 +77,17 @@ async function fetchFromWikipedia(entityName: string): Promise<string | null> {
       signal: AbortSignal.timeout(5000),
     });
 
-    if (!res.ok) return null;
+    if (res.status === 404) return { url: null, failed: false };
+    if (!res.ok) {
+      console.warn(`[image-service] Wikipedia answered ${res.status} for "${entityName}"`);
+      return { url: null, failed: true };
+    }
 
     const data = await res.json();
-    return data?.thumbnail?.source || null;
-  } catch {
-    return null;
+    return { url: data?.thumbnail?.source || null, failed: false };
+  } catch (e) {
+    console.warn(`[image-service] Wikipedia lookup failed for "${entityName}":`, e instanceof Error ? e.name : e);
+    return { url: null, failed: true };
   }
 }
 
@@ -99,8 +115,9 @@ export function generatePlaceholderUrl(entityName: string, entityType: string): 
 
 /**
  * Fetch image for a single entity.
- * Tries Wikipedia → Clearbit (for brands/companies) → null (shows initials).
- * Caches hits AND misses in Redis.
+ * Tries the hand-picked pictures → Wikipedia → Clearbit (for brands/companies) →
+ * null (shows initials). Caches hits and real misses in Redis, never a lookup
+ * that failed.
  */
 export async function fetchEntityImage(
   entityName: string,
@@ -110,7 +127,14 @@ export async function fetchEntityImage(
   // Before the cache: a picture cached earlier must not come back.
   if (slug && NO_AUTO_IMAGE_SLUGS.has(slug)) return null;
 
+  const picked = slug ? getEntityPicture(slug) : null;
+  if (picked) return picked;
+
   const cacheKey = `${CACHE_PREFIX}${slug || entityName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+  // The name belongs to something else on Wikipedia: never cached, never looked up.
+  const sharedNamePicture = getSharedNamePicture(entityName);
+  if (sharedNamePicture !== undefined) return sharedNamePicture;
 
   // Check cache first (includes negative results)
   const redis = getRedis();
@@ -124,10 +148,9 @@ export async function fetchEntityImage(
     }
   }
 
-  let resolvedImage: string | null = null;
-
   // Try Wikipedia first (works for people, countries, most products)
-  resolvedImage = await fetchFromWikipedia(entityName);
+  const wikipedia = await fetchFromWikipedia(entityName);
+  let resolvedImage = wikipedia.url;
 
   // For brands/companies/software, also try Clearbit if Wikipedia failed
   if (!resolvedImage) {
@@ -137,8 +160,8 @@ export async function fetchEntityImage(
     }
   }
 
-  // Cache the result (including null as negative cache)
-  if (redis) {
+  // Cache the result (including null as negative cache, unless the lookup failed)
+  if (redis && (resolvedImage || !wikipedia.failed)) {
     try {
       await redis.set(cacheKey, resolvedImage || NEG_CACHE_VALUE, { ex: CACHE_TTL });
     } catch {
@@ -187,7 +210,7 @@ export async function enrichEntitiesWithImages<
   },
 >(input: T[]): Promise<T[]> {
   const entities = input.map((e) =>
-    isBlockedAutoImage(e.slug, e.imageUrl) ? { ...e, imageUrl: null } : e
+    isBlockedAutoImage(e.slug, e.imageUrl, e.name) ? { ...e, imageUrl: null } : e
   );
   const needImages = entities.filter(
     (e) => !e.imageUrl || e.imageUrl.includes("ui-avatars.com")
