@@ -4,6 +4,7 @@
  */
 
 import { getRedis } from "@/lib/services/redis";
+import { getSharedNamePicture } from "@/lib/data/shared-name-pictures";
 
 const CACHE_TTL = 60 * 60 * 24 * 7; // 7 days in seconds
 const CACHE_PREFIX = "image:v2:";
@@ -23,9 +24,13 @@ const NO_AUTO_IMAGE_SLUGS: ReadonlySet<string> = new Set(["trump-account", "peac
 /** Hosts the automatic lookup returns; a stored URL there wasn't chosen by hand. */
 const AUTO_IMAGE_HOST = /^https?:\/\/([a-z0-9-]+\.)*(wikimedia\.org|wikipedia\.org|clearbit\.com)\//i;
 
-/** True when `imageUrl` came from the automatic lookup and the entity opts out of it. */
-export function isBlockedAutoImage(slug: string, imageUrl: string | null): boolean {
-  return NO_AUTO_IMAGE_SLUGS.has(slug) && !!imageUrl && AUTO_IMAGE_HOST.test(imageUrl);
+/**
+ * True when `imageUrl` came from the automatic lookup and must not be used: the
+ * entity opts out, or its name belongs to something else on Wikipedia.
+ */
+export function isBlockedAutoImage(slug: string, imageUrl: string | null, name = slug): boolean {
+  if (!imageUrl || !AUTO_IMAGE_HOST.test(imageUrl)) return false;
+  return NO_AUTO_IMAGE_SLUGS.has(slug) || getSharedNamePicture(name) !== undefined;
 }
 
 /**
@@ -112,6 +117,10 @@ export async function fetchEntityImage(
 
   const cacheKey = `${CACHE_PREFIX}${slug || entityName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
+  // The name belongs to something else on Wikipedia: never cached, never looked up.
+  const sharedNamePicture = getSharedNamePicture(entityName);
+  if (sharedNamePicture !== undefined) return sharedNamePicture;
+
   // Check cache first (includes negative results)
   const redis = getRedis();
   if (redis) {
@@ -187,7 +196,7 @@ export async function enrichEntitiesWithImages<
   },
 >(input: T[]): Promise<T[]> {
   const entities = input.map((e) =>
-    isBlockedAutoImage(e.slug, e.imageUrl) ? { ...e, imageUrl: null } : e
+    isBlockedAutoImage(e.slug, e.imageUrl, e.name) ? { ...e, imageUrl: null } : e
   );
   const needImages = entities.filter(
     (e) => !e.imageUrl || e.imageUrl.includes("ui-avatars.com")
