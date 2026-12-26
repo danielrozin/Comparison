@@ -1,0 +1,63 @@
+/**
+ * Names that Wikipedia uses for something else.
+ *
+ * The automatic lookup (image-service) takes the lead picture of the article
+ * whose title is the entity's name. For these names that article is not about
+ * what we compare: "Steam" is a geyser, "Signal" a Victorian painting,
+ * "Obsidian" a rock. Checked on Wikipedia on 2026-12-26.
+ *
+ * The value is the right picture, or null when Wikipedia has none, and then the
+ * page shows the letter tile. It applies by name, whatever the entity's slug
+ * (the database has "steam", "steam-features" and "steam-infrastructure"). A
+ * picture a page sets on another host still wins.
+ */
+const WIKIMEDIA = "https://thumb.wikimedia.org/wikipedia";
+
+const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
+  // Another subject has the title
+  ["brick", null], // a building brick; ours is the phone blocker
+  ["carnival", `${WIKIMEDIA}/commons/thumb/4/4e/Carnival_Corporation_house_flag.svg/330px-Carnival_Corporation_house_flag.svg.png`], // the festival
+  ["corvette", `${WIKIMEDIA}/commons/thumb/a/a2/2021_Chevrolet_Corvette_C8.jpg/330px-2021_Chevrolet_Corvette_C8.jpg`], // a warship
+  ["fidelity", `${WIKIMEDIA}/commons/thumb/b/b8/245_Summer_Street_Boston_MA_cropped.jpeg/330px-245_Summer_Street_Boston_MA_cropped.jpeg`], // a carved capital in Venice
+  ["ghost", `${WIKIMEDIA}/en/thumb/6/65/Ghost_%28blogging_platform%29_screenshot_%282013%29.png/330px-Ghost_%28blogging_platform%29_screenshot_%282013%29.png`], // an apparition
+  ["java", `${WIKIMEDIA}/en/thumb/3/30/Java_programming_language_logo.svg/330px-Java_programming_language_logo.svg.png`], // the island
+  ["kayak", `${WIKIMEDIA}/en/thumb/0/02/Kayak.com_screenshot.jpg/330px-Kayak.com_screenshot.jpg`], // boats
+  ["obsidian", null], // the rock
+  ["opal", null], // the gemstone; ours is the screen-time app
+  ["paddle", null], // a boat paddle; ours is the payments company
+  ["pandora", null], // the Greek myth; ours is the music service
+  ["patagonia", null], // a map of the region; ours is the clothing brand
+  ["pinecone", null], // a conifer cone; ours is the vector database
+  ["rosetta stone", `${WIKIMEDIA}/en/thumb/a/ae/Rosettastonev3.jpg/330px-Rosettastonev3.jpg`], // the stone
+  ["safari", "https://upload.wikimedia.org/wikipedia/en/7/71/Safari_Liquid_Glass_icon.png"], // a game drive
+  ["signal", `${WIKIMEDIA}/commons/thumb/6/60/Signal-Logo-Ultramarine_%282024%29.svg/330px-Signal-Logo-Ultramarine_%282024%29.svg.png`], // a painting
+  ["square", null], // the shape; ours is the payments company
+  ["steam", `${WIKIMEDIA}/en/thumb/9/9c/Steam_%28service%29.png/330px-Steam_%28service%29.png`], // a geyser
+  ["surface", `${WIKIMEDIA}/commons/thumb/b/b4/Microsoft_Surface_Pro.jpg/330px-Microsoft_Surface_Pro.jpg`], // an apple
+  ["telegram", `${WIKIMEDIA}/commons/thumb/8/83/Telegram_2019_Logo.svg/330px-Telegram_2019_Logo.svg.png`], // a 1955 paper telegram
+  ["windsurf", null], // windsurfers; ours is the code editor
+
+  // The article is close, but its picture shows a different product
+  ["kamov ka-52 alligator", null], // the single-seat Ka-50
+  ["mini led", null], // an old iPod's backlight
+  ["playstation 5 pro", null], // the standard PS5
+  ["ps5 pro", null], // the standard PS5
+  ["ultrasonic humidifier", null], // a furnace humidifier
+  ["wegovy", null], // an Ozempic pen, the drug it is compared with
+]);
+
+/**
+ * GeForce cards share one article per generation, whose picture is the top card
+ * (RTX 4090, RTX 5090), so every smaller card would show the wrong one.
+ */
+const SMALLER_GEFORCE = /^(nvidia )?(geforce )?rtx (40|50)[5-8]0\b/;
+
+/**
+ * The picture to use in place of the automatic one: a URL, null for "show the
+ * letter tile", or undefined when the name is safe to look up.
+ */
+export function getSharedNamePicture(entityName: string): string | null | undefined {
+  const name = entityName.trim().toLowerCase();
+  if (SMALLER_GEFORCE.test(name)) return null;
+  return SHARED_NAME_PICTURES.get(name);
+}

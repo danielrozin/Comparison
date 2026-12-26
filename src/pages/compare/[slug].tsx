@@ -698,7 +698,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
     // Without the check, `||` would bring back a stored picture the entity opted out of.
     imageUrl:
       entitiesWithImages[i]?.imageUrl ||
-      (isBlockedAutoImage(e.slug, e.imageUrl) ? null : e.imageUrl),
+      (isBlockedAutoImage(e.slug, e.imageUrl, e.name) ? null : e.imageUrl),
   }));
 
   // Same robots status the entity page uses. Only published entities may be
