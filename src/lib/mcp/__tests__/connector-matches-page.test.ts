@@ -207,6 +207,23 @@ describe("connector finds pages by their ordinary names", () => {
     expect((structured.results as { slug: string }[]).map((hit) => hit.slug)).toContain("youtube-tv-vs-hulu-live");
   });
 
+  it("does not take a year in brackets for a name", async () => {
+    rows.set("zed-vs-yak", storedRow("zed-vs-yak", ["Zed (2026)", "Yak (2026)"]));
+    rows.set("fox-vs-owl", { ...storedRow("fox-vs-owl", ["Fox (2026)", "Owl (2026)"]), viewCount: 99 });
+    const { structured } = await runTool("compare", { item_a: "Zed (2026)", item_b: "Yak (2026)" }, ctx);
+    expect(structured.slug).toBe("zed-vs-yak");
+  });
+
+  it("gives the page with checked facts when a matchup has two", async () => {
+    rows.set("ps5-pro-vs-xbox-series-x", storedRow("ps5-pro-vs-xbox-series-x", ["PlayStation 5 Pro", "Xbox Series X"]));
+    rows.set("xbox-x-vs-ps5-pro-specs-guide", {
+      ...storedRow("xbox-x-vs-ps5-pro-specs-guide", ["Xbox Series X", "PlayStation 5 Pro"]),
+      viewCount: 9999,
+    });
+    const { structured } = await runTool("compare", { item_a: "Xbox Series X", item_b: "PlayStation 5 Pro" }, ctx);
+    expect(structured.slug).toBe("ps5-pro-vs-xbox-series-x");
+  });
+
   it("does not take a longer model name for a shorter one", async () => {
     rows.set("zed-9-pro-vs-yak", storedRow("zed-9-pro-vs-yak", ["Zed 9 Pro", "Yak"]));
     const { structured } = await runTool("compare", { item_a: "Zed 9", item_b: "Yak" }, ctx);

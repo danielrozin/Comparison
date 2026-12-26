@@ -13,7 +13,8 @@ import { getPrisma } from "@/lib/db/prisma";
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { isRedirectedCompareSlug } from "@/lib/redirects/compare-redirects";
 import { isEditorialCompareSlug, listEditorialComparisons } from "@/lib/data/editorial-compares";
-import { toLiveCard } from "@/lib/comparison/live-page";
+import { isFactCheckedPage, toLiveCard } from "@/lib/comparison/live-page";
+import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
 import { isCleanSlug, isDegenerateComparisonSlug } from "@/lib/utils/slugify";
 import { hasAllWords, matchSide, pairScore } from "@/lib/search/comparison-names";
 import { parsedEntityTokens, parsedSlugForQuery } from "@/lib/search/did-you-mean";
@@ -84,10 +85,13 @@ function build(rows: LiveComparison[]): LiveComparison[] {
     const editorial = pages.get(row.slug);
     pages.set(row.slug, editorial ? { ...editorial, viewCount: row.viewCount } : row);
   }
-  return [...pages.values()].filter(canRender).map(toLiveCard).sort((a, b) => b.viewCount - a.viewCount);
+  return [...pages.values()]
+    .filter(canRender)
+    .map(toLiveCard)
+    .sort((a, b) => Number(isThinCompareNoindex(a.slug)) - Number(isThinCompareNoindex(b.slug)) || b.viewCount - a.viewCount);
 }
 
-/** Live comparisons, most viewed first. */
+/** Live comparisons, most viewed first. Pages we keep out of Google come last. */
 export async function getLiveCatalog(): Promise<LiveComparison[]> {
   if (memo && memo.expires > Date.now()) return memo.catalog;
   const prisma = databaseClient();
@@ -154,7 +158,7 @@ export async function searchLiveCatalog(query: string, limit: number): Promise<L
   return catalog
     .map((page) => ({ page, rank: rank(page) }))
     .filter((hit) => hit.rank > 0)
-    .sort((a, b) => b.rank - a.rank || b.page.viewCount - a.page.viewCount)
+    .sort((a, b) => b.rank - a.rank)
     .slice(0, limit)
     .map((hit) => hit.page);
 }
@@ -177,7 +181,9 @@ export async function findInLiveCatalog(
   let match: LiveComparison | null = null;
   let best = 0;
   for (const page of catalog) {
-    const score = pairScore(itemA, itemB, page);
+    const names = pairScore(itemA, itemB, page);
+    // Some matchups have two live pages. Give the one whose facts were checked by hand.
+    const score = names > 0 && isFactCheckedPage(page.slug) ? names + 0.5 : names;
     if (score > best) {
       match = page;
       best = score;
@@ -200,10 +206,10 @@ export interface LiveAlternative {
   comparisonTitle: string;
 }
 
-/** What this item is compared against on live pages, and the entity slugs it is stored under. */
+/** What this item is compared against on live pages, with the name and entity slugs it is stored under. */
 export async function alternativesInLiveCatalog(
   item: string,
-): Promise<{ itemSlugs: string[]; alternatives: LiveAlternative[] }> {
+): Promise<{ itemName: string | null; itemSlugs: string[]; alternatives: LiveAlternative[] }> {
   const catalog = await getLiveCatalog();
   const hits = catalog.flatMap((page) => {
     const side = matchSide(item, page);
@@ -211,10 +217,12 @@ export async function alternativesInLiveCatalog(
   });
   const best = Math.max(0, ...hits.map((hit) => hit.score));
   const itemSlugs = new Set<string>();
+  let itemName: string | null = null;
   const alternatives = new Map<string, LiveAlternative>();
   for (const { page, index, score } of hits) {
     if (score < best) continue;
     itemSlugs.add(page.entities[index].slug);
+    itemName ??= page.entities[index].name;
     const other = page.entities[index === 0 ? 1 : 0];
     if (alternatives.has(other.name.toLowerCase())) continue;
     alternatives.set(other.name.toLowerCase(), {
@@ -224,5 +232,5 @@ export async function alternativesInLiveCatalog(
       comparisonTitle: page.title,
     });
   }
-  return { itemSlugs: [...itemSlugs], alternatives: [...alternatives.values()] };
+  return { itemName, itemSlugs: [...itemSlugs], alternatives: [...alternatives.values()] };
 }

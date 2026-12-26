@@ -10,7 +10,9 @@ import type { ComparisonPageData } from "@/types";
 //
 // Checks connector answers against the public pages, one batch at a time:
 //   compare       each live comparison: same facts as the page, page answers
-//                 200, and the page is found by the names of its two sides
+//                 200, and a page is found by the names of its two sides.
+//                 `otherPage` lists matchups where the names give a second
+//                 live page about the same two things
 //   best          each best-of guide: page answers 200 and holds every pick
 //   alternatives  each compared item: the alternatives page linked answers 200
 //
@@ -53,7 +55,7 @@ function pageComparison(html: string): ComparisonPageData | null {
   }
 }
 
-async function checkCompare(slug: string): Promise<string[]> {
+async function checkCompare(slug: string, note: (text: string) => void): Promise<string[]> {
   const { status, html } = await fetchPage(`/compare/${slug}`);
   if (status !== 200) return [`page answers ${status}`];
   const page = pageComparison(html);
@@ -62,7 +64,8 @@ async function checkCompare(slug: string): Promise<string[]> {
   if (page.entities.length === 2) {
     const [a, b] = page.entities.map((entity) => entity.name.slice(0, 100));
     const { structured } = await runTool("compare", { item_a: a, item_b: b }, ctx);
-    if (structured.slug !== slug) problems.push(`by name (${a} vs ${b}): connector gives ${String(structured.slug ?? "nothing")}`);
+    if (structured.found !== true) problems.push(`not found by name (${a} vs ${b})`);
+    else if (structured.slug !== slug) note(`${a} vs ${b}: ${String(structured.slug)}`);
   }
   return problems;
 }
@@ -99,7 +102,7 @@ export async function GET(request: NextRequest) {
   const limit = Math.min(MAX_BATCH, Math.max(1, Number(params.get("limit")) || 100));
 
   const catalog = await getLiveCatalog();
-  const kinds: Record<string, { all: () => Promise<string[]>; run: (key: string) => Promise<string[]> }> = {
+  const kinds: Record<string, { all: () => Promise<string[]>; run: (key: string, note: (text: string) => void) => Promise<string[]> }> = {
     compare: { all: async () => catalog.map((page) => page.slug), run: checkCompare },
     best: { all: async () => (await siteDataSource.listBestPages()).map((page) => page.slug), run: checkBest },
     alternatives: {
@@ -115,18 +118,19 @@ export async function GET(request: NextRequest) {
   const all = await kind.all();
   const batch = all.slice(offset, offset + limit);
   const problems: Record<string, string[]> = {};
+  const otherPage: Record<string, string> = {};
   const queue = [...batch];
   await Promise.all(
     Array.from({ length: PARALLEL_FETCHES }, async () => {
       for (let key = queue.shift(); key !== undefined; key = queue.shift()) {
-        const found = await kind.run(key).catch((err: unknown) => [`check failed: ${String(err)}`]);
+        const found = await kind.run(key, (text) => { otherPage[key] = text; }).catch((err: unknown) => [`check failed: ${String(err)}`]);
         if (found.length > 0) problems[key] = found;
       }
     }),
   );
 
   return NextResponse.json(
-    { check, total: all.length, offset, checked: batch.length, withProblems: Object.keys(problems).length, problems },
+    { check, total: all.length, offset, checked: batch.length, withProblems: Object.keys(problems).length, problems, otherPage },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

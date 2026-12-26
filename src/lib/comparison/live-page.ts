@@ -23,6 +23,11 @@ export function toLivePage<T extends ComparisonPageData>(comparison: T): T {
   return presentComparisonMetrics(applyCompareContentOverride(comparison.slug, comparison));
 }
 
+/** True when someone checked this page's facts: a correction, an overlay, or a page written in the repo. */
+export function isFactCheckedPage(slug: string): boolean {
+  return Boolean(COMPARE_CONTENT_OVERRIDES[slug] || getEditorialAeoOverlay(slug) || getEditorialComparison(slug));
+}
+
 export interface LiveCard {
   title: string;
   shortAnswer: string | null;

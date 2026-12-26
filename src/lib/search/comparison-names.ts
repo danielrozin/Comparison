@@ -47,10 +47,11 @@ function nameKeys(name: string): string[] {
     if (alias) keys.add(alias);
   };
   add(name);
+  // "Max (HBO Max)" goes by both names. "BMW 3 Series (2026)" does not go by "2026".
   const brackets = [...name.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]);
   if (brackets.length > 0) {
     add(name.replace(/\([^)]*\)/g, " "));
-    brackets.forEach(add);
+    brackets.filter((text) => /[a-z]{2}/i.test(text)).forEach(add);
   }
   return [...keys];
 }
