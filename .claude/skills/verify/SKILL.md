@@ -32,6 +32,8 @@ Search for a comparison, open it, read the verdict, follow a related comparison,
 
 On a preview, treat every form, vote and new comparison as real, and don't submit test data unless the change needs it.
 
+Opening a `/compare/` address that has no page can start building one with AI, on the live database. Check those with `curl -I`, never in a browser on a preview.
+
 ## 4. Try to break it
 
 - An address that doesn't exist under each changed route: it must answer 404, never 500
