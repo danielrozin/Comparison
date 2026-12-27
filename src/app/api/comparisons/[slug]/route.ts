@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headerSafe } from "@/lib/utils/header-safe";
+import { livePageVersion } from "@/lib/comparison/live-page";
 import {
   getComparisonBySlug,
   getPublishedComparisonBySlug,
@@ -32,9 +33,7 @@ export async function GET(
   }
 
   const updatedAt = comparison.metadata?.updatedAt ?? comparison.metadata?.publishedAt;
-  const etag = updatedAt
-    ? `"${slug}-${new Date(updatedAt).getTime()}"`
-    : `"${slug}"`;
+  const etag = `"${slug}-${livePageVersion(comparison)}"`;
 
   // Conditional GET support — 304 if content unchanged
   const ifNoneMatch = request.headers.get("if-none-match");

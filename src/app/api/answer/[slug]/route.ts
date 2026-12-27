@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headerSafe } from "@/lib/utils/header-safe";
+import { livePageVersion } from "@/lib/comparison/live-page";
 import { getPublishedComparisonBySlug } from "@/lib/services/comparison-service";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { comparisonRobotsTag } from "@/lib/seo/comparison-robots-tag";
@@ -57,7 +58,7 @@ export async function HEAD(
 
   const url = `${SITE_URL}/compare/${slug}`;
   const updatedAt = comparison.metadata?.updatedAt ?? comparison.metadata?.publishedAt;
-  const etag = updatedAt ? `"answer-${slug}-${new Date(updatedAt).getTime()}"` : `"answer-${slug}"`;
+  const etag = `"answer-${slug}-${livePageVersion(comparison)}"`;
 
   const headSummary = comparison.shortAnswer
     || comparison.verdict?.slice(0, 250).replace(/\n+/g, " ").trim()
@@ -95,18 +96,23 @@ export async function GET(
 
   const url = `${SITE_URL}/compare/${slug}`;
   const updatedAt = comparison.metadata?.updatedAt ?? comparison.metadata?.publishedAt;
-  const etag = updatedAt ? `"answer-${slug}-${new Date(updatedAt).getTime()}"` : `"answer-${slug}"`;
+  const etag = `"answer-${slug}-${livePageVersion(comparison)}"`;
 
   const ifNoneMatch = request.headers.get("if-none-match");
   if (ifNoneMatch === etag) {
     return new Response(null, { status: 304, headers: { ETag: etag } });
   }
 
-  // Determine the winner entity (the one most attributes favor)
+  // Winner as the page names it. Counting attribute rows is only for pages that
+  // say nothing about an overall winner: an explicit null means "no winner".
   const entities = comparison.entities ?? [];
+  const winnerName = comparison.quickAnswer?.winnerName;
   let winner: { slug: string; name: string } | null = null;
 
-  if (entities.length >= 2 && comparison.attributes?.length) {
+  if (winnerName) {
+    const named = entities.find((e) => e.name.toLowerCase().trim() === winnerName.toLowerCase().trim());
+    if (named) winner = { slug: named.slug, name: named.name };
+  } else if (winnerName === undefined && entities.length >= 2 && comparison.attributes?.length) {
     const winCount: Record<string, number> = {};
     for (const attr of comparison.attributes) {
       for (const val of attr.values) {

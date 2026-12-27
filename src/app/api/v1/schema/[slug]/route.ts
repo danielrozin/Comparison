@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headerSafe } from "@/lib/utils/header-safe";
+import { livePageVersion } from "@/lib/comparison/live-page";
 import { getPublishedComparisonBySlug } from "@/lib/services/comparison-service";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { entitySchemaType } from "@/lib/seo/schema";
@@ -49,7 +50,7 @@ export async function HEAD(
 
   const url = `${SITE_URL}/compare/${slug}`;
   const updatedAt = comparison.metadata?.updatedAt;
-  const etag = updatedAt ? `"schema-${slug}-${new Date(updatedAt).getTime()}"` : `"schema-${slug}"`;
+  const etag = `"schema-${slug}-${livePageVersion(comparison)}"`;
 
   const ifNoneMatch = request.headers.get("if-none-match");
   if (ifNoneMatch === etag) {
@@ -88,7 +89,7 @@ export async function GET(
   const url = `${SITE_URL}/compare/${slug}`;
   const updatedAt = comparison.metadata?.updatedAt;
   const publishedAt = comparison.metadata?.publishedAt;
-  const etag = updatedAt ? `"schema-${slug}-${new Date(updatedAt).getTime()}"` : `"schema-${slug}"`;
+  const etag = `"schema-${slug}-${livePageVersion(comparison)}"`;
 
   const ifNoneMatch = request.headers.get("if-none-match");
   if (ifNoneMatch === etag) {
