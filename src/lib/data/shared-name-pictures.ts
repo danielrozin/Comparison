@@ -15,6 +15,7 @@ const WIKIMEDIA = "https://thumb.wikimedia.org/wikipedia";
 
 const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   // Another subject has the title
+  ["asana", null], // yoga poses; ours is the project management app
   ["brick", null], // a building brick; ours is the phone blocker
   ["carnival", `${WIKIMEDIA}/commons/thumb/4/4e/Carnival_Corporation_house_flag.svg/330px-Carnival_Corporation_house_flag.svg.png`], // the festival
   ["corvette", `${WIKIMEDIA}/commons/thumb/a/a2/2021_Chevrolet_Corvette_C8.jpg/330px-2021_Chevrolet_Corvette_C8.jpg`], // a warship
@@ -22,6 +23,7 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["ghost", `${WIKIMEDIA}/en/thumb/6/65/Ghost_%28blogging_platform%29_screenshot_%282013%29.png/330px-Ghost_%28blogging_platform%29_screenshot_%282013%29.png`], // an apparition
   ["java", `${WIKIMEDIA}/en/thumb/3/30/Java_programming_language_logo.svg/330px-Java_programming_language_logo.svg.png`], // the island
   ["kayak", `${WIKIMEDIA}/en/thumb/0/02/Kayak.com_screenshot.jpg/330px-Kayak.com_screenshot.jpg`], // boats
+  ["linear", null], // mathematics; ours is the issue tracker
   ["obsidian", null], // the rock
   ["opal", null], // the gemstone; ours is the screen-time app
   ["paddle", null], // a boat paddle; ours is the payments company

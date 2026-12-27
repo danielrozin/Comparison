@@ -80,6 +80,8 @@ const REJECTED_ARTICLE_TITLES = new Set([
   "United_MileagePlus",
   "AM5_upgrade",
   "Ryzen_7_5800X3D",
+  // Linear, the issue tracker, has no English article. This title is about mathematics.
+  "Linear",
 ]);
 
 /**
@@ -149,6 +151,10 @@ const TITLE_BY_SLUG: Record<string, string> = {
  * Covers rows whose slug is not in TITLE_BY_SLUG (database copies, renames).
  */
 const TITLE_BY_NAME: Record<string, string> = {
+  // The plain title is about something else: yoga poses, or a list of meanings.
+  asana: "Asana,_Inc.",
+  jira: "Jira_(software)",
+  notion: "Notion_(productivity_software)",
   "china economy": "Economy_of_China",
   "chinese economy": "Economy_of_China",
   "us economy": "Economy_of_the_United_States",

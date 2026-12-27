@@ -73,6 +73,15 @@ describe("Wikipedia resource links (ROO-101)", () => {
     expect(fromPlainName).toBe("https://en.wikipedia.org/wiki/MacOS");
   });
 
+  it("links the work tools, not yoga, mathematics or a list of meanings", () => {
+    const url = (name: string) => resolveEntityWikipediaUrl({ name, slug: name.toLowerCase() });
+    expect(url("Asana")).toBe("https://en.wikipedia.org/wiki/Asana%2C_Inc.");
+    expect(url("Jira")).toBe("https://en.wikipedia.org/wiki/Jira_(software)");
+    expect(url("Notion")).toBe("https://en.wikipedia.org/wiki/Notion_(productivity_software)");
+    expect(url("Linear")).toBe("https://en.wikipedia.org/w/index.php?search=Linear");
+    expect(url("Trello")).toBe("https://en.wikipedia.org/wiki/Trello");
+  });
+
   it("uses the stored comparison rows, not a hand-built fixture only", () => {
     const economy = getMockComparison("us-economy-vs-china-economy");
     const mac = getMockComparison("mac-vs-windows");

@@ -39,6 +39,13 @@ describe("names Wikipedia uses for something else", () => {
     },
   );
 
+  it("replaces the stored yoga poses on Asana", async () => {
+    const yoga = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Asanas_Composite.jpg/330px-Asanas_Composite.jpg";
+    const [asana] = await enrichEntitiesWithImages([entity("asana", "Asana", yoga)]);
+    expect(asana.imageUrl).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("keeps a picture the page sets on another host", async () => {
     const own = "https://cdn.aversusb.net/paddle.png";
     const [paddle] = await enrichEntitiesWithImages([entity("paddle", "Paddle", own)]);
