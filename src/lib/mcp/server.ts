@@ -83,6 +83,17 @@ function negotiateVersion(requested: unknown): string {
     : LATEST_PROTOCOL_VERSION;
 }
 
+/**
+ * True when a request names a protocol version this server doesn't speak. The
+ * route answers it with a plain 400: that is what tells an assistant on the
+ * newer handshake-free protocol (2026-07-28 and later) to fall back to
+ * `initialize`. Answering 200 would let it assume we speak the new version.
+ */
+export function isUnsupportedVersionRequest(header: string | null, body: unknown): boolean {
+  if (!header || SUPPORTED_PROTOCOL_VERSIONS.includes(header.trim())) return false;
+  return !(isObject(body) && body.method === "initialize");
+}
+
 function toolResult(outcome: ToolOutcome) {
   return {
     content: [{ type: "text", text: outcome.text }],

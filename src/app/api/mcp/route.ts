@@ -2,7 +2,14 @@ import { NextRequest, NextResponse, after } from "next/server";
 import { SITE_URL } from "@/lib/utils/constants";
 import { getPostHogClient, flushPostHog } from "@/lib/posthog-server";
 import { clientFromSessionId, detectClient, makeSessionId, type McpClient } from "@/lib/mcp/links";
-import { handleBody, RPC_ERRORS, type InitializeInfo, type ToolCallEvent } from "@/lib/mcp/server";
+import {
+  handleBody,
+  isUnsupportedVersionRequest,
+  RPC_ERRORS,
+  SUPPORTED_PROTOCOL_VERSIONS,
+  type InitializeInfo,
+  type ToolCallEvent,
+} from "@/lib/mcp/server";
 import { classifyAgent, signatureAgentHost } from "@/lib/analytics/agent-traffic";
 import { siteDataSource } from "@/lib/mcp/data-source";
 
@@ -148,6 +155,14 @@ export async function POST(request: NextRequest) {
     body = JSON.parse(raw);
   } catch {
     return jsonRpcError(RPC_ERRORS.PARSE, "Parse error: body must be JSON", 400);
+  }
+
+  if (isUnsupportedVersionRequest(request.headers.get("mcp-protocol-version"), body)) {
+    return jsonRpcError(
+      RPC_ERRORS.INVALID_REQUEST,
+      `Unsupported MCP-Protocol-Version. Send initialize first; this server speaks ${SUPPORTED_PROTOCOL_VERSIONS.join(", ")}`,
+      400,
+    );
   }
 
   const incomingSession = request.headers.get("mcp-session-id");

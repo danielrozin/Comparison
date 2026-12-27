@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { handleMessage, type McpServerContext } from "../server";
+import { handleMessage, isUnsupportedVersionRequest, SUPPORTED_PROTOCOL_VERSIONS, type McpServerContext } from "../server";
 import { MCP_CLIENTS, clientFromSessionId, detectClient, makeSessionId } from "../links";
 
 function initialize(clientInfo: Record<string, unknown> | undefined, client: McpServerContext["client"]) {
@@ -49,5 +49,22 @@ describe("telling AI assistants apart", () => {
 
   it("prefers a known name over the User-Agent", async () => {
     expect(await initialize({ name: "Grok", version: "1" }, "claude")).toBe("grok");
+  });
+});
+
+describe("assistants on a newer protocol version", () => {
+  const list = { jsonrpc: "2.0", id: 1, method: "tools/list" };
+
+  it("refuses a version we don't speak, so the assistant falls back to initialize", () => {
+    expect(isUnsupportedVersionRequest("2026-07-28", list)).toBe(true);
+    expect(isUnsupportedVersionRequest("2026-07-28", { ...list, method: "server/discover" })).toBe(true);
+    expect(isUnsupportedVersionRequest("2026-07-28", { ...list, method: "initialize" })).toBe(false);
+  });
+
+  it("serves every version we speak, and requests that name none", () => {
+    for (const version of SUPPORTED_PROTOCOL_VERSIONS) {
+      expect(isUnsupportedVersionRequest(version, list)).toBe(false);
+    }
+    expect(isUnsupportedVersionRequest(null, list)).toBe(false);
   });
 });
