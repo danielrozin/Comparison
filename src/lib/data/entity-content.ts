@@ -2378,7 +2378,7 @@ export const ENTITY_CONTENT: Record<string, EntityContent> = {
       { name: "Zen", slug: "zen-browser", reason: "Free and open source, with Workspaces and Split View" },
       { name: "Brave", slug: "brave", reason: "Free, blocks ads and trackers by default, on every platform" },
       { name: "Firefox", slug: "firefox", reason: "Free from Mozilla, with tracker and fingerprint blocking" },
-      { name: "Chrome", slug: "chrome", reason: "Now has vertical tabs, tab groups and split view" },
+      { name: "Chrome", slug: "google-chrome", reason: "Now has vertical tabs, tab groups and split view" },
     ],
     faqs: [
       { question: "Does Arc browser still work?", answer: "No. The Browser Company shut Arc down for Mac and Windows on December 22, 2026, and it gets no more updates. Arc Search for iPhone keeps working as a basic mobile browser." },

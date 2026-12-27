@@ -22,13 +22,15 @@ import {
 import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 /** In-repo guides linked from an alternatives page (ROO-183). */
-const ALTERNATIVES_GUIDES: Record<string, { href: string; label: string; blurb: string }> = {
+const ALTERNATIVES_GUIDES: Record<string, { heading: string; href: string; label: string; blurb: string }> = {
   "google-maps": {
+    heading: "Alternatives that don't use Google",
     href: `/blog/${GOOGLE_MAPS_ALTERNATIVES_BLOG_SLUG}`,
     label: "Google Maps alternatives that don't use Google",
     blurb: "Organic Maps, CoMaps, OsmAnd, Magic Earth, and HERE WeGo on offline maps, privacy, and public transport. Waze is owned by Google.",
   },
   arc: {
+    heading: "What to use now that Arc has shut down",
     href: `/blog/${ARC_ALTERNATIVES_BLOG_SLUG}`,
     label: "Arc has shut down: what to use instead",
     blurb: "Arc stopped working on December 22, 2026. Dia, Vivaldi, Zen, Brave, Firefox and Chrome, and how to keep your Spaces.",
@@ -609,7 +611,7 @@ export default async function AlternativesPage({ params }: PageProps) {
 
       {ALTERNATIVES_GUIDES[slug] && (
         <div className="mt-10 rounded-lg border border-border bg-white p-5">
-          <h2 className="text-xl font-bold text-text mb-2">Alternatives that don&apos;t use Google</h2>
+          <h2 className="text-xl font-bold text-text mb-2">{ALTERNATIVES_GUIDES[slug].heading}</h2>
           <p className="text-sm text-text-secondary mb-3">{ALTERNATIVES_GUIDES[slug].blurb}</p>
           <Link href={ALTERNATIVES_GUIDES[slug].href} className="text-primary-600 font-semibold hover:underline">
             {ALTERNATIVES_GUIDES[slug].label}
