@@ -1230,13 +1230,15 @@ export default async function BlogPostPage({
           {article.tags && article.tags.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-2">
               {article.tags.map((tag) => (
-                <Link
+                // Plain label, not a link: /blog?category= filters by category, so a
+                // free-form tag opened an empty list and gave crawlers one more
+                // duplicate of /blog per tag.
+                <span
                   key={tag}
-                  href={`/blog?category=${encodeURIComponent(tag)}`}
-                  className="text-xs font-medium px-3 py-1.5 rounded-full bg-surface-alt text-text-secondary border border-border hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                  className="text-xs font-medium px-3 py-1.5 rounded-full bg-surface-alt text-text-secondary border border-border"
                 >
                   #{tag}
-                </Link>
+                </span>
               ))}
             </div>
           )}
