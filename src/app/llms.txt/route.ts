@@ -17,6 +17,7 @@ import { getPrisma } from "@/lib/db/prisma";
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { sitemapEntityWhere } from "@/lib/seo/sitemap-entity-where";
 import { isCleanSlug, isDegenerateComparisonSlug } from "@/lib/utils/slugify";
+import { toLiveCard } from "@/lib/comparison/live-page";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +50,7 @@ export async function GET() {
 
   if (prisma) {
     [totalComparisons, totalEntities, totalBlogs] = await Promise.all([
-      prisma.comparison.count(),
+      prisma.comparison.count({ where: canonicalComparisonWhere() }),
       prisma.entity.count(),
       prisma.blogArticle.count(),
     ]);
@@ -77,7 +78,7 @@ export async function GET() {
       }),
     ]);
 
-    for (const c of comparisons.filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug))) {
+    for (const c of comparisons.filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug)).map(toLiveCard)) {
       const cat = c.category ?? "general";
       if (!byCategory[cat]) byCategory[cat] = [];
       if (byCategory[cat].length < 10) byCategory[cat].push(c);

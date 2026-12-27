@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getComparisonBySlug } from "@/lib/services/comparison-service";
+import { toLivePage } from "@/lib/comparison/live-page";
 import { getEmbedPartnerByKey, type EmbedPartnerConfig } from "@/lib/services/embed-partner-service";
 import { SITE_URL } from "@/lib/utils/constants";
 import type { Metadata } from "next";
@@ -21,11 +22,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function EmbedPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const { partner: partnerKey } = await searchParams;
-  const comparison = await getComparisonBySlug(slug);
+  const stored = await getComparisonBySlug(slug);
 
-  if (!comparison) {
+  if (!stored) {
     notFound();
   }
+
+  // Same corrected facts as the page this widget links to.
+  const comparison = toLivePage(stored);
 
   let partner: EmbedPartnerConfig | null = null;
   if (partnerKey) {

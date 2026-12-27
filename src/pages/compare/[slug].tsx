@@ -26,7 +26,7 @@ import {
 import { resolveUsChinaGdpRedirect } from "@/lib/redirects/us-china-gdp-cluster";
 import { videoObjectSchema, selfHostedVideoObjectSchema, type ComparisonVoteData } from "@/lib/seo/schema";
 import { assembleCompareJsonLd } from "@/lib/seo/compare-jsonld";
-import { presentComparisonMetrics } from "@/lib/comparison/metric-table-guard";
+import { toLivePage } from "@/lib/comparison/live-page";
 import { resolveEntityPageStatuses } from "@/lib/seo/entity-page-indexable";
 import { getPrisma } from "@/lib/db/prisma";
 import { provisionalPageNeedsRegeneration } from "@/lib/generation/comparison-content";
@@ -78,7 +78,6 @@ import { FocusedCompareSlot } from "@/components/comparison/FocusedCompareSlot";
 import { CompareChangeAlert } from "@/components/comparison/CompareChangeAlert";
 import { KeyDifferencesSummary } from "@/components/comparison/KeyDifferencesSummary";
 import { ShortAnswerBlock } from "@/components/comparison/ShortAnswerBlock";
-import { applyCompareContentOverride } from "@/lib/data/compare-content-overrides";
 import { KeyTakeaways } from "@/components/comparison/KeyTakeaways";
 import { SmartReviewLinks, type SmartReviewEntry } from "@/components/comparison/SmartReviewLinks";
 import { getEntityAggregation } from "@/lib/services/review-service";
@@ -709,15 +708,13 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
     status: entityStatusBySlug.get(entity.slug) ?? "draft",
   }));
 
-  // ROO-154: collapse duplicate and contradictory metric rows before the table
-  // and JSON-LD are built. The stored attributes are left unchanged.
-  // Nov 2026: hand-checked fact corrections + fan-out Q&A (compare-content-overrides.ts).
-  const enrichedComparison = presentComparisonMetrics(
-    applyCompareContentOverride(slug, {
-      ...comparison,
-      entities: mergedEntitiesWithStatus,
-    } as Comparison),
-  ) as Comparison;
+  // Hand-checked fact corrections, then duplicate metric rows collapsed
+  // (ROO-154). The AI connector and the public APIs read the same function, so
+  // apply content changes there, not here.
+  const enrichedComparison = toLivePage({
+    ...comparison,
+    entities: mergedEntitiesWithStatus,
+  } as Comparison);
 
   // Fallback to trending if fewer than 3 related comparisons
   let sidebarComparisons = enrichedComparison.relatedComparisons;

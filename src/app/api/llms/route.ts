@@ -2,8 +2,8 @@
  * Dynamic llms.txt generator — serves up-to-date catalog for LLM crawlers.
  *
  * Accessible at /api/llms (JSON) or /api/llms?format=txt (plain-text).
- * Cached for 1 hour via Cache-Control; the static /llms.txt and /llms-full.txt
- * in /public are the fallback for crawlers that don't follow the API route.
+ * Cached for 1 hour via Cache-Control. /llms.txt and /llms-full.txt serve the
+ * same live data.
  *
  * AEO/GEO purpose: AI answer engines (ChatGPT, Perplexity, Claude) that index
  * this file can cite our comparison data with accurate URLs and short answers,
@@ -15,6 +15,7 @@ import { getPrisma } from "@/lib/db/prisma";
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { sitemapEntityWhere } from "@/lib/seo/sitemap-entity-where";
 import { isCleanSlug, isDegenerateComparisonSlug } from "@/lib/utils/slugify";
+import { toLiveCard } from "@/lib/comparison/live-page";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
 const CACHE_SECONDS = 3600; // 1 hour
@@ -57,7 +58,7 @@ export async function GET(request: Request) {
     topEntities,
     topAlternatives,
   ] = await Promise.all([
-    prisma.comparison.count(),
+    prisma.comparison.count({ where: canonicalComparisonWhere() }),
     prisma.blogArticle.count(),
     prisma.entity.count(),
     prisma.comparison.findMany({
@@ -100,7 +101,7 @@ export async function GET(request: Request) {
 
   // Group comparisons by category, cap at 12 per category
   const byCategory: Record<string, typeof topComparisons> = {};
-  for (const c of topComparisons.filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug))) {
+  for (const c of topComparisons.filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug)).map(toLiveCard)) {
     const cat = c.category ?? "general";
     if (!byCategory[cat]) byCategory[cat] = [];
     if (byCategory[cat].length < 12) byCategory[cat].push(c);
@@ -187,7 +188,6 @@ export async function GET(request: Request) {
 
     lines.push("");
     lines.push(`## Full catalog (dynamic, DB-fresh): ${SITE_URL}/api/llms-full`);
-    lines.push(`## Full catalog (static snapshot): ${SITE_URL}/llms-full.txt`);
     lines.push(`## Sitemap: ${SITE_URL}/sitemap.xml`);
     lines.push(`## AI plugin manifest: ${SITE_URL}/.well-known/ai-plugin.json`);
 
