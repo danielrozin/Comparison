@@ -15,22 +15,21 @@ const WIKIMEDIA = "https://thumb.wikimedia.org/wikipedia";
 
 const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   // Another subject has the title
-  ["brave", `${WIKIMEDIA}/commons/thumb/c/c4/Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png/330px-Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png`], // a name many things share; ours is the browser
+  ["asana", null], // yoga poses; ours is the project management app
   ["brick", null], // a building brick; ours is the phone blocker
-  ["dia", null], // a name many things share; ours is The Browser Company browser
   ["carnival", `${WIKIMEDIA}/commons/thumb/4/4e/Carnival_Corporation_house_flag.svg/330px-Carnival_Corporation_house_flag.svg.png`], // the festival
   ["corvette", `${WIKIMEDIA}/commons/thumb/a/a2/2021_Chevrolet_Corvette_C8.jpg/330px-2021_Chevrolet_Corvette_C8.jpg`], // a warship
   ["fidelity", `${WIKIMEDIA}/commons/thumb/b/b8/245_Summer_Street_Boston_MA_cropped.jpeg/330px-245_Summer_Street_Boston_MA_cropped.jpeg`], // a carved capital in Venice
   ["ghost", `${WIKIMEDIA}/en/thumb/6/65/Ghost_%28blogging_platform%29_screenshot_%282013%29.png/330px-Ghost_%28blogging_platform%29_screenshot_%282013%29.png`], // an apparition
   ["java", `${WIKIMEDIA}/en/thumb/3/30/Java_programming_language_logo.svg/330px-Java_programming_language_logo.svg.png`], // the island
   ["kayak", `${WIKIMEDIA}/en/thumb/0/02/Kayak.com_screenshot.jpg/330px-Kayak.com_screenshot.jpg`], // boats
+  ["linear", null], // mathematics; ours is the issue tracker
   ["obsidian", null], // the rock
   ["opal", null], // the gemstone; ours is the screen-time app
   ["paddle", null], // a boat paddle; ours is the payments company
   ["pandora", null], // the Greek myth; ours is the music service
   ["patagonia", null], // a map of the region; ours is the clothing brand
   ["pinecone", null], // a conifer cone; ours is the vector database
-  ["vivaldi", `${WIKIMEDIA}/commons/thumb/e/e4/Vivaldi_web_browser_logo.svg/330px-Vivaldi_web_browser_logo.svg.png`], // the composer; ours is the browser
   ["rosetta stone", `${WIKIMEDIA}/en/thumb/a/ae/Rosettastonev3.jpg/330px-Rosettastonev3.jpg`], // the stone
   ["safari", "https://upload.wikimedia.org/wikipedia/en/7/71/Safari_Liquid_Glass_icon.png"], // a game drive
   ["signal", `${WIKIMEDIA}/commons/thumb/6/60/Signal-Logo-Ultramarine_%282024%29.svg/330px-Signal-Logo-Ultramarine_%282024%29.svg.png`], // a painting
@@ -47,6 +46,11 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["ps5 pro", null], // the standard PS5
   ["ultrasonic humidifier", null], // a furnace humidifier
   ["wegovy", null], // an Ozempic pen, the drug it is compared with
+
+  // Browsers (27 Dec 2026)
+  ["brave", `${WIKIMEDIA}/commons/thumb/c/c4/Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png/330px-Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png`], // a name many things share; ours is the browser
+  ["dia", null], // a name many things share; ours is The Browser Company browser
+  ["vivaldi", `${WIKIMEDIA}/commons/thumb/e/e4/Vivaldi_web_browser_logo.svg/330px-Vivaldi_web_browser_logo.svg.png`], // the composer; ours is the browser
 
   // Never a cast photo: many of the HBO series' actors are children
   ["harry potter hbo series", null],
