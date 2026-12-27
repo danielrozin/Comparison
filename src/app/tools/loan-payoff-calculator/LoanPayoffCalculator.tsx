@@ -4,6 +4,8 @@ import { useState, useCallback } from "react";
 
 interface Result {
   months: number;
+  /** Still owed after the 50-year (600-payment) limit; 0 when paid off. */
+  unpaidBalance: number;
   totalPaid: number;
   totalInterest: number;
   schedule: { month: number; payment: number; principal: number; interest: number; balance: number }[];
@@ -38,6 +40,7 @@ function calcLoanPayoff(balance: number, annualRate: number, monthlyPayment: num
   const totalPaid = schedule.reduce((s, r) => s + r.payment, 0);
   return {
     months: month,
+    unpaidBalance: bal >= 0.01 ? parseFloat(bal.toFixed(2)) : 0,
     totalPaid: parseFloat(totalPaid.toFixed(2)),
     totalInterest: parseFloat((totalPaid - balance).toFixed(2)),
     schedule,
@@ -58,6 +61,7 @@ export function LoanPayoffCalculator() {
 
   const calculate = useCallback(() => {
     setError("");
+    setResult(null);
     const b = parseFloat(balance.replace(/,/g, ""));
     const r = parseFloat(rate);
     const p = parseFloat(payment.replace(/,/g, ""));
@@ -67,6 +71,14 @@ export function LoanPayoffCalculator() {
     const res = calcLoanPayoff(b, r, p);
     if (!res) {
       setError("Monthly payment is too low to cover interest. Increase your payment.");
+      return;
+    }
+    // Dec 2026: at 600 payments the loop stopped and showed "50y" as if the
+    // loan were paid, with thousands still owed.
+    if (res.unpaidBalance > 0) {
+      setError(
+        `At this payment the loan isn't paid off within 50 years: ${fmt(res.unpaidBalance)} would still be owed. Increase your payment.`,
+      );
       return;
     }
     setResult(res);

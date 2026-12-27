@@ -175,6 +175,8 @@ export default async function sitemap({
       { url: `${SITE_URL}/tools/roi-calculator`, lastModified: TOOLS_DATE, changeFrequency: "monthly", priority: 0.8 },
       { url: `${SITE_URL}/tools/loan-payoff-calculator`, lastModified: TOOLS_DATE, changeFrequency: "monthly", priority: 0.8 },
       { url: `${SITE_URL}/tools/days-between-dates`, lastModified: TOOLS_DATE, changeFrequency: "monthly", priority: 0.8 },
+      // Dec 27 2026: coded calculator replaced the database guide at this address.
+      { url: `${SITE_URL}/tools/age-calculator`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.8 },
       // Static alternatives landing pages (high-traffic curated)
       { url: `${SITE_URL}/alternatives/chatgpt`, lastModified: ALTERNATIVES_DATE, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/alternatives/figma`, lastModified: ALTERNATIVES_DATE, changeFrequency: "weekly", priority: 0.8 },

@@ -104,7 +104,7 @@ const schema = {
           name: "How do I calculate when my loan will be paid off?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Enter your current loan balance, annual interest rate (APR), and your fixed monthly payment. The calculator uses the standard amortization formula to find the exact number of payments until your balance reaches zero.",
+            text: "Enter your current loan balance, annual interest rate (APR), and your fixed monthly payment. The calculator works through the loan month by month to find the number of payments until your balance reaches zero.",
           },
         },
         {
@@ -112,7 +112,7 @@ const schema = {
           name: "What happens if I pay extra on my loan each month?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Even small extra payments dramatically cut payoff time and total interest. For example, paying $50 extra per month on a $10,000 loan at 6.5% shortens the payoff by months and saves hundreds in interest.",
+            text: "Even small extra payments dramatically cut payoff time and total interest. For example, on a $10,000 loan at 6.5% APR, paying $250 a month instead of $200 clears it in 46 payments instead of 59 and saves $392.71 in interest.",
           },
         },
         {
@@ -188,9 +188,9 @@ export default async function LoanPayoffCalculatorPage() {
           <h2 className="text-2xl font-bold text-text mb-6 pb-2 border-b border-border">How the Loan Payoff Calculator Works</h2>
           <div className="space-y-4 text-text-secondary leading-relaxed">
             <p>
-              The calculator uses the standard amortization formula: <strong className="text-text">M = P × [r(1+r)^n] / [(1+r)^n − 1]</strong>, where
-              P is your loan principal, r is the monthly interest rate (APR ÷ 12), and n is the remaining number of payments.
-              Each month, interest accrues on the remaining balance; the rest of your payment reduces principal.
+              The calculator works through the loan one month at a time. Each month, interest is charged on the
+              remaining balance at the monthly rate (APR ÷ 12), and the rest of your payment reduces the principal,
+              until the balance reaches zero. If the balance would still not be cleared after 50 years, it says so.
             </p>
             <p>
               Because interest is front-loaded, early payments are mostly interest. As the balance shrinks, more of each payment
@@ -226,10 +226,10 @@ export default async function LoanPayoffCalculatorPage() {
           <h2 className="text-2xl font-bold text-text mb-6 pb-2 border-b border-border">Frequently Asked Questions</h2>
           <dl className="space-y-6">
             {[
-              ["How do I calculate when my loan will be paid off?", "Enter your current balance, your annual interest rate (APR), and your fixed monthly payment. The calculator applies the amortization formula month-by-month until the balance reaches zero."],
+              ["How do I calculate when my loan will be paid off?", "Enter your current balance, your annual interest rate (APR), and your fixed monthly payment. The calculator works through the loan month by month until the balance reaches zero."],
               ["What if my minimum payment barely covers the interest?", "If your payment is less than or equal to the monthly interest charge, your balance never decreases — it grows. Increase your payment above the interest amount to start making real progress."],
               ["Should I pay off my loan early or invest instead?", "It depends on your interest rate. If your loan rate is 7%+ and you have a stable emergency fund, paying off the loan is often the better guaranteed return. At rates below 5%, investing in a diversified index fund has historically outperformed. See our comparison: paying off debt vs investing."],
-              ["Does making extra principal payments change the payoff date?", "Yes — dramatically. Extra principal payments skip forward in your amortization schedule, reducing both the number of remaining payments and the total interest paid. Even an extra $50/month on a $20,000 loan can save 12–18 months and thousands in interest."],
+              ["Does making extra principal payments change the payoff date?", "Yes — dramatically. Extra principal payments skip forward in your amortization schedule, reducing both the number of remaining payments and the total interest paid. On a $10,000 loan at 6.5% APR, paying $250 a month instead of $200 clears it in 46 payments instead of 59 and saves $392.71 in interest."],
             ].map(([q, a]) => (
               <div key={q as string}>
                 <dt className="font-semibold text-text mb-1.5">{q}</dt>
