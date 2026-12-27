@@ -66,6 +66,10 @@ describe("Daily build (Dec 27 2026)", () => {
     expect(page.shortAnswer).toContain("shut Arc down");
     const arc = page.entities.find((e) => e.slug === "arc")!;
     expect(arc.bestFor).toMatch(/no longer runs/);
+    // Arc can't win a row or score above zero.
+    expect(arc.pros).toEqual([]);
+    const rivalSide = page.entities[0].slug === "arc" ? "b" : "a";
+    for (const d of page.keyDifferences) expect(d.winner, d.label).toBe(rivalSide);
     const text = readerText(page);
     // Errors the old database pages carried.
     for (const stale of ["macOS only", "Mac-only", "Native Leo", "invite-only", "Invite-only", "Freemium", "$15/month", "zero data collection", "market share", "ChatGPT integration"]) {

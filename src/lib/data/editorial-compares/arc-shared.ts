@@ -102,10 +102,9 @@ export function arcEntity(position: number) {
     imageUrl: null,
     entityType: "product" as const,
     position,
-    pros: [
-      "Dia, from the same team, can import Arc's Spaces and pinned tabs",
-      "Arc Search for iPhone still opens as a basic browser",
-    ],
+    // No pros: the hero score is pros / (pros + cons), and a browser that no
+    // longer runs shouldn't score above zero.
+    pros: [],
     cons: [
       "Stopped working on Mac and Windows on December 22, 2026",
       "No more updates, including security fixes",
@@ -172,13 +171,15 @@ export function buildArcRivalPage(opts: {
   const [a, b] = opts.arcFirst ? [arc, rivalEntity] : [rivalEntity, arc];
   const pick = (arcValue: string, rivalValue: string): [string, string] =>
     opts.arcFirst ? [arcValue, rivalValue] : [rivalValue, arcValue];
+  // Arc no longer runs, so it can't win a row: the browser that works takes each one.
+  const rivalSide: "a" | "b" = opts.arcFirst ? "b" : "a";
   const attr = (key: string, label: string, group: string, arcValue: string, rivalValue: string) => {
     const [va, vb] = pick(arcValue, rivalValue);
-    return textAttr(key, label, group, a.slug, b.slug, va, vb);
+    return textAttr(key, label, group, a.slug, b.slug, va, vb, rivalSide);
   };
   const diff = (label: string, arcValue: string, rivalValue: string) => {
     const [va, vb] = pick(arcValue, rivalValue);
-    return { label, entityAValue: va, entityBValue: vb, winner: "tie" as const };
+    return { label, entityAValue: va, entityBValue: vb, winner: rivalSide };
   };
   const sources = [...ARC_SOURCES, ...opts.sources];
   const resources = [...ARC_RESOURCES, ...opts.resources];
