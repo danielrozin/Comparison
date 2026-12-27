@@ -11,6 +11,11 @@ export const MCP_CLIENTS = [
   "gemini",
   "copilot",
   "cursor",
+  "grok",
+  "mistral",
+  "muse",
+  "manus",
+  "vscode",
   "other",
 ] as const;
 
@@ -23,6 +28,11 @@ const CLIENT_PATTERNS: Array<[McpClient, RegExp]> = [
   ["gemini", /gemini|google/i],
   ["copilot", /copilot|microsoft/i],
   ["cursor", /cursor/i],
+  ["grok", /grok|\bx\.?ai\b/i],
+  ["mistral", /mistral|le ?chat/i],
+  ["muse", /\bmuse\b|\bmeta-?(ai|external)/i],
+  ["manus", /\bmanus\b/i],
+  ["vscode", /visual studio code|\bvs ?code\b/i],
 ];
 
 /** Map an MCP clientInfo.name or a User-Agent string to a known client. */

@@ -115,7 +115,10 @@ export async function handleMessage(message: unknown, ctx: McpServerContext): Pr
       const clientInfo = isObject(params.clientInfo) ? params.clientInfo : {};
       const name = typeof clientInfo.name === "string" ? clientInfo.name : null;
       const title = typeof clientInfo.title === "string" ? clientInfo.title : null;
-      const client = name || title ? detectClient(name, title) : ctx.client;
+      // A name we don't know must not hide a User-Agent we do: Google's apps
+      // send "Google" there on every request.
+      const named = detectClient(name, title);
+      const client = named === "other" ? ctx.client : named;
       ctx.client = client;
       ctx.onInitialize?.(client, {
         clientName: shortString(name),
