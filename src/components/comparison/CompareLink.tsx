@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cache } from "react";
 import { getConsolidatedCompareSlug } from "@/lib/redirects/compare-redirects";
+import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
 import { resolveCanonicalComparisonSlugs } from "@/lib/services/comparison-service";
 
 /**
@@ -19,11 +20,13 @@ import { resolveCanonicalComparisonSlugs } from "@/lib/services/comparison-servi
  *   1. Fold a retired slug into its survivor (same map the edge 301s use), so a
  *      link that would have bounced through a redirect points straight at the target.
  *   2. Drop the anchor entirely when the target is not canonical — the prose still
- *      reads correctly, we just stop handing crawlers a 404.
+ *      reads correctly, we just stop handing crawlers a 404. The same goes for a
+ *      page we keep out of Google (thin-compare-noindex): it comes back by itself
+ *      once the page is rebuilt and leaves that list.
  */
 const resolveOne = cache(async (slug: string): Promise<boolean> => {
   const live = await resolveCanonicalComparisonSlugs([slug]);
-  return live.has(slug);
+  return live.has(slug) && !isThinCompareNoindex(slug);
 });
 
 /** `/compare/a-vs-b` (or a bare slug) -> the survivor slug the redirect map folds it into. */
@@ -55,7 +58,7 @@ export async function RelatedComparisons({
   const slugs = hrefs.map(toCanonicalSlug);
   const live = await resolveCanonicalComparisonSlugs(slugs);
 
-  if (!slugs.some((slug) => live.has(slug))) return null;
+  if (!slugs.some((slug) => live.has(slug) && !isThinCompareNoindex(slug))) return null;
 
   return <>{children}</>;
 }

@@ -11,6 +11,7 @@ import { prisma } from "@/lib/db/prisma";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { categoryPagePath } from "@/lib/seo/category-page-path";
 import { entityPageRobotsStatus, isEntityPageIndexable, resolveEntityPageStatuses, shouldEntityPage404 } from "@/lib/seo/entity-page-indexable";
+import { alternativesPath } from "@/lib/seo/hand-built-alternatives";
 import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 interface PageProps {
@@ -598,7 +599,7 @@ export default async function EntityPage({ params }: PageProps) {
                 {alternativesLive && (
                   <div className="mt-3 text-center">
                     <Link
-                      href={`/alternatives/${slug}`}
+                      href={alternativesPath(slug)}
                       className="inline-flex items-center min-h-11 sm:min-h-0 text-sm text-primary-600 hover:text-primary-700 font-medium"
                     >
                       View all alternatives to {name} <span aria-hidden="true">&rarr;</span>
@@ -620,7 +621,7 @@ export default async function EntityPage({ params }: PageProps) {
               </p>
             </div>
             <Link
-              href={`/alternatives/${slug}`}
+              href={alternativesPath(slug)}
               className="flex-shrink-0 px-5 py-2.5 bg-gradient-to-r from-primary-600 to-accent-600 hover:from-primary-700 hover:to-accent-700 text-white text-sm font-semibold rounded-lg transition-all duration-150 hover:shadow-md"
             >
               View alternatives <span aria-hidden="true">&rarr;</span>

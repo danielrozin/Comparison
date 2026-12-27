@@ -18,6 +18,7 @@ import { LAST_UPDATED as BROWSER_COMPARISON_LAST_UPDATED } from "@/app/browser-c
 import { LAST_UPDATED as LLM_COMPARISONS_LAST_UPDATED } from "@/app/llm-comparisons/last-updated";
 import { LAST_UPDATED as PASSWORD_MANAGER_LAST_UPDATED } from "@/app/password-manager-comparison/last-updated";
 import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
+import { hasHandBuiltAlternatives } from "@/lib/seo/hand-built-alternatives";
 import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
 import { PRIVACY_MODIFIED, COOKIE_POLICY_MODIFIED, PARTNERSHIPS_MODIFIED } from "@/lib/seo/content-dates";
 
@@ -185,7 +186,7 @@ export default async function sitemap({
       { url: `${SITE_URL}/alternatives/canva`, lastModified: ALTERNATIVES_DATE, changeFrequency: "weekly", priority: 0.8 },
       { url: `${SITE_URL}/alternatives/grammarly`, lastModified: ALTERNATIVES_DATE, changeFrequency: "weekly", priority: 0.8 },
       { url: `${SITE_URL}/alternatives/google-workspace`, lastModified: "2026-07-11", changeFrequency: "weekly", priority: 0.8 },
-      { url: `${SITE_URL}/alternatives/monday`, lastModified: "2026-07-11", changeFrequency: "weekly", priority: 0.8 },
+      { url: `${SITE_URL}/alternatives/monday`, lastModified: "2026-12-27", changeFrequency: "weekly", priority: 0.8 },
       { url: `${SITE_URL}/alternatives/salesforce`, lastModified: "2026-07-11", changeFrequency: "weekly", priority: 0.8 },
       { url: `${SITE_URL}/alternatives/onenote`, lastModified: "2026-11-19", changeFrequency: "weekly", priority: 0.8 },
     ];
@@ -401,7 +402,7 @@ export default async function sitemap({
         images: [`${SITE_URL}/api/og?title=${encodeURIComponent(e.name)}&type=entity`],
       }));
 
-      const alternativesPages: MetadataRoute.Sitemap = entities.map((e) => ({
+      const alternativesPages: MetadataRoute.Sitemap = entities.filter((e) => !hasHandBuiltAlternatives(e.slug)).map((e) => ({
         url: `${SITE_URL}/alternatives/${e.slug}`,
         lastModified: e.updatedAt,
         changeFrequency: "weekly" as const,

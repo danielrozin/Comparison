@@ -193,6 +193,13 @@ import { AURA_VS_INCOGNI } from "./aura-vs-incogni";
 import { TEACHABLE_VS_THINKIFIC } from "./teachable-vs-thinkific";
 import { KAJABI_VS_TEACHABLE } from "./kajabi-vs-teachable";
 import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
+import { ASANA_VS_MONDAY } from "./asana-vs-monday";
+import { CLICKUP_VS_MONDAY } from "./clickup-vs-monday";
+import { JIRA_VS_MONDAY } from "./jira-vs-monday";
+import { LINEAR_VS_MONDAY } from "./linear-vs-monday";
+import { MONDAY_VS_NOTION } from "./monday-vs-notion";
+import { MONDAY_VS_SMARTSHEET } from "./monday-vs-smartsheet";
+import { MONDAY_VS_TRELLO } from "./monday-vs-trello";
 import { BEEHIIV_VS_SUBSTACK } from "./beehiiv-vs-substack";
 import { NORDVPN_VS_SURFSHARK } from "./nordvpn-vs-surfshark";
 import { PROTONVPN_VS_SURFSHARK } from "./protonvpn-vs-surfshark";
@@ -435,6 +442,13 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [TEACHABLE_VS_THINKIFIC.slug]: TEACHABLE_VS_THINKIFIC,
   [KAJABI_VS_TEACHABLE.slug]: KAJABI_VS_TEACHABLE,
   [KAJABI_VS_THINKIFIC.slug]: KAJABI_VS_THINKIFIC,
+  [ASANA_VS_MONDAY.slug]: ASANA_VS_MONDAY,
+  [CLICKUP_VS_MONDAY.slug]: CLICKUP_VS_MONDAY,
+  [JIRA_VS_MONDAY.slug]: JIRA_VS_MONDAY,
+  [LINEAR_VS_MONDAY.slug]: LINEAR_VS_MONDAY,
+  [MONDAY_VS_NOTION.slug]: MONDAY_VS_NOTION,
+  [MONDAY_VS_SMARTSHEET.slug]: MONDAY_VS_SMARTSHEET,
+  [MONDAY_VS_TRELLO.slug]: MONDAY_VS_TRELLO,
   [BEEHIIV_VS_SUBSTACK.slug]: BEEHIIV_VS_SUBSTACK,
   [GHOST_VS_SUBSTACK.slug]: GHOST_VS_SUBSTACK,
   [MAILCHIMP_VS_CONVERTKIT.slug]: MAILCHIMP_VS_CONVERTKIT,

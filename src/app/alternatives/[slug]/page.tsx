@@ -1,9 +1,9 @@
 
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
-import { getAlternativesForEntity, resolveCanonicalComparisonSlugs } from "@/lib/services/comparison-service";
+import { getAlternativesForEntity } from "@/lib/services/comparison-service";
 import { breadcrumbSchema, contentAuthorArray, entityWikipediaSameAs, webPageSchema, teachesDefinedTerm } from "@/lib/seo/schema";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { ENTITY_CONTENT } from "@/lib/data/entity-content";
@@ -18,6 +18,9 @@ import {
   alternativesDescription,
   type AlternativeRow,
 } from "@/lib/seo/alternatives-list";
+import { findIndexableCompareSlugs } from "@/lib/seo/compare-links";
+import { alternativesPath, duplicateOfHandBuiltAlternatives } from "@/lib/seo/hand-built-alternatives";
+import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
 import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 /** In-repo guides linked from an alternatives page (ROO-183). */
@@ -81,28 +84,23 @@ async function alternativesEntityStatus(
  * One ranked, de-duplicated list shared by <title>, body, schema and FAQs.
  * Curated picks lead (editorial ranking) and keep their row even without a
  * live comparison; the Compare link only renders when the canonical page
- * exists (DAN-2551: never link crawlers at 404s).
+ * exists (DAN-2551: never link crawlers at 404s) and Google may index it.
  */
 async function loadAlternatives(slug: string, name: string): Promise<AlternativeRow[]> {
   const compared = await getAlternativesForEntity(slug);
   const curated = ENTITY_CONTENT[slug]?.alternatives ?? [];
-  let liveSlugs = new Set<string>();
-  if (curated.length > 0) {
-    liveSlugs = await resolveCanonicalComparisonSlugs(
-      curated.flatMap((c) => [`${slug}-vs-${c.slug}`, `${c.slug}-vs-${slug}`]),
-    );
-  }
-  const curatedWithLive = curated.map((c) => ({
-    ...c,
-    live: [`${slug}-vs-${c.slug}`, `${c.slug}-vs-${slug}`].find((cand) => liveSlugs.has(cand)) ?? null,
-  }));
+  const curatedSlugs = curated.length > 0 ? await findIndexableCompareSlugs({ slug, name }, curated) : [];
+  const indexable = compared.filter((c) => !isThinCompareNoindex(c.comparisonSlug));
+  const hidden = compared.filter((c) => isThinCompareNoindex(c.comparisonSlug));
   const rows = buildAlternativesList(
     { slug, name },
     [
-      ...compared.map((c) => ({ name: c.name, slug: c.slug, comparisonSlug: c.comparisonSlug })),
-      ...curatedWithLive
-        .filter((c) => c.live)
-        .map((c) => ({ name: c.name, slug: c.slug, comparisonSlug: c.live as string })),
+      ...indexable.map((c) => ({ name: c.name, slug: c.slug, comparisonSlug: c.comparisonSlug })),
+      ...curated.flatMap((c, i) =>
+        curatedSlugs[i] ? [{ name: c.name, slug: c.slug, comparisonSlug: curatedSlugs[i] }] : [],
+      ),
+      // Still a rival worth naming, but its page is kept out of Google: no link.
+      ...hidden.map((c) => ({ name: c.name, slug: c.slug, comparisonSlug: null })),
     ],
     curated,
   );
@@ -115,6 +113,8 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const handBuilt = duplicateOfHandBuiltAlternatives(slug);
+  if (handBuilt) permanentRedirect(handBuilt);
   const name = humanizeEntityName(slug);
   // Unknown slugs 404 in the page below; keep them out of the index and do
   // not emit invented publish/modified dates for them.
@@ -199,6 +199,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function AlternativesPage({ params }: PageProps) {
   const { slug } = await params;
+  // /alternatives/monday-com is a second page about the product that
+  // /alternatives/monday covers by hand. Send it there.
+  const handBuilt = duplicateOfHandBuiltAlternatives(slug);
+  if (handBuilt) permanentRedirect(handBuilt);
   const name = humanizeEntityName(slug);
 
   // DAN-2551: gate on entity status. Draft/archived entities are not canonical
@@ -614,7 +618,7 @@ export default async function AlternativesPage({ params }: PageProps) {
             {rows.filter((alt) => altPageLive(alt.slug)).slice(0, 12).map((alt) => (
               <Link
                 key={`related-alt-${alt.slug}`}
-                href={`/alternatives/${alt.slug}`}
+                href={alternativesPath(alt.slug)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-border rounded-full text-sm text-primary-600 hover:border-primary-300 hover:bg-primary-50 transition-all"
               >
                 <span className="w-5 h-5 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 shadow-sm">
