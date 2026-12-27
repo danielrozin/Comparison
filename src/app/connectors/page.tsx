@@ -4,7 +4,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { TOOL_DEFINITIONS } from "@/lib/mcp/tools";
 
 const TITLE = `${SITE_NAME} connector for Claude, ChatGPT and other AI assistants`;
-const DESC = `Add ${SITE_NAME} to Claude, ChatGPT or any MCP client to get our comparisons, verdicts and best-of picks right in the chat, with a link to the full page.`;
+const DESC = `Add ${SITE_NAME} to Claude, ChatGPT, Grok, Perplexity or any MCP client to get our comparisons, verdicts and best-of picks right in the chat, with a link to the full page.`;
 const PAGE_URL = `${SITE_URL}/connectors`;
 const MCP_URL = `${SITE_URL}/api/mcp`;
 
@@ -30,6 +30,38 @@ const STEPS = [
       "Open Settings, then Apps & Connectors, and turn on developer mode under Advanced.",
       "Create a new connector and paste the connector URL below.",
       "Choose No authentication.",
+    ],
+  },
+  {
+    app: "Grok",
+    steps: [
+      "Open grok.com/connectors in a browser.",
+      "Choose New Connector, then Custom.",
+      "Paste the connector URL below. On a Business or Enterprise team, an admin adds it.",
+    ],
+  },
+  {
+    app: "Perplexity",
+    steps: [
+      "Open Plugins in the sidebar, then Add custom, Connector, Add MCP connector.",
+      `Choose Remote, name it ${SITE_NAME} and paste the connector URL below.`,
+      "Set Authentication to None, add it, then select its card to turn it on.",
+    ],
+  },
+  {
+    app: "Mistral (Vibe, formerly Le Chat)",
+    steps: [
+      "Open Connectors, then Add Connector, and switch to Custom MCP Connector.",
+      "Name it AversusB (no spaces) and paste the connector URL below.",
+      "Choose Connect. No sign-in is needed.",
+    ],
+  },
+  {
+    app: "Gemini",
+    steps: [
+      "Google offers this in the US only for now, in English, to personal accounts aged 18 or over.",
+      "On gemini.google.com, open Settings, then Connected Apps.",
+      "Under Custom apps, paste the connector URL below and choose Next.",
     ],
   },
   {
