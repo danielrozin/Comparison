@@ -78,7 +78,7 @@ export default async function sitemap({
     const STUDIES_DATE = "2026-07-11";
     const COMPARISONS_DATE = "2026-07-11";
     // HB-DAN1578: calculator tools — WebPage+speakable+potentialAction added (2026-07-12)
-    const TOOLS_DATE = "2026-07-12";
+    const TOOLS_DATE = "2026-12-27"; // Dec 27 2026: three calculators fixed, index lists them
     // Alternatives pages: dateModified/contentReferenceTime updated to 2026-07-11
     const ALTERNATIVES_DATE = "2026-07-11";
     const FAQ_DATE = "2026-07-11";
@@ -176,7 +176,7 @@ export default async function sitemap({
       { url: `${SITE_URL}/tools/loan-payoff-calculator`, lastModified: TOOLS_DATE, changeFrequency: "monthly", priority: 0.8 },
       { url: `${SITE_URL}/tools/days-between-dates`, lastModified: TOOLS_DATE, changeFrequency: "monthly", priority: 0.8 },
       // Dec 27 2026: coded calculator replaced the database guide at this address.
-      { url: `${SITE_URL}/tools/age-calculator`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.8 },
+      { url: `${SITE_URL}/tools/age-calculator`, lastModified: TOOLS_DATE, changeFrequency: "monthly", priority: 0.8 },
       // Static alternatives landing pages (high-traffic curated)
       { url: `${SITE_URL}/alternatives/chatgpt`, lastModified: ALTERNATIVES_DATE, changeFrequency: "weekly", priority: 0.9 },
       { url: `${SITE_URL}/alternatives/figma`, lastModified: ALTERNATIVES_DATE, changeFrequency: "weekly", priority: 0.8 },

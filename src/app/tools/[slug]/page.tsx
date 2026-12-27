@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { getPrisma } from "@/lib/db/prisma";
+import { filterLiveInternalLinks } from "@/lib/seo/resolve-internal-links";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -368,6 +369,13 @@ export default async function ToolPage({ params }: PageProps) {
   const publishedAt = page.publishedAt?.toISOString() ?? page.updatedAt.toISOString();
   const updatedAt = page.updatedAt.toISOString();
   const contentHtml = renderMarkdown(page.content);
+  // Dec 2026: stored slugs go stale as comparisons are retired; only link live ones.
+  const relatedLinks = await filterLiveInternalLinks(
+    (page.relatedComparisonSlugs ?? []).map((s) => ({
+      href: `/compare/${s}`,
+      label: s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+    }))
+  );
   const schema = toolPageSchema(
     slug,
     page.title,
@@ -465,24 +473,21 @@ export default async function ToolPage({ params }: PageProps) {
         />
 
         {/* Related comparisons */}
-        {page.relatedComparisonSlugs && page.relatedComparisonSlugs.length > 0 && (
+        {relatedLinks.length > 0 && (
           <aside className="mt-12 p-6 bg-surface-alt rounded-xl border border-border">
             <h2 className="text-lg font-bold text-text mb-4">Related Comparisons</h2>
             <ul className="grid sm:grid-cols-2 gap-3">
-              {page.relatedComparisonSlugs.map((s) => {
-                const label = s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-                return (
-                  <li key={s}>
-                    <Link
-                      href={`/compare/${s}`}
-                      className="flex items-center gap-2 text-primary-600 hover:text-primary-700 text-sm font-medium group"
-                    >
-                      <span className="text-primary-400 group-hover:translate-x-0.5 transition-transform">→</span>
-                      {label}
-                    </Link>
-                  </li>
-                );
-              })}
+              {relatedLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="flex items-center gap-2 text-primary-600 hover:text-primary-700 text-sm font-medium group"
+                  >
+                    <span className="text-primary-400 group-hover:translate-x-0.5 transition-transform">→</span>
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </aside>
         )}

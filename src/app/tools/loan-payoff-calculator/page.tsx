@@ -228,7 +228,7 @@ export default async function LoanPayoffCalculatorPage() {
             {[
               ["How do I calculate when my loan will be paid off?", "Enter your current balance, your annual interest rate (APR), and your fixed monthly payment. The calculator works through the loan month by month until the balance reaches zero."],
               ["What if my minimum payment barely covers the interest?", "If your payment is less than or equal to the monthly interest charge, your balance never decreases — it grows. Increase your payment above the interest amount to start making real progress."],
-              ["Should I pay off my loan early or invest instead?", "It depends on your interest rate. If your loan rate is 7%+ and you have a stable emergency fund, paying off the loan is often the better guaranteed return. At rates below 5%, investing in a diversified index fund has historically outperformed. See our comparison: paying off debt vs investing."],
+              ["Should I pay off my loan early or invest instead?", "It depends on your interest rate. If your loan rate is 7%+ and you have a stable emergency fund, paying off the loan is often the better guaranteed return. At rates below 5%, investing in a diversified index fund has historically outperformed."],
               ["Does making extra principal payments change the payoff date?", "Yes — dramatically. Extra principal payments skip forward in your amortization schedule, reducing both the number of remaining payments and the total interest paid. On a $10,000 loan at 6.5% APR, paying $250 a month instead of $200 clears it in 46 payments instead of 59 and saves $392.71 in interest."],
             ].map(([q, a]) => (
               <div key={q as string}>
@@ -239,20 +239,22 @@ export default async function LoanPayoffCalculatorPage() {
           </dl>
         </section>
 
-        {/* Related links */}
-        <aside className="p-6 bg-surface-alt rounded-xl border border-border">
-          <h2 className="text-lg font-bold text-text mb-4">Related Comparisons</h2>
-          <ul className="grid sm:grid-cols-2 gap-3">
-            {relatedLinks.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href} className="flex items-center gap-2 text-primary-600 hover:text-primary-700 text-sm font-medium group">
-                  <span className="text-primary-400 group-hover:translate-x-0.5 transition-transform">→</span>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
+        {/* Related links: hidden when every target has been retired (Dec 2026: an empty box showed) */}
+        {relatedLinks.length > 0 && (
+          <aside className="p-6 bg-surface-alt rounded-xl border border-border">
+            <h2 className="text-lg font-bold text-text mb-4">Related Comparisons</h2>
+            <ul className="grid sm:grid-cols-2 gap-3">
+              {relatedLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className="flex items-center gap-2 text-primary-600 hover:text-primary-700 text-sm font-medium group">
+                    <span className="text-primary-400 group-hover:translate-x-0.5 transition-transform">→</span>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
       </div>
     </>
   );

@@ -7,7 +7,7 @@ import { TOOLS_MODIFIED } from "@/lib/seo/content-dates";
 
 const PAGE_TITLE = `Free Online Calculators & Tools — ${SITE_NAME}`;
 const PAGE_DESC =
-  "Free interactive calculators and decision tools — mortgage payments, BMI, percentages, age, calories, and more. No login required.";
+  "Free calculators for exact age, days between dates, loan payoff and ROI, plus guides to the math behind mortgages, BMI, percentages, tips and calories. No login required.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -51,6 +51,43 @@ const TOOL_ICONS: Record<string, string> = {
   "calorie-calculator": "🥗",
 };
 
+/**
+ * Dec 2026: the index listed only the database guides (which have no calculator)
+ * under "Use tool", and left out the real calculators. Calculators come first;
+ * a database page at the same address as a calculator is not listed twice.
+ */
+const CALCULATORS = [
+  {
+    slug: "age-calculator",
+    title: "Age Calculator",
+    excerpt: "Exact age in years, months and days, total weeks and days, and the next birthday.",
+  },
+  {
+    slug: "days-between-dates",
+    title: "Days Between Dates Calculator",
+    excerpt: "Days, weeks, workdays and a calendar breakdown between any two dates.",
+  },
+  {
+    slug: "loan-payoff-calculator",
+    title: "Loan Payoff Calculator",
+    excerpt: "When a loan is paid off at your monthly payment, and the total interest.",
+  },
+  {
+    slug: "roi-calculator",
+    title: "ROI Calculator",
+    excerpt: "Return on investment and annualized return from what you put in and what it's worth now.",
+  },
+] as const;
+
+const CALCULATOR_SLUGS = new Set<string>(CALCULATORS.map((c) => c.slug));
+
+const CALCULATOR_ICONS: Record<string, string> = {
+  "age-calculator": "🎂",
+  "days-between-dates": "📅",
+  "loan-payoff-calculator": "💳",
+  "roi-calculator": "📈",
+};
+
 async function getToolPages() {
   try {
     const prisma = getPrisma();
@@ -66,7 +103,11 @@ async function getToolPages() {
 }
 
 export default async function ToolsIndexPage() {
-  const tools = await getToolPages();
+  const guides = (await getToolPages()).filter((g) => !CALCULATOR_SLUGS.has(g.slug));
+  const tools = [
+    ...CALCULATORS.map((c) => ({ ...c, kind: "calculator" as const })),
+    ...guides.map((g) => ({ slug: g.slug, title: g.title, excerpt: g.excerpt, kind: "guide" as const })),
+  ];
   const today = TOOLS_MODIFIED;
   const toolsUrl = `${SITE_URL}/tools`;
 
@@ -135,7 +176,7 @@ export default async function ToolsIndexPage() {
         name: "How accurate are these calculators?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Our calculators use the same standard formulas used by banks, health organizations, and financial institutions. Each page explains the exact formula so you can verify the math. Results are estimates — consult a professional for medical, legal, or major financial decisions.",
+          text: "Each calculator page explains how it works, so you can check the math. Results are estimates — consult a professional for medical, legal, or major financial decisions.",
         },
       },
       {
@@ -191,7 +232,7 @@ export default async function ToolsIndexPage() {
             Tools & Calculators
           </h1>
           <p className="text-lg text-emerald-100 leading-relaxed max-w-2xl">
-            Free interactive calculators to help you understand the math behind your biggest decisions — mortgage payments, health metrics, finances, and more.
+            Free calculators for age, dates, loans and returns, plus guides to the math behind mortgages, health numbers and everyday sums.
           </p>
         </div>
 
@@ -221,7 +262,8 @@ export default async function ToolsIndexPage() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 list-none"
           >
             {tools.map((tool) => {
-              const icon = TOOL_ICONS[tool.slug] ?? "🔧";
+              const icon = CALCULATOR_ICONS[tool.slug] ?? TOOL_ICONS[tool.slug] ?? "🔧";
+              const isCalculator = tool.kind === "calculator";
               return (
                 <li key={tool.slug}>
                   <Link
@@ -241,9 +283,11 @@ export default async function ToolsIndexPage() {
                       </p>
                     )}
                     <div className="flex items-center justify-between mt-auto">
-                      <span className="text-xs text-text-tertiary">Free · No login</span>
+                      <span className="text-xs text-text-tertiary">
+                        {isCalculator ? "Calculator · Free" : "Guide"}
+                      </span>
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:text-emerald-700 transition-colors">
-                        Use tool
+                        {isCalculator ? "Use calculator" : "Read guide"}
                         <svg
                           className="w-3 h-3 group-hover:translate-x-0.5 transition-transform duration-150"
                           fill="none"
