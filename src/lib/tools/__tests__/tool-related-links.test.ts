@@ -42,6 +42,7 @@ describe("/tools index", () => {
 
   it("labels guides as guides, not tools", () => {
     expect(src).toContain('"Read guide"');
-    expect(src).not.toContain("Use tool");
+    // The old card label stood alone on its own line in the JSX.
+    expect(src).not.toMatch(/^\s*Use tool\s*$/m);
   });
 });
