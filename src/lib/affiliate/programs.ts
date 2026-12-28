@@ -36,8 +36,8 @@ export interface AffiliateProgram {
   /** Entity names this link is attached to on compare pages (case-insensitive regex). */
   matches?: RegExp;
   /**
-   * Names for the labeled places only: the partner box on hubs, guides, blog posts and
-   * brand pages, and the "Visit" links in alternatives tables. For brands whose compare
+   * Names for the labeled places only: the partner box on hubs, guides and brand
+   * pages, and the "Visit" links in alternatives tables. For brands whose compare
    * pages use their own deal box, so the compare buttons keep the official-site link.
    */
   boxMatches?: RegExp;
@@ -388,12 +388,3 @@ export function partnerLinksForNames(
 export function namesInCompareSlugs(slugs: readonly string[]): string[] {
   return slugs.flatMap((slug) => slug.split("-vs-")).map((part) => part.replace(/-/g, " "));
 }
-
-/**
- * Blog posts that compare a partner brand, and which one. Listed by hand: a post gets the
- * box only when the reader is choosing between these brands.
- */
-export const BLOG_PARTNER_BRANDS: Record<string, readonly string[]> = {
-  "best-website-builders-2026-wix-vs-squarespace-vs-wordpress": ["Wix"],
-  "best-vpn-services-2026-complete-comparison-guide": ["NordVPN", "Surfshark"],
-};

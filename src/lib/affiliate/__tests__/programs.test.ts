@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   AFFILIATE_PROGRAMS,
   affiliateRel,
-  BLOG_PARTNER_BRANDS,
   findPartnerProgram,
   findTrackedProgram,
   namesInCompareSlugs,
@@ -124,11 +123,5 @@ describe("one labeled link per page", () => {
 
   it("finds brands in compare slugs", () => {
     expect(namesInCompareSlugs(["squarespace-vs-wix", "wix-vs-squarespace-vs-wordpress"])).toContain("wix");
-  });
-
-  it("lists only brands with an approved program for blog posts", () => {
-    for (const [slug, brands] of Object.entries(BLOG_PARTNER_BRANDS)) {
-      expect(partnerLinksForNames(brands, `blog-${slug}`), slug).toHaveLength(brands.length);
-    }
   });
 });
