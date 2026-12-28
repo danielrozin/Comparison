@@ -57,10 +57,10 @@ import { LLC_FORMATION_COST_BLOG_SLUG, LLC_FORMATION_COST_FAQS } from "@/lib/dat
 import { BUDGETING_APP_COSTS_BLOG_SLUG, BUDGETING_APP_COSTS_FAQS } from "@/lib/data/budgeting-app-costs-blog";
 import { BABBEL_COST_BLOG_SLUG, BABBEL_COST_FAQS } from "@/lib/data/babbel-cost-blog";
 import { PS5_OR_XBOX_BLOG_SLUG, PS5_OR_XBOX_FAQS } from "@/lib/data/ps5-or-xbox-blog";
-import { YOUTUBE_TV_PRICE_BLOG_SLUG, YOUTUBE_TV_PRICE_FAQS } from "@/lib/data/youtube-tv-price-increase-blog";
 import { ZERO_BASED_BUDGETING_BLOG_SLUG, ZERO_BASED_BUDGETING_FAQS } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_BLOG_SLUG, TAX_BRACKETS_FAQS } from "@/lib/data/tax-brackets-blog";
 import { HULU_LIVE_SPORTS_BLOG_SLUG, HULU_LIVE_SPORTS_FAQS } from "@/lib/data/hulu-live-sports-blog";
+import { YOUTUBE_TV_PRICE_BLOG_SLUG, YOUTUBE_TV_PRICE_FAQS } from "@/lib/data/youtube-tv-price-increase-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
