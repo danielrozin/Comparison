@@ -89,12 +89,15 @@ function annotations(title: string): ToolDefinition["annotations"] {
   return { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 }
 
+// Google's Connected Apps rules: a description says what its own tool does, never
+// names another tool and never tells the assistant what to do next. The examples
+// have to return an answer, because reviewers try them.
 export const TOOL_DEFINITIONS: ToolDefinition[] = [
   {
     name: "compare",
     title: "Compare two things",
     description:
-      "Look up A Versus B's editorial comparison of two products, services, places or other things (for example ChatGPT vs Claude). Returns the short answer, the verdict, the main differences and a link to the full comparison page. If there is no page for that pair, returns the closest comparisons that exist.",
+      "Look up A Versus B's editorial comparison of two products, services, places or other things (for example HBO Max vs Netflix). Returns the short answer, the verdict, the main differences and a link to the full comparison page. If there is no page for that pair, returns the closest comparisons that exist.",
     inputSchema: {
       type: "object",
       properties: {
@@ -110,7 +113,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
     name: "get_verdict",
     title: "Get a comparison's verdict",
     description:
-      "Get the verdict and short answer of one A Versus B comparison page by its slug (for example \"chatgpt-vs-claude\") or its aversusb.net URL. Use search_comparisons to find a slug.",
+      "Get the verdict and short answer of one A Versus B comparison page, from the page's aversusb.net URL or its slug, the last part of that URL (for example \"hbo-max-vs-netflix\").",
     inputSchema: {
       type: "object",
       properties: {
@@ -156,7 +159,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
     name: "search_comparisons",
     title: "Search comparisons",
     description:
-      "Search A Versus B's comparison pages by keyword (for example \"streaming services\" or \"Mac vs PC\"). Returns page titles, slugs and links.",
+      "Search A Versus B's comparison pages by keyword (for example \"iPhone\" or \"VPN\"). Returns page titles, slugs and links.",
     inputSchema: {
       type: "object",
       properties: {

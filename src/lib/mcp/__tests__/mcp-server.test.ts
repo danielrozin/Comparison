@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { handleBody, handleMessage, LATEST_PROTOCOL_VERSION, type McpServerContext } from "../server";
-import { clientFromSessionId, detectClient, makeSessionId, trackedUrl } from "../links";
+import { clientFromSessionId, detectClient, geminiConnectUrl, makeSessionId, trackedUrl } from "../links";
 import { matchBestPage, normalizeComparisonSlug, truncateWords, TOOL_DEFINITIONS, type McpDataSource } from "../tools";
 
 const SITE = "https://www.aversusb.net";
@@ -92,6 +92,29 @@ describe("links", () => {
       `${SITE}/best/x?utm_source=claude&utm_medium=ai_connector&utm_campaign=mcp_best_in_category#one`,
     );
     expect(trackedUrl(`${SITE}/search?q=a`, "claude", "search_comparisons")).toContain("?q=a&utm_source=claude");
+  });
+});
+
+describe("Google's Connected Apps rules", () => {
+  it("no description names a tool", () => {
+    for (const tool of TOOL_DEFINITIONS) {
+      const text = JSON.stringify([tool.description, tool.inputSchema]);
+      for (const name of TOOL_DEFINITIONS.map((t) => t.name).filter((n) => n.includes("_"))) {
+        expect(text, `${tool.name} mentions ${name}`).not.toContain(name);
+      }
+    }
+  });
+
+  it("every tool declares that it only reads", () => {
+    for (const tool of TOOL_DEFINITIONS) {
+      expect(tool.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, openWorldHint: false });
+    }
+  });
+
+  it("opens Gemini with the connector address filled in", () => {
+    const url = new URL(geminiConnectUrl(`${SITE}/api/mcp`));
+    expect(url.origin + url.pathname).toBe("https://gemini.google.com/customize/connectors");
+    expect(url.searchParams.get("mcp_url")).toBe(`${SITE}/api/mcp`);
   });
 });
 
