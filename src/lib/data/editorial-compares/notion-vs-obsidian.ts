@@ -214,7 +214,7 @@ const BUILT = buildEditorialComparison({
     textAttr("live-editing", "Live editing together", "Sharing", NOTION, OBSIDIAN, "Yes, no limit on people", "No, planned"),
     textAttr("sharing", "Sharing", "Sharing", NOTION, OBSIDIAN, "Pages, with access levels", "Vaults for up to 20 people, each with Sync"),
     textAttr("database-views", "Ways to view a database", "Features", NOTION, OBSIDIAN, "Table, board, calendar, gallery, list, chart and more", "Table, list, cards, Kanban and map"),
-    textAttr("ai-plans", "AI by plan", "Features", NOTION, OBSIDIAN, "Trial on Free and Plus, full on Business", "Community plugins on any plan"),
+    textAttr("ai-plans", "AI by plan", "Features", NOTION, OBSIDIAN, "Trial on Free and Plus, full on Business", "Community plugins, no plan needed"),
     textAttr("storage", "Where notes live", "Your data", NOTION, OBSIDIAN, "Notion's online service", "Markdown files on your device"),
     textAttr("export", "Taking notes with you", "Your data", NOTION, OBSIDIAN, "Export to Markdown and CSV, HTML or PDF", "Copy the folder"),
     textAttr("history", "Version history", "Features", NOTION, OBSIDIAN, "7 days on Free, 30 on Plus, 90 on Business", "1 month on Sync Standard, 12 on Sync Plus"),
