@@ -34,6 +34,14 @@ export const P = {
   appleTv: "$14.99",
   appleTvPeacock: "$17.99",
   youtubeTv: "$89.99",
+  // Live TV rivals, read 27-28 December 2026 (directv.com/tv-plans, fubo.tv/welcome/plans).
+  directvEntertainment: "$94.99",
+  directvChoice: "$99.99",
+  directvUltimate: "$129.99",
+  directvPremier: "$174.99",
+  fuboCore: "$88.99",
+  fuboUltra: "$98.99",
+  fuboLatino: "$19.99",
 } as const;
 
 export const STREAMING_UPDATED = "2026-12-26T00:00:00Z";
@@ -79,6 +87,11 @@ export const SRC = {
   youtubePlans: { name: "YouTube TV: plans, prices and channels", url: "https://tv.youtube.com/learn/explore-plans/", description: "$89.99 main plan, new customer offer, genre plans and channels." },
   youtubePrice: { name: "YouTube TV Help: December 2026 price change", url: "https://support.google.com/youtubetv/answer/9285852", description: "New members from December 3, 2026; existing members from January 6, 2027." },
   youtubeWelcome: { name: "YouTube TV: what's included", url: "https://tv.youtube.com/welcome/", description: "Unlimited DVR, six accounts and three streams." },
+  directvPlans: { name: "DIRECTV: TV plans and prices", url: "https://www.directv.com/tv-plans/", description: "Entertainment, Choice, Ultimate and Premier prices, two-month offers, Genre Packs, 5-day trial and no annual contract." },
+  directvStream: { name: "DIRECTV: streaming TV", url: "https://www.directv.com/stream/", description: "Unlimited cloud DVR on every streaming plan, recordings kept 9 months, and no DIRECTV device required." },
+  fuboPlans: { name: "Fubo: plans and prices", url: "https://www.fubo.tv/welcome/plans", description: "Core, Ultra and Latino prices, channel counts, first-month discount, screens and cloud DVR." },
+  fuboChannels: { name: "Fubo: channels and the regional sports fee", url: "https://www.fubo.tv/welcome/channels", description: "Local networks by plan, and a regional sports fee of $12.99 to $16.99 a month where it applies." },
+  fuboPlanList: { name: "Fubo Help Center: plans and add-ons", url: "https://support.fubo.tv/hc/en-us/articles/46958827468301-What-Plans-and-Add-ons-does-Fubo-Have", description: "Pro, Core, Elite and Ultra plans, regional NBA, NHL and MLB games, unlimited DVR." },
 } satisfies Record<string, Source>;
 
 interface Side {

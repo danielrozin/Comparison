@@ -45,6 +45,14 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["ultrasonic humidifier", null], // a furnace humidifier
   ["wegovy", null], // an Ozempic pen, the drug it is compared with
 
+  // Live TV services (28 Dec 2026): letter tiles, so an automatic lookup can't
+  // bring in another subject's picture (Fubo and DirecTV share names with other things).
+  ["directv", null],
+  ["fubo", null],
+  ["youtube tv", null],
+  // Not announced: any picture would be a render or a different console
+  ["playstation 6 (ps6)", null],
+
   // Never a cast photo: many of the HBO series' actors are children
   ["harry potter hbo series", null],
   ["harry potter movies", null],
