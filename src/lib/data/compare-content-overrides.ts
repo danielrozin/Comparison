@@ -67,6 +67,11 @@ export interface CompareContentOverride {
   expertAnalysisReplacements?: Record<string, string>;
   /** Replaces a stored meta description that states wrong or outdated facts. */
   metaDescription?: string;
+  /**
+   * Replaces a stored meta title that states a wrong year or figure. The page
+   * headline and the schema WebPage name read it, so they agree with <title>.
+   */
+  metaTitle?: string;
   /** entity name → replacement short description and/or "best for" line. */
   entityText?: Record<string, { shortDesc?: string; bestFor?: string }>;
   /** Replaces the stored Quick Answer key fact. */
@@ -461,8 +466,14 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
           },
         }
       : {}),
-    ...(o.metaDescription && comparison.metadata
-      ? { metadata: { ...comparison.metadata, metaDescription: o.metaDescription } }
+    ...((o.metaDescription || o.metaTitle) && comparison.metadata
+      ? {
+          metadata: {
+            ...comparison.metadata,
+            ...(o.metaDescription ? { metaDescription: o.metaDescription } : {}),
+            ...(o.metaTitle ? { metaTitle: o.metaTitle } : {}),
+          },
+        }
       : {}),
     ...(o.expertAnalysisReplacements && comparison.expertAnalysis
       ? { expertAnalysis: replacePassages(comparison.expertAnalysis, o.expertAnalysisReplacements) }

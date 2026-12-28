@@ -322,6 +322,8 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
   },
   "playstation-plus-vs-steam": {
     title: "Steam vs PlayStation Plus: Price, Library & Exclusives",
+    description:
+      "Steam is free, with free online play and 150,000+ games. PlayStation Plus Essential costs $10.99 a month or $79.99 a year. Compare price, library, exclusives.",
   },
   "ps5-pro-vs-xbox-series-x": {
     title: "PS5 Pro vs Xbox Series X: Specs, Power & Price Compared (2026)",

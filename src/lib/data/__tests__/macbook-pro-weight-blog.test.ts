@@ -13,7 +13,7 @@ describe("macbook-pro-weight-blog override (ROO-269)", () => {
     expect(findRepoBlogOverride(MACBOOK_PRO_WEIGHT_BLOG_SLUG)).toBe(MACBOOK_PRO_WEIGHT_ARTICLE);
     expect(MACBOOK_PRO_WEIGHT_ARTICLE.metaDescription.length).toBeLessThanOrEqual(160);
     expect(MACBOOK_PRO_WEIGHT_ARTICLE.publishedAt).toBe("2026-05-01T06:53:19.352Z");
-    expect(MACBOOK_PRO_WEIGHT_ARTICLE.updatedAt).toBe("2026-12-14T00:00:00Z");
+    expect(MACBOOK_PRO_WEIGHT_ARTICLE.updatedAt).toBe("2026-12-28T00:00:00Z");
   });
 
   it("leads with the answer, leaves labels to the template, and avoids source-talk", () => {
@@ -44,5 +44,14 @@ describe("macbook-pro-weight-blog override (ROO-269)", () => {
     expect(text).toContain("$2,199, per Apple Newsroom, March 2026");
     expect(text).toContain("$2,899, per Apple Newsroom, October 2026");
     expect(text).toContain("See vendor page for current price");
+  });
+
+  it("lists the 14-inch M6 as the current standard model and M5 only as the previous one", () => {
+    const text = MACBOOK_PRO_WEIGHT_ARTICLE.content;
+    expect(text).toContain("| MacBook Pro 14-inch (M6) | 3.4 lb (1.55 kg) |");
+    expect(text).toContain("| MacBook Pro 14-inch (M6) | $1,999, per Apple Newsroom, October 2026 |");
+    expect(text).not.toContain("| MacBook Pro 14-inch (M5) |");
+    expect(text).toContain("The previous 14-inch with M5");
+    for (const faq of MACBOOK_PRO_WEIGHT_FAQS) expect(faq.answer).not.toMatch(/with M5,/);
   });
 });
