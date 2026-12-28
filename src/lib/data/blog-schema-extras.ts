@@ -15,6 +15,7 @@ import { IPHONE_BROWSER_FAQS } from "@/lib/data/iphone-browser-blog";
 import { ANTIMALWARE_SERVICE_EXECUTABLE_FAQS } from "@/lib/data/antimalware-service-executable-blog";
 import { BEST_CLOUD_PLATFORMS_FAQS } from "@/lib/data/best-cloud-platforms-blog";
 import { MACBOOK_PRO_WEIGHT_FAQS } from "@/lib/data/macbook-pro-weight-blog";
+import { MACBOOK_PRO_THICKNESS_FAQS } from "@/lib/data/macbook-pro-thickness-blog";
 import { MACBOOK_AIR_WEIGHT_FAQS } from "@/lib/data/macbook-air-weight-blog";
 import { SHOPIFY_WOO_SQUARESPACE_FAQS } from "@/lib/data/shopify-woocommerce-squarespace-blog";
 import { COMPARE_CAR_INSURANCE_QUOTES_FAQS } from "@/lib/data/compare-car-insurance-quotes-blog";
@@ -60,6 +61,7 @@ import { ARC_ALTERNATIVES_BLOG_SLUG, ARC_ALTERNATIVES_FAQS } from "@/lib/data/ar
 import { ZERO_BASED_BUDGETING_BLOG_SLUG, ZERO_BASED_BUDGETING_FAQS } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_BLOG_SLUG, TAX_BRACKETS_FAQS } from "@/lib/data/tax-brackets-blog";
 import { HULU_LIVE_SPORTS_BLOG_SLUG, HULU_LIVE_SPORTS_FAQS } from "@/lib/data/hulu-live-sports-blog";
+import { YOUTUBE_TV_PRICE_BLOG_SLUG, YOUTUBE_TV_PRICE_FAQS } from "@/lib/data/youtube-tv-price-increase-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
@@ -97,6 +99,7 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   [ZERO_BASED_BUDGETING_BLOG_SLUG]: { faqs: ZERO_BASED_BUDGETING_FAQS },
   [TAX_BRACKETS_BLOG_SLUG]: { faqs: TAX_BRACKETS_FAQS },
   [HULU_LIVE_SPORTS_BLOG_SLUG]: { faqs: HULU_LIVE_SPORTS_FAQS },
+  [YOUTUBE_TV_PRICE_BLOG_SLUG]: { faqs: YOUTUBE_TV_PRICE_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
   [DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG]: { faqs: DISNEY_PLUS_VS_PEACOCK_FAQS },
   [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
@@ -131,6 +134,7 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   "what-is-antimalware-service-executable": { faqs: ANTIMALWARE_SERVICE_EXECUTABLE_FAQS },
   // ROO-235: FAQs mirror the visible FAQ section of the repo article; no personal byline.
   "macbook-pro-weight-2025-2026-complete-specs-comparison-guide": { faqs: MACBOOK_PRO_WEIGHT_FAQS },
+  "macbook-pro-thickness-2024-2026-how-the-latest-models-compare": { faqs: MACBOOK_PRO_THICKNESS_FAQS },
   // ROO-406: FAQs mirror the visible FAQ section of the repo override.
   "macbook-air-weight-comparison-2025-2026-which-model-is-right-for-you": { faqs: MACBOOK_AIR_WEIGHT_FAQS },
   // ROO-276: FAQs mirror the visible FAQ section of the repo article.

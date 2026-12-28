@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headerSafe } from "@/lib/utils/header-safe";
+import { livePageVersion } from "@/lib/comparison/live-page";
 import { getPublishedComparisonBySlug } from "@/lib/services/comparison-service";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { comparisonRobotsTag } from "@/lib/seo/comparison-robots-tag";
@@ -45,9 +46,7 @@ export async function GET(
   const url = `${SITE_URL}/compare/${slug}`;
   const faqs = comparison.faqs ?? [];
   const updatedAt = comparison.metadata?.updatedAt;
-  const etag = updatedAt
-    ? `"faq-${slug}-${new Date(updatedAt).getTime()}"`
-    : `"faq-${slug}"`;
+  const etag = `"faq-${slug}-${livePageVersion(comparison)}"`;
 
   const ifNoneMatch = request.headers.get("if-none-match");
   if (ifNoneMatch === etag) {

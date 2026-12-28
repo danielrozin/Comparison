@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/utils/constants";
+import { geminiConnectUrl } from "@/lib/mcp/links";
 import { TOOL_DEFINITIONS } from "@/lib/mcp/tools";
 
 const TITLE = `${SITE_NAME} connector for Claude, ChatGPT and other AI assistants`;
-const DESC = `Add ${SITE_NAME} to Claude, ChatGPT or any MCP client to get our comparisons, verdicts and best-of picks right in the chat, with a link to the full page.`;
+const DESC = `Add ${SITE_NAME} to Claude, ChatGPT, Gemini, Grok or any MCP client to get our comparisons, verdicts and best-of picks right in the chat, with a link to the full page.`;
 const PAGE_URL = `${SITE_URL}/connectors`;
 const MCP_URL = `${SITE_URL}/api/mcp`;
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESC, url: PAGE_URL, type: "website", siteName: SITE_NAME },
 };
 
-const STEPS = [
+const STEPS: Array<{ app: string; link?: { href: string; label: string }; steps: string[] }> = [
   {
     app: "Claude",
     steps: [
@@ -30,6 +31,40 @@ const STEPS = [
       "Open Settings, then Apps & Connectors, and turn on developer mode under Advanced.",
       "Create a new connector and paste the connector URL below.",
       "Choose No authentication.",
+    ],
+  },
+  {
+    app: "Grok",
+    steps: [
+      "Sign in and open grok.com/connectors in a browser.",
+      "Scroll to the bottom of the app list and choose Add a custom connector.",
+      `Name it ${SITE_NAME}, paste the connector URL below and choose Add MCP. On a Business or Enterprise team, an admin adds it.`,
+    ],
+  },
+  {
+    app: "Perplexity",
+    steps: [
+      "Open Plugins in the sidebar, then Add custom, Connector, Add MCP connector. If you don't see Connector there, your plan may not include it.",
+      `Choose Remote, name it ${SITE_NAME} and paste the connector URL below.`,
+      "Set Authentication to None, add it, then select its card to turn it on.",
+    ],
+  },
+  {
+    app: "Mistral (Vibe, formerly Le Chat)",
+    steps: [
+      "Open Connectors, then New connector, and choose Add custom connector.",
+      `Paste the connector URL below and set the title to ${SITE_NAME}.`,
+      "Choose Add connector. No sign-in is needed.",
+    ],
+  },
+  {
+    app: "Gemini",
+    link: { href: geminiConnectUrl(MCP_URL), label: `Add ${SITE_NAME} to Gemini` },
+    steps: [
+      "On a computer, sign in to Gemini with a personal Google account, then use the link above. It fills in the connector URL for you.",
+      "Or open Customize, then Connectors, choose Custom and paste the connector URL.",
+      "Check the address, choose Next and confirm. No sign-in to our site is needed.",
+      "If you don't see Custom, Google may not offer it to your account yet. Its help page lists the US, in English, for people aged 18 or over.",
     ],
   },
   {
@@ -72,6 +107,19 @@ export default function ConnectorsPage() {
           {STEPS.map((s) => (
             <div key={s.app}>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">{s.app}</h3>
+              {s.link && (
+                <p className="mb-2">
+                  <a
+                    href={s.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center text-primary-700 underline"
+                  >
+                    {s.link.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </p>
+              )}
               <ol className="list-decimal pl-6 space-y-1 text-gray-700">
                 {s.steps.map((step) => (
                   <li key={step}>{step}</li>

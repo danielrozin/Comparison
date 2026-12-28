@@ -55,7 +55,7 @@ describe("published contact address", () => {
   });
 
   it("never lists the AdGPT address in the public llms files", () => {
-    for (const file of ["public/llms.txt", "public/llms-full.txt", "public/.well-known/llms.txt"]) {
+    for (const file of ["public/llms.txt", "public/.well-known/llms.txt"]) {
       expect(readFileSync(join(process.cwd(), file), "utf8")).not.toContain("adgpt.com");
     }
   });

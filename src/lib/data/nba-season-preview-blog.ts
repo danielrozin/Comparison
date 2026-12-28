@@ -17,6 +17,7 @@ import { ANTIMALWARE_SERVICE_EXECUTABLE_ARTICLE } from "@/lib/data/antimalware-s
 import { BEST_CLOUD_PLATFORMS_ARTICLE, BEST_CLOUD_PLATFORMS_BLOG_SLUG } from "@/lib/data/best-cloud-platforms-blog";
 import { MACBOOK_PRO_WEIGHT_ARTICLE, MACBOOK_PRO_WEIGHT_BLOG_SLUG } from "@/lib/data/macbook-pro-weight-blog";
 import { MACBOOK_AIR_WEIGHT_ARTICLE, MACBOOK_AIR_WEIGHT_BLOG_SLUG } from "@/lib/data/macbook-air-weight-blog";
+import { MACBOOK_PRO_THICKNESS_ARTICLE, MACBOOK_PRO_THICKNESS_BLOG_SLUG } from "@/lib/data/macbook-pro-thickness-blog";
 import { SHOPIFY_WOO_SQUARESPACE_ARTICLE, SHOPIFY_WOO_SQUARESPACE_BLOG_SLUG } from "@/lib/data/shopify-woocommerce-squarespace-blog";
 import { COMPARE_CAR_INSURANCE_QUOTES_ARTICLE } from "@/lib/data/compare-car-insurance-quotes-blog";
 import { NAVIGATION_APPS_ARTICLE, NAVIGATION_APPS_BLOG_SLUG } from "@/lib/data/navigation-apps-blog";
@@ -62,6 +63,7 @@ import { ARC_ALTERNATIVES_ARTICLE } from "@/lib/data/arc-alternatives-blog";
 import { ZERO_BASED_BUDGETING_ARTICLE } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_ARTICLE } from "@/lib/data/tax-brackets-blog";
 import { HULU_LIVE_SPORTS_ARTICLE, HULU_LIVE_SPORTS_BLOG_SLUG } from "@/lib/data/hulu-live-sports-blog";
+import { YOUTUBE_TV_PRICE_ARTICLE } from "@/lib/data/youtube-tv-price-increase-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -198,6 +200,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   COMPARE_CAR_INSURANCE_QUOTES_ARTICLE,
   MACBOOK_PRO_WEIGHT_ARTICLE,
   MACBOOK_AIR_WEIGHT_ARTICLE,
+  MACBOOK_PRO_THICKNESS_ARTICLE,
   SHOPIFY_WOO_SQUARESPACE_ARTICLE,
   NAVIGATION_APPS_ARTICLE,
   BEST_ACCOUNTING_FREELANCERS_ARTICLE,
@@ -241,6 +244,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   ZERO_BASED_BUDGETING_ARTICLE,
   TAX_BRACKETS_ARTICLE,
   HULU_LIVE_SPORTS_ARTICLE,
+  YOUTUBE_TV_PRICE_ARTICLE,
 ];
 
 /**
@@ -255,6 +259,7 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   BEST_CLOUD_PLATFORMS_BLOG_SLUG,
   MACBOOK_PRO_WEIGHT_BLOG_SLUG,
   MACBOOK_AIR_WEIGHT_BLOG_SLUG,
+  MACBOOK_PRO_THICKNESS_BLOG_SLUG,
   SHOPIFY_WOO_SQUARESPACE_BLOG_SLUG,
   NAVIGATION_APPS_BLOG_SLUG,
   BEST_ACCOUNTING_FREELANCERS_BLOG_SLUG,

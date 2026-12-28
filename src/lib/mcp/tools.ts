@@ -41,9 +41,14 @@ export type BestPageSummary = {
 };
 
 export interface McpDataSource {
+  /** The page `/compare/{slug}` opens, redirects included. Null when it is a 404. */
   getComparison(slug: string): Promise<ComparisonSummary | null>;
+  /** The page about two things by their ordinary names, else pages that cover one of them. */
+  findComparison(itemA: string, itemB: string, closestLimit: number): Promise<{ slug: string | null; closest: SearchHit[] }>;
+  /** Live pages only. */
   searchComparisons(query: string, limit: number): Promise<SearchHit[]>;
-  getAlternatives(entitySlug: string): Promise<AlternativeHit[]>;
+  /** `pageSlug` is null when `/alternatives/{slug}` has no page for this item. */
+  getAlternatives(item: string): Promise<{ pageSlug: string | null; alternatives: AlternativeHit[] }>;
   /** Published best-of pages, slug and title only. */
   listBestPages(): Promise<SearchHit[]>;
   getBestPage(slug: string): Promise<BestPageSummary | null>;
@@ -84,12 +89,15 @@ function annotations(title: string): ToolDefinition["annotations"] {
   return { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 }
 
+// Google's Connected Apps rules: a description says what its own tool does, never
+// names another tool and never tells the assistant what to do next. The examples
+// have to return an answer, because reviewers try them.
 export const TOOL_DEFINITIONS: ToolDefinition[] = [
   {
     name: "compare",
     title: "Compare two things",
     description:
-      "Look up A Versus B's editorial comparison of two products, services, places or other things (for example ChatGPT vs Claude). Returns the short answer, the verdict, the main differences and a link to the full comparison page. If there is no page for that pair, returns the closest comparisons that exist.",
+      "Look up A Versus B's editorial comparison of two products, services, places or other things (for example HBO Max vs Netflix). Returns the short answer, the verdict, the main differences and a link to the full comparison page. If there is no page for that pair, returns the closest comparisons that exist.",
     inputSchema: {
       type: "object",
       properties: {
@@ -105,7 +113,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
     name: "get_verdict",
     title: "Get a comparison's verdict",
     description:
-      "Get the verdict and short answer of one A Versus B comparison page by its slug (for example \"chatgpt-vs-claude\") or its aversusb.net URL. Use search_comparisons to find a slug.",
+      "Get the verdict and short answer of one A Versus B comparison page, from the page's aversusb.net URL or its slug, the last part of that URL (for example \"hbo-max-vs-netflix\").",
     inputSchema: {
       type: "object",
       properties: {
@@ -151,7 +159,7 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
     name: "search_comparisons",
     title: "Search comparisons",
     description:
-      "Search A Versus B's comparison pages by keyword (for example \"streaming services\" or \"Mac vs PC\"). Returns page titles, slugs and links.",
+      "Search A Versus B's comparison pages by keyword (for example \"iPhone\" or \"VPN\"). Returns page titles, slugs and links.",
     inputSchema: {
       type: "object",
       properties: {
@@ -277,20 +285,30 @@ async function runCompare(ctx: ToolContext, args: Record<string, unknown>): Prom
   const bSlug = slugifyName(b);
   if (!aSlug || !bSlug) throw new ToolArgumentError("Both items need at least one letter or number");
 
+  const answer = (c: ComparisonSummary): ToolOutcome => {
+    const url = compareUrl(ctx, c.slug, "compare");
+    return {
+      text: comparisonText(c, url, 120),
+      structured: comparisonStructured(c, "compare", url),
+      slug: c.slug,
+      found: true,
+    };
+  };
+
   for (const slug of [`${aSlug}-vs-${bSlug}`, `${bSlug}-vs-${aSlug}`]) {
     const c = await ctx.data.getComparison(slug);
-    if (c) {
-      const url = compareUrl(ctx, c.slug, "compare");
-      return {
-        text: comparisonText(c, url, 120),
-        structured: comparisonStructured(c, "compare", url),
-        slug: c.slug,
-        found: true,
-      };
-    }
+    if (c) return answer(c);
   }
 
-  const hits = await ctx.data.searchComparisons(`${a} vs ${b}`, 5);
+  // "Hulu Live TV" is youtube-tv-vs-hulu-live: match by name before giving up.
+  const byName = await ctx.data.findComparison(a, b, 5);
+  if (byName.slug) {
+    const c = await ctx.data.getComparison(byName.slug);
+    if (c) return answer(c);
+  }
+
+  const matches = await ctx.data.searchComparisons(`${a} vs ${b}`, 5);
+  const hits = matches.length ? matches : byName.closest;
   const lines = [`A Versus B has no comparison page for ${a} vs ${b} yet.`];
   if (hits.length) lines.push("", "Closest comparisons:", ...searchHitLines(ctx, hits, "compare"));
   return {
@@ -310,7 +328,11 @@ async function runGetVerdict(ctx: ToolContext, args: Record<string, unknown>): P
   if (!slug) throw new ToolArgumentError(`"slug" must contain a comparison slug`);
   const c = await ctx.data.getComparison(slug);
   if (!c) {
-    const hits = await ctx.data.searchComparisons(slug.replace(/-/g, " "), 5);
+    let hits = await ctx.data.searchComparisons(slug.replace(/-/g, " "), 5);
+    const sides = slug.split("-vs-").map((side) => side.replace(/-/g, " "));
+    if (!hits.length && sides.length === 2 && sides[0] && sides[1]) {
+      hits = (await ctx.data.findComparison(sides[0], sides[1], 5)).closest;
+    }
     const lines = [`No A Versus B comparison page has the slug "${slug}".`];
     if (hits.length) lines.push("", "Closest comparisons:", ...searchHitLines(ctx, hits, "get_verdict"));
     return {
@@ -336,10 +358,13 @@ async function runGetVerdict(ctx: ToolContext, args: Record<string, unknown>): P
 async function runListAlternatives(ctx: ToolContext, args: Record<string, unknown>): Promise<ToolOutcome> {
   const item = requireString(args, "item", 100);
   const limit = optionalLimit(args, 5);
-  const entitySlug = slugifyName(item);
-  if (!entitySlug) throw new ToolArgumentError(`"item" needs at least one letter or number`);
-  const alts = (await ctx.data.getAlternatives(entitySlug)).slice(0, limit);
-  const pageUrl = trackedUrl(`${ctx.siteUrl}/alternatives/${entitySlug}`, ctx.client, "list_alternatives");
+  if (!slugifyName(item)) throw new ToolArgumentError(`"item" needs at least one letter or number`);
+  const { pageSlug, alternatives } = await ctx.data.getAlternatives(item);
+  const alts = alternatives.slice(0, limit);
+  // Only linked when the page exists. The comparisons below it are always live.
+  const pageUrl = pageSlug
+    ? trackedUrl(`${ctx.siteUrl}/alternatives/${pageSlug}`, ctx.client, "list_alternatives")
+    : null;
 
   if (!alts.length) {
     const hits = await ctx.data.searchComparisons(item, 5);
@@ -365,13 +390,12 @@ async function runListAlternatives(ctx: ToolContext, args: Record<string, unknow
   const lines = [
     `Alternatives to ${item} that A Versus B has compared:`,
     ...rows.map((r) => `- ${r.name}: ${r.comparison}, ${r.url}`),
-    "",
-    `All alternatives to ${item}: ${pageUrl}`,
+    ...(pageUrl ? ["", `All alternatives to ${item}: ${pageUrl}`] : []),
   ];
   return {
     text: lines.join("\n"),
-    structured: { found: true, item, url: pageUrl, alternatives: rows, source: "A Versus B" },
-    slug: entitySlug,
+    structured: { found: true, item, ...(pageUrl ? { url: pageUrl } : {}), alternatives: rows, source: "A Versus B" },
+    slug: pageSlug ?? alts[0].comparisonSlug,
     found: true,
   };
 }

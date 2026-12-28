@@ -11,6 +11,11 @@ export const MCP_CLIENTS = [
   "gemini",
   "copilot",
   "cursor",
+  "grok",
+  "mistral",
+  "muse",
+  "manus",
+  "vscode",
   "other",
 ] as const;
 
@@ -23,6 +28,11 @@ const CLIENT_PATTERNS: Array<[McpClient, RegExp]> = [
   ["gemini", /gemini|google/i],
   ["copilot", /copilot|microsoft/i],
   ["cursor", /cursor/i],
+  ["grok", /grok|\bx\.?ai\b/i],
+  ["mistral", /mistral|le ?chat/i],
+  ["muse", /\bmuse\b|\bmeta-?(ai|external)/i],
+  ["manus", /\bmanus\b/i],
+  ["vscode", /visual studio code|\bvs ?code\b/i],
 ];
 
 /** Map an MCP clientInfo.name or a User-Agent string to a known client. */
@@ -65,4 +75,9 @@ export function trackedUrl(url: string, client: McpClient, tool: string): string
     utm_campaign: `mcp_${tool}`,
   });
   return `${base}${sep}${params.toString()}${fragment ? `#${fragment}` : ""}`;
+}
+
+/** Opens Gemini's "Connect to an MCP server" box with the address filled in. The visitor still confirms it there. */
+export function geminiConnectUrl(mcpUrl: string): string {
+  return `https://gemini.google.com/customize/connectors?mcp_url=${encodeURIComponent(mcpUrl)}`;
 }
