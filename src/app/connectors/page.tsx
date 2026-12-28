@@ -35,15 +35,15 @@ const STEPS = [
   {
     app: "Grok",
     steps: [
-      "Open grok.com/connectors in a browser.",
-      "Choose New Connector, then Custom.",
-      "Paste the connector URL below. On a Business or Enterprise team, an admin adds it.",
+      "Sign in and open grok.com/connectors in a browser.",
+      "Scroll to the bottom of the app list and choose Add a custom connector.",
+      `Name it ${SITE_NAME}, paste the connector URL below and choose Add MCP. On a Business or Enterprise team, an admin adds it.`,
     ],
   },
   {
     app: "Perplexity",
     steps: [
-      "Open Plugins in the sidebar, then Add custom, Connector, Add MCP connector.",
+      "Open Plugins in the sidebar, then Add custom, Connector, Add MCP connector. If you don't see Connector there, your plan may not include it.",
       `Choose Remote, name it ${SITE_NAME} and paste the connector URL below.`,
       "Set Authentication to None, add it, then select its card to turn it on.",
     ],
@@ -51,9 +51,9 @@ const STEPS = [
   {
     app: "Mistral (Vibe, formerly Le Chat)",
     steps: [
-      "Open Connectors, then Add Connector, and switch to Custom MCP Connector.",
-      "Name it AversusB (no spaces) and paste the connector URL below.",
-      "Choose Connect. No sign-in is needed.",
+      "Open Connectors, then New connector, and choose Add custom connector.",
+      `Paste the connector URL below and set the title to ${SITE_NAME}.`,
+      "Choose Add connector. No sign-in is needed.",
     ],
   },
   {
