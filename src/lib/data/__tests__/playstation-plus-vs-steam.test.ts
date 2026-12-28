@@ -8,7 +8,7 @@ describe("PlayStation Plus vs Steam facts (Dec 28, 2026)", () => {
 
   it("states one PS Plus price and one Steam library size everywhere it writes them", () => {
     const corrected = JSON.stringify({ ...o, retiredClaims: undefined, sources: undefined, prosCons: undefined });
-    expect(corrected).not.toMatch(/\$11\.99|50,000\+|130,000\+|about 400/);
+    expect(corrected).not.toMatch(/\$11\.99|(?<!\d)50,000\+|130,000\+|about 400/);
     for (const field of [o.metaDescription, o.quickAnswerKeyFact, o.entityText?.Steam?.shortDesc]) {
       expect(field).toContain("150,000+");
     }
