@@ -1237,6 +1237,10 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
         }
       },
       "playstation-exclusive-aaa-franchises": {
+        "PlayStation Plus": {
+          "valueText": "Sony first-party games (God of War, Spider-Man, Horizon, The Last of Us) at launch",
+          "valueNumber": null
+        },
         "Steam": {
           "valueText": "Many on PC (God of War, Spider-Man, Horizon, The Last of Us)",
           "valueNumber": null
@@ -1281,6 +1285,7 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
         "answer": "Steam offers thousands of free-to-play games at no cost, while PlayStation Plus gives subscribers monthly games that stay playable only while subscribed. PS Plus Extra adds a Game Catalog of hundreds of games for $16.99/month."
       }
     ],
+    "metaTitle": "Steam vs PlayStation Plus: Price, Library & Exclusives",
     "metaDescription": "Steam is free, with free online play and 150,000+ games. PlayStation Plus Essential costs $10.99 a month or $79.99 a year. Compare price, library, exclusives.",
     "entityText": {
       "Steam": {

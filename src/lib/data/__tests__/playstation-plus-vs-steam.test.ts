@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMPARE_CONTENT_OVERRIDES } from "@/lib/data/compare-content-overrides";
+import { applyCompareContentOverride, COMPARE_CONTENT_OVERRIDES } from "@/lib/data/compare-content-overrides";
 
 const SLUG = "playstation-plus-vs-steam";
 
@@ -14,6 +14,8 @@ describe("PlayStation Plus vs Steam facts (Dec 28, 2026)", () => {
     }
     expect(o.metaDescription).toContain("$10.99 a month or $79.99 a year");
     expect(o.metaDescription!.length).toBeLessThanOrEqual(160);
+    expect(o.metaTitle).not.toMatch(/2025/);
+    expect(o.attributes?.["playstation-exclusive-aaa-franchises"]?.["PlayStation Plus"]?.valueText).not.toMatch(/50\+/);
   });
 
   it("cites Sony and SteamDB for the figures", () => {
@@ -22,5 +24,18 @@ describe("PlayStation Plus vs Steam facts (Dec 28, 2026)", () => {
     expect(urls).toContain("https://steamdb.info/stats/releases/");
     expect(urls.join(" ")).not.toMatch(/platprices|steampageanalyzer|thecontrollerpeople/);
     expect(o.checkedOn).toBe("2026-12-28");
+  });
+
+  it("puts the corrected title and description on the page's metadata", () => {
+    const stored = {
+      entities: [],
+      keyDifferences: [],
+      attributes: [],
+      faqs: [],
+      metadata: { metaTitle: "Steam vs PlayStation Plus 2025: Pricing, Library, Exclusives", metaDescription: "old" },
+    } as unknown as Parameters<typeof applyCompareContentOverride>[1];
+    const out = applyCompareContentOverride(SLUG, stored) as unknown as { metadata: { metaTitle: string; metaDescription: string } };
+    expect(out.metadata.metaTitle).toBe("Steam vs PlayStation Plus: Price, Library & Exclusives");
+    expect(out.metadata.metaDescription).toBe(o.metaDescription);
   });
 });
