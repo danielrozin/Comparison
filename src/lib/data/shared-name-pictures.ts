@@ -14,6 +14,14 @@
 const WIKIMEDIA = "https://thumb.wikimedia.org/wikipedia";
 
 const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
+  // Live TV services (28 Dec 2026): letter tiles, so an automatic lookup can't
+  // bring in another subject's picture (Fubo and DirecTV share names with other things).
+  ["directv", null],
+  ["fubo", null],
+  ["youtube tv", null],
+  // Not announced: any picture would be a render or a different console
+  ["playstation 6 (ps6)", null],
+
   // Another subject has the title
   ["brick", null], // a building brick; ours is the phone blocker
   ["carnival", `${WIKIMEDIA}/commons/thumb/4/4e/Carnival_Corporation_house_flag.svg/330px-Carnival_Corporation_house_flag.svg.png`], // the festival

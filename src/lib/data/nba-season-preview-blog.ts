@@ -62,6 +62,7 @@ import { PS5_OR_XBOX_ARTICLE } from "@/lib/data/ps5-or-xbox-blog";
 import { ZERO_BASED_BUDGETING_ARTICLE } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_ARTICLE } from "@/lib/data/tax-brackets-blog";
 import { HULU_LIVE_SPORTS_ARTICLE, HULU_LIVE_SPORTS_BLOG_SLUG } from "@/lib/data/hulu-live-sports-blog";
+import { YOUTUBE_TV_PRICE_ARTICLE } from "@/lib/data/youtube-tv-price-increase-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -241,6 +242,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   ZERO_BASED_BUDGETING_ARTICLE,
   TAX_BRACKETS_ARTICLE,
   HULU_LIVE_SPORTS_ARTICLE,
+  YOUTUBE_TV_PRICE_ARTICLE,
 ];
 
 /**

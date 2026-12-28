@@ -635,8 +635,46 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "hulu-vs-peacock",
       "apple-tv-plus-vs-disney-plus",
       "youtube-tv-vs-hulu-live",
+      "youtube-tv-vs-directv",
+      "youtube-tv-vs-fubo",
     ],
     lineupBlocks: [
+      {
+        id: "youtube-tv-price-2027",
+        heading: "YouTube TV's price rise: what else to consider",
+        intro:
+          "YouTube TV went from $82.99 to $89.99 a month. Existing members pay the new price on bills dated January 6, 2027 or later. How it compares with the other live TV services.",
+        updated: "2026-12-28",
+        links: [
+          {
+            slug: "youtube-tv-vs-directv",
+            label: "YouTube TV vs DIRECTV",
+            note: "$89.99 against $94.99 to $174.99 plus fees, and who carries regional sports.",
+          },
+          {
+            slug: "youtube-tv-vs-fubo",
+            label: "YouTube TV vs Fubo",
+            note: "$1 apart before Fubo's regional sports fee, and TNT, TBS and CNN.",
+          },
+          {
+            slug: "youtube-tv-vs-hulu-live",
+            label: "YouTube TV vs Hulu + Live TV",
+            note: "$89.99 against $99.99 with Disney+, Hulu and ESPN Select.",
+          },
+        ],
+        articles: [
+          {
+            href: "/blog/youtube-tv-price-increase",
+            label: "YouTube TV price increase: what changes on January 6",
+            note: "Dates for new and existing members, the cheaper genre plans and what switching costs.",
+          },
+        ],
+        sources: [
+          { label: "YouTube TV Help: December 2026 price change", url: "https://support.google.com/youtubetv/answer/9285852" },
+          { label: "DIRECTV: TV plans and prices", url: "https://www.directv.com/tv-plans/" },
+          { label: "Fubo: plans and prices", url: "https://www.fubo.tv/welcome/plans" },
+        ],
+      },
       {
         id: "harry-potter-series",
         heading: "New on HBO Max: the Harry Potter series",
@@ -663,7 +701,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       },
       {
         q: "Which streaming services include live TV?",
-        a: "YouTube TV and Hulu + Live TV carry live channels, including local networks and sports, in one monthly plan. The YouTube TV vs Hulu + Live TV comparison has current prices and channels.",
+        a: "YouTube TV, Hulu + Live TV, DIRECTV and Fubo carry live channels, including local networks and sports, in one monthly plan. The live TV comparisons on this hub have current prices and channels for each.",
       },
       {
         q: "How do I pick a streaming service?",
