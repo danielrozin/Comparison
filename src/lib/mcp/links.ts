@@ -76,3 +76,8 @@ export function trackedUrl(url: string, client: McpClient, tool: string): string
   });
   return `${base}${sep}${params.toString()}${fragment ? `#${fragment}` : ""}`;
 }
+
+/** Opens Gemini's "Connect to an MCP server" box with the address filled in. The visitor still confirms it there. */
+export function geminiConnectUrl(mcpUrl: string): string {
+  return `https://gemini.google.com/customize/connectors?mcp_url=${encodeURIComponent(mcpUrl)}`;
+}
