@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
+import { BLOG_PARTNER_BRANDS, partnerLinksForNames } from "@/lib/affiliate/programs";
 import { notFound } from "next/navigation";
 import { getBlogBySlug } from "@/lib/services/blog-generator";
 import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
@@ -1224,6 +1226,14 @@ export default async function BlogPostPage({
                   softHref={BLOG_COMPARE_SOFT_HREF}
                 />
                 <SoftPricingLine src={`blog-${slug}`} className="mt-3 text-center" />
+              </div>
+
+              {/* Buying posts that compare a partner brand (programs.ts). Absent on every other post. */}
+              <div className="mt-8">
+                <PartnerLinksBox
+                  links={partnerLinksForNames(BLOG_PARTNER_BRANDS[slug] ?? [], `blog-${slug}`)}
+                  page={`blog-${slug}`}
+                />
               </div>
 
           {/* Tags */}

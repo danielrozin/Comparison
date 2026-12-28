@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
+import { partnerLinksForNames } from "@/lib/affiliate/programs";
 import { SITE_URL, SITE_NAME, CATEGORIES } from "@/lib/utils/constants";
 import { getComparisonsForEntity } from "@/lib/services/comparison-service";
 import { breadcrumbSchema, profilePageSchema, faqSchema } from "@/lib/seo/schema";
@@ -484,6 +486,9 @@ export default async function EntityPage({ params }: PageProps) {
             {intro}
           </p>
         </section>
+
+        {/* Only on the page of a brand with an approved program (programs.ts). */}
+        <PartnerLinksBox links={partnerLinksForNames([name], `entity-${slug}`)} page={`entity-${slug}`} />
 
         {/* Rich Content Section */}
         {entityContent && (

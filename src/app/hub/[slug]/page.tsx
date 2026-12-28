@@ -112,7 +112,10 @@ export default async function HubPage({ params }: PageProps) {
 
   const schemas = hubSchemas(hub, spokes);
   // Approved partner programs for the brands compared here (programs.ts). Usually empty.
-  const partnerLinks = partnerLinksForNames(spokes.flatMap((spoke) => spoke.entities.map((entity) => entity.name)));
+  const partnerLinks = partnerLinksForNames(
+    spokes.flatMap((spoke) => spoke.entities.map((entity) => entity.name)),
+    `hub-${hub.slug}`,
+  );
 
   // ROO-275: optional dated lineup blocks; every link passes the same live gate.
   const lineupBlocks = await Promise.all(
