@@ -785,11 +785,22 @@ async function getDbAffiliateLinks(entityId: string): Promise<AffiliateLink[] | 
  * Prefers DB-stored links when available, falls back to auto-generated.
  * Returns empty array if affiliate links are disabled.
  */
+/**
+ * Products that aren't announced or on sale yet (Dec 2026: the PlayStation 6).
+ * No shop link of any kind: an Amazon search for them only finds other things.
+ */
+export const UNRELEASED_PRODUCT_RE = /\b(?:playstation\s*6|ps\s*6)\b/i;
+
+export function isUnreleasedProduct(entity: Pick<ComparisonEntityData, "name" | "slug">): boolean {
+  return UNRELEASED_PRODUCT_RE.test(entity.name) || UNRELEASED_PRODUCT_RE.test((entity.slug ?? "").replace(/-/g, " "));
+}
+
 export function generateAffiliateLinks(
   entity: ComparisonEntityData,
   category: string | null,
 ): AffiliateLink[] {
   if (!AFFILIATE_ENABLED) return [];
+  if (isUnreleasedProduct(entity)) return [];
 
   // Approved programs with a tracked link (src/lib/affiliate/programs.ts) win
   // over the untracked brand homepage / Amazon search fallbacks.
@@ -844,6 +855,7 @@ export async function enrichEntitiesWithAffiliateLinks(
 
   const enriched = await Promise.all(
     entities.map(async (entity) => {
+      if (isUnreleasedProduct(entity)) return { ...entity, affiliateLinks: [] };
       // Try DB links first (by entity slug lookup)
       const dbLinks = entity.id ? await getDbAffiliateLinks(entity.id) : null;
 

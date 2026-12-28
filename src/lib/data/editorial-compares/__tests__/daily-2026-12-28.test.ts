@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectRoo224Page } from "./roo224-page-checks";
 import { HUB_CONFIG } from "@/lib/data/hubs";
 import { findRepoBlogArticle } from "@/lib/data/nba-season-preview-blog";
@@ -10,6 +10,7 @@ import { getEntityPicture } from "@/lib/data/entity-pictures";
 import { relatedBlogTeaser } from "@/lib/services/internal-linking-engine";
 import { COMPARE_CONTENT_OVERRIDES } from "@/lib/data/compare-content-overrides";
 import { P } from "../streaming-shared";
+import { getEditorialComparison } from "../index";
 
 /** Daily build, 28 December 2026: YouTube TV's price rise, the PS6 page and Steam's game count. */
 const UPDATED = "2026-12-28T00:00:00Z";
@@ -72,6 +73,28 @@ describe("Daily build (Dec 28 2026)", () => {
     expect(getSharedNamePicture("PlayStation 6 (PS6)")).toBeNull();
     // The stored row's corrections no longer apply: the page is written in the repo.
     expect(COMPARE_CONTENT_OVERRIDES["ps6-vs-xbox-series-x"]).toBeUndefined();
+  });
+
+  describe("shop buttons on the PS6 page", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    });
+
+    it("gives the PS6 no shop link and keeps the Xbox Series X's", async () => {
+      vi.stubEnv("NEXT_PUBLIC_AFFILIATE_ENABLED", "true");
+      vi.resetModules();
+      const affiliate = await import("@/lib/services/affiliate");
+      const [ps6, xbox] = getEditorialComparison("ps6-vs-xbox-series-x")!.entities;
+      expect(affiliate.isUnreleasedProduct(ps6)).toBe(true);
+      expect(affiliate.isUnreleasedProduct({ name: "PS6", slug: "ps6" })).toBe(true);
+      expect(affiliate.isUnreleasedProduct(xbox)).toBe(false);
+      expect(affiliate.isUnreleasedProduct({ name: "PS5 Pro", slug: "ps5-pro" })).toBe(false);
+      expect(affiliate.generateAffiliateLinks(ps6, "gaming")).toEqual([]);
+      expect(affiliate.generateAffiliateLinks(xbox, "gaming").length).toBeGreaterThan(0);
+      const [enrichedPs6] = await affiliate.enrichEntitiesWithAffiliateLinks([ps6], "gaming");
+      expect(enrichedPs6.affiliateLinks).toEqual([]);
+    });
   });
 
   it("adds the live TV pages and the post to the streaming hub", () => {
