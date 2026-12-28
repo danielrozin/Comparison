@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getSharedNamePicture } from "@/lib/data/shared-name-pictures";
+import { resolveEntityWikipediaUrl } from "@/lib/services/wikipedia-url";
 import { expectRoo224Page, readerText } from "./roo224-page-checks";
 
 /** What the old database copy said, no longer true or never sourced. */
@@ -50,7 +51,17 @@ describe("Notion vs Obsidian (Dec 28 2026)", () => {
     expect(text).toContain("Notion Plus comes to $50 a month and Obsidian Sync Standard to $20");
   });
 
-  it("never shows the rock for Obsidian", () => {
+  it("gives both sides the same share of pros, since the hero score is worked out from them", () => {
+    const [notion, obsidian] = page.entities;
+    expect(notion.pros.length).toBe(obsidian.pros.length);
+    expect(notion.cons.length).toBe(obsidian.cons.length);
+  });
+
+  it("never points at the rock or the idea instead of the apps", () => {
     expect(getSharedNamePicture("Obsidian")).toBeNull();
+    expect(page.entities.map(resolveEntityWikipediaUrl)).toEqual([
+      "https://en.wikipedia.org/wiki/Notion_(productivity_software)",
+      "https://en.wikipedia.org/wiki/Obsidian_(software)",
+    ]);
   });
 });

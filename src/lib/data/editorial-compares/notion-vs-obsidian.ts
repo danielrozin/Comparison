@@ -13,6 +13,7 @@ import type { EditorialComparison } from "./types";
  * - notion.com/help/use-pages-offline: every plan, apps only, 50 database rows, what doesn't work.
  * - notion.com/help/collaborate-within-a-workspace: no limit on people editing at once.
  * - notion.com/help/sharing-and-permissions: permission levels.
+ * - notion.com/help/intro-to-databases: database views.
  * - notion.com/help/export-your-content: PDF, HTML, Markdown and CSV.
  * - obsidian.md/pricing, /sync, /license: free for work too; Sync $4/$8 yearly, $5/$10 monthly;
  *   Publish $8 yearly, $10 monthly.
@@ -32,6 +33,7 @@ const NOTION_PRICE = "https://www.notion.com/pricing";
 const NOTION_OFFLINE = "https://www.notion.com/help/use-pages-offline";
 const NOTION_TOGETHER = "https://www.notion.com/help/collaborate-within-a-workspace";
 const NOTION_SHARING = "https://www.notion.com/help/sharing-and-permissions";
+const NOTION_DATABASES = "https://www.notion.com/help/intro-to-databases";
 const NOTION_EXPORT = "https://www.notion.com/help/export-your-content";
 const OBSIDIAN_PRICE = "https://obsidian.md/pricing";
 const OBSIDIAN_LICENSE = "https://obsidian.md/license";
@@ -128,6 +130,7 @@ const SOURCES = [
   { name: "Notion Help Center: use pages offline", url: NOTION_OFFLINE, description: "Which plans and apps work offline, the 50-row limit and what needs a connection." },
   { name: "Notion Help Center: collaborate in a workspace", url: NOTION_TOGETHER, description: "No limit on people viewing and editing at the same time." },
   { name: "Notion Help Center: sharing and permissions", url: NOTION_SHARING, description: "Full access, edit, comment and view levels, and sharing to the web." },
+  { name: "Notion Help Center: intro to databases", url: NOTION_DATABASES, description: "What a Notion database is and the ways to view one." },
   { name: "Notion Help Center: export your content", url: NOTION_EXPORT, description: "Export as PDF, HTML, or Markdown and CSV." },
   { name: "Obsidian: pricing", url: OBSIDIAN_PRICE, description: "The free app, Sync, Publish and the optional commercial license." },
   { name: "Obsidian: license overview", url: OBSIDIAN_LICENSE, description: "Free for personal, commercial and non-profit use." },
@@ -163,6 +166,7 @@ const BUILT = buildEditorialComparison({
         "Any number of people can edit together live",
         "Databases with subtasks and dependencies on every plan",
         "Offline editing in its apps, on every plan",
+        "Pages can be published to the web on every plan",
       ],
       cons: [
         "Offline covers only pages you've downloaded, not the web version",
@@ -209,8 +213,8 @@ const BUILT = buildEditorialComparison({
     textAttr("offline", "Works offline", "Features", NOTION, OBSIDIAN, "Downloaded pages, desktop and mobile apps", "Yes, all notes"),
     textAttr("live-editing", "Live editing together", "Sharing", NOTION, OBSIDIAN, "Yes, no limit on people", "No, planned"),
     textAttr("sharing", "Sharing", "Sharing", NOTION, OBSIDIAN, "Pages, with access levels", "Vaults for up to 20 people, each with Sync"),
-    textAttr("databases", "Databases", "Features", NOTION, OBSIDIAN, "Built in", "Built in, with Bases"),
-    textAttr("ai", "AI", "Features", NOTION, OBSIDIAN, "Trial on Free and Plus, full on Business", "Community plugins"),
+    textAttr("database-views", "Ways to view a database", "Features", NOTION, OBSIDIAN, "Table, board, calendar, gallery, list, chart and more", "Table, list, cards, Kanban and map"),
+    textAttr("ai-plans", "AI by plan", "Features", NOTION, OBSIDIAN, "Trial on Free and Plus, full on Business", "Community plugins on any plan"),
     textAttr("storage", "Where notes live", "Your data", NOTION, OBSIDIAN, "Notion's online service", "Markdown files on your device"),
     textAttr("export", "Taking notes with you", "Your data", NOTION, OBSIDIAN, "Export to Markdown and CSV, HTML or PDF", "Copy the folder"),
     textAttr("history", "Version history", "Features", NOTION, OBSIDIAN, "7 days on Free, 30 on Plus, 90 on Business", "1 month on Sync Standard, 12 on Sync Plus"),

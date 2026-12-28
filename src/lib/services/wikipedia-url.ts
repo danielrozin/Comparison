@@ -122,6 +122,9 @@ const TITLE_BY_SLUG: Record<string, string> = {
   ethereum: "Ethereum",
   chatgpt: "ChatGPT",
   macos: "MacOS",
+  // The plain names are the idea and the rock.
+  notion: "Notion_(productivity_software)",
+  obsidian: "Obsidian_(software)",
   "mac-macos": "MacOS",
   "keto-diet": "Ketogenic_diet",
   "s-corp": "S_corporation",
