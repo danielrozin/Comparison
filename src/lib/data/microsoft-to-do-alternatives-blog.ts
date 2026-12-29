@@ -58,7 +58,7 @@ export const MS_TODO_ALTERNATIVES_FAQS = [
   },
 ];
 
-const CONTENT = `**Updated December 29, 2026.** Microsoft retires the To Do apps on **June 30, 2027**. They keep working until then, so there's time, but your lists won't move anywhere on their own. For most personal users, **Todoist** is the easiest move, because it can import To Do lists directly.
+const CONTENT = `Microsoft retires the To Do apps on **June 30, 2027**. They keep working until then, so there's time, but your lists won't move anywhere on their own. For most personal users, **Todoist** is the easiest move, because it can import To Do lists directly.
 
 ## What Microsoft has said
 

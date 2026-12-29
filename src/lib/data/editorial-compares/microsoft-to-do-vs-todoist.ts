@@ -123,7 +123,7 @@ const BUILT = buildEditorialComparison({
       imageUrl: null,
       entityType: "software",
       position: 1,
-      pros: ["Imports To Do lists, steps and repeats", "Free plan with 5 personal projects", "Pro is $60 a year"],
+      pros: ["Imports To Do lists, steps and repeats", "Free plan with 5 personal projects", "Pro is $60 a year", "Business plan for teams, $8 a user a month yearly"],
       cons: ["Flagged emails don't come over", "Shared lists must be shared again", "Free plan limits lists to 5"],
       bestFor: "Moving off To Do with your tasks intact",
     },
