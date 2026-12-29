@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE_NAME, CATEGORY_SUBCATEGORIES } from "@/lib/utils/constants";
+import { trackConnectorAction } from "@/lib/utils/analytics";
 
 const NAV_ITEMS = [
   { slug: "software", name: "Software" },
@@ -143,10 +144,10 @@ export function Header() {
               const hasSubs = subs && subs.length > 0;
               const isOpen = openDropdown === item.slug;
               // The full 8 dropdowns never fit next to the links and search
-              // inside max-w-7xl — cap at 4 (lg), 5 (xl), 6 (2xl). Everything
+              // inside max-w-7xl — cap at 4 (lg), 5 (xl and up). Everything
               // hidden here stays reachable in the mobile menu and footer.
               const visibility =
-                idx < 4 ? "" : idx < 5 ? "hidden xl:block" : idx < 6 ? "hidden 2xl:block" : "hidden";
+                idx < 4 ? "" : idx < 5 ? "hidden xl:block" : "hidden";
 
               return (
                 <div
@@ -224,6 +225,9 @@ export function Header() {
             </Link>
             <Link href="/reviews" aria-current={pathname?.startsWith("/reviews") ? "page" : undefined} className={`hidden xl:inline-flex flex-shrink-0 px-2.5 py-2 text-[13px] font-medium hover:bg-surface-alt/60 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${pathname?.startsWith("/reviews") ? "text-text bg-surface-alt" : "text-text-secondary hover:text-text"}`}>
               Reviews
+            </Link>
+            <Link href="/connectors" onClick={() => trackConnectorAction("connector_promo_clicked", { surface: "menu" })} aria-current={pathname === "/connectors" ? "page" : undefined} className={`flex-shrink-0 px-2.5 py-2 text-[13px] font-medium hover:bg-surface-alt/60 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${pathname === "/connectors" ? "text-text bg-surface-alt" : "text-text-secondary hover:text-text"}`}>
+              AI connector
             </Link>
           </nav>
 
@@ -388,6 +392,12 @@ export function Header() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
               </svg>
               <span className="text-xs font-semibold">Requests</span>
+            </Link>
+            <Link href="/connectors" onClick={() => { trackConnectorAction("connector_promo_clicked", { surface: "mobile_menu" }); setMobileMenuOpen(false); }} className="flex flex-col items-center gap-1 py-3 text-center text-text bg-surface-alt rounded-xl active:bg-primary-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset">
+              <svg className="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+              <span className="text-xs font-semibold">AI connector</span>
             </Link>
             <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="flex flex-col items-center gap-1 py-3 text-text bg-surface-alt rounded-xl active:bg-primary-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset">
               <svg className="w-5 h-5 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
