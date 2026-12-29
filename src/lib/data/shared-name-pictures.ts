@@ -21,6 +21,14 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["youtube tv", null],
   // Not announced: any picture would be a render or a different console
   ["playstation 6 (ps6)", null],
+  // Daily build 29 Dec 2026: letter tiles. "Microsoft To Do" and "Todoist" would
+  // bring app screenshots; GEICO and USAA head-office photos; Petco and PetSmart storefronts.
+  ["microsoft to do", null],
+  ["todoist", null],
+  ["geico", null],
+  ["usaa", null],
+  ["petco", null],
+  ["petsmart", null],
 
   // Another subject has the title
   ["brick", null], // a building brick; ours is the phone blocker
