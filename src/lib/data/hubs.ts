@@ -789,7 +789,28 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "monday-vs-asana",
       "clickup-vs-jira",
       "figma-vs-canva",
-      "microsoft-to-do-vs-todoist",
+    ],
+    faqs: [
+      {
+        q: "What's the best project management software for a small team in 2026?",
+        a: "For teams under 10 with mixed roles (eng + design + ops), Notion strikes the best balance of flexibility, free-tier generosity, and learning curve. Engineering-heavy teams should default to Linear or Jira; design-heavy teams to Figma's project features or ClickUp. The Notion vs Obsidian comparison is the right starting point if you also need a knowledge base.",
+      },
+      {
+        q: "Notion vs Obsidian — which is better for projects?",
+        a: "Notion wins on multi-player projects: real-time collaboration, databases, and team permissions are first-class. Obsidian wins on personal knowledge management and offline-first workflows — its plugins make it more powerful for solo deep work. Use Notion if more than one person edits the same project; use Obsidian if you're optimizing for individual thinking.",
+      },
+      {
+        q: "Is ClickUp really better than Jira?",
+        a: "It depends on the workload. Jira is purpose-built for engineering ticketing with deep agile reporting and Atlassian-stack integrations — it's hard to beat for sprint-heavy teams. ClickUp is broader: it covers PM, docs, goals, and chat in one workspace, which appeals to non-engineering teams. The comparison page breaks down where each one's reporting and automation surface area diverges.",
+      },
+      {
+        q: "Are Figma and Canva project management tools?",
+        a: "Increasingly, yes. Figma's project organization, dev-mode handoff, and Figjam whiteboarding turn it into a design-team workflow tool. Canva's brand-kit and team templates, plus the addition of AI-assisted scheduling, push it from \"design tool\" toward marketing-team coordination. Neither replaces a true PM tool for engineering, but for cross-functional creative teams the Figma vs Canva comparison is now a real decision.",
+      },
+      {
+        q: "Should I switch project management tools mid-project?",
+        a: "Generally no — the switching cost (data migration, team retraining, integration rebuilds) almost always exceeds the marginal productivity gain. The exception is when your current tool's pricing scales unfavorably as you grow (common with per-seat tools). The individual comparison pages have a \"migration friction\" section calling out which tool's exports are clean and which lock you in.",
+      },
     ],
     lineupBlocks: [
       {
@@ -816,28 +837,6 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
           { label: "Microsoft Support: moving from To Do to Planner", url: "https://support.microsoft.com/en-us/planner/to-do-to-planner" },
           { label: "Todoist Help: import from Microsoft To Do", url: "https://www.todoist.com/help/todoist/get-started/import-your-tasks-from-microsoft-to-do-to-todoist-X3sj3sRcO" },
         ],
-      },
-    ],
-    faqs: [
-      {
-        q: "What's the best project management software for a small team in 2026?",
-        a: "For teams under 10 with mixed roles (eng + design + ops), Notion strikes the best balance of flexibility, free-tier generosity, and learning curve. Engineering-heavy teams should default to Linear or Jira; design-heavy teams to Figma's project features or ClickUp. The Notion vs Obsidian comparison is the right starting point if you also need a knowledge base.",
-      },
-      {
-        q: "Notion vs Obsidian — which is better for projects?",
-        a: "Notion wins on multi-player projects: real-time collaboration, databases, and team permissions are first-class. Obsidian wins on personal knowledge management and offline-first workflows — its plugins make it more powerful for solo deep work. Use Notion if more than one person edits the same project; use Obsidian if you're optimizing for individual thinking.",
-      },
-      {
-        q: "Is ClickUp really better than Jira?",
-        a: "It depends on the workload. Jira is purpose-built for engineering ticketing with deep agile reporting and Atlassian-stack integrations — it's hard to beat for sprint-heavy teams. ClickUp is broader: it covers PM, docs, goals, and chat in one workspace, which appeals to non-engineering teams. The comparison page breaks down where each one's reporting and automation surface area diverges.",
-      },
-      {
-        q: "Are Figma and Canva project management tools?",
-        a: "Increasingly, yes. Figma's project organization, dev-mode handoff, and Figjam whiteboarding turn it into a design-team workflow tool. Canva's brand-kit and team templates, plus the addition of AI-assisted scheduling, push it from \"design tool\" toward marketing-team coordination. Neither replaces a true PM tool for engineering, but for cross-functional creative teams the Figma vs Canva comparison is now a real decision.",
-      },
-      {
-        q: "Should I switch project management tools mid-project?",
-        a: "Generally no — the switching cost (data migration, team retraining, integration rebuilds) almost always exceeds the marginal productivity gain. The exception is when your current tool's pricing scales unfavorably as you grow (common with per-seat tools). The individual comparison pages have a \"migration friction\" section calling out which tool's exports are clean and which lock you in.",
       },
     ],
     categoryAnchor: "software/productivity",

@@ -81,8 +81,9 @@ describe("Daily build (Dec 29 2026)", () => {
     expect(faqs.length).toBe(5);
     for (const f of faqs) expect(article.content).toContain(f.question);
     const hub = HUB_CONFIG["project-management"];
-    expect(hub.comparisonSlugs).toContain("microsoft-to-do-vs-todoist");
-    expect(hub.lineupBlocks?.[0].articles?.map((a) => a.href)).toContain(`/blog/${MS_TODO_ALTERNATIVES_BLOG_SLUG}`);
+    const block = hub.lineupBlocks?.find((x) => x.id === "microsoft-to-do-retiring");
+    expect(block?.links.map((l) => l.slug)).toContain("microsoft-to-do-vs-todoist");
+    expect(block?.articles?.map((a) => a.href)).toContain(`/blog/${MS_TODO_ALTERNATIVES_BLOG_SLUG}`);
   });
 
   it("updates Todoist's profile prices and the To Do alternative line", () => {
