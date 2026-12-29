@@ -144,10 +144,10 @@ export function Header() {
               const hasSubs = subs && subs.length > 0;
               const isOpen = openDropdown === item.slug;
               // The full 8 dropdowns never fit next to the links and search
-              // inside max-w-7xl — cap at 4 (lg), 5 (xl), 6 (2xl). Everything
+              // inside max-w-7xl — cap at 4 (lg), 5 (xl and up). Everything
               // hidden here stays reachable in the mobile menu and footer.
               const visibility =
-                idx < 4 ? "" : idx < 5 ? "hidden xl:block" : idx < 6 ? "hidden 2xl:block" : "hidden";
+                idx < 4 ? "" : idx < 5 ? "hidden xl:block" : "hidden";
 
               return (
                 <div
