@@ -33,7 +33,7 @@ describe("Daily build (Dec 29 2026)", () => {
     const page = expectRoo224Page("geico-vs-usaa", {
       category: "finance",
       updatedAt: UPDATED,
-      related: ["geico-vs-state-farm", "geico-vs-liberty-mutual"],
+      related: ["geico-vs-liberty-mutual", "geico-vs-state-farm"],
       sourceHosts: INSURANCE_HOSTS,
       facts: ["up to 15%", "up to 60%", "up to 10%", "$960", "veterans", "cadets"],
     });
