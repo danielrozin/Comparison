@@ -10,7 +10,7 @@
  *   4.0 and One Unlimited for iPhone, with hotspot raised to 100 GB; plus taxes and fees; current Unlimited
  *   and Simplicity plans and connected devices not affected; no action needed to keep a plan.
  * - verizon.com/plans/unlimited/myplan: 1 line with AutoPay and paper-free billing Unlimited Welcome $65,
- *   Plus $80, Ultimate $95; 4 lines $30, $45, $60 a line; +$10 a line without AutoPay.
+ *   Plus $80, Ultimate $95; 4+ lines $30, $45, $60 a line (standard rates, read live Dec 30); +$10 a line without AutoPay.
  * - t-mobile.com/plans and T-Mobile newsroom (Oct 26, 2026): T-Mix Standard $55, More $75, Loaded $95 for
  *   one line with AutoPay, plus taxes and a $5.49 a line fee.
  * No affiliate links.
@@ -81,7 +81,7 @@ Compare your new total with what you'd pay on a current plan:
 
 *Table: [Verizon's plans page](${VZ_PLANS}) and [T-Mobile's plans page](${TMO_PLANS}), read December 29-30, 2026. Verizon's prices need AutoPay and paper-free billing; both add taxes.*
 
-With four lines, Verizon's Unlimited Welcome is $30 a line. Check which perks your older plan includes before you switch, since plans differ in what they bundle. The full carrier comparison is on [T-Mobile vs Verizon](/compare/t-mobile-vs-verizon).
+With four lines and AutoPay, Verizon's Unlimited Welcome is $30 a line ($120 a month) and T-Mobile's T-Mix Standard is $115 a month, before each carrier's per-line fees, so price your own lines at checkout. Check which perks your older plan includes before you switch, since plans differ in what they bundle. The full carrier comparison is on [T-Mobile vs Verizon](/compare/t-mobile-vs-verizon).
 
 ## What to do before January 7
 
