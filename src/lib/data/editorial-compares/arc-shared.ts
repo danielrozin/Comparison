@@ -12,9 +12,11 @@ import type { EditorialComparison } from "./types";
  *   within 30 days. Points users to Dia ("the new browser from the team that built Arc").
  * - resources.arc.net article 44412972248471 ("Arc Sunset: Key Dates and What to Expect"):
  *   opening Arc shows a thank-you note and a button to download Dia; Arc Search for iOS keeps
- *   working as a mobile browser; the Android app left Google Play but keeps working as a basic
- *   browser if installed; Dia's setup can import Spaces, Favorites, pinned tabs and folders
+ *   working as a mobile browser; Dia's setup can import Spaces, Favorites, pinned tabs and folders
  *   while Arc is still installed.
+ * - arc.net FAQ, reread 30 December 2026: "Arc Search for Android was fully deprecated on
+ *   December 22, 2026, and is no longer in the Google Play Store"; anyone who still has it can
+ *   save open tabs from App Settings > Export Data. The iOS app still works as a lite browser.
  * - diabrowser.com: "Available for macOS and Windows", free download, Dia for Work adds SSO and
  *   admin tools. Release notes, 15 December 2026: Splits, Autopilot, scheduled routines.
  * - brave.com, brave.com/leo: free, Shields block third-party ads and tracking by default,
@@ -63,7 +65,7 @@ export const ARC_TO_DIA =
   "If Arc is still installed, Dia's setup can bring over your Spaces, Favorites, pinned tabs and folders. Opening Arc now only shows a thank-you note and a button to download Dia.";
 
 export const ARC_MOBILE =
-  "Arc Search for iPhone keeps working as a basic mobile browser. The Android app was taken off Google Play, though a copy that's already installed still opens as a basic browser.";
+  "Arc Search for iPhone keeps working as a basic mobile browser. Arc Search for Android was retired on the same day and taken off Google Play; if it's still on your phone, you can save your open tabs from its settings.";
 
 export const ARC_SOURCES = [
   { name: "Arc: Thank you for using Arc", url: ARC_HOME },

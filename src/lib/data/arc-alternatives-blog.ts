@@ -50,7 +50,7 @@ export const ARC_ALTERNATIVES_FAQS = [
   {
     question: "Does Arc Search still work?",
     answer:
-      "On iPhone, yes, as a basic mobile browser. On Android it was taken off Google Play, though a copy that's already installed still opens as a basic browser.",
+      "On iPhone, yes, as a basic mobile browser. On Android it was retired on December 22, 2026 and taken off Google Play; if it's still on your phone, you can save your open tabs from its settings.",
   },
   {
     question: "Is there a free Arc alternative with no AI?",
