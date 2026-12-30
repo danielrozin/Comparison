@@ -61,6 +61,7 @@ import { ZERO_BASED_BUDGETING_BLOG_SLUG, ZERO_BASED_BUDGETING_FAQS } from "@/lib
 import { TAX_BRACKETS_BLOG_SLUG, TAX_BRACKETS_FAQS } from "@/lib/data/tax-brackets-blog";
 import { HULU_LIVE_SPORTS_BLOG_SLUG, HULU_LIVE_SPORTS_FAQS } from "@/lib/data/hulu-live-sports-blog";
 import { YOUTUBE_TV_PRICE_BLOG_SLUG, YOUTUBE_TV_PRICE_FAQS } from "@/lib/data/youtube-tv-price-increase-blog";
+import { MS_TODO_ALTERNATIVES_BLOG_SLUG, MS_TODO_ALTERNATIVES_FAQS } from "@/lib/data/microsoft-to-do-alternatives-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
@@ -98,6 +99,7 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   [TAX_BRACKETS_BLOG_SLUG]: { faqs: TAX_BRACKETS_FAQS },
   [HULU_LIVE_SPORTS_BLOG_SLUG]: { faqs: HULU_LIVE_SPORTS_FAQS },
   [YOUTUBE_TV_PRICE_BLOG_SLUG]: { faqs: YOUTUBE_TV_PRICE_FAQS },
+  [MS_TODO_ALTERNATIVES_BLOG_SLUG]: { faqs: MS_TODO_ALTERNATIVES_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
   [DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG]: { faqs: DISNEY_PLUS_VS_PEACOCK_FAQS },
   [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
