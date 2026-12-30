@@ -3152,6 +3152,13 @@ export function profilePageSchema(entity: {
   alternativesLive?: boolean;
   /** The entity row's stored updatedAt (the sitemap's lastmod for this page). Left out when unknown. */
   updatedAt?: string;
+  /**
+   * The page's breadcrumb, as the visible bar shows it (Home first, the entity
+   * last). Dec 2026: the page also emitted its own BreadcrumbList with
+   * different levels, so Google saw two trails. Defaults to the old
+   * Home > Comparisons > entity for other callers.
+   */
+  breadcrumbs?: { name: string; url: string }[];
 }) {
   const url = `${SITE_URL}/entity/${entity.slug}`;
   const schemaType = entitySchemaType(entity.entityType);
@@ -3335,11 +3342,18 @@ export function profilePageSchema(entity: {
     breadcrumb: {
       "@type": "BreadcrumbList",
       "@id": `${url}#breadcrumbs`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: { "@type": "WebPage", "@id": SITE_URL, url: SITE_URL, name: "Home" } },
-        { "@type": "ListItem", position: 2, name: "Comparisons", item: { "@type": "WebPage", "@id": `${SITE_URL}/compare`, url: `${SITE_URL}/compare`, name: "Comparisons" } },
-        { "@type": "ListItem", position: 3, name: entity.name, item: { "@type": "WebPage", "@id": url, url, name: entity.name } },
-      ],
+      itemListElement: (
+        entity.breadcrumbs ?? [
+          { name: "Home", url: SITE_URL },
+          { name: "Comparisons", url: `${SITE_URL}/compare` },
+          { name: entity.name, url },
+        ]
+      ).map((crumb, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: crumb.name,
+        item: { "@type": "WebPage", "@id": crumb.url, url: crumb.url, name: crumb.name },
+      })),
     },
     mainEntity,
     ...(entity.comparisonCount && entity.comparisonCount > 0 && {

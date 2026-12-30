@@ -9,6 +9,7 @@ import {
 } from "@/lib/seo/breadcrumb-trail";
 import { comparisonsForSubcategory } from "@/lib/categories/hub-comparisons";
 import { CATEGORY_SUBCATEGORIES } from "@/lib/utils/constants";
+import { profilePageSchema } from "@/lib/seo/schema";
 
 // Dec 2026: Daniel's phone showed "Home > Software > Monday.com vs Trello",
 // with no Project management level, and the structured data linked raw stored
@@ -110,5 +111,32 @@ describe("comparison trail", () => {
     expect(schema.match(/comparisonBreadcrumbLevels\(comparison\.category, comparison\)/g)?.length).toBe(2);
     expect(schema).not.toContain("url: `${SITE_URL}/category/${comparison.category}`");
     expect(read("src/app/entity/[slug]/page.tsx")).toContain("categoryLevels(primaryCategory");
+  });
+});
+
+describe("entity pages", () => {
+  // The page emitted a standalone BreadcrumbList and ProfilePage carried a
+  // second one (Home > Comparisons > entity), so Google saw two trails.
+  it("ProfilePage carries the trail it is given, once", () => {
+    const crumbs = [
+      { name: "Home", url: "https://www.aversusb.net" },
+      { name: "Software", url: "https://www.aversusb.net/category/software" },
+      { name: "Monday.com", url: "https://www.aversusb.net/entity/monday-com" },
+    ];
+    const page = profilePageSchema({
+      name: "Monday.com",
+      slug: "monday-com",
+      shortDesc: null,
+      entityType: "software",
+      imageUrl: null,
+      breadcrumbs: crumbs,
+    }) as { breadcrumb: { itemListElement: { name: string; item: { url: string } }[] } };
+    expect(page.breadcrumb.itemListElement.map((i) => [i.name, i.item.url])).toEqual(crumbs.map((c) => [c.name, c.url]));
+  });
+
+  it("the entity page sends no second BreadcrumbList", () => {
+    const src = readFileSync(path.resolve(process.cwd(), "src/app/entity/[slug]/page.tsx"), "utf8");
+    expect(src).not.toContain("breadcrumbSchema(");
+    expect(src).toContain("breadcrumbs: breadcrumbItems");
   });
 });

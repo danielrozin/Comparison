@@ -6,7 +6,7 @@ import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
 import { partnerLinksForNames } from "@/lib/affiliate/programs";
 import { SITE_URL, SITE_NAME, CATEGORIES } from "@/lib/utils/constants";
 import { getComparisonsForEntity } from "@/lib/services/comparison-service";
-import { breadcrumbSchema, profilePageSchema, faqSchema } from "@/lib/seo/schema";
+import { profilePageSchema, faqSchema } from "@/lib/seo/schema";
 import { breadcrumbSchemaItems, categoryLevels } from "@/lib/seo/breadcrumb-trail";
 import { EntityCompareSearch } from "@/components/ui/EntityCompareSearch";
 import { ENTITY_CONTENT, ENTITY_LEDE, entityIntroFallback } from "@/lib/data/entity-content";
@@ -265,11 +265,12 @@ export default async function EntityPage({ params }: PageProps) {
   const hasCuratedFaqs = !!entityContent?.faqs?.length;
   const faqNodeId = `${SITE_URL}/entity/${slug}#faq`;
   const entityGraphItems: Record<string, unknown>[] = [
-    breadcrumbSchema(breadcrumbItems),
     {
       ...profilePageSchema({
         name,
         slug,
+        // One BreadcrumbList, inside the ProfilePage, matching the bar.
+        breadcrumbs: breadcrumbItems,
         shortDesc: entityContent?.description?.slice(0, 200) ?? null,
         entityType: inferredEntityType,
         imageUrl: null,
