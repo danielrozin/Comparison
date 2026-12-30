@@ -12,7 +12,7 @@ import type { UxProfile } from "./types";
 export const MICROSOFT_TEAMS_UX: UxProfile = {
   slug: "microsoft-teams",
   name: "Microsoft Teams",
-  feel: "Broad: chats, channels, meetings and a calendar share one app, so there is more than messaging to find your way around.",
+  feel: "Broad: chats, channels, meetings and a calendar share one app, so it covers more than messaging.",
   media: {
     kind: "drawing-video",
     drawing: "chat-apps",
@@ -43,7 +43,7 @@ export const MICROSOFT_TEAMS_UX: UxProfile = {
       sources: ["mobileApp", "mobileChats", "joinMeeting"],
     },
     accessibility: {
-      text: "Microsoft assesses its products against WCAG levels A and AA, and has a search tool for the reports. Look up Teams there. Its help has a guide for screen readers such as Narrator, JAWS and NVDA, and Teams has live captions and a high contrast mode.",
+      text: "Microsoft assesses its products against WCAG levels A and AA, and publishes its reports in a search tool, which we could not read from here. Its help has a guide for screen readers such as Narrator, JAWS and NVDA, and Teams has live captions and a high contrast mode.",
       sources: ["reports", "screenReader", "accessibilityTools"],
     },
   },

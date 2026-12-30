@@ -206,9 +206,9 @@ const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   "sidebar-list": sidebarList,
   sheet: sheet,
   "page-and-table": pageAndTable,
-  "chat-channels": () => chatWindow({ lists: ["Channels", "Messages"], foldedReplies: [1] }),
+  "chat-channels": () => chatWindow({ lists: ["Channels", "Messages"], foldedReplies: [2] }),
   "chat-apps": () => chatWindow({ edge: "apps", lists: ["Chats", "Channels"] }),
-  "chat-threads": () => chatWindow({ lists: ["Favorites", "Channels"], foldedReplies: [0, 1, 2] }),
+  "chat-threads": () => chatWindow({ lists: ["Favorites", "Channels"], foldedReplies: [0, 2] }),
   "chat-voice": () => chatWindow({ edge: "servers", lists: ["Text", "Voice"] }),
   "video-call": videoCall,
 };

@@ -13,7 +13,7 @@ export const TELEGRAM_UX: UxProfile = {
   media: {
     kind: "image",
     src: "https://telegram.org/file/464001413/fd7a/-Ikr2Ki3xgo.760410/3b342d55c89bcb69a8",
-    alt: "Telegram's main screen, showing a list of chats",
+    alt: "Part of Telegram's chat list, with a group, a person and a channel, one under another",
     caption: "A screenshot from Telegram's press material. Telegram gives no date for it, so the current app may look different.",
     credit: { name: "Image: Telegram, public domain", url: "https://telegram.org/tour/screenshots" },
   },
