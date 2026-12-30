@@ -43,7 +43,7 @@ export interface UxImage extends UxMediaBase {
 }
 
 /** Plain layouts we draw ourselves. Generic on purpose: they copy no product's screen. */
-export type UxDrawing = "columns-board" | "task-list" | "sheet" | "page-and-table";
+export type UxDrawing = "columns-board" | "task-list" | "sidebar-list" | "sheet" | "page-and-table";
 
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the

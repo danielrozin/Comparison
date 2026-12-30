@@ -8,7 +8,7 @@ import type { UxProfile } from "./types";
 export const MONDAY_COM_UX: UxProfile = {
   slug: "monday-com",
   name: "Monday.com",
-  feel: "Visual: every task is a row, and columns show its status, owner and dates at a glance.",
+  feel: "Visual: every task or project is a row, and colored columns show details such as its status and owner.",
   media: {
     kind: "image",
     src: "https://monday.com/p/wp-content/uploads/2026/07/AI_Work-Portfolio-Dashboard-PM-Agents.png",
@@ -30,7 +30,7 @@ export const MONDAY_COM_UX: UxProfile = {
       sources: ["board", "status"],
     },
     phone: {
-      text: "iPhone, iPad and Android. Paid plans add calendar, timeline and Kanban views to the table. Dashboards can be viewed but not edited, and Gantt charts need a browser.",
+      text: "iPhone, iPad and Android. The app can show a board as a table, a calendar, a timeline or a Kanban board, if your plan includes that view. Dashboards can be viewed but not edited, and Gantt charts need a browser.",
       sources: ["mobileApps", "mobileViews", "mobileDashboards"],
     },
     accessibility: {

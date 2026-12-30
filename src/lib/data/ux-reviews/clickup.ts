@@ -12,10 +12,10 @@ export const CLICKUP_UX: UxProfile = {
   feel: "Dense: chat, tasks, docs and views share one window, with a sidebar of Spaces beside them.",
   media: {
     kind: "drawing-video",
-    drawing: "task-list",
+    drawing: "sidebar-list",
     youtubeId: "b6zP9eTjCcw",
     videoTitle: "ClickUp 4.0: Full Walkthrough with Dean (Head of Product Strategy)",
-    alt: "Simple drawing of a task list with two headings, This week and Later, and an owner and a date on each task",
+    alt: "Simple drawing of a window with a sidebar of Spaces and Lists on the left, and tabs above a list of tasks on the right",
     caption: "Our drawing of its list view. Press play for the real screen in ClickUp's own walkthrough of version 4.0.",
     credit: { name: "Video: ClickUp on YouTube", url: "https://www.youtube.com/watch?v=b6zP9eTjCcw" },
   },

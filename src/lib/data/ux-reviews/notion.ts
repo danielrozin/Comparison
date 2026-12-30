@@ -32,7 +32,7 @@ export const NOTION_UX: UxProfile = {
       sources: ["databases"],
     },
     phone: {
-      text: "iPhone and Android, for reading, editing and comments. Columns are not kept on a phone, and importing needs a computer. You can save pages for offline use.",
+      text: "iPhone and Android, for reading, editing and comments. Side-by-side columns become one on a phone, and importing needs a computer. You can save pages for offline use.",
       sources: ["mobile", "offline"],
     },
     accessibility: {

@@ -203,6 +203,7 @@ function ProductLook({ product, onPlay }: { product: UxProfile; onPlay: () => vo
 const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   "columns-board": columnsBoard,
   "task-list": taskList,
+  "sidebar-list": sidebarList,
   sheet: sheet,
   "page-and-table": pageAndTable,
 };
@@ -275,6 +276,53 @@ function taskList() {
   );
 }
 
+/** A sidebar of Spaces and Lists, with view tabs above a list of tasks. */
+function sidebarList() {
+  const sidebar = [
+    { indent: 0, width: 44 },
+    { indent: 12, width: 40 },
+    { indent: 12, width: 34 },
+    { indent: 0, width: 50 },
+    { indent: 12, width: 30 },
+    { indent: 12, width: 42 },
+    { indent: 0, width: 38 },
+  ];
+  return (
+    <>
+      <rect x="14" y="8" width="292" height="164" rx="6" className="fill-white" />
+      <path d="M20 8 H104 V172 H20 A6 6 0 0 1 14 166 V14 A6 6 0 0 1 20 8 Z" className="fill-slate-200" />
+      <text x="24" y="27" fontSize="11" fontWeight="600" className="fill-slate-700">
+        Spaces
+      </text>
+      {sidebar.map((row, i) => (
+        <g key={i}>
+          <rect x={24 + row.indent} y={38 + i * 18} width="8" height="8" rx="2" className="fill-slate-400" />
+          <rect x={36 + row.indent} y={39.5 + i * 18} width={row.width - 6} height="5" rx="2.5" className="fill-slate-300" />
+        </g>
+      ))}
+      {["List", "Board", "Docs"].map((tab, i) => (
+        <text key={tab} x={116 + i * 42} y="27" fontSize="11" fontWeight="600" className={i === 0 ? "fill-slate-700" : "fill-slate-500"}>
+          {tab}
+        </text>
+      ))}
+      <line x1="104" x2="306" y1="36" y2="36" className="stroke-slate-200" />
+      <line x1="116" x2="136" y1="36" y2="36" strokeWidth="2" className="stroke-slate-700" />
+      {[92, 74, 104, 66, 96, 82, 58].map((width, i) => {
+        const y = 48 + i * 18;
+        return (
+          <g key={i}>
+            <circle cx="121" cy={y} r="4" strokeWidth="1.5" className="fill-white stroke-slate-400" />
+            <rect x="132" y={y - 2.5} width={width} height="5" rx="2.5" className="fill-slate-400" />
+            <circle cx="253" cy={y} r="4.5" className="fill-slate-300" />
+            <rect x="266" y={y - 4} width="30" height="8" rx="2" className="fill-slate-200" />
+            <line x1="116" x2="296" y1={y + 9} y2={y + 9} className="stroke-slate-200" />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 /** A grid of numbered rows and named columns. */
 function sheet() {
   const columns = [
@@ -336,8 +384,8 @@ function pageAndTable() {
       <rect x="34" y="78" width="252" height="20" className="fill-slate-200" />
       {[
         { title: "Name", x: 34 },
-        { title: "Date", x: 152 },
-        { title: "Status", x: 218 },
+        { title: "Date", x: 186 },
+        { title: "Status", x: 234 },
       ].map((column) => (
         <g key={column.title}>
           <line x1={column.x} x2={column.x} y1="78" y2="158" className="stroke-slate-300" />
@@ -350,7 +398,7 @@ function pageAndTable() {
               <rect
                 x={column.x + 6}
                 y={106 + row * 20}
-                width={column.x === 34 ? 88 - row * 14 : 38}
+                width={column.x === 34 ? 88 - row * 14 : 34}
                 height="5"
                 rx="2.5"
                 className="fill-slate-400"

@@ -24,7 +24,7 @@ export const TRELLO_UX: UxProfile = {
       sources: ["createBoard", "gettingStarted"],
     },
     learning: {
-      text: "A board holds lists, lists hold cards, and a card is one task or idea. The fourth part is the board's menu, where settings and add-ons sit.",
+      text: "A board holds lists, lists hold cards, and a card is one task or idea. Settings and add-ons sit in a menu beside the board.",
       sources: ["guide"],
     },
     daily: {
