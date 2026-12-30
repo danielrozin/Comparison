@@ -43,7 +43,7 @@ export const MICROSOFT_TEAMS_UX: UxProfile = {
       sources: ["mobileApp", "mobileChats", "joinMeeting"],
     },
     accessibility: {
-      text: "Microsoft assesses its products against WCAG levels A and AA, and publishes its reports in a search tool, which we could not read from here. Its help has a guide for screen readers such as Narrator, JAWS and NVDA, and Teams has live captions and a high contrast mode.",
+      text: "Microsoft assesses its products against WCAG levels A and AA, and publishes its reports in a search tool, where we couldn't open the one for Teams. Its help has a guide for screen readers such as Narrator, JAWS and NVDA, and Teams has live captions and a high contrast mode.",
       sources: ["reports", "screenReader", "accessibilityTools"],
     },
   },
