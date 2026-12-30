@@ -225,6 +225,9 @@ import { PS6_VS_XBOX_SERIES_X } from "./ps6-vs-xbox-series-x";
 import { DISNEY_PLUS_VS_HULU } from "./disney-plus-vs-hulu";
 import { NOTION_VS_OBSIDIAN } from "./notion-vs-obsidian";
 import { HULU_VS_PEACOCK } from "./hulu-vs-peacock";
+import { T_MOBILE_VS_VERIZON } from "./t-mobile-vs-verizon";
+import { NISSAN_FRONTIER_VS_TOYOTA_TACOMA } from "./nissan-frontier-vs-toyota-tacoma";
+import { TANK_VS_TANKLESS_WATER_HEATER } from "./tank-vs-tankless-water-heater";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -471,6 +474,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [DISNEY_PLUS_VS_HULU.slug]: DISNEY_PLUS_VS_HULU,
   [NOTION_VS_OBSIDIAN.slug]: NOTION_VS_OBSIDIAN,
   [HULU_VS_PEACOCK.slug]: HULU_VS_PEACOCK,
+  [T_MOBILE_VS_VERIZON.slug]: T_MOBILE_VS_VERIZON,
+  [NISSAN_FRONTIER_VS_TOYOTA_TACOMA.slug]: NISSAN_FRONTIER_VS_TOYOTA_TACOMA,
+  [TANK_VS_TANKLESS_WATER_HEATER.slug]: TANK_VS_TANKLESS_WATER_HEATER,
 };
 
 /**
