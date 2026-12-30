@@ -26,8 +26,8 @@ export const MONDAY_COM_UX: UxProfile = {
       sources: ["board"],
     },
     daily: {
-      text: "You update the board itself: change a status, an owner or a date in its row. You can sort and filter a long board.",
-      sources: ["board"],
+      text: "You update the board itself: change a colored status, an owner or a date in its row. You can sort and filter a long board.",
+      sources: ["board", "status"],
     },
     phone: {
       text: "iPhone, iPad and Android. Paid plans add calendar, timeline and Kanban views to the table. Dashboards can be viewed but not edited, and Gantt charts need a browser.",
@@ -46,6 +46,10 @@ export const MONDAY_COM_UX: UxProfile = {
     board: {
       name: "monday.com Support: The basics of a board",
       url: "https://support.monday.com/hc/en-us/articles/115005317249",
+    },
+    status: {
+      name: "monday.com Support: The Status Column",
+      url: "https://support.monday.com/hc/en-us/articles/360001269685-The-Status-Column",
     },
     mobileApps: {
       name: "monday.com Support: Mobile apps",

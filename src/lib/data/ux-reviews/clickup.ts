@@ -25,7 +25,7 @@ export const CLICKUP_UX: UxProfile = {
       sources: ["setup"],
     },
     learning: {
-      text: "Work sits in levels: Workspace, Spaces, Folders, Lists, then tasks and subtasks. Folders are optional. Each List opens with a List view and a Board view, and there are many more to add.",
+      text: "Work sits in levels: Workspace, Spaces, Folders, Lists, then tasks and subtasks. Folders, and Subfolders inside them, are optional. Each List opens with a List view and a Board view, and there are many more to add.",
       sources: ["hierarchy", "views"],
     },
     daily: {

@@ -41,7 +41,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   },
   "monday-vs-notion": {
     summary:
-      "Monday.com gives you a board to fill in. Notion starts from a blank page or a template, and you shape it yourself. That gives you more freedom, and asks more of whoever sets it up.",
+      "Monday.com gives you a board to fill in, your own or from a template. Notion starts from a page, blank or from a template, and you shape the structure yourself. That gives you more freedom, and asks more of whoever sets it up.",
     reviewers: {
       text: "Reviewers on G2 rate Monday.com higher than Notion for ease of use and administration, and G2 calls the two level for setup (December 2026).",
       source: { name: "G2: Notion vs monday", url: "https://www.g2.com/compare/notion-vs-monday-com-monday-com" },
