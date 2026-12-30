@@ -431,6 +431,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     intro:
       "Two numbers decide most website builder choices: what a year costs, and what the builder takes from each sale. A simple site is $204 a year on Wix Light and $228 on Squarespace Basic, while Hostinger Premium is $143.52 for four years and then renews at $10.99 a month. For a store, plan on $348 a year for Wix Core, Squarespace Core or Shopify Basic, or $59.88 for the first year on Hostinger Unlimited. These are US list prices from December 2026, before tax.",
     comparisonSlugs: [
+      "squarespace-vs-wix",
       "hostinger-vs-wix",
       "hostinger-vs-squarespace",
       "hostinger-vs-shopify",
@@ -565,6 +566,65 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: null,
   },
 
+  "web-browsers": {
+    slug: "web-browsers",
+    title: "Web Browsers Compared: Arc's Replacements, Chrome, Firefox, Brave & More",
+    description:
+      "Arc shut down on December 22, 2026. Compare Dia, Vivaldi, Brave, Firefox and Chrome side by side: platforms, ad blocking, AI and tab layouts, from each browser's own site.",
+    h1: "Web Browser Comparison Hub",
+    intro:
+      "The Browser Company shut Arc down for Mac and Windows on December 22, 2026, so many people are choosing a new browser this month. Dia comes from Arc's own team and can import your Spaces while Arc is still installed. Vivaldi and Zen keep tab workspaces without an AI chatbot. Brave and Firefox are free on every platform with tracker blocking, and Chrome now has vertical tabs and split view. Facts on this hub come from each company's own site, read in December 2026.",
+    comparisonSlugs: [
+      "arc-vs-dia",
+      "arc-vs-vivaldi",
+      "brave-vs-arc",
+      "arc-vs-firefox",
+      "arc-vs-google-chrome",
+      "brave-vs-chrome",
+      "chrome-vs-firefox",
+      "chrome-vs-safari",
+    ],
+    lineupBlocks: [
+      {
+        id: "after-arc",
+        heading: "Arc has shut down: what to use instead",
+        intro: "Six replacements for Arc, which stopped working on December 22, 2026, and how to keep your Spaces.",
+        updated: "2026-12-27",
+        links: [],
+        articles: [
+          {
+            href: "/blog/arc-browser-alternatives",
+            label: "Arc has shut down: the best Arc browser alternatives",
+            note: "Dia imports your Spaces; Vivaldi and Zen keep workspaces without AI; Brave, Firefox and Chrome for the rest.",
+          },
+        ],
+        sources: [
+          { label: "Arc: Thank you for using Arc", url: "https://arc.net/" },
+          { label: "Arc Help Center: Arc Sunset, key dates and what to expect", url: "https://resources.arc.net/hc/en-us/articles/44412972248471" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does Arc browser still work?",
+        a: "No. The Browser Company shut Arc down for Mac and Windows on December 22, 2026, and it gets no more updates. Arc Search on iPhone still opens as a basic browser.",
+      },
+      {
+        q: "Which browser is closest to Arc?",
+        a: "Dia, from the same team. Its setup can import Arc's Spaces, Favorites, pinned tabs and folders while Arc is still installed.",
+      },
+      {
+        q: "Which browsers block ads by default?",
+        a: "Brave's Shields block third-party ads and trackers by default, and Vivaldi has a built-in ad and tracker blocker. Firefox blocks ad trackers and fingerprinting.",
+      },
+      {
+        q: "Which browsers have AI built in?",
+        a: "Dia is built around AI, Brave has its Leo assistant, and Chrome has Gemini. Vivaldi has said it won't add an AI chatbot or summaries.",
+      },
+    ],
+    categoryAnchor: "software/web-browsers",
+  },
+
   "game-consoles": {
     slug: "game-consoles",
     title: "Game Consoles Compared: PS5, PS5 Pro, Xbox Series X & Series S (December 2026)",
@@ -578,6 +638,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "xbox-series-x-vs-xbox-series-s",
       "ps5-vs-xbox-series-x",
       "ps5-pro-vs-xbox-series-x",
+      "playstation-plus-vs-xbox-game-pass",
     ],
     lineupBlocks: [
       {

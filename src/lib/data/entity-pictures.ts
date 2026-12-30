@@ -14,6 +14,8 @@
  */
 const WIKIMEDIA = "https://thumb.wikimedia.org/wikipedia";
 const HULU = `${WIKIMEDIA}/commons/thumb/f/f9/Hulu_logo_%282018%29.svg/330px-Hulu_logo_%282018%29.svg.png`;
+const BRAVE = `${WIKIMEDIA}/commons/thumb/c/c4/Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png/330px-Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png`;
+const VIVALDI = `${WIKIMEDIA}/commons/thumb/e/e4/Vivaldi_web_browser_logo.svg/330px-Vivaldi_web_browser_logo.svg.png`;
 const XBOX_SERIES = `${WIKIMEDIA}/commons/thumb/9/90/Xbox_Series_X_S_color.svg/330px-Xbox_Series_X_S_color.svg.png`;
 
 const ENTITY_PICTURES: ReadonlyMap<string, string> = new Map([
@@ -34,6 +36,17 @@ const ENTITY_PICTURES: ReadonlyMap<string, string> = new Map([
   ["ps5", `${WIKIMEDIA}/commons/thumb/7/77/Black_and_white_Playstation_5_base_edition_with_controller.png/330px-Black_and_white_Playstation_5_base_edition_with_controller.png`],
   ["xbox-series-s", XBOX_SERIES],
   ["xbox-series-x", XBOX_SERIES],
+
+  // Browsers (27 Dec 2026): the pictures the database pages showed, by slug.
+  ["arc", `${WIKIMEDIA}/commons/thumb/3/37/Arc_%28browser%29_logo.svg/330px-Arc_%28browser%29_logo.svg.png`],
+  ["brave", BRAVE],
+  ["chrome", `${WIKIMEDIA}/commons/thumb/e/e1/Google_Chrome_icon_%28February_2022%29.svg/330px-Google_Chrome_icon_%28February_2022%29.svg.png`],
+  ["firefox", `${WIKIMEDIA}/commons/thumb/a/a0/Firefox_logo%2C_2019.svg/330px-Firefox_logo%2C_2019.svg.png`],
+  ["vivaldi", VIVALDI],
+
+  // Coffee (27 Dec 2026): the cups the database page showed.
+  ["flat-white", "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Flat_white_coffee_with_pretty_feather_pattern.jpg/330px-Flat_white_coffee_with_pretty_feather_pattern.jpg"],
+  ["latte", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Caffe_Latte_at_Pulse_Cafe.jpg/330px-Caffe_Latte_at_Pulse_Cafe.jpg"],
 ]);
 
 export function getEntityPicture(slug: string): string | null {

@@ -107,6 +107,7 @@ export const SOFTWARE_SUBCATEGORIES: { slug: string; name: string; icon: string;
   { slug: "finance-accounting", name: "Finance & Accounting", icon: "💳", keywords: ["quickbooks", "xero", "freshbooks", "wave", "stripe", "paypal", "square", "accounting", "invoicing", "venmo", "cash app", "klarna", "zelle"] },
   { slug: "password-privacy", name: "Password & Privacy", icon: "🔑", keywords: ["1password", "lastpass", "bitwarden", "dashlane", "keeper", "protonmail", "signal", "telegram", "brave", "duckduckgo", "tor", "password manager", "privacy", "incogni", "deleteme", "optery", "aura-vs", "vs-aura", "aura vs", "vs aura", "lifelock", "identity guard", "data removal", "identity theft"] },
   { slug: "office-tools", name: "Office & Documents", icon: "📄", keywords: ["google docs", "excel", "word", "google sheets", "office 365", "microsoft 365", "libreoffice", "acrobat", "pdf", "grammarly", "google workspace", "dropbox", "google drive", "onedrive"] },
+  { slug: "web-browsers", name: "Web Browsers", icon: "🧭", keywords: ["browser", "firefox", "vivaldi", "brave-vs-chrome", "chrome-vs-", "-vs-chrome", "-vs-google-chrome", "safari", "arc-vs-", "-vs-arc", "-vs-dia", "zen browser"] },
 ];
 
 // ─── Unified subcategory system for ALL categories ───

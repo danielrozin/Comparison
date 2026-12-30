@@ -63,6 +63,11 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["ultrasonic humidifier", null], // a furnace humidifier
   ["wegovy", null], // an Ozempic pen, the drug it is compared with
 
+  // Browsers (27 Dec 2026)
+  ["brave", `${WIKIMEDIA}/commons/thumb/c/c4/Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png/330px-Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png`], // a name many things share; ours is the browser
+  ["dia", null], // a name many things share; ours is The Browser Company browser
+  ["vivaldi", `${WIKIMEDIA}/commons/thumb/e/e4/Vivaldi_web_browser_logo.svg/330px-Vivaldi_web_browser_logo.svg.png`], // the composer; ours is the browser
+
   // Never a cast photo: many of the HBO series' actors are children
   ["harry potter hbo series", null],
   ["harry potter movies", null],
