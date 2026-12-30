@@ -41,10 +41,15 @@ export function Breadcrumbs({ title, slug, category }: BreadcrumbsProps) {
             </Link>
           </li>
 
-          {levels.map((level) => (
+          {levels.map((level, i) => {
+            // On a phone, Home > Software > Productivity & PM > title runs past
+            // the screen. Show the closest level there; the full trail from
+            // the sm breakpoint up and always in the structured data.
+            const phoneHidden = levels.length > 1 && i < levels.length - 1;
+            return (
             <Fragment key={level.path}>
-              <li aria-hidden="true"><ChevronSep /></li>
-              <li>
+              <li aria-hidden="true" className={phoneHidden ? "hidden sm:list-item" : undefined}><ChevronSep /></li>
+              <li className={phoneHidden ? "hidden sm:list-item" : undefined}>
                 <Link
                   href={level.path}
                   className="inline-flex items-center min-h-11 -my-2 px-1 text-text-secondary hover:text-primary-600 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1 rounded"
@@ -53,7 +58,8 @@ export function Breadcrumbs({ title, slug, category }: BreadcrumbsProps) {
                 </Link>
               </li>
             </Fragment>
-          ))}
+            );
+          })}
 
           <li aria-hidden="true"><ChevronSep /></li>
           <li className="flex items-center gap-1.5" aria-current="page">
