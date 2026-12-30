@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headerSafe } from "@/lib/utils/header-safe";
-import { getComparisonBySlug, getRelatedComparisons } from "@/lib/services/comparison-service";
+import { getPublishedComparisonBySlug, getRelatedComparisons } from "@/lib/services/comparison-service";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
 const HEADERS = {
@@ -30,7 +30,7 @@ export async function GET(
   const { slug } = await params;
   const limit = Math.min(parseInt(request.nextUrl.searchParams.get("limit") ?? "8", 10), 20);
 
-  const comparison = await getComparisonBySlug(slug);
+  const comparison = await getPublishedComparisonBySlug(slug);
   if (!comparison) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }

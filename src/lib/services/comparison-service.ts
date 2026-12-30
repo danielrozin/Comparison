@@ -41,8 +41,12 @@ import {
   type EntityIdentity,
 } from "@/lib/generation/entity-slug";
 import { canonicalComparisonWhere, CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
-import { parsedEntityTokens, parsedSlugForQuery } from "@/lib/search/did-you-mean";
-import { REDIRECTED_COMPARE_SLUGS, isRedirectedCompareSlug } from "@/lib/redirects/compare-redirects";
+import { toLiveCard, toLivePage } from "@/lib/comparison/live-page";
+import { relatedComparisonSlugs } from "@/lib/compare-slug-resolution";
+import { provisionalPageNeedsRegeneration } from "@/lib/generation/comparison-content";
+import { resolveUsChinaGdpRedirect } from "@/lib/redirects/us-china-gdp-cluster";
+import { getLiveCatalog, searchLiveCatalog } from "./live-catalog";
+import { REDIRECTED_COMPARE_SLUGS, getConsolidatedCompareSlug, isRedirectedCompareSlug } from "@/lib/redirects/compare-redirects";
 import { notifyIndexNow } from "@/lib/seo/indexnow";
 import { resolveComparisonDescription } from "@/lib/seo/metadata";
 import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
@@ -72,7 +76,6 @@ function getPrismaClient() {
 // Cache TTLs in seconds
 const CACHE_TTL_COMPARISON = 300; // 5 min for individual comparisons
 const CACHE_TTL_TRENDING = 120;   // 2 min for trending lists
-const CACHE_TTL_SEARCH = 60;      // 1 min for search results
 
 async function getFromCache<T>(key: string): Promise<T | null> {
   const redis = getRedis();
@@ -605,6 +608,8 @@ export function isPublishedComparison(
 ): c is ComparisonPageData {
   if (!c || (c.entities?.length ?? 0) < 2) return false;
   if (!dbConfigured) return true;
+  // The page 404s these until they are built again with the current save path.
+  if (provisionalPageNeedsRegeneration(c.metadata)) return false;
   // Provisional pages are live for everyone (the permanent URL works) but
   // noindex and out of the sitemap. Archived, draft, and review stay hidden.
   const status = c.metadata?.status;
@@ -614,12 +619,40 @@ export function isPublishedComparison(
 /**
  * DAN-2106 — `getComparisonBySlug` narrowed to the publicly renderable set.
  * Returns null for anything the `/compare/[slug]` page would 404 on.
+ *
+ * Facts come back as the page states them (`toLivePage`), not as the row
+ * stores them. Anything public reads this one; `getComparisonBySlug` is for
+ * code that needs the stored row.
  */
 export async function getPublishedComparisonBySlug(
   slug: string
 ): Promise<ComparisonPageData | null> {
   const comparison = await getComparisonBySlug(slug);
-  return isPublishedComparison(comparison) ? comparison : null;
+  return isPublishedComparison(comparison) ? toLivePage(comparison) : null;
+}
+
+/**
+ * The comparison a visitor lands on when they open `/compare/{slug}`,
+ * redirects included, or null when that address ends in a 404. Same order as
+ * getStaticProps in src/pages/compare/[slug].tsx: retired address, own page,
+ * US/China GDP wording, then the alias and reverse-order addresses.
+ */
+export async function resolveLiveComparison(slug: string): Promise<ComparisonPageData | null> {
+  const live = new Set((await getLiveCatalog()).map((page) => page.slug));
+
+  const survivor = getConsolidatedCompareSlug(slug);
+  if (survivor && live.has(survivor)) return getPublishedComparisonBySlug(survivor);
+
+  const own = await getPublishedComparisonBySlug(slug);
+  if (own) return own;
+
+  const gdp = resolveUsChinaGdpRedirect(slug);
+  if (gdp && live.has(gdp)) return getPublishedComparisonBySlug(gdp);
+
+  const related = relatedComparisonSlugs(slug).find(
+    (candidate) => candidate !== slug && getConsolidatedCompareSlug(candidate) === null && live.has(candidate),
+  );
+  return related ? getPublishedComparisonBySlug(related) : null;
 }
 
 /**
@@ -819,7 +852,7 @@ async function getRelatedFromDb(
   // First try explicit related IDs
   if (comp.relatedComparisonIds && comp.relatedComparisonIds.length > 0) {
     const related = await prisma.comparison.findMany({
-      where: { id: { in: comp.relatedComparisonIds }, slug: { notIn: REDIRECTED_COMPARE_SLUGS } },
+      where: canonicalComparisonWhere({ id: { in: comp.relatedComparisonIds } }),
       select: { slug: true, title: true, category: true },
       take: limit,
     });
@@ -844,162 +877,18 @@ async function getRelatedFromDb(
  * `canonicalComparisonWhere`, archived and redirect-source rows (e.g.
  * iphone-vs-android, oneplus-vs-iphone) surfaced as `/compare/*` 404s from
  * hub `/blog` → `/search` and the global search overlay.
+ *
+ * Reads the live catalog, so the bundled sample pages are never suggested
+ * beside a real database, and in-repo pages are found by their ordinary names.
  */
 type SearchRow = { slug: string; title: string; category: string; viewCount: number };
-
-function searchMatchRank(slug: string, exactSlug: string | null, tokens: string[] | null): number {
-  if (exactSlug && slug === exactSlug) return 3;
-  if (tokens && tokens.length > 0 && tokens.every((token) => slug.includes(token))) return 2;
-  return 1;
-}
-
-function orderSearchRows(rows: SearchRow[], exactSlug: string | null, tokens: string[] | null, limit: number): SearchRow[] {
-  const seen = new Set<string>();
-  return [...rows]
-    .sort((a, b) => {
-      const rank = searchMatchRank(b.slug, exactSlug, tokens) - searchMatchRank(a.slug, exactSlug, tokens);
-      if (rank !== 0) return rank;
-      return b.viewCount - a.viewCount;
-    })
-    .filter((row) => {
-      if (seen.has(row.slug)) return false;
-      seen.add(row.slug);
-      return true;
-    })
-    .slice(0, limit);
-}
 
 export async function searchComparisons(
   query: string,
   limit: number = 20
 ): Promise<SearchRow[]> {
-  const searchCacheKey = `search:v2:${query.toLowerCase().trim()}:${limit}`;
-  const cached = await getFromCache<SearchRow[]>(searchCacheKey);
-  if (cached) return cached;
-
-  const exactSlug = parsedSlugForQuery(query);
-  const tokens = parsedEntityTokens(query);
-
-  const prisma = getPrismaClient();
-  if (prisma) {
-    try {
-      const lower = query.toLowerCase();
-      const or: Prisma.ComparisonWhereInput[] = [
-        { title: { contains: lower, mode: "insensitive" as const } },
-        { slug: { contains: lower.replace(/\s+/g, "-") } },
-        { category: { contains: lower, mode: "insensitive" as const } },
-      ];
-      // Parsed queries ("messi x ronaldo", "hbo vs netflix") do not appear as
-      // a substring of the live title. Match the canonical slug and any live
-      // page that contains both entity tokens.
-      if (exactSlug) or.push({ slug: exactSlug });
-      if (tokens) {
-        or.push({ AND: tokens.map((token) => ({ slug: { contains: token } })) });
-      }
-      const rows = await prisma.comparison.findMany({
-        where: canonicalComparisonWhere({
-          AND: [{ OR: or }],
-        }),
-        select: {
-          slug: true,
-          title: true,
-          category: true,
-          viewCount: true,
-        },
-        orderBy: { viewCount: "desc" },
-        take: limit,
-      });
-      const mapped: SearchRow[] = rows.map(
-        (r: { slug: string; title: string; category: string | null; viewCount: number }) => ({
-          slug: r.slug,
-          title: r.title,
-          category: r.category || "general",
-          viewCount: r.viewCount,
-        })
-      );
-      if (exactSlug && !mapped.some((row) => row.slug === exactSlug)) {
-        const exact = await prisma.comparison.findFirst({
-          where: canonicalComparisonWhere({ AND: [{ slug: exactSlug }] }),
-          select: { slug: true, title: true, category: true, viewCount: true },
-        });
-        if (exact) {
-          mapped.push({
-            slug: exact.slug,
-            title: exact.title,
-            category: exact.category || "general",
-            viewCount: exact.viewCount,
-          });
-        }
-      }
-      if (mapped.length > 0) {
-        const ordered = orderSearchRows(mapped, exactSlug, tokens, limit);
-        await setCache(searchCacheKey, ordered, CACHE_TTL_SEARCH);
-        return ordered;
-      }
-    } catch (e) {
-      console.warn("Prisma query failed for searchComparisons, falling back to mock:", e);
-    }
-  }
-
-  // Mock fallback — exclude redirect sources so local/dev autocomplete matches prod.
-  const allSlugs = getAllMockSlugs();
-  const lower = query.toLowerCase();
-  const results: { slug: string; title: string; category: string; viewCount: number }[] = [];
-
-  for (const slug of allSlugs) {
-    if (isRedirectedCompareSlug(slug)) continue;
-    const comp = getMockComparison(slug);
-    if (!comp) continue;
-    const titleLower = comp.title.toLowerCase();
-    const catLower = (comp.category || "").toLowerCase();
-    const bothTokens = tokens ? tokens.every((token) => slug.includes(token)) : false;
-    if (
-      titleLower.includes(lower) ||
-      catLower.includes(lower) ||
-      slug.includes(lower.replace(/\s+/g, "-")) ||
-      slug === exactSlug ||
-      bothTokens ||
-      comp.entities.some((e) => e.name.toLowerCase().includes(lower))
-    ) {
-      results.push({
-        slug: comp.slug,
-        title: comp.title,
-        category: comp.category || "general",
-        viewCount: comp.metadata.viewCount,
-      });
-    }
-  }
-
-  if (exactSlug && !results.some((row) => row.slug === exactSlug)) {
-    const exact = getMockComparison(exactSlug);
-    if (exact && !isRedirectedCompareSlug(exactSlug)) {
-      results.push({
-        slug: exact.slug,
-        title: exact.title,
-        category: exact.category || "general",
-        viewCount: exact.metadata.viewCount,
-      });
-    }
-  }
-
-  results.sort((a, b) => {
-    const rank = searchMatchRank(b.slug, exactSlug, tokens) - searchMatchRank(a.slug, exactSlug, tokens);
-    if (rank !== 0) return rank;
-    const aTitle = a.title.toLowerCase().includes(lower) ? 1 : 0;
-    const bTitle = b.title.toLowerCase().includes(lower) ? 1 : 0;
-    if (aTitle !== bTitle) return bTitle - aTitle;
-    return b.viewCount - a.viewCount;
-  });
-  const seen = new Set<string>();
-  const finalResults = results
-    .filter((row) => {
-      if (seen.has(row.slug)) return false;
-      seen.add(row.slug);
-      return true;
-    })
-    .slice(0, limit);
-  await setCache(searchCacheKey, finalResults, CACHE_TTL_SEARCH);
-  return finalResults;
+  const pages = await searchLiveCatalog(query, limit);
+  return pages.map(({ slug, title, category, viewCount }) => ({ slug, title, category, viewCount }));
 }
 
 export async function incrementViewCount(comparisonId: string): Promise<void> {
@@ -1704,7 +1593,7 @@ async function getUnlinkableCompareSlugs(slugs: string[]): Promise<Set<string>> 
 
 /**
  * Get all alternatives for an entity by finding comparisons that include it.
- * Queries DB first, then merges mock data.
+ * Sample data is used only when no database is configured.
  */
 export async function getAlternativesForEntity(
   entitySlug: string
@@ -1761,15 +1650,16 @@ export async function getAlternativesForEntity(
         }
       }
     } catch (e) {
-      console.warn("Prisma getAlternativesForEntity failed, falling back to mock:", e);
+      // Not cached: the next request should ask the database again.
+      console.warn("Prisma getAlternativesForEntity failed:", e);
+      return results;
     }
   }
 
-  // Also check mock data for any not yet in DB.
-  // DAN-2551 QA: the fallback must respect the same canonical rule as the DB
-  // path, otherwise it silently re-adds the archived/redirected slugs the
-  // canonical filter just removed (e.g. brazil-vs-argentina on /alternatives/brazil).
-  const allMockSlugs = getAllMockSlugs();
+  // Sample data stands in only where there is no database. Beside a real one,
+  // a sample page with no published row is a 404: the canonical rule caught
+  // archived rows (DAN-2551) but not slugs that were never stored at all.
+  const allMockSlugs = prisma ? [] : getAllMockSlugs();
   const unlinkableMockSlugs = await getUnlinkableCompareSlugs(allMockSlugs);
   for (const compSlug of allMockSlugs) {
     if (unlinkableMockSlugs.has(compSlug)) continue;
@@ -2027,7 +1917,7 @@ export async function getRecentComparisonsForFeed(
         orderBy: { updatedAt: "desc" },
         take: limit,
       });
-      for (const row of rows) {
+      for (const row of rows.map(toLiveCard)) {
         seenSlugs.add(row.slug);
         results.push({
           slug: row.slug,
@@ -2042,8 +1932,8 @@ export async function getRecentComparisonsForFeed(
     }
   }
 
-  // Fill with mock data if needed
-  if (results.length < limit) {
+  // Sample data only where no database is configured; its pages 404 beside one.
+  if (!prisma && results.length < limit) {
     const allMockSlugs = getAllMockSlugs();
     for (const slug of allMockSlugs) {
       if (seenSlugs.has(slug) || results.length >= limit) break;

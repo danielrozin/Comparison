@@ -1212,8 +1212,8 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
   "playstation-plus-vs-steam": {
     "keyDifferences": {
       "Game Library Size": {
-        "entityAValue": "130,000+ titles (2026)",
-        "entityBValue": "Monthly games (Essential) + about 400 catalog games (Extra)"
+        "entityAValue": "150,000+ games released (SteamDB, Dec 2026)",
+        "entityBValue": "Monthly games (Essential) + Game Catalog of hundreds of games (Extra and Premium)"
       },
       "Monthly Subscription Cost (Standard)": {
         "entityBValue": "$10.99 USD/month Essential (2026)"
@@ -1237,6 +1237,10 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
         }
       },
       "playstation-exclusive-aaa-franchises": {
+        "PlayStation Plus": {
+          "valueText": "Sony first-party games (God of War, Spider-Man, Horizon, The Last of Us) at launch",
+          "valueNumber": null
+        },
         "Steam": {
           "valueText": "Many on PC (God of War, Spider-Man, Horizon, The Last of Us)",
           "valueNumber": null
@@ -1251,12 +1255,12 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
     },
     "prosCons": {
       "Steam": {
-        "Massive library of 50,000+ games across all genres and price points": "Massive library of 130,000+ games across all genres and price points",
+        "Massive library of 50,000+ games across all genres and price points": "Massive library of 150,000+ games across all genres and price points",
         "No exclusive AAA franchises—all games available elsewhere": "Few AAA exclusives beyond Valve's own games"
       },
       "PlayStation Plus": {
         "Access to 50+ PlayStation exclusive franchises (God of War, Spider-Man, Horizon)": "Early console access to Sony first-party games (God of War, Spider-Man, Horizon)",
-        "Monthly curated games added to library (500+ games available as of 2025)": "Monthly games plus a catalog of about 400 games on Extra and Premium",
+        "Monthly curated games added to library (500+ games available as of 2025)": "Monthly games, plus a Game Catalog of hundreds of games on Extra and Premium",
         "Limited to PlayStation consoles only—no PC or cross-ecosystem play": "Plus game library is built for PS4/PS5 consoles"
       }
     },
@@ -1265,7 +1269,7 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
       "Which platform has better exclusive games?": "PlayStation consoles get Sony's first-party franchises like God of War, The Last of Us, Horizon and Spider-Man first, but most of these later release on PC through Steam. Steam's own exclusives are mainly Valve games (Counter-Strike 2, Dota 2, Half-Life: Alyx) plus thousands of PC-first indie titles. Choice depends on whether you want Sony games at launch or the biggest overall library.",
       "Can I play my PlayStation Plus games on PC?": "No. Games claimed through PlayStation Plus are tied to your PS4/PS5 console. However, Sony's PS Remote Play app streams your PS5 to a PC, and Sony has released many first-party games (God of War Ragnarök, Spider-Man 2, Horizon) on PC through Steam, usually a year or more after console launch."
     },
-    "shortAnswer": "Steam is a free PC gaming platform with the largest game library (130,000+ titles as of 2026), while PlayStation Plus is a paid subscription for PS4/PS5 consoles (from $10.99/month) offering monthly games, a game catalog on higher tiers and online multiplayer. Steam focuses on ownership and choice; PlayStation Plus emphasizes convenience on console.",
+    "shortAnswer": "Steam is a free PC gaming platform with the largest game library (150,000+ games released, per SteamDB in December 2026), while PlayStation Plus is a paid subscription for PS4/PS5 consoles (from $10.99/month) offering monthly games, a game catalog on higher tiers and online multiplayer. Steam focuses on ownership and choice; PlayStation Plus emphasizes convenience on console.",
     "verdict": "Choose Steam if you want the largest game catalog, prefer permanent ownership, and play on PC with free online multiplayer. Choose PlayStation Plus if you own a PS4/PS5, want monthly games and a rotating catalog, and want to play Sony franchises like God of War and The Last of Us at launch instead of waiting for their PC releases.",
     "fanoutFaqs": [
       {
@@ -1278,25 +1282,32 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
       },
       {
         "question": "Where can I get free games: Steam or PlayStation Plus?",
-        "answer": "Steam offers thousands of free-to-play games at no cost, while PlayStation Plus gives subscribers monthly games that stay playable only while subscribed. PS Plus Extra adds a catalog of about 400 games for $16.99/month."
+        "answer": "Steam offers thousands of free-to-play games at no cost, while PlayStation Plus gives subscribers monthly games that stay playable only while subscribed. PS Plus Extra adds a Game Catalog of hundreds of games for $16.99/month."
       }
     ],
+    "metaTitle": "Steam vs PlayStation Plus: Price, Library & Exclusives",
+    "metaDescription": "Steam is free, with free online play and 150,000+ games. PlayStation Plus Essential costs $10.99 a month or $79.99 a year. Compare price, library, exclusives.",
+    "entityText": {
+      "Steam": {
+        "shortDesc": "PC gaming store and launcher with 150,000+ games and free online multiplayer."
+      }
+    },
+    "quickAnswerTldr": "Steam wins for PC players who want the biggest library and free online play; PlayStation Plus wins for PS4/PS5 owners who want monthly games, a Game Catalog and online multiplayer on console.",
+    "quickAnswerKeyFact": "Steam is free and lists 150,000+ games you buy to keep; PlayStation Plus costs $10.99 a month or $79.99 a year for Essential, and games from it stay playable only while you subscribe.",
+    "checkedOn": "2026-12-28",
+    "retiredClaims": ["$11.99/mo", "50,000+ PC games", "50,000+ games with permanent", "50+ exclusive", "about 400 games", "about 400 catalog"],
     "sources": [
       {
-        "claim": "PS Plus US prices since May 20, 2026: $10.99/$16.99/$19.99 monthly; $79.99/$134.99/$159.99 annual",
-        "url": "https://platprices.com/blog/87-ps-plus-essential-vs-extra-vs-premium-price-game-list-2026"
+        "claim": "PS Plus US prices: Essential $10.99 / $27.99 / $79.99, Extra $16.99 / $43.99 / $134.99, Premium $19.99 / $54.99 / $159.99 for 1, 3 and 12 months; Game Catalog of hundreds of games",
+        "url": "https://www.playstation.com/en-us/ps-plus/"
       },
       {
-        "claim": "Steam has 130,000+ games (SteamDB-based)",
-        "url": "https://www.steampageanalyzer.com/blog/how-many-games-release-on-steam"
+        "claim": "PS Plus members can save up to 100 GB of PS5 saved data in cloud storage",
+        "url": "https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/"
       },
       {
-        "claim": "SteamDB release stats (cumulative ~150k)",
+        "claim": "157,937 games released on Steam to date (SteamDB, December 2026)",
         "url": "https://steamdb.info/stats/releases/"
-      },
-      {
-        "claim": "PS Plus Extra catalog about 400 games",
-        "url": "https://thecontrollerpeople.com/ps-plus-in-2026-explained/"
       },
       {
         "claim": "PlayStation Studios games sold on Steam (GoW Ragnarök, Spider-Man 2, TLOU Part II, Horizon)",

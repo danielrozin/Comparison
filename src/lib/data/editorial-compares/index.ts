@@ -226,8 +226,18 @@ import { TRUMP_ACCOUNT_VS_529 } from "./trump-account-vs-529";
 import { IPHONE_DUO_VS_GALAXY_Z_FOLD_8 } from "./iphone-duo-vs-galaxy-z-fold-8";
 import { IPHONE_DUO_VS_IPHONE_18_PRO_MAX } from "./iphone-duo-vs-iphone-18-pro-max";
 import { YOUTUBE_TV_VS_HULU_LIVE } from "./youtube-tv-vs-hulu-live";
+import { YOUTUBE_TV_VS_DIRECTV } from "./youtube-tv-vs-directv";
+import { YOUTUBE_TV_VS_FUBO } from "./youtube-tv-vs-fubo";
+import { PS6_VS_XBOX_SERIES_X } from "./ps6-vs-xbox-series-x";
+import { MICROSOFT_TO_DO_VS_TODOIST } from "./microsoft-to-do-vs-todoist";
+import { GEICO_VS_USAA } from "./geico-vs-usaa";
+import { PETCO_VS_PETSMART } from "./petco-vs-petsmart";
 import { DISNEY_PLUS_VS_HULU } from "./disney-plus-vs-hulu";
+import { NOTION_VS_OBSIDIAN } from "./notion-vs-obsidian";
 import { HULU_VS_PEACOCK } from "./hulu-vs-peacock";
+import { T_MOBILE_VS_VERIZON } from "./t-mobile-vs-verizon";
+import { NISSAN_FRONTIER_VS_TOYOTA_TACOMA } from "./nissan-frontier-vs-toyota-tacoma";
+import { TANK_VS_TANKLESS_WATER_HEATER } from "./tank-vs-tankless-water-heater";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -475,8 +485,18 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [IPHONE_DUO_VS_GALAXY_Z_FOLD_8.slug]: IPHONE_DUO_VS_GALAXY_Z_FOLD_8,
   [IPHONE_DUO_VS_IPHONE_18_PRO_MAX.slug]: IPHONE_DUO_VS_IPHONE_18_PRO_MAX,
   [YOUTUBE_TV_VS_HULU_LIVE.slug]: YOUTUBE_TV_VS_HULU_LIVE,
+  [YOUTUBE_TV_VS_DIRECTV.slug]: YOUTUBE_TV_VS_DIRECTV,
+  [YOUTUBE_TV_VS_FUBO.slug]: YOUTUBE_TV_VS_FUBO,
+  [PS6_VS_XBOX_SERIES_X.slug]: PS6_VS_XBOX_SERIES_X,
+  [MICROSOFT_TO_DO_VS_TODOIST.slug]: MICROSOFT_TO_DO_VS_TODOIST,
+  [GEICO_VS_USAA.slug]: GEICO_VS_USAA,
+  [PETCO_VS_PETSMART.slug]: PETCO_VS_PETSMART,
   [DISNEY_PLUS_VS_HULU.slug]: DISNEY_PLUS_VS_HULU,
+  [NOTION_VS_OBSIDIAN.slug]: NOTION_VS_OBSIDIAN,
   [HULU_VS_PEACOCK.slug]: HULU_VS_PEACOCK,
+  [T_MOBILE_VS_VERIZON.slug]: T_MOBILE_VS_VERIZON,
+  [NISSAN_FRONTIER_VS_TOYOTA_TACOMA.slug]: NISSAN_FRONTIER_VS_TOYOTA_TACOMA,
+  [TANK_VS_TANKLESS_WATER_HEATER.slug]: TANK_VS_TANKLESS_WATER_HEATER,
 };
 
 /**

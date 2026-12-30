@@ -6,6 +6,30 @@
 import type { BlogFanout } from "@/lib/data/blog-fanout-qa";
 
 export const BLOG_FIXES_2026_11: Record<string, BlogFanout> = {
+  // Dec 28 2026: the post said Steam has 50,000+ games and 10,000+ new releases a year.
+  // SteamDB (read Dec 28 2026) counts 157,937 games released, 21,134 of them in 2025.
+  "steam-vs-gog-where-to-buy-pc-games-2026": {
+    "heading": "Quick answers: how many games Steam has",
+    "faqs": [
+      {
+        "question": "How many games are on Steam?",
+        "answer": "More than 150,000. SteamDB counts 157,937 games released on Steam across all years as of December 2026."
+      },
+      {
+        "question": "How many games come out on Steam each year?",
+        "answer": "About 21,000 in 2025: SteamDB lists 21,134 games released on Steam that year."
+      }
+    ],
+    "corrections": [
+      ["50,000+", "150,000+"],
+      ["| 10,000+ |", "| 21,000+ in 2025 (SteamDB) |"],
+      ["|10,000+|", "| 21,000+ in 2025 (SteamDB) |"]
+    ],
+    "excerpt": "Steam has the largest PC game library, with 150,000+ games released (SteamDB, December 2026). GOG suits buyers who want DRM-free games and classic PC titles.",
+    "sources": [
+      { "claim": "157,937 games released on Steam in total; 21,134 in 2025", "url": "https://steamdb.info/stats/releases/" }
+    ]
+  },
   "home-depot-credit-card": {
     "heading": "Quick answers: Home Depot credit card financing and fees",
     "faqs": [

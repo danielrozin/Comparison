@@ -399,7 +399,7 @@ export default async function BestPage({ params }: PageProps) {
   // /compare slugs that later consolidation batches archived.
   const bodyHtml = await resolveCompareLinksInHtml(renderMarkdown(entry.bodyMarkdown));
   // Approved partner programs for the products listed here (programs.ts). Usually empty.
-  const partnerLinks = partnerLinksForNames(entry.listItems.map((item) => item.name));
+  const partnerLinks = partnerLinksForNames(entry.listItems.map((item) => item.name), `best-${slug}`);
 
   return (
     <>

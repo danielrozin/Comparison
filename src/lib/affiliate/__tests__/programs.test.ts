@@ -2,10 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   AFFILIATE_PROGRAMS,
   affiliateRel,
+  findPartnerProgram,
   findTrackedProgram,
+  namesInCompareSlugs,
+  pageLabel,
   partnerLinksForNames,
   TRACKED_PARTNERS,
   TRACKED_PROGRAMS,
+  withPageLabel,
 } from "@/lib/affiliate/programs";
 import { applyAffiliateCompareRule } from "@/lib/affiliate/buyable-compare";
 import type { ComparisonEntityData } from "@/types";
@@ -68,7 +72,7 @@ describe("programs waiting for approval", () => {
       const p = approved.find((x) => x.status === "active" && x.trackingUrl && x.matches?.test(name.trim()));
       return p ? { id: p.id, name: p.name, trackingUrl: p.trackingUrl!, partner: p.partner! } : null;
     };
-    expect(partnerLinksForNames(["Bluehost", "Hostinger", "Hostinger VPS"], find)).toEqual([
+    expect(partnerLinksForNames(["Bluehost", "Hostinger", "Hostinger VPS"], "", find)).toEqual([
       { id: "hostinger", name: "Hostinger", url: "https://example.com/approved", partner: "hostinger" },
     ]);
   });
@@ -82,5 +86,42 @@ describe("programs waiting for approval", () => {
     expect(affiliateRel("hostinger")).toBe("noopener nofollow sponsored");
     expect(affiliateRel("amazon")).toContain("noreferrer");
     expect(affiliateRel("impact")).toContain("noreferrer");
+  });
+});
+
+describe("one labeled link per page", () => {
+  const wix = AFFILIATE_PROGRAMS.find((p) => p.id === "wix")!.trackingUrl!;
+  const nord = AFFILIATE_PROGRAMS.find((p) => p.id === "nordvpn")!.trackingUrl!;
+
+  it("names the page in the network's own field and changes nothing else in the link", () => {
+    const wixLink = new URL(withPageLabel(wix, "/compare/wordpress-vs-wix"));
+    expect(wixLink.searchParams.get("subId1")).toBe("compare-wordpress-vs-wix");
+    wixLink.searchParams.delete("subId1");
+    expect(wixLink.href).toBe(wix);
+    expect(withPageLabel(nord, "hub-vpn")).toBe(`${nord}&aff_sub=hub-vpn`);
+  });
+
+  it("leaves other links, and links already labeled, alone", () => {
+    for (const url of ["https://wordpress.org", "https://www.amazon.com/s?k=x&tag=y", `${nord}&aff_sub=mullvad-vs-nordvpn`, ""]) {
+      expect(withPageLabel(url, "/compare/x")).toBe(url);
+    }
+    expect(withPageLabel(wix, "")).toBe(wix);
+  });
+
+  it("puts nothing from the address but the page itself in a label", () => {
+    expect(pageLabel("/compare/wix-vs-godaddy?email=a@b.co#top")).toBe("compare-wix-vs-godaddy");
+    expect(pageLabel("/")).toBe("");
+  });
+
+  it("offers NordVPN and Surfshark in labeled places only, never on the compare buttons", () => {
+    expect(findPartnerProgram("NordVPN")?.id).toBe("nordvpn");
+    expect(findPartnerProgram("Surfshark")?.id).toBe("surfshark");
+    expect(findTrackedProgram("NordVPN")).toBeNull();
+    expect(findTrackedProgram("Surfshark")).toBeNull();
+    expect(partnerLinksForNames(["Mullvad", "NordVPN", "Surfshark", "NordVPN"], "hub-vpn").map((l) => l.id)).toEqual(["nordvpn", "surfshark"]);
+  });
+
+  it("finds brands in compare slugs", () => {
+    expect(namesInCompareSlugs(["squarespace-vs-wix", "wix-vs-squarespace-vs-wordpress"])).toContain("wix");
   });
 });

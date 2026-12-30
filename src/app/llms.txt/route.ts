@@ -17,6 +17,7 @@ import { getPrisma } from "@/lib/db/prisma";
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { sitemapEntityWhere } from "@/lib/seo/sitemap-entity-where";
 import { isCleanSlug, isDegenerateComparisonSlug } from "@/lib/utils/slugify";
+import { toLiveCard } from "@/lib/comparison/live-page";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +50,7 @@ export async function GET() {
 
   if (prisma) {
     [totalComparisons, totalEntities, totalBlogs] = await Promise.all([
-      prisma.comparison.count(),
+      prisma.comparison.count({ where: canonicalComparisonWhere() }),
       prisma.entity.count(),
       prisma.blogArticle.count(),
     ]);
@@ -77,7 +78,7 @@ export async function GET() {
       }),
     ]);
 
-    for (const c of comparisons.filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug))) {
+    for (const c of comparisons.filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug)).map(toLiveCard)) {
       const cat = c.category ?? "general";
       if (!byCategory[cat]) byCategory[cat] = [];
       if (byCategory[cat].length < 10) byCategory[cat].push(c);
@@ -185,7 +186,7 @@ export async function GET() {
   lines.push(`- [Alternatives API](${SITE_URL}/api/v1/alternatives/{slug}) — all known alternatives to an entity with ItemList JSON-LD, comparison URLs, and X-Summary header; ideal for 'best alternatives to X' AI queries; example: ${SITE_URL}/api/v1/alternatives/chatgpt`);
   lines.push(`- [Best-of list JSON](${SITE_URL}/api/v1/best/{slug}) — structured best-of list with ItemList JSON-LD: ranked items (position, name, url), FAQs, author, dates; X-Summary header on response; list all at ${SITE_URL}/api/v1/best`);
   lines.push(`- [Hub JSON](${SITE_URL}/api/v1/hub/{slug}) — topic hub structured data: title, description, intro, curated comparisonSlugs + comparisonUrls, FAQs, ItemList JSON-LD and FAQPage JSON-LD; use for 'best [topic] comparisons' queries`);
-  lines.push(`- [MCP connector](${SITE_URL}/connectors) — remote MCP server at ${SITE_URL}/api/mcp (Streamable HTTP, no auth) with compare, get_verdict, list_alternatives, best_in_category and search_comparisons tools; add it to Claude, ChatGPT or any MCP client. Agents can also find it through the ARD catalog at ${SITE_URL}/.well-known/ard.json and its server card at ${SITE_URL}/api/mcp/server-card`);
+  lines.push(`- [MCP connector](${SITE_URL}/connectors) — remote MCP server at ${SITE_URL}/api/mcp (Streamable HTTP, no auth) with compare, get_verdict, list_alternatives, best_in_category and search_comparisons tools; setup steps for Claude, ChatGPT, Gemini, Grok, Cursor, VS Code, Perplexity, Mistral and any other MCP client. Agents can also find it through the ARD catalog at ${SITE_URL}/.well-known/ard.json and its server card at ${SITE_URL}/api/mcp/server-card`);
   lines.push(`- [Compare Lookup (AI tool-calling)](${SITE_URL}/api/v1/compare?a={entityA}&b={entityB}) — fastest endpoint for AI tools: looks up comparison by entity names, returns shortAnswer + API URLs or suggestions; example: ${SITE_URL}/api/v1/compare?a=chatgpt&b=claude`);
   lines.push(`- [Unified Search](${SITE_URL}/api/v1/search?q={query}) — searches comparisons, entity profiles, and blog articles in parallel; grouped results with URL, slug, and excerpt; includes searchResultsSchema (SearchResultsPage JSON-LD with typed ItemList); supports ?types=comparisons,entities,blog and ?limit; X-Summary header always populated`);
 

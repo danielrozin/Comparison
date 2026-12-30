@@ -8,6 +8,7 @@
  */
 
 import type { BlogArticle } from "@/lib/services/blog-generator";
+import { VERIZON_PRICE_ARTICLE } from "@/lib/data/verizon-price-increase-blog";
 import { IMAX_DOLBY_ARTICLE, IMAX_DOLBY_BLOG_SLUG } from "@/lib/data/imax-dolby-blog";
 import { IPHONE_DUO_ARTICLE } from "@/lib/data/iphone-duo-blog";
 import { CASHIERS_CHECK_ARTICLE, CASHIERS_CHECK_BLOG_SLUG } from "@/lib/data/cashiers-check-blog";
@@ -17,6 +18,7 @@ import { ANTIMALWARE_SERVICE_EXECUTABLE_ARTICLE } from "@/lib/data/antimalware-s
 import { BEST_CLOUD_PLATFORMS_ARTICLE, BEST_CLOUD_PLATFORMS_BLOG_SLUG } from "@/lib/data/best-cloud-platforms-blog";
 import { MACBOOK_PRO_WEIGHT_ARTICLE, MACBOOK_PRO_WEIGHT_BLOG_SLUG } from "@/lib/data/macbook-pro-weight-blog";
 import { MACBOOK_AIR_WEIGHT_ARTICLE, MACBOOK_AIR_WEIGHT_BLOG_SLUG } from "@/lib/data/macbook-air-weight-blog";
+import { MACBOOK_PRO_THICKNESS_ARTICLE, MACBOOK_PRO_THICKNESS_BLOG_SLUG } from "@/lib/data/macbook-pro-thickness-blog";
 import { SHOPIFY_WOO_SQUARESPACE_ARTICLE, SHOPIFY_WOO_SQUARESPACE_BLOG_SLUG } from "@/lib/data/shopify-woocommerce-squarespace-blog";
 import { COMPARE_CAR_INSURANCE_QUOTES_ARTICLE } from "@/lib/data/compare-car-insurance-quotes-blog";
 import { NAVIGATION_APPS_ARTICLE, NAVIGATION_APPS_BLOG_SLUG } from "@/lib/data/navigation-apps-blog";
@@ -61,6 +63,8 @@ import { PS5_OR_XBOX_ARTICLE } from "@/lib/data/ps5-or-xbox-blog";
 import { ZERO_BASED_BUDGETING_ARTICLE } from "@/lib/data/zero-based-budgeting-apps-blog";
 import { TAX_BRACKETS_ARTICLE } from "@/lib/data/tax-brackets-blog";
 import { HULU_LIVE_SPORTS_ARTICLE, HULU_LIVE_SPORTS_BLOG_SLUG } from "@/lib/data/hulu-live-sports-blog";
+import { YOUTUBE_TV_PRICE_ARTICLE } from "@/lib/data/youtube-tv-price-increase-blog";
+import { MS_TODO_ALTERNATIVES_ARTICLE } from "@/lib/data/microsoft-to-do-alternatives-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -186,6 +190,7 @@ export const NBA_SEASON_PREVIEW_ARTICLE: BlogArticle = {
 
 const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   NBA_SEASON_PREVIEW_ARTICLE,
+  VERIZON_PRICE_ARTICLE,
   IPHONE_DUO_ARTICLE,
   GOOGLE_MAPS_ALTERNATIVES_ARTICLE,
   IMAX_DOLBY_ARTICLE,
@@ -197,6 +202,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   COMPARE_CAR_INSURANCE_QUOTES_ARTICLE,
   MACBOOK_PRO_WEIGHT_ARTICLE,
   MACBOOK_AIR_WEIGHT_ARTICLE,
+  MACBOOK_PRO_THICKNESS_ARTICLE,
   SHOPIFY_WOO_SQUARESPACE_ARTICLE,
   NAVIGATION_APPS_ARTICLE,
   BEST_ACCOUNTING_FREELANCERS_ARTICLE,
@@ -239,6 +245,8 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   ZERO_BASED_BUDGETING_ARTICLE,
   TAX_BRACKETS_ARTICLE,
   HULU_LIVE_SPORTS_ARTICLE,
+  YOUTUBE_TV_PRICE_ARTICLE,
+  MS_TODO_ALTERNATIVES_ARTICLE,
 ];
 
 /**
@@ -253,6 +261,7 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   BEST_CLOUD_PLATFORMS_BLOG_SLUG,
   MACBOOK_PRO_WEIGHT_BLOG_SLUG,
   MACBOOK_AIR_WEIGHT_BLOG_SLUG,
+  MACBOOK_PRO_THICKNESS_BLOG_SLUG,
   SHOPIFY_WOO_SQUARESPACE_BLOG_SLUG,
   NAVIGATION_APPS_BLOG_SLUG,
   BEST_ACCOUNTING_FREELANCERS_BLOG_SLUG,

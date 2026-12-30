@@ -5,6 +5,8 @@ import { AlternativeCompareLink } from "@/components/comparison/AlternativeCompa
 import { compareLinksByProduct } from "@/lib/seo/compare-links";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
+import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
+import { partnerLinksForNames } from "@/lib/affiliate/programs";
 
 const PAGE_URL = `${SITE_URL}/alternatives/nordvpn`;
 const PAGE_TITLE = "Best NordVPN Alternatives in 2026: 8 VPNs Compared";
@@ -733,6 +735,12 @@ export default async function NordVPNAlternativesPage() {
               NordVPN vs Surfshark
             </CompareLink>
           </p>
+          <div className="mt-4">
+            <PartnerLinksBox
+              links={partnerLinksForNames(["Surfshark"], "alternatives-nordvpn")}
+              page="alternatives-nordvpn"
+            />
+          </div>
         </section>
 
         {/* 5. IVPN */}

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headerSafe } from "@/lib/utils/header-safe";
-import { getComparisonBySlug } from "@/lib/services/comparison-service";
+import { getPublishedComparisonBySlug } from "@/lib/services/comparison-service";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
 // POST /api/v1/batch
@@ -81,9 +81,9 @@ async function handleBatch(slugs: string[], fields: string[] | null) {
   const results = await Promise.all(
     slugs.map(async (slug) => {
       try {
-        const comparison = await getComparisonBySlug(slug.trim());
+        const comparison = await getPublishedComparisonBySlug(slug.trim());
         if (!comparison) return { slug, data: null };
-        const raw = comparison as unknown as Record<string, unknown>;
+        const raw = { ...comparison } as unknown as Record<string, unknown>;
         raw.slug = slug;
         raw.comparisonUrl = `${SITE_URL}/compare/${slug}`;
         raw.answerUrl = `${SITE_URL}/api/answer/${slug}`;

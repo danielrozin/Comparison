@@ -11,7 +11,8 @@ import { humanizeEntityName } from "@/lib/utils/humanize";
 import { getPrisma } from "@/lib/db/prisma";
 import { isEntityPageIndexable, resolveEntityPageStatuses } from "@/lib/seo/entity-page-indexable";
 import { GOOGLE_MAPS_ALTERNATIVES_BLOG_SLUG } from "@/lib/data/google-maps-alternatives-blog";
-import { findTrackedProgram } from "@/lib/affiliate/programs";
+import { findPartnerProgram, withPageLabel } from "@/lib/affiliate/programs";
+import { PartnerVisitLink } from "@/components/affiliate/PartnerVisitLink";
 import {
   buildAlternativesList,
   alternativesTitle,
@@ -559,18 +560,14 @@ export default async function AlternativesPage({ params }: PageProps) {
                       </Link>
                     )}
                     {(() => {
-                      const tracked = findTrackedProgram(alt.name);
-                      return tracked ? (
-                        <a
-                          href={tracked.trackingUrl}
-                          target="_blank"
-                          rel="sponsored nofollow noopener"
-                          data-affiliate-partner={tracked.partner}
-                          className="ml-2 inline-flex min-h-[44px] items-center rounded-lg border border-border px-3 text-sm font-semibold text-primary-700 hover:bg-surface-alt"
-                        >
-                          Visit {alt.name}
-                          <span className="sr-only"> (affiliate link, opens in new tab)</span>
-                        </a>
+                      const program = findPartnerProgram(alt.name);
+                      return program ? (
+                        <PartnerVisitLink
+                          name={alt.name}
+                          url={withPageLabel(program.trackingUrl, `alternatives-${slug}`)}
+                          partner={program.partner}
+                          page={`alternatives-${slug}`}
+                        />
                       ) : null;
                     })()}
                   </td>
@@ -578,7 +575,7 @@ export default async function AlternativesPage({ params }: PageProps) {
               ))}
             </tbody>
           </table>
-          {rows.some((alt) => findTrackedProgram(alt.name)) && (
+          {rows.some((alt) => findPartnerProgram(alt.name)) && (
             <p className="px-4 py-3 text-xs text-text-secondary border-t border-border">
               &ldquo;Visit&rdquo; links are affiliate links: we may earn a commission if you sign up, at no extra cost to you.{" "}
               <Link href="/disclaimer" className="underline">How we make money</Link>

@@ -14,6 +14,22 @@
 const WIKIMEDIA = "https://thumb.wikimedia.org/wikipedia";
 
 const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
+  // Live TV services (28 Dec 2026): letter tiles, so an automatic lookup can't
+  // bring in another subject's picture (Fubo and DirecTV share names with other things).
+  ["directv", null],
+  ["fubo", null],
+  ["youtube tv", null],
+  // Not announced: any picture would be a render or a different console
+  ["playstation 6 (ps6)", null],
+  // Daily build 29 Dec 2026: letter tiles. "Microsoft To Do" and "Todoist" would
+  // bring app screenshots; GEICO and USAA head-office photos; Petco and PetSmart storefronts.
+  ["microsoft to do", null],
+  ["todoist", null],
+  ["geico", null],
+  ["usaa", null],
+  ["petco", null],
+  ["petsmart", null],
+
   // Another subject has the title
   ["asana", null], // yoga poses; ours is the project management app
   ["brick", null], // a building brick; ours is the phone blocker
@@ -50,6 +66,16 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   // Never a cast photo: many of the HBO series' actors are children
   ["harry potter hbo series", null],
   ["harry potter movies", null],
+
+  // Daily build 30 Dec 2026: letter tiles. The Frontier's lookup brought the 2021 model, an older body
+  // than the 2027 truck; T-Mobile and Verizon would bring buildings or logos; the water heater names
+  // have no reliable picture.
+  ["t-mobile", null],
+  ["verizon", null],
+  ["nissan frontier", null],
+  ["toyota tacoma", null],
+  ["tank water heater", null],
+  ["tankless water heater", null],
 ]);
 
 /**

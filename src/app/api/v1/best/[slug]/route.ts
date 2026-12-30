@@ -11,7 +11,7 @@ import { softenTestingClaims, softenTestingClaimsDeep } from "@/lib/data/best-cl
 // Designed for AI tools doing "best X" intent routing — each ranked item
 // includes its position, name, anchor, and a direct comparison URL if available.
 //
-// Source priority: DB (BestPage) > static BEST_CONFIG fallback.
+// Source priority: in-repo BEST_CONFIG, then DB (BestPage), as on the page.
 // Includes ItemList JSON-LD for Google Rich Results + AI ranking citations.
 
 export const dynamic = "force-dynamic";
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   type ListItem = { position: number; name: string; anchor: string };
   type FAQ = { q: string; a: string };
 
-  // Try DB first, fall back to static config
+  // Same order as /best/[slug]: the in-repo guide wins over a stored row.
   let title: string | undefined;
   let h1: string | undefined;
   let description: string | undefined;
@@ -52,7 +52,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   let listItems: ListItem[] = [];
   let faqs: FAQ[] = [];
 
-  const prisma = getPrisma();
+  const prisma = BEST_CONFIG[slug] ? null : getPrisma();
   if (prisma) {
     const row = await prisma.bestPage.findUnique({
       where: { slug, status: "published" },
@@ -82,7 +82,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     }
   }
 
-  // Static fallback
+  // In-repo guide
   if (!title) {
     const staticEntry = BEST_CONFIG[slug];
     if (!staticEntry) {

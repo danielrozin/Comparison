@@ -25,6 +25,7 @@ import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 import { isRedirectedBlogSlug } from "@/lib/redirects/blog-redirects";
 import { findRepoBlogOverride } from "@/lib/data/nba-season-preview-blog";
+import { blogExcerptFix } from "@/lib/data/blog-fanout-qa";
 
 // Category affinity map (same as InternalLinks component)
 const RELATED_CATEGORIES: Record<string, string[]> = {
@@ -446,7 +447,9 @@ export function relatedBlogTeaser(row: RelatedBlogRow): RelatedBlogPost {
   return {
     slug: row.slug,
     title: rewrite?.title ?? row.title,
-    excerpt: rewrite?.excerpt ?? row.excerpt ?? "",
+    // A corrected excerpt (blog fact fixes) replaces the stored one here too,
+    // so the card on a comparison page says what the post now says.
+    excerpt: rewrite?.excerpt ?? blogExcerptFix(row.slug) ?? row.excerpt ?? "",
     category: rewrite?.category ?? row.category,
   };
 }

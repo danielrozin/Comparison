@@ -1,6 +1,7 @@
 /**
  * Dynamic llms-full.txt generator — serves a comprehensive, DB-fresh catalog
- * for LLM crawlers. Supersedes the static /llms-full.txt in /public.
+ * for LLM crawlers. /llms-full.txt serves this too (src/app/llms-full.txt); the
+ * July 2026 snapshot it replaced still quoted retired prices.
  *
  * Accessible at /api/llms-full (plain-text by default).
  * Cached for 6 hours; stale-while-revalidate allows background refresh.
@@ -18,6 +19,7 @@ import { getPrisma } from "@/lib/db/prisma";
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { sitemapEntityWhere } from "@/lib/seo/sitemap-entity-where";
 import { isCleanSlug, isDegenerateComparisonSlug } from "@/lib/utils/slugify";
+import { toLiveCard } from "@/lib/comparison/live-page";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
 const CACHE_SECONDS = 21600; // 6 hours
@@ -63,7 +65,7 @@ export async function GET() {
     topEntities,
     blogs,
   ] = await Promise.all([
-    prisma.comparison.count(),
+    prisma.comparison.count({ where: canonicalComparisonWhere() }),
     prisma.blogArticle.count(),
     prisma.entity.count(),
     prisma.comparison.findMany({
@@ -97,7 +99,7 @@ export async function GET() {
 
   // Group comparisons by category, cap at 30 per category
   const byCategory: Record<string, typeof topComparisons> = {};
-  for (const c of topComparisons.filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug))) {
+  for (const c of topComparisons.filter((c) => isCleanSlug(c.slug) && !isDegenerateComparisonSlug(c.slug)).map(toLiveCard)) {
     const cat = c.category ?? "general";
     if (!byCategory[cat]) byCategory[cat] = [];
     if (byCategory[cat].length < 30) byCategory[cat].push(c);
