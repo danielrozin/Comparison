@@ -7,7 +7,7 @@ vi.mock("@/lib/utils/analytics", () => ({
 }));
 
 import { UxReviewSection } from "../UxReviewSection";
-import { getUxReview } from "@/lib/data/ux-reviews";
+import { getUxReview, UX_PROFILES } from "@/lib/data/ux-reviews";
 import type { UxReview } from "@/lib/data/ux-reviews/types";
 
 // The page gets this through getStaticProps, so test it after the same JSON trip.
@@ -54,6 +54,21 @@ describe("UxReviewSection", () => {
     fireEvent.click(play);
     expect(trackUxDemoPlay).toHaveBeenCalledTimes(1);
     expect(trackUxDemoPlay).toHaveBeenCalledWith("jira-vs-monday", "jira");
+  });
+
+  it("gives each product its own drawing, described for screen readers, and its own video", () => {
+    const drawn = UX_PROFILES.filter((p) => p.media.kind === "drawing-video");
+    expect(drawn.length).toBeGreaterThan(1);
+    for (const p of drawn) {
+      const { container, unmount } = render(<UxReviewSection review={{ ...review, products: [p, review.products[1]] }} slug="test" />);
+      const drawing = screen.getByRole("img", { name: p.media.alt });
+      expect(drawing.querySelectorAll("rect").length).toBeGreaterThan(5);
+      fireEvent.click(screen.getByRole("button", { name: /Play video/ }));
+      const media = p.media as Extract<typeof p.media, { kind: "drawing-video" }>;
+      expect(container.querySelector("iframe")?.getAttribute("src")).toContain(`/embed/${media.youtubeId}`);
+      expect(media.credit.url).toContain(media.youtubeId);
+      unmount();
+    }
   });
 
   it("says so when the picture doesn't load", () => {

@@ -42,13 +42,16 @@ export interface UxImage extends UxMediaBase {
   src: string;
 }
 
+/** Plain layouts we draw ourselves. Generic on purpose: they copy no product's screen. */
+export type UxDrawing = "columns-board" | "task-list" | "sheet" | "page-and-table";
+
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the
  * layout, with the maker's own video one press away.
  */
 export interface UxDrawingWithVideo extends UxMediaBase {
   kind: "drawing-video";
-  drawing: "columns-board";
+  drawing: UxDrawing;
   youtubeId: string;
   videoTitle: string;
 }

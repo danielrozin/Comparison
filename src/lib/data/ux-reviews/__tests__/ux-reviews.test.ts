@@ -14,8 +14,8 @@ describe("getUxReview", () => {
   });
 
   it("is null when the page isn't listed, a product has no profile, or the products don't make a pair", () => {
-    expect(getUxReview("asana-vs-monday", ["asana", "monday-com"])).toBeNull();
-    expect(getUxReview("jira-vs-monday", ["jira", "asana"])).toBeNull();
+    expect(getUxReview("asana-vs-jira", ["asana", "jira"])).toBeNull();
+    expect(getUxReview("jira-vs-monday", ["jira", "a-product-without-a-profile"])).toBeNull();
     expect(getUxReview("jira-vs-monday", ["jira", "jira"])).toBeNull();
     expect(getUxReview("jira-vs-monday", ["jira", "monday-com", "asana"])).toBeNull();
     expect(getUxReview("jira-vs-monday", [])).toBeNull();
