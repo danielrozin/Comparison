@@ -31,6 +31,7 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["petsmart", null],
 
   // Another subject has the title
+  ["asana", null], // yoga poses; ours is the project management app
   ["brick", null], // a building brick; ours is the phone blocker
   ["carnival", `${WIKIMEDIA}/commons/thumb/4/4e/Carnival_Corporation_house_flag.svg/330px-Carnival_Corporation_house_flag.svg.png`], // the festival
   ["corvette", `${WIKIMEDIA}/commons/thumb/a/a2/2021_Chevrolet_Corvette_C8.jpg/330px-2021_Chevrolet_Corvette_C8.jpg`], // a warship
@@ -38,6 +39,7 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["ghost", `${WIKIMEDIA}/en/thumb/6/65/Ghost_%28blogging_platform%29_screenshot_%282013%29.png/330px-Ghost_%28blogging_platform%29_screenshot_%282013%29.png`], // an apparition
   ["java", `${WIKIMEDIA}/en/thumb/3/30/Java_programming_language_logo.svg/330px-Java_programming_language_logo.svg.png`], // the island
   ["kayak", `${WIKIMEDIA}/en/thumb/0/02/Kayak.com_screenshot.jpg/330px-Kayak.com_screenshot.jpg`], // boats
+  ["linear", null], // mathematics; ours is the issue tracker
   ["obsidian", null], // the rock
   ["opal", null], // the gemstone; ours is the screen-time app
   ["paddle", null], // a boat paddle; ours is the payments company
@@ -60,6 +62,11 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["ps5 pro", null], // the standard PS5
   ["ultrasonic humidifier", null], // a furnace humidifier
   ["wegovy", null], // an Ozempic pen, the drug it is compared with
+
+  // Browsers (27 Dec 2026)
+  ["brave", `${WIKIMEDIA}/commons/thumb/c/c4/Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png/330px-Brave_Browser_Phone_%26_Desktop_screenshot%2C_2025.10.05.png`], // a name many things share; ours is the browser
+  ["dia", null], // a name many things share; ours is The Browser Company browser
+  ["vivaldi", `${WIKIMEDIA}/commons/thumb/e/e4/Vivaldi_web_browser_logo.svg/330px-Vivaldi_web_browser_logo.svg.png`], // the composer; ours is the browser
 
   // Never a cast photo: many of the HBO series' actors are children
   ["harry potter hbo series", null],

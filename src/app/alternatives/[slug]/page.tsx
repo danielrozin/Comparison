@@ -11,6 +11,7 @@ import { humanizeEntityName } from "@/lib/utils/humanize";
 import { getPrisma } from "@/lib/db/prisma";
 import { isEntityPageIndexable, resolveEntityPageStatuses } from "@/lib/seo/entity-page-indexable";
 import { GOOGLE_MAPS_ALTERNATIVES_BLOG_SLUG } from "@/lib/data/google-maps-alternatives-blog";
+import { ARC_ALTERNATIVES_BLOG_SLUG } from "@/lib/data/arc-alternatives-blog";
 import { findPartnerProgram, withPageLabel } from "@/lib/affiliate/programs";
 import { PartnerVisitLink } from "@/components/affiliate/PartnerVisitLink";
 import {
@@ -22,13 +23,28 @@ import {
 import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 /** In-repo guides linked from an alternatives page (ROO-183). */
-const ALTERNATIVES_GUIDES: Record<string, { href: string; label: string; blurb: string }> = {
+const ALTERNATIVES_GUIDES: Record<string, { heading: string; href: string; label: string; blurb: string }> = {
   "google-maps": {
+    heading: "Alternatives that don't use Google",
     href: `/blog/${GOOGLE_MAPS_ALTERNATIVES_BLOG_SLUG}`,
     label: "Google Maps alternatives that don't use Google",
     blurb: "Organic Maps, CoMaps, OsmAnd, Magic Earth, and HERE WeGo on offline maps, privacy, and public transport. Waze is owned by Google.",
   },
+  arc: {
+    heading: "What to use now that Arc has shut down",
+    href: `/blog/${ARC_ALTERNATIVES_BLOG_SLUG}`,
+    label: "Arc has shut down: what to use instead",
+    blurb: "Arc stopped working on December 22, 2026. Dia, Vivaldi, Zen, Brave, Firefox and Chrome, and how to keep your Spaces.",
+  },
 };
+
+/**
+ * Entities whose database links point at unrelated pages, so only the curated
+ * list is shown. "arc" (the browser) is attached in the database to pages that
+ * merely contain the letters, such as Real Madrid vs Barcelona and Monarch Money
+ * (seen live on 27 Dec 2026), which put FC Barcelona on /alternatives/arc.
+ */
+const CURATED_ONLY_ALTERNATIVES = new Set<string>(["arc"]);
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -85,7 +101,7 @@ async function alternativesEntityStatus(
  * exists (DAN-2551: never link crawlers at 404s).
  */
 async function loadAlternatives(slug: string, name: string): Promise<AlternativeRow[]> {
-  const compared = await getAlternativesForEntity(slug);
+  const compared = CURATED_ONLY_ALTERNATIVES.has(slug) ? [] : await getAlternativesForEntity(slug);
   const curated = ENTITY_CONTENT[slug]?.alternatives ?? [];
   let liveSlugs = new Set<string>();
   if (curated.length > 0) {
@@ -592,7 +608,7 @@ export default async function AlternativesPage({ params }: PageProps) {
 
       {ALTERNATIVES_GUIDES[slug] && (
         <div className="mt-10 rounded-lg border border-border bg-white p-5">
-          <h2 className="text-xl font-bold text-text mb-2">Alternatives that don&apos;t use Google</h2>
+          <h2 className="text-xl font-bold text-text mb-2">{ALTERNATIVES_GUIDES[slug].heading}</h2>
           <p className="text-sm text-text-secondary mb-3">{ALTERNATIVES_GUIDES[slug].blurb}</p>
           <Link href={ALTERNATIVES_GUIDES[slug].href} className="text-primary-600 font-semibold hover:underline">
             {ALTERNATIVES_GUIDES[slug].label}
