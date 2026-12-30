@@ -1204,8 +1204,8 @@ export default function ComparisonPage(props: Props) {
       <TableOfContents
         items={[
           ...(comparison.quickAnswer?.tldr || comparison.verdict || comparison.shortAnswer ? [{ id: "verdict", label: "Quick Answer" }] : []),
-          ...(comparison.keyDifferences.length > 0 ? [{ id: "key-differences", label: "Key Differences" }] : []),
           ...(uxReview ? [{ id: "user-experience", label: "User Experience" }] : []),
+          ...(comparison.keyDifferences.length > 0 ? [{ id: "key-differences", label: "Key Differences" }] : []),
           ...(comparison.attributes.length > 0 ? [{ id: "key-facts", label: "Key Facts" }] : []),
           ...(comparison.attributes.length > 0 ? [{ id: "comparison-table", label: "Comparison Table" }] : []),
           { id: "pros-cons", label: "Pros & Cons" },

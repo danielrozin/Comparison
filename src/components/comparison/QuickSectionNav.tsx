@@ -77,8 +77,8 @@ function VideoIcon() {
 const SECTION_CONFIGS: Array<{ id: string; label: string; icon: React.ReactNode; color: string }> = [
   { id: "short-answer", label: "TL;DR", icon: <TLDRIcon />, color: "text-blue-600 bg-blue-50 border-blue-200 hover:bg-blue-100" },
   { id: "video", label: "Video", icon: <VideoIcon />, color: "text-red-600 bg-red-50 border-red-200 hover:bg-red-100" },
-  { id: "key-differences", label: "Key Differences", icon: <KeyDiffIcon />, color: "text-indigo-600 bg-indigo-50 border-indigo-200 hover:bg-indigo-100" },
   { id: "user-experience", label: "User experience", icon: <UxIcon />, color: "text-slate-700 bg-slate-50 border-slate-200 hover:bg-slate-100" },
+  { id: "key-differences", label: "Key Differences", icon: <KeyDiffIcon />, color: "text-indigo-600 bg-indigo-50 border-indigo-200 hover:bg-indigo-100" },
   { id: "comparison-table", label: "Attributes", icon: <TableIcon />, color: "text-blue-600 bg-blue-50 border-blue-200 hover:bg-blue-100" },
   { id: "pros-cons", label: "Pros & Cons", icon: <ProsConsIcon />, color: "text-emerald-600 bg-emerald-50 border-emerald-200 hover:bg-emerald-100" },
   { id: "verdict", label: "Verdict", icon: <VerdictIcon />, color: "text-amber-600 bg-amber-50 border-amber-200 hover:bg-amber-100" },
