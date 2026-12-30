@@ -37,7 +37,7 @@ export const JIRA_UX: UxProfile = {
       sources: ["mobile"],
     },
     accessibility: {
-      text: "Atlassian publishes accessibility reports for Jira Cloud (updated October 2026) and the mobile app, which set out how far each supports WCAG 2.2 AA. We haven't read the reports.",
+      text: "Atlassian publishes accessibility reports for Jira Cloud (updated October 2026) and the mobile app, which list how far each supports WCAG 2.2 AA, point by point. Check them if your team relies on a screen reader or a keyboard.",
       sources: ["accessibility"],
     },
   },
