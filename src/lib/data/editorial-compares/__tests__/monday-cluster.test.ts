@@ -5,7 +5,7 @@ import { getEditorialComparison } from "../index";
 import { expectRoo224Page } from "./roo224-page-checks";
 
 /** Monday.com comparisons behind /alternatives/monday, 27 December 2026. */
-const UPDATED = "2026-12-27T00:00:00Z";
+const UPDATED = "2026-12-30T00:00:00Z";
 
 const PAGES: { slug: string; hosts: string[]; related: string[]; facts: string[]; published: string }[] = [
   {

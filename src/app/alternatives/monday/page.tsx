@@ -229,7 +229,7 @@ export default async function MondayAlternativesPage() {
             Best Monday.com Alternatives in 2026: 7 Project Management Apps Compared
           </h1>
           <p className="mt-3 text-sm text-text-secondary">
-            Updated December 27, 2026. Prices are per person a month for yearly billing, read on
+            Updated December 30, 2026. Prices are per person a month for yearly billing, read on
             each maker&rsquo;s own pricing page.
           </p>
         </header>

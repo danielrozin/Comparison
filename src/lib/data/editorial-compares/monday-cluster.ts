@@ -7,7 +7,7 @@ import type { EditorialComparison } from "./types";
  * Notion, Smartsheet, Trello) and for /alternatives/monday.
  *
  * Makers' own pages, read 27 December 2026 (stored copies dated 23 to 27 December
- * unless noted):
+ * unless noted) and read again on 30 December, the day of publishing: no change.
  * - monday.com/pricing (copy of 27 October) and monday.com's cost guide (updated
  *   December 2026): Free 2 seats, 3 boards, 3 docs. Basic $9, Standard $12, Pro $19
  *   per seat a month billed yearly; yearly is 18% off monthly billing, whose prices
@@ -35,7 +35,7 @@ import type { EditorialComparison } from "./types";
  * Team costs are our arithmetic. No affiliate links. winnerName is null.
  */
 
-export const MONDAY_CLUSTER_UPDATED = "2026-12-27T00:00:00Z";
+export const MONDAY_CLUSTER_UPDATED = "2026-12-30T00:00:00Z";
 
 export interface ClusterSource {
   name: string;

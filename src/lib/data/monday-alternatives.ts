@@ -11,7 +11,7 @@ import { SOURCES, type ClusterSource } from "@/lib/data/editorial-compares/monda
  * Asana's free plan no longer covers a team.
  */
 export const MONDAY_ALTERNATIVES_PUBLISHED = "2026-07-11";
-export const MONDAY_ALTERNATIVES_UPDATED = "2026-12-27";
+export const MONDAY_ALTERNATIVES_UPDATED = "2026-12-30";
 
 export interface MondayAlternative {
   name: string;
