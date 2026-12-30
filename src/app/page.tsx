@@ -23,6 +23,7 @@ import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { AnimatedStats } from "@/components/home/AnimatedStats";
 import { ComparisonTicker } from "@/components/home/ComparisonTicker";
 import { CategoryIcon } from "@/lib/utils/category-icons";
+import { ConnectAssistant } from "@/components/home/ConnectAssistant";
 import { LatestEditorialCompares } from "@/components/home/LatestEditorialCompares";
 import { liveLatestEditorialCompares } from "@/lib/data/editorial-compares/live-latest";
 
@@ -569,6 +570,9 @@ export default async function HomePage() {
         </div>
       </section>
       </ScrollReveal>
+
+      {/* AI connector: setup steps live on /connectors */}
+      <ConnectAssistant />
 
       {/* Trust Section */}
       <section aria-labelledby="trust-heading" className="bg-surface-alt py-16">

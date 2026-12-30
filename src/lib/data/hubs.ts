@@ -873,6 +873,33 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
         a: "Generally no — the switching cost (data migration, team retraining, integration rebuilds) almost always exceeds the marginal productivity gain. The exception is when your current tool's pricing scales unfavorably as you grow (common with per-seat tools). The individual comparison pages have a \"migration friction\" section calling out which tool's exports are clean and which lock you in.",
       },
     ],
+    lineupBlocks: [
+      {
+        id: "microsoft-to-do-retiring",
+        heading: "Microsoft To Do is retiring",
+        intro:
+          "Microsoft retires the To Do apps on June 30, 2027, and personal accounts can't move to Planner. Where to take your lists, and how.",
+        updated: "2026-12-29",
+        links: [
+          {
+            slug: "microsoft-to-do-vs-todoist",
+            label: "Microsoft To Do vs Todoist",
+            note: "What Todoist's importer brings over, and its free and $60-a-year plans.",
+          },
+        ],
+        articles: [
+          {
+            href: "/blog/microsoft-to-do-alternatives",
+            label: "Microsoft To Do is retiring: which app to move to",
+            note: "Todoist, TickTick, Google Tasks and Apple Reminders compared.",
+          },
+        ],
+        sources: [
+          { label: "Microsoft Support: moving from To Do to Planner", url: "https://support.microsoft.com/en-us/planner/to-do-to-planner" },
+          { label: "Todoist Help: import from Microsoft To Do", url: "https://www.todoist.com/help/todoist/get-started/import-your-tasks-from-microsoft-to-do-to-todoist-X3sj3sRcO" },
+        ],
+      },
+    ],
     categoryAnchor: "software/productivity",
   },
 

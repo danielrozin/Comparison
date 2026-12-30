@@ -8,6 +8,7 @@
  */
 
 import type { BlogArticle } from "@/lib/services/blog-generator";
+import { VERIZON_PRICE_ARTICLE } from "@/lib/data/verizon-price-increase-blog";
 import { IMAX_DOLBY_ARTICLE, IMAX_DOLBY_BLOG_SLUG } from "@/lib/data/imax-dolby-blog";
 import { IPHONE_DUO_ARTICLE } from "@/lib/data/iphone-duo-blog";
 import { CASHIERS_CHECK_ARTICLE, CASHIERS_CHECK_BLOG_SLUG } from "@/lib/data/cashiers-check-blog";
@@ -64,6 +65,7 @@ import { ZERO_BASED_BUDGETING_ARTICLE } from "@/lib/data/zero-based-budgeting-ap
 import { TAX_BRACKETS_ARTICLE } from "@/lib/data/tax-brackets-blog";
 import { HULU_LIVE_SPORTS_ARTICLE, HULU_LIVE_SPORTS_BLOG_SLUG } from "@/lib/data/hulu-live-sports-blog";
 import { YOUTUBE_TV_PRICE_ARTICLE } from "@/lib/data/youtube-tv-price-increase-blog";
+import { MS_TODO_ALTERNATIVES_ARTICLE } from "@/lib/data/microsoft-to-do-alternatives-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -189,6 +191,7 @@ export const NBA_SEASON_PREVIEW_ARTICLE: BlogArticle = {
 
 const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   NBA_SEASON_PREVIEW_ARTICLE,
+  VERIZON_PRICE_ARTICLE,
   IPHONE_DUO_ARTICLE,
   GOOGLE_MAPS_ALTERNATIVES_ARTICLE,
   IMAX_DOLBY_ARTICLE,
@@ -245,6 +248,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   TAX_BRACKETS_ARTICLE,
   HULU_LIVE_SPORTS_ARTICLE,
   YOUTUBE_TV_PRICE_ARTICLE,
+  MS_TODO_ALTERNATIVES_ARTICLE,
 ];
 
 /**
