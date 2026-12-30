@@ -13,6 +13,7 @@
  * Generated 2026-07-16 against prod: 163 of 286 redirects were broken.
  * Updated 2026-07-26 (DAN-2660): removed wegovy-vs-ozempic and windsurf-vs-cursor
  * after restoring ozempic-vs-wegovy and cursor-vs-windsurf to published status.
+ * Updated 2026-12-27: removed monday-vs-asana, because asana-vs-monday is a page again.
  */
 export const DEAD_REDIRECT_SOURCES_DAN2045: string[] = [
   // -> airpods-4-vs-airpods-pro-2 (archived); source is archived
@@ -156,8 +157,6 @@ export const DEAD_REDIRECT_SOURCES_DAN2045: string[] = [
   "monday-com-vs-jira",
   // -> notion-vs-monday-com (archived); source is archived
   "monday-com-vs-notion",
-  // -> asana-vs-monday (archived); source is archived
-  "monday-vs-asana",
   // -> firebase-vs-mongodb (archived); source is archived
   "mongodb-vs-firebase",
   // -> express-vs-nestjs (archived); source is archived

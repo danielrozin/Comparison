@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CompareLink, RelatedComparisons } from "@/components/comparison/CompareLink";
+import { CompareLink } from "@/components/comparison/CompareLink";
+import { AlternativeCompareLink } from "@/components/comparison/AlternativeCompareLink";
+import { compareLinksByProduct } from "@/lib/seo/compare-links";
+import {
+  MONDAY_ALTERNATIVES,
+  MONDAY_ALTERNATIVES_FAQS,
+  MONDAY_ALTERNATIVES_PUBLISHED,
+  MONDAY_ALTERNATIVES_SOURCES,
+  MONDAY_ALTERNATIVES_UPDATED,
+} from "@/lib/data/monday-alternatives";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 
 const PAGE_URL = `${SITE_URL}/alternatives/monday`;
 const PAGE_TITLE = "Best Monday.com Alternatives in 2026: 7 Project Management Apps Compared";
 const PAGE_DESCRIPTION =
-  "Asana, ClickUp, Trello, Notion, Jira, Linear, and Smartsheet compared. Find the best Monday.com alternative for your team — by price, complexity, and use case — in 2026.";
+  "ClickUp, Asana, Trello, Notion, Jira, Linear and Smartsheet against Monday.com: December 2026 prices, free plans, and which one fits your team.";
 const OG_IMAGE = `${SITE_URL}/api/og?title=${encodeURIComponent(
   "Best Monday.com Alternatives in 2026",
 )}&a=${encodeURIComponent("Monday.com")}&b=${encodeURIComponent("Alternatives")}&type=comparison`;
@@ -54,15 +63,15 @@ export const metadata: Metadata = {
     "citation_journal_title": "A Versus B",
     "citation_language": "en",
     "citation_abstract": PAGE_DESCRIPTION,
-    "citation_publication_date": "2026-07-11",
-    "citation_online_date": "2026-07-11",
+    "citation_publication_date": MONDAY_ALTERNATIVES_PUBLISHED,
+    "citation_online_date": MONDAY_ALTERNATIVES_UPDATED,
     "DC.title": PAGE_TITLE,
     "DC.creator": SITE_NAME,
     "DC.publisher": "A Versus B",
     "DC.language": "en",
     "DC.type": "Text",
     "DC.format": "text/html",
-    "DC.date": "2026-07-11",
+    "DC.date": MONDAY_ALTERNATIVES_UPDATED,
     "DC.identifier": PAGE_URL,
   },
 };
@@ -72,97 +81,22 @@ const itemListSchema = {
   "@type": "ItemList",
   name: "Best Monday.com Alternatives in 2026",
   itemListOrder: "https://schema.org/ItemListOrderAscending",
-  numberOfItems: 7,
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      item: {
-        "@type": "SoftwareApplication",
-        name: "Asana",
-        applicationCategory: "Project Management",
-        operatingSystem: "Web, Windows, macOS, iOS, Android",
-        offers: { "@type": "Offer", price: "13.49", priceCurrency: "USD" },
-        url: "https://asana.com",
-      },
+  numberOfItems: MONDAY_ALTERNATIVES.length,
+  itemListElement: MONDAY_ALTERNATIVES.map((alt, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "SoftwareApplication",
+      name: alt.name,
+      applicationCategory: alt.category,
+      operatingSystem: alt.systems,
+      offers: { "@type": "Offer", price: alt.price, priceCurrency: "USD" },
+      url: alt.url,
     },
-    {
-      "@type": "ListItem",
-      position: 2,
-      item: {
-        "@type": "SoftwareApplication",
-        name: "ClickUp",
-        applicationCategory: "Project Management / All-in-one",
-        operatingSystem: "Web, Windows, macOS, iOS, Android, Linux",
-        offers: { "@type": "Offer", price: "7", priceCurrency: "USD" },
-        url: "https://clickup.com",
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      item: {
-        "@type": "SoftwareApplication",
-        name: "Trello",
-        applicationCategory: "Project Management / Kanban",
-        operatingSystem: "Web, Windows, macOS, iOS, Android",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        url: "https://trello.com",
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 4,
-      item: {
-        "@type": "SoftwareApplication",
-        name: "Notion",
-        applicationCategory: "Docs + Project Management",
-        operatingSystem: "Web, Windows, macOS, iOS, Android",
-        offers: { "@type": "Offer", price: "8", priceCurrency: "USD" },
-        url: "https://notion.so",
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 5,
-      item: {
-        "@type": "SoftwareApplication",
-        name: "Jira",
-        applicationCategory: "Project Management / Agile",
-        operatingSystem: "Web, Windows, macOS, iOS, Android",
-        offers: { "@type": "Offer", price: "8.15", priceCurrency: "USD" },
-        url: "https://www.atlassian.com/software/jira",
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 6,
-      item: {
-        "@type": "SoftwareApplication",
-        name: "Linear",
-        applicationCategory: "Project Management / Product & Dev",
-        operatingSystem: "Web, Windows, macOS, iOS, Android",
-        offers: { "@type": "Offer", price: "8", priceCurrency: "USD" },
-        url: "https://linear.app",
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 7,
-      item: {
-        "@type": "SoftwareApplication",
-        name: "Smartsheet",
-        applicationCategory: "Project Management / Enterprise Grid",
-        operatingSystem: "Web, Windows, macOS, iOS, Android",
-        offers: { "@type": "Offer", price: "9", priceCurrency: "USD" },
-        url: "https://www.smartsheet.com",
-      },
-    },
-  ],
+  })),
 };
 
-// FAQ copy is byte-identical to the FAQ section below — if you change one,
-// you MUST change the other (DAN-872 acceptance).
+// The FAQ below and this schema read the same text from monday-alternatives.ts.
 // Dev caveat (DAN-608 / DAN-701 carryforward): FAQPage is emitted for
 // semantic/AIO completeness only. Google's Aug 2023 change disqualifies
 // non-gov/non-health domains from FAQ rich results; do not track FAQ
@@ -170,48 +104,11 @@ const itemListSchema = {
 const faqPageSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is the best Monday.com alternative?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Asana is the most direct Monday.com alternative for most teams — similar task-board UX, free for up to 15 users, and a lower cost ceiling at scale. ClickUp wins if you want the widest feature set in a single tool. Trello is the best option if you only need Kanban boards and want to keep things simple.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is Asana cheaper than Monday.com?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, for most team sizes. Asana's free plan covers up to 15 users with full task management. Monday.com has no meaningful free tier for teams. At the paid level, Asana Teams starts at $13.49/user/mo vs Monday's Pro at $19/user/mo (billed annually, min 3 seats). The savings compound quickly past 10 seats.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What's a free alternative to Monday.com?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Asana's free tier is the strongest free alternative — up to 15 users, unlimited tasks and projects. Trello is also free forever with unlimited cards and up to 10 boards per workspace. ClickUp's free plan offers unlimited tasks and members with generous storage. Monday.com's free plan is limited to 2 seats, making it effectively unusable for teams.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which Monday alternative is best for developers?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Linear is the standout choice for product and engineering teams. It's purpose-built for software development workflows — cycles (sprints), issue tracking, Git integration, and a keyboard-first UI that developers actually enjoy. Jira remains the go-to for larger engineering orgs running formal Scrum or SAFe frameworks.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is ClickUp better than Monday.com?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "For feature depth, ClickUp wins — it includes docs, time tracking, goals, whiteboards, chat, and more views than Monday at a lower price per seat. The trade-off is complexity: ClickUp's flexibility means more setup time. Monday.com is more opinionated and easier to deploy quickly, especially for non-technical teams.",
-      },
-    },
-  ],
+  mainEntity: MONDAY_ALTERNATIVES_FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
 };
 
 const breadcrumbListSchema = {
@@ -247,9 +144,9 @@ const collectionPageSchema = {
   interactivityType: "expositive",
   isAccessibleForFree: true,
   conditionsOfAccess: "Free",
-  datePublished: "2026-07-11",
-  dateModified: "2026-07-11",
-  contentReferenceTime: "2026-07-11",
+  datePublished: MONDAY_ALTERNATIVES_PUBLISHED,
+  dateModified: MONDAY_ALTERNATIVES_UPDATED,
+  contentReferenceTime: MONDAY_ALTERNATIVES_UPDATED,
   thumbnailUrl: OG_IMAGE,
   image: { "@type": "ImageObject", "@id": `${PAGE_URL}#primaryImage`, url: OG_IMAGE, contentUrl: OG_IMAGE, width: 1200, height: 630, caption: "Best Monday.com Alternatives in 2026 — A Versus B" },
   license: "https://creativecommons.org/licenses/by/4.0/",
@@ -272,75 +169,13 @@ const collectionPageSchema = {
   wordCount: 850,
 };
 
-interface AlternativeRow {
-  rank: number;
-  name: string;
-  bestFor: string;
-  freeTier: string;
-  paidEntry: string;
-  advantage: string;
-}
+const TABLE_ROWS = MONDAY_ALTERNATIVES.map((alt, i) => ({ ...alt, rank: i + 1 }));
 
-const TABLE_ROWS: AlternativeRow[] = [
-  {
-    rank: 1,
-    name: "Asana",
-    bestFor: "Task management, mid-size teams",
-    freeTier: "Yes (up to 15 users)",
-    paidEntry: "Teams $13.49/u/mo",
-    advantage: "Free for 15 users; lower cost ceiling than Monday at scale; clean UX",
-  },
-  {
-    rank: 2,
-    name: "ClickUp",
-    bestFor: "All-in-one teams wanting max features",
-    freeTier: "Yes (unlimited tasks)",
-    paidEntry: "Unlimited $7/u/mo",
-    advantage: "Docs, goals, time tracking, whiteboards, and chat bundled in at half Monday's price",
-  },
-  {
-    rank: 3,
-    name: "Trello",
-    bestFor: "Simple Kanban, small teams",
-    freeTier: "Yes (forever)",
-    paidEntry: "Standard $6/u/mo",
-    advantage: "Easiest setup; free Kanban boards with no seat cap",
-  },
-  {
-    rank: 4,
-    name: "Notion",
-    bestFor: "Teams that need docs + projects together",
-    freeTier: "Yes (personal)",
-    paidEntry: "Plus $8/u/mo",
-    advantage: "Combines wiki, docs, and databases in one place; cheaper than Monday",
-  },
-  {
-    rank: 5,
-    name: "Jira",
-    bestFor: "Engineering / Scrum / agile at scale",
-    freeTier: "Yes (up to 10 users)",
-    paidEntry: "Standard $8.15/u/mo",
-    advantage: "Purpose-built for software sprints; best-in-class agile reporting",
-  },
-  {
-    rank: 6,
-    name: "Linear",
-    bestFor: "Product and dev teams",
-    freeTier: "No",
-    paidEntry: "$8/u/mo",
-    advantage: "Keyboard-first, fast UI; built around cycles and Git workflows devs love",
-  },
-  {
-    rank: 7,
-    name: "Smartsheet",
-    bestFor: "Enterprise grid/spreadsheet workflows",
-    freeTier: "No",
-    paidEntry: "Pro $9/u/mo",
-    advantage: "Spreadsheet-native UI; enterprise automation and governance at scale",
-  },
-];
-
-export default function MondayAlternativesPage() {
+export default async function MondayAlternativesPage() {
+  const compareLinks = await compareLinksByProduct(
+    { name: "Monday.com" },
+    TABLE_ROWS.map((row) => row.name),
+  );
   return (
     <>
       <script
@@ -393,8 +228,9 @@ export default function MondayAlternativesPage() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black text-text leading-tight">
             Best Monday.com Alternatives in 2026: 7 Project Management Apps Compared
           </h1>
-          <p className="mt-3 text-sm text-text-secondary italic">
-            Updated July 2026 · Pricing verified against provider pages.
+          <p className="mt-3 text-sm text-text-secondary">
+            Updated December 30, 2026. Prices are per person a month for yearly billing, read on
+            each maker&rsquo;s own pricing page.
           </p>
         </header>
 
@@ -403,20 +239,15 @@ export default function MondayAlternativesPage() {
             Why look for a Monday.com alternative?
           </h2>
           <p className="text-text leading-relaxed mb-4">
-            Monday.com is a polished work OS with a compelling visual interface, and it earned
-            its market position. But in 2026, three friction points drive most teams to shop
-            around: the per-seat pricing that ramps quickly as teams grow, a feature set that
-            feels over-engineered for straightforward project tracking, and the absence of a
-            real free tier for teams — Monday&rsquo;s free plan caps at 2 seats, making it
-            practically unusable for any collaborative work.
+            Three limits send teams looking. The free plan is for 2 people. Gantt charts and
+            automations start at Standard, $12 a seat, and Standard stops at 250 automation actions
+            a month. And seats are sold in steps of 3, 5, 10 and 15, so a team of 4 pays for 5.
           </p>
           <p className="text-text leading-relaxed mb-4">
-            If you&rsquo;ve hit Monday&rsquo;s pricing ceiling, your team just needs Kanban
-            without the complexity, you&rsquo;re a developer team that wants native sprint
-            tooling, or you want docs and projects in a single tool — there&rsquo;s now a
-            better-fit option for almost every scenario. This page covers the seven strongest
-            Monday.com alternatives, organized by use case so you can skip straight to your
-            situation.
+            For most teams, <strong>ClickUp</strong> is the first one to try: $9 a person with Gantt
+            charts and automations, and a free plan for any number of people. The other six are
+            better for one kind of team each. Every product in the table links to a full comparison
+            with Monday.com.
           </p>
         </section>
 
@@ -445,7 +276,10 @@ export default function MondayAlternativesPage() {
                 {TABLE_ROWS.map((row) => (
                   <tr key={row.rank} className="border-t border-border align-top">
                     <td className="px-3 py-3 font-semibold text-text">{row.rank}</td>
-                    <td className="px-3 py-3 font-bold text-text">{row.name}</td>
+                    <td className="px-3 py-3 font-bold text-text">
+                      {row.name}
+                      <AlternativeCompareLink link={compareLinks[row.name]} />
+                    </td>
                     <td className="px-3 py-3 text-text">{row.bestFor}</td>
                     <td className="px-3 py-3 text-text">{row.freeTier}</td>
                     <td className="px-3 py-3 text-text">{row.paidEntry}</td>
@@ -469,6 +303,7 @@ export default function MondayAlternativesPage() {
                   </span>
                   <h3 className="text-base font-bold text-text">{row.name}</h3>
                 </div>
+                <AlternativeCompareLink link={compareLinks[row.name]} size="card" />
                 <dl className="mt-3 grid grid-cols-1 gap-2 text-sm">
                   <div>
                     <dt className="text-text-secondary text-xs uppercase tracking-wide">Best for</dt>
@@ -492,297 +327,41 @@ export default function MondayAlternativesPage() {
           </div>
         </section>
 
-        {/* 1. Asana */}
-        <section aria-labelledby="monday-1-asana-best" className="mt-12">
-          <h2 id="monday-1-asana-best" className="text-2xl font-bold text-text mb-3">
-            1. Asana — best for task management and growing teams
-          </h2>
-          <p className="text-text leading-relaxed mb-4">
-            <strong>Why it beats Monday.com:</strong> Asana is the most direct Monday.com
-            replacement for most teams. The core UX — tasks, sections, timelines, boards —
-            maps closely to Monday without the price shock at scale. Critically, Asana&rsquo;s
-            free plan supports up to 15 users with full task and project management, while
-            Monday&rsquo;s free plan is capped at 2 seats. For teams of 5–50, that difference
-            alone settles the comparison. At the paid tier, Asana Teams ($13.49/u/mo) comes in
-            below Monday Pro ($19/u/mo), and the feature set is comparable for most non-CRM
-            workflows. Asana&rsquo;s Workflow Builder and Rules engine for automations are
-            particularly strong for operations teams.
-          </p>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to choose Asana over Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>Your team has 3–50 people and you want a real free tier to start</li>
-            <li>You want strong task-centric workflows without the spreadsheet-style column builder</li>
-            <li>You need powerful automations (Rules) without upgrading to enterprise</li>
-            <li>Budget is a factor and per-seat costs matter at your team size</li>
-          </ul>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to stick with Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You heavily use Monday&rsquo;s spreadsheet-style column customization</li>
-            <li>Your team relies on Monday CRM (Asana has no CRM module)</li>
-            <li>You want the visual colorful grid UI specifically</li>
-          </ul>
-          <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> Free (up to 15 users) · Teams $13.49/u/mo · Business
-            $30.49/u/mo · Enterprise custom
-          </p>
-          <p className="text-text">
-            Compare:{" "}
-            <CompareLink
-              href="/compare/monday-vs-asana"
-              className="text-primary-600 font-semibold hover:underline"
-            >
-              Monday.com vs Asana
-            </CompareLink>
-          </p>
-        </section>
-
-        {/* 2. ClickUp */}
-        <section aria-labelledby="monday-2-clickup-best" className="mt-12">
-          <h2 id="monday-2-clickup-best" className="text-2xl font-bold text-text mb-3">
-            2. ClickUp — best all-in-one alternative for feature-hungry teams
-          </h2>
-          <p className="text-text leading-relaxed mb-4">
-            <strong>Why it beats Monday.com:</strong> ClickUp packages more features into a
-            single tool than any other PM platform on this list — tasks, docs, goals, time
-            tracking, whiteboards, chat, mind maps, and dashboards — at a price per seat that
-            undercuts Monday across every tier. The Unlimited plan at $7/u/mo gives teams
-            unlimited tasks, integrations, and storage, while Monday&rsquo;s Basic plan
-            ($12/u/mo) imposes caps on items and automations. If your team is currently paying
-            for Monday plus a separate Notion or Confluence for docs, ClickUp can often replace
-            both. The trade-off is real: ClickUp&rsquo;s flexibility creates onboarding
-            friction. It takes longer to configure well than Monday, and the UI density can
-            overwhelm non-technical teams.
-          </p>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to choose ClickUp over Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You want one tool for tasks, docs, goals, and time tracking</li>
-            <li>Budget is tight and you need the best feature-to-price ratio</li>
-            <li>You&rsquo;re paying for multiple tools that ClickUp could replace</li>
-            <li>Your team doesn&rsquo;t mind a steeper setup curve for more power</li>
-          </ul>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to stick with Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>Your team skews non-technical and needs a simpler, more opinionated interface</li>
-            <li>You value fast onboarding over maximum configurability</li>
-            <li>Monday CRM integration with your sales workflow is already running well</li>
-          </ul>
-          <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> Free (unlimited tasks and members) · Unlimited $7/u/mo ·
-            Business $12/u/mo · Enterprise custom
-          </p>
-          <p className="text-text">
-            Compare:{" "}
-            <CompareLink
-              href="/compare/monday-vs-clickup"
-              className="text-primary-600 font-semibold hover:underline"
-            >
-              Monday.com vs ClickUp
-            </CompareLink>
-          </p>
-        </section>
-
-        {/* 3. Trello */}
-        <section aria-labelledby="monday-3-trello-best" className="mt-12">
-          <h2 id="monday-3-trello-best" className="text-2xl font-bold text-text mb-3">
-            3. Trello — best Kanban alternative for simple workflows
-          </h2>
-          <p className="text-text leading-relaxed mb-4">
-            <strong>Why it beats Monday.com:</strong> Trello wins on simplicity. If your team
-            uses Monday primarily as a Kanban board and finds the rest of the platform
-            distracting, Trello delivers the core loop — cards, lists, drag-and-drop — in a
-            free product with no seat cap. The free plan allows unlimited cards across up to 10
-            boards per workspace, which covers most small team use cases with zero cost.
-            Trello&rsquo;s Power-Up ecosystem connects to 200+ integrations, and Butler
-            automation handles recurring workflows without custom code. For simple project
-            tracking, content calendars, and personal task management, Trello is faster to
-            deploy than Monday and significantly cheaper.
-          </p>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to choose Trello over Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You only need Kanban boards — no Gantt, no time tracking, no CRM</li>
-            <li>You want a free tool with no seat cap for a small team</li>
-            <li>Onboarding speed matters and you need the team up in hours, not days</li>
-            <li>You&rsquo;re managing content, marketing, or editorial workflows</li>
-          </ul>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to stick with Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You need multiple views (Gantt, Calendar, Map) beyond Kanban</li>
-            <li>Your workflows require cross-board reporting or dashboards</li>
-            <li>You manage complex multi-team projects with dependencies</li>
-          </ul>
-          <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> Free (forever, 10 boards per workspace) · Standard
-            $6/u/mo · Premium $12.50/u/mo · Enterprise custom
-          </p>
-          <p className="text-text">
-            Compare:{" "}
-            <CompareLink
-              href="/compare/monday-vs-trello"
-              className="text-primary-600 font-semibold hover:underline"
-            >
-              Monday.com vs Trello
-            </CompareLink>
-          </p>
-        </section>
-
-        {/* 4. Notion */}
-        <section aria-labelledby="monday-4-notion-best" className="mt-12">
-          <h2 id="monday-4-notion-best" className="text-2xl font-bold text-text mb-3">
-            4. Notion — best alternative for teams that need docs and projects together
-          </h2>
-          <p className="text-text leading-relaxed mb-4">
-            <strong>Why it beats Monday.com:</strong> Notion is the rare tool that handles
-            long-form documentation, internal wikis, and project databases in the same product.
-            If your team currently pays for Monday for tasks and a separate Confluence or
-            Notion for documentation, Notion consolidates both. Notion&rsquo;s database views
-            — table, board, calendar, gallery, list, timeline — cover Monday&rsquo;s core view
-            types, and Notion AI (included on paid plans) can summarize pages, draft content,
-            and auto-fill database properties. At $8/u/mo for Plus, Notion is meaningfully
-            cheaper than Monday for teams under 20. The caveat: Notion&rsquo;s project
-            management is less structured than Monday — you build your own workflows rather
-            than following opinionated templates.
-          </p>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to choose Notion over Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>Your team lives in docs and wikis as much as task lists</li>
-            <li>You want to replace both your PM tool and your internal knowledge base</li>
-            <li>Notion AI for writing and summarization is a valued workflow</li>
-            <li>Your team is small-to-mid-size and the lower price point matters</li>
-          </ul>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to stick with Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You need structured, opinionated project management without building it yourself</li>
-            <li>Your workflows need deep automations or integrations Monday provides out of the box</li>
-            <li>Reporting dashboards across multiple projects are central to your operations</li>
-          </ul>
-          <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> Free (personal) · Plus $8/u/mo · Business $15/u/mo ·
-            Enterprise custom
-          </p>
-          <p className="text-text">
-            Compare:{" "}
-            <CompareLink
-              href="/compare/monday-vs-notion"
-              className="text-primary-600 font-semibold hover:underline"
-            >
-              Monday.com vs Notion
-            </CompareLink>
-          </p>
-        </section>
-
-        {/* 5. Jira */}
-        <section aria-labelledby="monday-5-jira-best" className="mt-12">
-          <h2 id="monday-5-jira-best" className="text-2xl font-bold text-text mb-3">
-            5. Jira — best alternative for engineering teams running Scrum or Kanban
-          </h2>
-          <p className="text-text leading-relaxed mb-4">
-            <strong>Why it beats Monday.com:</strong> Jira is purpose-built for software
-            development workflows in a way Monday is not. Sprints, story points, velocity
-            charts, burndown reports, release tracking, and Git integration (with Bitbucket,
-            GitHub, and GitLab) are native — not bolted on. For engineering teams, this depth
-            is the killer argument: Monday can approximate a sprint board, but Jira is the
-            sprint board. The free plan supports up to 10 users with access to all core Scrum
-            and Kanban features, which makes it accessible for early-stage product teams.
-            Jira&rsquo;s ecosystem — Confluence, Bitbucket, Trello, and 3,000+ marketplace
-            apps — is unmatched in the Atlassian stack.
-          </p>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to choose Jira over Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You run formal Scrum sprints with story points and velocity tracking</li>
-            <li>Your team is primarily software engineers or product managers</li>
-            <li>You need deep Git integration and release management</li>
-            <li>You&rsquo;re already using other Atlassian products (Confluence, Bitbucket)</li>
-          </ul>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to stick with Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>Your team is non-technical and Jira&rsquo;s complexity would be a barrier</li>
-            <li>You manage cross-functional projects beyond engineering (marketing, ops, HR)</li>
-            <li>You want a unified tool across all departments without multiple Atlassian products</li>
-          </ul>
-          <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> Free (up to 10 users) · Standard $8.15/u/mo · Premium
-            $16/u/mo · Enterprise custom
-          </p>
-          <p className="text-text">
-            Compare: Jira vs Monday — see our full comparison page for a side-by-side breakdown.
-          </p>
-        </section>
-
-        {/* 6. Linear */}
-        <section aria-labelledby="monday-6-linear-best" className="mt-12">
-          <h2 id="monday-6-linear-best" className="text-2xl font-bold text-text mb-3">
-            6. Linear — best alternative for product and dev teams who value speed
-          </h2>
-          <p className="text-text leading-relaxed mb-4">
-            <strong>Why it stands apart:</strong> Linear has built a loyal following among
-            engineers and product managers who find both Monday and Jira too slow and cluttered.
-            The UI is keyboard-first and genuinely fast — issue creation takes seconds, and
-            everything is navigable by shortcut. Linear is built around cycles (its sprint
-            equivalent), projects, and milestones, with native GitHub/GitLab integration that
-            auto-updates issues when branches are pushed. For product-led teams shipping
-            software, Linear&rsquo;s workflow matches how devs actually think about work.
-            At $8/u/mo with no free tier, it&rsquo;s not a budget play — it&rsquo;s a UX
-            play for teams that value developer experience in their tooling.
-          </p>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to choose Linear over Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You&rsquo;re a product or engineering team that spends hours per day in your PM tool</li>
-            <li>Keyboard shortcuts and a fast, clean UI are non-negotiable</li>
-            <li>You want Git-native issue tracking that updates automatically on branch pushes</li>
-            <li>Your team finds Jira too heavy but needs more structure than Trello</li>
-          </ul>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to stick with Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You manage non-technical teams (sales, marketing, ops) alongside engineering</li>
-            <li>You need a free tier to start with a large team</li>
-            <li>Advanced reporting dashboards across projects are a requirement</li>
-          </ul>
-          <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> $8/u/mo (no free tier) · Business $14/u/mo · Enterprise
-            custom
-          </p>
-          <p className="text-text">
-            Compare: Linear vs Monday — a speed and UX-focused breakdown for dev-first teams.
-          </p>
-        </section>
-
-        {/* 7. Smartsheet */}
-        <section aria-labelledby="monday-7-smartsheet-best" className="mt-12">
-          <h2 id="monday-7-smartsheet-best" className="text-2xl font-bold text-text mb-3">
-            7. Smartsheet — best enterprise alternative for spreadsheet-native workflows
-          </h2>
-          <p className="text-text leading-relaxed mb-4">
-            <strong>Why it beats Monday.com:</strong> Smartsheet is the choice for large
-            organizations whose teams are deeply comfortable in spreadsheets and want that
-            paradigm applied to project management at enterprise scale. Rows and columns are
-            the primary data model — the same mental model as Excel, but with task dependencies,
-            Gantt charts, automated workflows, resource management, and enterprise governance
-            layered on top. For organizations managing large-scale programs, construction
-            projects, government contracts, or complex operations with hundreds of rows of
-            data, Smartsheet&rsquo;s grid interface is more ergonomic than Monday&rsquo;s
-            colorful tile-based UI. The Admin Center and compliance controls (HIPAA, GDPR,
-            FedRAMP) make it a credible enterprise choice.
-          </p>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to choose Smartsheet over Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>Your team is Excel-fluent and a grid UI is more comfortable than visual tiles</li>
-            <li>You manage large, complex programs with thousands of rows and dependencies</li>
-            <li>Enterprise compliance (HIPAA, FedRAMP, GDPR) is a procurement requirement</li>
-            <li>You need resource management and capacity planning at the team level</li>
-          </ul>
-          <h3 className="font-semibold text-text mt-4 mb-2">When to stick with Monday.com:</h3>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>Your team prefers a visual, colorful interface over a spreadsheet grid</li>
-            <li>You want a faster, lower-overhead setup for small to mid-size teams</li>
-            <li>Monday CRM integration with your sales process is already in place</li>
-          </ul>
-          <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> Pro $9/u/mo · Business $19/u/mo · Enterprise custom
-          </p>
-          <p className="text-text">
-            Compare: Smartsheet vs Monday — enterprise-grade PM at different price points.
-          </p>
-        </section>
+        {MONDAY_ALTERNATIVES.map((alt, i) => {
+          const id = `monday-${alt.name.toLowerCase()}`;
+          return (
+            <section key={alt.name} aria-labelledby={id} className="mt-12">
+              <h2 id={id} className="text-2xl font-bold text-text mb-3">
+                {i + 1}. {alt.heading}
+              </h2>
+              <p className="text-text leading-relaxed mb-4">{alt.why}</p>
+              <h3 className="font-semibold text-text mt-4 mb-2">Choose {alt.name} if:</h3>
+              <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
+                {alt.choose.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <h3 className="font-semibold text-text mt-4 mb-2">Stay with Monday.com if:</h3>
+              <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
+                {alt.stay.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="text-text leading-relaxed mb-3">
+                <strong>Pricing:</strong> {alt.pricing}
+              </p>
+              <p className="text-text">
+                Full comparison:{" "}
+                <CompareLink
+                  href={`/compare/${alt.compareSlug}`}
+                  className="text-primary-600 font-semibold hover:underline"
+                >
+                  {alt.compareLabel}
+                </CompareLink>
+              </p>
+            </section>
+          );
+        })}
 
         {/* How to choose */}
         <section aria-labelledby="monday-how-to-choose-the" className="mt-12">
@@ -794,58 +373,24 @@ export default function MondayAlternativesPage() {
             </div>
             <h2 id="monday-how-to-choose-the" className="text-2xl font-bold text-text">How to choose the right Monday.com alternative</h2>
           </div>
-          <p className="text-text font-semibold mb-2">By ecosystem fit:</p>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>
-              Atlassian stack (Confluence, Bitbucket)<span aria-hidden="true"> →</span> <strong>Jira</strong> (tightest integration)
-            </li>
-            <li>
-              Google Workspace org<span aria-hidden="true"> →</span> <strong>Asana</strong> or <strong>Notion</strong> (both integrate deeply)
-            </li>
-            <li>
-              Microsoft 365 org<span aria-hidden="true"> →</span> <strong>Smartsheet</strong> or <strong>Asana</strong> (M365 connectors available)
-            </li>
-          </ul>
-          <p className="text-text font-semibold mb-2">By use case:</p>
-          <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>
-              Task management for cross-functional teams<span aria-hidden="true"> →</span> <strong>Asana</strong>
-            </li>
-            <li>
-              All-in-one: tasks + docs + time tracking<span aria-hidden="true"> →</span> <strong>ClickUp</strong>
-            </li>
-            <li>
-              Simple Kanban only<span aria-hidden="true"> →</span> <strong>Trello</strong>
-            </li>
-            <li>
-              Docs + projects in one workspace<span aria-hidden="true"> →</span> <strong>Notion</strong>
-            </li>
-            <li>
-              Scrum sprints for engineering<span aria-hidden="true"> →</span> <strong>Jira</strong>
-            </li>
-            <li>
-              Fast, keyboard-driven dev/product workflow<span aria-hidden="true"> →</span> <strong>Linear</strong>
-            </li>
-            <li>
-              Enterprise grid for complex programs<span aria-hidden="true"> →</span> <strong>Smartsheet</strong>
-            </li>
-          </ul>
-          <p className="text-text font-semibold mb-2">By budget:</p>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1">
             <li>
-              $0 budget<span aria-hidden="true"> →</span> <strong>Asana</strong> (15 users free), <strong>Trello</strong> (free forever),{" "}
-              <strong>ClickUp</strong> (unlimited tasks free), <strong>Jira</strong> (10 users free)
+              <strong>No budget:</strong> ClickUp (any number of people), Trello or Jira (10 people), or Linear (250 issues)
             </li>
             <li>
-              Under $10/user<span aria-hidden="true"> →</span> <strong>Trello Standard</strong> ($6), <strong>ClickUp Unlimited</strong>{" "}
-              ($7), <strong>Notion Plus</strong> ($8), <strong>Linear</strong> ($8), <strong>Jira Standard</strong> ($8.15),{" "}
-              <strong>Smartsheet Pro</strong> ($9)
+              <strong>Gantt charts for the least money:</strong> ClickUp Core or Smartsheet Pro, both $9
             </li>
             <li>
-              Replacing Monday Pro ($19/u/mo)<span aria-hidden="true"> →</span> <strong>Asana Business</strong> ($30.49)
-              is the only plan that clearly exceeds Monday&rsquo;s Pro features;
-              for equivalent coverage, <strong>ClickUp Business</strong> ($12) or{" "}
-              <strong>Asana Teams</strong> ($13.49) cover most teams at lower cost
+              <strong>Unlimited automations:</strong> Asana Starter ($10.99) or Trello Premium ($10)
+            </li>
+            <li>
+              <strong>Documents and tasks together:</strong> Notion Plus ($10) or ClickUp Core ($9)
+            </li>
+            <li>
+              <strong>Software sprints:</strong> Jira (free for 10 people) or Linear (free to 250 issues)
+            </li>
+            <li>
+              <strong>Time tracking:</strong> stay on Monday.com Pro ($19), which is cheaper than Asana Advanced ($24.99)
             </li>
           </ul>
         </section>
@@ -862,116 +407,56 @@ export default function MondayAlternativesPage() {
           </div>
 
           <div className="space-y-6">
-            <div>
-              <h3 className="font-bold text-text mb-2">What is the best Monday.com alternative?</h3>
-              <p className="text-text leading-relaxed">
-                Asana is the most direct Monday.com alternative for most teams — similar
-                task-board UX, free for up to 15 users, and a lower cost ceiling at scale.
-                ClickUp wins if you want the widest feature set in a single tool. Trello is
-                the best option if you only need Kanban boards and want to keep things simple.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-text mb-2">Is Asana cheaper than Monday.com?</h3>
-              <p className="text-text leading-relaxed">
-                Yes, for most team sizes. Asana&rsquo;s free plan covers up to 15 users with
-                full task management. Monday.com has no meaningful free tier for teams. At the
-                paid level, Asana Teams starts at $13.49/user/mo vs Monday&rsquo;s Pro at
-                $19/user/mo (billed annually, min 3 seats). The savings compound quickly past
-                10 seats. See{" "}
-                <CompareLink href="/compare/monday-vs-asana" className="text-primary-600 font-semibold hover:underline">
-                  Monday.com vs Asana
-                </CompareLink>{" "}
-                for a full price breakdown.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-text mb-2">What&rsquo;s a free alternative to Monday.com?</h3>
-              <p className="text-text leading-relaxed">
-                Asana&rsquo;s free tier is the strongest free alternative — up to 15 users,
-                unlimited tasks and projects. Trello is also free forever with unlimited cards
-                and up to 10 boards per workspace. ClickUp&rsquo;s free plan offers unlimited
-                tasks and members with generous storage. Monday.com&rsquo;s free plan is
-                limited to 2 seats, making it effectively unusable for teams.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-text mb-2">Which Monday alternative is best for developers?</h3>
-              <p className="text-text leading-relaxed">
-                Linear is the standout choice for product and engineering teams. It&rsquo;s
-                purpose-built for software development workflows — cycles (sprints), issue
-                tracking, Git integration, and a keyboard-first UI that developers actually
-                enjoy. Jira remains the go-to for larger engineering orgs running formal Scrum
-                or SAFe frameworks.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-text mb-2">Is ClickUp better than Monday.com?</h3>
-              <p className="text-text leading-relaxed">
-                For feature depth, ClickUp wins — it includes docs, time tracking, goals,
-                whiteboards, chat, and more views than Monday at a lower price per seat. The
-                trade-off is complexity: ClickUp&rsquo;s flexibility means more setup time.
-                Monday.com is more opinionated and easier to deploy quickly, especially for
-                non-technical teams. See{" "}
-                <CompareLink href="/compare/monday-vs-clickup" className="text-primary-600 font-semibold hover:underline">
-                  Monday.com vs ClickUp
-                </CompareLink>{" "}
-                for a full breakdown.
-              </p>
-            </div>
+            {MONDAY_ALTERNATIVES_FAQS.map((faq) => (
+              <div key={faq.question}>
+                <h3 className="font-bold text-text mb-2">{faq.question}</h3>
+                <p className="text-text leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Related comparisons */}
-        <RelatedComparisons
-          hrefs={[
-            "/compare/monday-vs-asana",
-            "/compare/monday-vs-clickup",
-            "/compare/monday-vs-trello",
-            "/compare/monday-vs-notion",
-          ]}
-        >
+        {/* Other comparisons between the tools on this page */}
         <section aria-labelledby="monday-related-comparisons" className="mt-12">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 to-indigo-600 flex items-center justify-center shadow-sm flex-shrink-0">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-              </svg>
-            </div>
-            <h2 id="monday-related-comparisons" className="text-2xl font-bold text-text">Related comparisons</h2>
-          </div>
+          <h2 id="monday-related-comparisons" className="text-2xl font-bold text-text mb-4">
+            Comparing two of these with each other?
+          </h2>
           <ul className="space-y-2 text-text">
+            {[
+              ["/compare/asana-vs-clickup", "Asana vs ClickUp"],
+              ["/compare/clickup-vs-notion", "ClickUp vs Notion"],
+              ["/compare/clickup-vs-trello", "ClickUp vs Trello"],
+              ["/compare/notion-vs-smartsheet", "Notion vs Smartsheet"],
+              ["/compare/linear-vs-shortcut", "Linear vs Shortcut"],
+              ["/compare/azure-devops-vs-jira", "Azure DevOps vs Jira"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <CompareLink href={href} className="text-primary-600 font-semibold hover:underline">
+                  {label}
+                </CompareLink>
+              </li>
+            ))}
             <li>
-              <CompareLink href="/compare/monday-vs-asana" className="text-primary-600 font-semibold hover:underline">
-                Monday.com vs Asana
-              </CompareLink>{" "}
-              — the most-asked 2-way for teams leaving Monday
-            </li>
-            <li>
-              <CompareLink href="/compare/monday-vs-clickup" className="text-primary-600 font-semibold hover:underline">
-                Monday.com vs ClickUp
-              </CompareLink>{" "}
-              — visual simplicity vs all-in-one depth
-            </li>
-            <li>
-              <CompareLink href="/compare/monday-vs-trello" className="text-primary-600 font-semibold hover:underline">
-                Monday.com vs Trello
-              </CompareLink>{" "}
-              — full work OS vs pure Kanban
-            </li>
-            <li>
-              <CompareLink href="/compare/monday-vs-notion" className="text-primary-600 font-semibold hover:underline">
-                Monday.com vs Notion
-              </CompareLink>{" "}
-              — structured PM vs flexible docs + databases
+              <Link href="/alternatives/notion" className="text-primary-600 font-semibold hover:underline">
+                Notion alternatives
+              </Link>
             </li>
           </ul>
         </section>
-        </RelatedComparisons>
+
+        <section aria-labelledby="monday-sources" className="mt-12">
+          <h2 id="monday-sources" className="text-2xl font-bold text-text mb-4">Sources</h2>
+          <ul className="list-disc pl-6 space-y-1 text-sm text-text-secondary">
+            {MONDAY_ALTERNATIVES_SOURCES.map((source) => (
+              <li key={source.url}>
+                <a href={source.url} target="_blank" rel="noopener nofollow" className="text-primary-600 hover:underline">
+                  {source.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-text-secondary">Drafted with AI from web research.</p>
+        </section>
 
         <div className="mt-12">
           <NewsletterSignup source="alternatives" referrerSlug="monday" />

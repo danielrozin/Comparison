@@ -10,6 +10,7 @@ import { resolveEntityWikipediaUrl } from "@/lib/services/wikipedia-url";
 import type { ComparisonPageData, FAQData, CitationStats } from "@/types";
 import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 import { compareFactCheckDate } from "@/lib/data/compare-content-overrides";
+import { alternativesPath } from "@/lib/seo/hand-built-alternatives";
 
 // ============================================================
 // Shared author nodes — exported for reuse across all page schemas
@@ -1280,7 +1281,7 @@ export function comparisonPageSchema(
     // from comparison article to dedicated entity profiles and alternatives pages.
     significantLink: comparison.entities.flatMap((e) => [
       `${SITE_URL}/entity/${e.slug}`,
-      `${SITE_URL}/alternatives/${e.slug}`,
+      `${SITE_URL}${alternativesPath(e.slug)}`,
     ]),
     // relatedLink — related comparison pages; AI crawlers use this to traverse the
     // comparison graph and surface topic clusters in recommendation carousels.
@@ -2108,7 +2109,7 @@ function buildMultiEntityGraph(
     // significantLink — entity ProfilePages and alternatives so AI can follow the graph.
     significantLink: comparison.entities.flatMap((e) => [
       `${SITE_URL}/entity/${e.slug}`,
-      `${SITE_URL}/alternatives/${e.slug}`,
+      `${SITE_URL}${alternativesPath(e.slug)}`,
     ]),
     // relatedLink — related comparison pages for AI graph traversal and topic clustering.
     ...(comparison.relatedComparisons?.length ? {

@@ -49,6 +49,7 @@ import { getLiveCatalog, searchLiveCatalog } from "./live-catalog";
 import { REDIRECTED_COMPARE_SLUGS, getConsolidatedCompareSlug, isRedirectedCompareSlug } from "@/lib/redirects/compare-redirects";
 import { notifyIndexNow } from "@/lib/seo/indexnow";
 import { resolveComparisonDescription } from "@/lib/seo/metadata";
+import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
 import {
   appendEditorialRelatedLinks,
   getEditorialComparison,
@@ -1633,6 +1634,8 @@ export async function getAlternativesForEntity(
         },
       });
 
+      // Two pages can cover the same pair; prefer the one Google may index.
+      comparisons.sort((a, b) => Number(isThinCompareNoindex(a.slug)) - Number(isThinCompareNoindex(b.slug)));
       for (const comp of comparisons) {
         for (const ce of comp.entities) {
           if (ce.entity.slug !== entitySlug && !seenSlugs.has(ce.entity.slug)) {

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CompareLink } from "@/components/comparison/CompareLink";
+import { AlternativeCompareLink } from "@/components/comparison/AlternativeCompareLink";
+import { compareLinksByProduct } from "@/lib/seo/compare-links";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 
@@ -363,7 +365,11 @@ const TABLE_ROWS: AlternativeRow[] = [
   },
 ];
 
-export default function ChatGPTAlternativesPage() {
+export default async function ChatGPTAlternativesPage() {
+  const compareLinks = await compareLinksByProduct(
+    { name: "ChatGPT" },
+    TABLE_ROWS.map((row) => row.name),
+  );
   return (
     <>
       <script
@@ -485,7 +491,10 @@ export default function ChatGPTAlternativesPage() {
                 {TABLE_ROWS.map((row) => (
                   <tr key={row.rank} className="border-t border-border align-top">
                     <td className="px-3 py-3 font-semibold text-text">{row.rank}</td>
-                    <td className="px-3 py-3 font-bold text-text">{row.name}</td>
+                    <td className="px-3 py-3 font-bold text-text">
+                      {row.name}
+                      <AlternativeCompareLink link={compareLinks[row.name]} />
+                    </td>
                     <td className="px-3 py-3 text-text">{row.bestFor}</td>
                     <td className="px-3 py-3 text-text">{row.freeTier}</td>
                     <td className="px-3 py-3 text-text">{row.paidEntry}</td>
@@ -509,6 +518,7 @@ export default function ChatGPTAlternativesPage() {
                   </span>
                   <h3 className="text-base font-bold text-text">{row.name}</h3>
                 </div>
+                <AlternativeCompareLink link={compareLinks[row.name]} size="card" />
                 <dl className="mt-3 grid grid-cols-1 gap-2 text-sm">
                   <div>
                     <dt className="text-text-secondary text-xs uppercase tracking-wide">

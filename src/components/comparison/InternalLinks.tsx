@@ -3,6 +3,7 @@ import { CATEGORIES } from "@/lib/utils/constants";
 import { CategoryIcon } from "@/lib/utils/category-icons";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { isEntityPageIndexable } from "@/lib/seo/entity-page-indexable";
+import { alternativesPath, hasHandBuiltAlternatives } from "@/lib/seo/hand-built-alternatives";
 
 // Category affinity map (synced with internal-linking-engine.ts)
 const RELATED_CATEGORIES: Record<string, string[]> = {
@@ -115,11 +116,12 @@ export function InternalLinks({
               })}
               {/* ROO-204: /alternatives/[slug] returns 404 unless the entity row is
                   published (#386), the same predicate as the /entity link above.
-                  Only link alternatives pages that are live. */}
-              {entities.filter((entity) => isEntityPageIndexable(entity.status)).map((entity) => (
+                  Only link alternatives pages that are live. A hand-written page is
+                  always live. */}
+              {entities.filter((entity) => hasHandBuiltAlternatives(entity.slug) || isEntityPageIndexable(entity.status)).map((entity) => (
                 <li key={`alt-${entity.slug}`}>
                   <Link
-                    href={`/alternatives/${entity.slug}`}
+                    href={alternativesPath(entity.slug)}
                     className="group flex items-center justify-between gap-2 text-sm text-text hover:text-primary-700 min-h-11 sm:min-h-0 py-1 rounded-lg hover:bg-primary-50/50 px-1 -mx-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1"
                   >
                     <span>Alternatives to <span className="font-medium">{entity.name}</span></span>

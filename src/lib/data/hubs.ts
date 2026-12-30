@@ -846,10 +846,17 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     intro:
       "The right project management tool depends on three variables: how your team thinks (lists vs boards vs docs), how big your team is (5 vs 50 vs 500), and how much you're willing to pay per seat after the free tier runs out. Notion and Obsidian both flex on flexibility, Monday and Asana win on team coordination at scale, ClickUp and Jira lean engineering-heavy, and Figma and Canva have quietly become collaboration tools in their own right. The comparisons below put each pair head-to-head on pricing, learning curve, integrations, and workflow patterns — pick the comparison that matches the two tools you're already cross-shopping, or scan the FAQ for category-level decisions like \"Notion vs traditional PM\" and \"free tier limits in 2026.\"",
     comparisonSlugs: [
+      "asana-vs-monday",
+      "clickup-vs-monday",
+      "jira-vs-monday",
+      "monday-vs-notion",
+      "monday-vs-trello",
+      "monday-vs-smartsheet",
+      "linear-vs-monday",
+      "asana-vs-clickup",
+      "clickup-vs-notion",
       "notion-vs-obsidian",
-      "monday-vs-asana",
-      "clickup-vs-jira",
-      "figma-vs-canva",
+      "canva-vs-figma",
     ],
     faqs: [
       {
