@@ -329,6 +329,11 @@ export function trackCheckoutThanksViewed(sessionId?: string) {
   posthog.capture("checkout_thanks_viewed", props);
 }
 
+/** A maker's demo video started from the user experience section. */
+export function trackUxDemoPlay(comparisonSlug: string, product: string) {
+  trackEvent("ux_demo_play", { comparison_slug: comparisonSlug, product });
+}
+
 export function trackComparisonVote(entityA: string, entityB: string, choice: string) {
   trackEvent("comparison_vote", { entity_a: entityA, entity_b: entityB, choice });
   clarityTagAction("vote");

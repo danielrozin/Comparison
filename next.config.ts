@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "logo.clearbit.com" },
       { protocol: "https", hostname: "*.googleusercontent.com" },
+      // Press kit pictures, for the user experience section (src/lib/data/ux-reviews)
+      { protocol: "https", hostname: "monday.com", pathname: "/p/wp-content/uploads/**" },
     ],
   },
   async redirects() {

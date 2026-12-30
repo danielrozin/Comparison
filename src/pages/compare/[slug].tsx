@@ -79,6 +79,8 @@ import { CompareChangeAlert } from "@/components/comparison/CompareChangeAlert";
 import { KeyDifferencesSummary } from "@/components/comparison/KeyDifferencesSummary";
 import { ShortAnswerBlock } from "@/components/comparison/ShortAnswerBlock";
 import { KeyTakeaways } from "@/components/comparison/KeyTakeaways";
+import { getUxReview } from "@/lib/data/ux-reviews";
+import type { UxReview } from "@/lib/data/ux-reviews/types";
 import { SmartReviewLinks, type SmartReviewEntry } from "@/components/comparison/SmartReviewLinks";
 import { getEntityAggregation } from "@/lib/services/review-service";
 import { QuickAnswerTLDR } from "@/components/comparison/QuickAnswerTLDR";
@@ -139,6 +141,10 @@ const ComparisonCharts = dynamic(
 // section in the HTML, so crawlers see it rather than only the JSON-LD.
 const ComparisonVideoPlayer = dynamic(
   () => import("@/components/comparison/ComparisonVideoPlayer").then((m) => ({ default: m.ComparisonVideoPlayer })),
+);
+// Few pages show this one, so its code loads only where it does. Still in the HTML.
+const UxReviewSection = dynamic(
+  () => import("@/components/comparison/UxReviewSection").then((m) => ({ default: m.UxReviewSection })),
 );
 const RelatedComparisonsSidebar = dynamic(
   () => import("@/components/comparison/RelatedComparisonsSidebar").then((m) => ({ default: m.RelatedComparisonsSidebar })),
@@ -219,6 +225,8 @@ type Props = {
   /** ROO-264: entity-matched picks for the row under the verdict. */
   underVerdictChips: CompareNextChip[];
   smartReviews: SmartReviewEntry[];
+  /** Software pages listed in ux-reviews/pairs.ts; null everywhere else. */
+  uxReview: UxReview | null;
   videoMeta: ReturnType<typeof getVideoMetadata>;
   hasSelfHostedVideo: boolean;
   jsonLd: string;
@@ -895,6 +903,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
       nextStepChips,
       underVerdictChips,
       smartReviews,
+      uxReview: getUxReview(slug, enrichedComparison.entities.map((e) => e.slug)),
       videoMeta,
       hasSelfHostedVideo: !!selfHostedVideo,
       jsonLd,
@@ -1116,7 +1125,7 @@ export default function ComparisonPage(props: Props) {
     );
   }
 
-  const { comparison, slug, sidebarComparisons, nextStepChips, underVerdictChips, videoMeta, hasSelfHostedVideo, jsonLd, claimReviewJsonLd } = props;
+  const { comparison, slug, sidebarComparisons, nextStepChips, underVerdictChips, uxReview, videoMeta, hasSelfHostedVideo, jsonLd, claimReviewJsonLd } = props;
 
   const winnerSide = (() => {
     const wn = comparison.quickAnswer?.winnerName;
@@ -1196,6 +1205,7 @@ export default function ComparisonPage(props: Props) {
         items={[
           ...(comparison.quickAnswer?.tldr || comparison.verdict || comparison.shortAnswer ? [{ id: "verdict", label: "Quick Answer" }] : []),
           ...(comparison.keyDifferences.length > 0 ? [{ id: "key-differences", label: "Key Differences" }] : []),
+          ...(uxReview ? [{ id: "user-experience", label: "User Experience" }] : []),
           ...(comparison.attributes.length > 0 ? [{ id: "key-facts", label: "Key Facts" }] : []),
           ...(comparison.attributes.length > 0 ? [{ id: "comparison-table", label: "Comparison Table" }] : []),
           { id: "pros-cons", label: "Pros & Cons" },
@@ -1242,7 +1252,7 @@ export default function ComparisonPage(props: Props) {
       <ComparisonHero comparison={comparison} />
 
       {/* Quick section jump nav — always visible, complements the scroll-triggered sticky bar */}
-      <QuickSectionNav winnerName={comparison.quickAnswer?.winnerName || undefined} />
+      <QuickSectionNav key={slug} winnerName={comparison.quickAnswer?.winnerName || undefined} />
 
       {/* Citation Stats Bar */}
       {comparison.citationStats && <CitationStatsBar stats={comparison.citationStats} />}
@@ -1386,6 +1396,8 @@ export default function ComparisonPage(props: Props) {
         />
       )}
 
+      {/* How each product looks and feels to use (software pages only) */}
+      {uxReview && <UxReviewSection key={slug} review={uxReview} slug={slug} />}
 
       {/* ROO-29: mid-page next-step compare chips — bounce recovery (E6 slot) */}
       <FocusedCompareSlot>
