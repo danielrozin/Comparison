@@ -20,7 +20,7 @@ import type { EditorialComparison } from "./types";
  *   operating time each day; size tankless units by peak demand, larger in colder climates.
  * No government source gives a purchase or install price, so the page gives none. Federal tax credits
  * listed by ENERGY STAR ran through December 31, 2025, so they're not offered as current.
- * winnerName null. No affiliate links.
+ * Category moved from "general" (no category page) to "products". winnerName null. No affiliate links.
  */
 
 const PUBLISHED = "2026-08-26T16:48:47.631Z";
@@ -83,7 +83,7 @@ const BUILT = buildEditorialComparison({
   shortAnswer: SHORT_ANSWER,
   verdict:
     "Tankless is the better long-term choice for most small and medium households: the Department of Energy puts its saving at 24%-34% for homes using up to 41 gallons of hot water a day, and its life at more than 20 years. A tank is the better fit when several showers run at once, because one tankless unit may not keep up.\n\nFigures from the U.S. Department of Energy and ENERGY STAR, December 2026. Get installed quotes for both before deciding.",
-  category: "general",
+  category: "products",
   publishedAt: PUBLISHED,
   updatedAt: UPDATED,
   entities: [
@@ -107,7 +107,7 @@ const BUILT = buildEditorialComparison({
       imageUrl: null,
       entityType: "product",
       position: 1,
-      pros: ["24%-34% more efficient for lower-use homes", "Can last more than 20 years", "ENERGY STAR gas models save about $95 a year"],
+      pros: ["24%-34% more efficient for lower-use homes", "Can last more than 20 years", "ENERGY STAR gas models save about $95 a year", "No standby heat loss from a stored tank"],
       cons: ["Output limited to gallons a minute", "Busy homes may need two units", "Needs an installer's advice before buying"],
       bestFor: "Small and medium households that plan to stay",
     },

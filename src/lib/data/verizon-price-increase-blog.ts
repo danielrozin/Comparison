@@ -85,7 +85,7 @@ With four lines, Verizon's Unlimited Welcome is $30 a line. Check which perks yo
 
 ## What to do before January 7
 
-1. **Check your plan's name** in the My Verizon app, under your plan details.
+1. **Check your plan's name** in the My Verizon app.
 2. **Work out your new total** from the increase for your plan and your number of lines.
 3. **Compare it with a current plan** for the same number of lines, counting perks you use.
 4. **Switch only if it saves money** once perks and every line are counted.
