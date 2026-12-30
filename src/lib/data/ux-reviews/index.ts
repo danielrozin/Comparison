@@ -1,9 +1,24 @@
+import { ASANA_UX } from "./asana";
+import { CLICKUP_UX } from "./clickup";
 import { JIRA_UX } from "./jira";
+import { LINEAR_UX } from "./linear";
 import { MONDAY_COM_UX } from "./monday-com";
+import { NOTION_UX } from "./notion";
 import { UX_PAIRS } from "./pairs";
+import { SMARTSHEET_UX } from "./smartsheet";
+import { TRELLO_UX } from "./trello";
 import type { UxProfile, UxReview } from "./types";
 
-export const UX_PROFILES: readonly UxProfile[] = [JIRA_UX, MONDAY_COM_UX];
+export const UX_PROFILES: readonly UxProfile[] = [
+  ASANA_UX,
+  CLICKUP_UX,
+  JIRA_UX,
+  LINEAR_UX,
+  MONDAY_COM_UX,
+  NOTION_UX,
+  SMARTSHEET_UX,
+  TRELLO_UX,
+];
 
 const BY_SLUG: ReadonlyMap<string, UxProfile> = new Map(UX_PROFILES.map((p) => [p.slug, p]));
 

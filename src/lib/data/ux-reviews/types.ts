@@ -42,13 +42,16 @@ export interface UxImage extends UxMediaBase {
   src: string;
 }
 
+/** Plain layouts we draw ourselves. Generic on purpose: they copy no product's screen. */
+export type UxDrawing = "columns-board" | "task-list" | "sidebar-list" | "sheet" | "page-and-table";
+
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the
  * layout, with the maker's own video one press away.
  */
 export interface UxDrawingWithVideo extends UxMediaBase {
   kind: "drawing-video";
-  drawing: "columns-board";
+  drawing: UxDrawing;
   youtubeId: string;
   videoTitle: string;
 }
@@ -73,6 +76,11 @@ export interface UxPair {
   summary: string;
   /** What published user reviews say, in words. No scores: see pairs.ts. */
   reviewers?: { text: string; source: UxSource };
+  /**
+   * Only for pages kept in the database: the two products' slugs, so the tests
+   * can check both have a profile. Pages in editorial-compares/ don't need it.
+   */
+  databaseProducts?: [string, string];
 }
 
 export interface UxReview extends UxPair {

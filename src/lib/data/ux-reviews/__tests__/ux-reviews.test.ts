@@ -14,8 +14,8 @@ describe("getUxReview", () => {
   });
 
   it("is null when the page isn't listed, a product has no profile, or the products don't make a pair", () => {
-    expect(getUxReview("asana-vs-monday", ["asana", "monday-com"])).toBeNull();
-    expect(getUxReview("jira-vs-monday", ["jira", "asana"])).toBeNull();
+    expect(getUxReview("asana-vs-jira", ["asana", "jira"])).toBeNull();
+    expect(getUxReview("jira-vs-monday", ["jira", "a-product-without-a-profile"])).toBeNull();
     expect(getUxReview("jira-vs-monday", ["jira", "jira"])).toBeNull();
     expect(getUxReview("jira-vs-monday", ["jira", "monday-com", "asana"])).toBeNull();
     expect(getUxReview("jira-vs-monday", [])).toBeNull();
@@ -25,8 +25,11 @@ describe("getUxReview", () => {
 
 describe("the pages listed in pairs.ts", () => {
   it.each(Object.keys(UX_PAIRS))("%s shows the section with its own products", (slug) => {
-    const page = getEditorialComparison(slug);
-    expect(getUxReview(slug, page?.entities.map((e) => e.slug) ?? [])).not.toBeNull();
+    // A page is either in the repo or, marked with databaseProducts, in the database: never both.
+    const inRepo = getEditorialComparison(slug)?.entities.map((e) => e.slug);
+    const inDatabase = UX_PAIRS[slug].databaseProducts;
+    expect(Boolean(inRepo) !== Boolean(inDatabase)).toBe(true);
+    expect(getUxReview(slug, inRepo ?? inDatabase ?? [])).not.toBeNull();
   });
 });
 

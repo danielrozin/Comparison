@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   NBA_PREVIEW_COMPARE_SLUGS,
   NBA_PREVIEW_DEBATES,
@@ -15,6 +15,13 @@ import { getStaticProps } from "@/pages/compare/[slug]";
 type Ctx = Parameters<typeof getStaticProps>[0];
 
 describe("2026-27 NBA season preview blog", () => {
+  // getStaticProps looks up player pictures on Wikipedia and waits up to 5 seconds
+  // for each. Keep the network out, so a slow answer there can't time this test out.
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new Error("no network in this test"))));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
   it("publishes ten debate CTAs plus the more-debates links", () => {
     expect(NBA_SEASON_PREVIEW_ARTICLE.title).toBe("2026-27 NBA season preview: 10 debates");
     expect(NBA_SEASON_PREVIEW_ARTICLE.slug).toBe(NBA_SEASON_PREVIEW_BLOG_SLUG);
