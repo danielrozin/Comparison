@@ -70,7 +70,9 @@ The $5.49 is T-Mobile's Regulatory Programs and Telco Recovery Fee, charged on e
 | Six older plans, including Get More, Play More and Beyond Unlimited 1.0 and 2.0 | $1 a month | 50 GB |
 | Get More 3.0 and 4.0, Play More 3.0 and 4.0, One Unlimited for iPhone | $5 a month | 100 GB |
 
-*Table: Verizon's price adjustment notice; [the full list of plans](/blog/verizon-price-increase-older-plans). Tablets, watches and other connected devices don't change, and neither do Verizon's current Unlimited and Simplicity plans.*
+*Table: Verizon's price adjustment notice. Tablets, watches and other connected devices don't change, and neither do Verizon's current Unlimited and Simplicity plans.*
+
+Every plan affected is listed in [Verizon's price increase on older plans](/blog/verizon-price-increase-older-plans).
 
 You don't have to do anything to keep your plan. If the new price is more than a current plan for the same lines, you can switch in the My Verizon app.
 
