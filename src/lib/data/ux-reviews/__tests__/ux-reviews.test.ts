@@ -1,0 +1,69 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { getUxReview, UX_PROFILES } from "..";
+import { getEditorialComparison } from "@/lib/data/editorial-compares";
+import { UX_PAIRS } from "../pairs";
+import { UX_TOPICS } from "../types";
+
+describe("getUxReview", () => {
+  it("returns both products in the page's own order", () => {
+    const names = (slugs: string[]) => getUxReview("jira-vs-monday", slugs)?.products.map((p) => p.name);
+    expect(names(["jira", "monday-com"])).toEqual(["Jira", "Monday.com"]);
+    expect(names(["monday-com", "jira"])).toEqual(["Monday.com", "Jira"]);
+  });
+
+  it("is null when the page isn't listed, a product has no profile, or the products don't make a pair", () => {
+    expect(getUxReview("asana-vs-monday", ["asana", "monday-com"])).toBeNull();
+    expect(getUxReview("jira-vs-monday", ["jira", "asana"])).toBeNull();
+    expect(getUxReview("jira-vs-monday", ["jira", "jira"])).toBeNull();
+    expect(getUxReview("jira-vs-monday", ["jira", "monday-com", "asana"])).toBeNull();
+    expect(getUxReview("jira-vs-monday", [])).toBeNull();
+    expect(getUxReview("constructor", ["jira", "monday-com"])).toBeNull();
+  });
+});
+
+describe("the pages listed in pairs.ts", () => {
+  it.each(Object.keys(UX_PAIRS))("%s shows the section with its own products", (slug) => {
+    const page = getEditorialComparison(slug);
+    expect(getUxReview(slug, page?.entities.map((e) => e.slug) ?? [])).not.toBeNull();
+  });
+});
+
+describe("user experience profiles", () => {
+  it("has one profile per product", () => {
+    const slugs = UX_PROFILES.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it.each(UX_PROFILES.map((p) => [p.name, p] as const))("%s: every note names a source, and no source is unused", (_, p) => {
+    const used = new Set<string>();
+    for (const { key } of UX_TOPICS) {
+      expect(p.notes[key].text.trim()).not.toBe("");
+      expect(p.notes[key].sources.length).toBeGreaterThan(0);
+      for (const id of p.notes[key].sources) {
+        expect(p.sources[id], `${p.slug}.${key} -> ${id}`).toBeDefined();
+        used.add(id);
+      }
+    }
+    expect([...used].sort()).toEqual(Object.keys(p.sources).sort());
+    for (const source of Object.values(p.sources)) expect(source.url).toMatch(/^https:\/\//);
+    expect(p.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it.each(UX_PROFILES.map((p) => [p.name, p] as const))("%s: its picture is credited, described and allowed in next.config", (_, p) => {
+    expect(p.media.alt.length).toBeGreaterThan(20);
+    expect(p.media.credit.url).toMatch(/^https:\/\//);
+    if (p.media.kind !== "image") return;
+    const { hostname, pathname } = new URL(p.media.src);
+    const config = readFileSync(path.resolve(process.cwd(), "next.config.ts"), "utf8");
+    const allowed = config.match(new RegExp(`hostname: "${hostname}", pathname: "([^"*]+)\\*\\*"`))?.[1];
+    expect(allowed).toBeDefined();
+    expect(pathname.startsWith(allowed!)).toBe(true);
+  });
+
+  it("prints no review-site scores", () => {
+    const text = JSON.stringify([UX_PROFILES.map((p) => [p.feel, p.notes]), Object.values(UX_PAIRS)]);
+    expect(text).not.toMatch(/\b\d(\.\d)?\s*(\/|out of)\s*(5|10)\b/);
+  });
+});

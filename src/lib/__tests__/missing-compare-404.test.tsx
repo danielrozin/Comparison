@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const getTrendingComparisons = vi.fn();
@@ -178,11 +178,14 @@ describe("missing-compare 404 client resolve", () => {
     const builder = await screen.findByTestId("on-demand-builder");
     expect(builder).toHaveAttribute("data-slug", "deel-vs-remote");
     expect(screen.queryByText("See Pro pricing")).not.toBeInTheDocument();
-    expect(trackMissingComparisonLanding).toHaveBeenCalledWith({
-      slug: "deel-vs-remote",
-      referrer_type: "search_engine",
-      mode: "build",
-    });
+    // The event is sent in an effect that runs just after the builder appears.
+    await waitFor(() =>
+      expect(trackMissingComparisonLanding).toHaveBeenCalledWith({
+        slug: "deel-vs-remote",
+        referrer_type: "search_engine",
+        mode: "build",
+      }),
+    );
     Object.defineProperty(document, "referrer", { value: "", configurable: true });
   });
 

@@ -11,14 +11,14 @@ export const JIRA_VS_MONDAY = buildMondayClusterPage({
   a: {
     slug: "jira",
     name: "Jira",
-    shortDesc: "Atlassian's issue and sprint tracker, free for up to 10 people.",
+    shortDesc: "Atlassian's work and sprint tracker, free for up to 10 people.",
     pros: [
       "Free for up to 10 people, with backlog, board and timeline",
       "Standard is $8.48 a person and drops as teams grow",
       "250 GB of storage on Standard, unlimited on Premium",
     ],
     cons: [
-      "Built around software work: issues, backlogs and releases",
+      "Built around software teams: backlogs, sprints and releases",
       "Planning across teams needs Premium, $15.56",
     ],
     bestFor: "Software teams, especially those of 10 or fewer",
@@ -117,7 +117,7 @@ If Jira feels heavy, look at [Linear vs Monday.com](/compare/linear-vs-monday). 
     ],
     [
       "Which is easier for non-technical teams, Jira or Monday.com?",
-      "Monday.com. Its boards are rows, columns and colored statuses that suit any kind of work. Jira uses software terms such as issues, epics and releases, which take longer to learn if you don't build software.",
+      "Monday.com. Its boards are rows, columns and colored statuses that suit any kind of work. Jira uses software terms such as work items, epics and releases, which take longer to learn if you don't build software.",
     ],
     [
       "How many automations do Jira and Monday.com allow?",
