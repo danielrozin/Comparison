@@ -41,6 +41,10 @@ describe("applyProvisionalPromotion", () => {
       data: expect.objectContaining({ status: "published", contentScore: 70 }),
     });
     expect(indexNow).toHaveBeenCalledWith("/compare/canoe-vs-kayak", "promote-provisional");
+    // The day it goes public is its publish date, so the page does not read as an update.
+    const data = updateMany.mock.calls[0][0].data;
+    expect(data.publishedAt).toBeInstanceOf(Date);
+    expect(data.updatedAt).toEqual(data.publishedAt);
   });
 
   it("does not queue IndexNow when the recheck leaves the page provisional (noindex)", async () => {
@@ -52,6 +56,7 @@ describe("applyProvisionalPromotion", () => {
       content: {},
     });
     expect(indexNow).not.toHaveBeenCalled();
+    expect(updateMany.mock.calls[0][0].data).not.toHaveProperty("publishedAt");
   });
 
   it("does not revive a row that left provisional before the write", async () => {

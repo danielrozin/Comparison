@@ -10,6 +10,9 @@ import { comparisonSlug } from "@/lib/utils/slugify";
 
 const CACHE_TTL_OPPORTUNITIES = 300; // 5 min
 
+/** Rows written at the same time. The connection pool holds 10 (see db/prisma). */
+const STORE_AT_ONCE = 8;
+
 /**
  * Store discovered keyword opportunities in the database
  * Deduplicates by keyword, updates if existing
@@ -26,7 +29,7 @@ export async function storeKeywordOpportunities(
   let created = 0;
   let updated = 0;
 
-  for (const opp of opportunities) {
+  const store = async (opp: DiscoveredOpportunity) => {
     const result = await prisma.keywordOpportunity.upsert({
       where: { keyword: opp.keyword },
       update: {
@@ -64,6 +67,13 @@ export async function storeKeywordOpportunities(
     } else {
       updated++;
     }
+  };
+  // A daily run stores about 1,150 rows. In small groups, so that it neither
+  // waits for each row nor empties the database connection pool.
+  // Two writes of one keyword in the same group would collide, so the last wins.
+  const unique = [...new Map(opportunities.map((opp) => [opp.keyword, opp])).values()];
+  for (let i = 0; i < unique.length; i += STORE_AT_ONCE) {
+    await Promise.all(unique.slice(i, i + STORE_AT_ONCE).map(store));
   }
 
   // Invalidate cached opportunity lists after store

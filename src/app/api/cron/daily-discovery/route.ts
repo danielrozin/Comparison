@@ -6,7 +6,14 @@ import { storeKeywordOpportunities } from "@/lib/services/keyword-service";
 import { parseComparisonKeyword, scoreOpportunity } from "@/lib/dataforseo/keyword-discovery";
 import type { DiscoveredOpportunity } from "@/lib/dataforseo/keyword-discovery";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
+
+/**
+ * DataForSEO answers a seed in about a second, and allows 30 requests at once.
+ * If every one of the 35 seeds hangs, that is 7 groups of 12s: 84 of the 120.
+ */
+const SEEDS_AT_ONCE = 5;
+const SEED_TIMEOUT_MS = 12_000;
 
 /**
  * GET /api/cron/daily-discovery
@@ -67,7 +74,7 @@ export async function GET(request: NextRequest) {
 
   // Query DataForSEO for each seed
   let seedsQueried = 0;
-  for (const seed of seeds) {
+  const querySeed = async (seed: string) => {
     try {
       const res = await fetch("https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_suggestions/live", {
         method: "POST",
@@ -80,11 +87,12 @@ export async function GET(request: NextRequest) {
           filters: [["keyword_info.search_volume", ">", 500]],
           order_by: ["keyword_info.search_volume,desc"],
         }]),
+        signal: AbortSignal.timeout(SEED_TIMEOUT_MS),
       });
 
       if (!res.ok) {
         allErrors.push(`Seed "${seed}": HTTP ${res.status}`);
-        continue;
+        return;
       }
 
       const data = await res.json();
@@ -111,6 +119,10 @@ export async function GET(request: NextRequest) {
       allErrors.push(msg);
       console.error(msg);
     }
+  };
+  // One after another, the seeds alone took 27 to 49 of the 60 seconds.
+  for (let i = 0; i < seeds.length; i += SEEDS_AT_ONCE) {
+    await Promise.all(seeds.slice(i, i + SEEDS_AT_ONCE).map(querySeed));
   }
 
   // Deduplicate

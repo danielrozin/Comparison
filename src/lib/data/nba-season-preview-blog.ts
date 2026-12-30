@@ -8,6 +8,7 @@
  */
 
 import type { BlogArticle } from "@/lib/services/blog-generator";
+import { VERIZON_PRICE_ARTICLE } from "@/lib/data/verizon-price-increase-blog";
 import { IMAX_DOLBY_ARTICLE, IMAX_DOLBY_BLOG_SLUG } from "@/lib/data/imax-dolby-blog";
 import { IPHONE_DUO_ARTICLE } from "@/lib/data/iphone-duo-blog";
 import { CASHIERS_CHECK_ARTICLE, CASHIERS_CHECK_BLOG_SLUG } from "@/lib/data/cashiers-check-blog";
@@ -17,6 +18,7 @@ import { ANTIMALWARE_SERVICE_EXECUTABLE_ARTICLE } from "@/lib/data/antimalware-s
 import { BEST_CLOUD_PLATFORMS_ARTICLE, BEST_CLOUD_PLATFORMS_BLOG_SLUG } from "@/lib/data/best-cloud-platforms-blog";
 import { MACBOOK_PRO_WEIGHT_ARTICLE, MACBOOK_PRO_WEIGHT_BLOG_SLUG } from "@/lib/data/macbook-pro-weight-blog";
 import { MACBOOK_AIR_WEIGHT_ARTICLE, MACBOOK_AIR_WEIGHT_BLOG_SLUG } from "@/lib/data/macbook-air-weight-blog";
+import { MACBOOK_PRO_THICKNESS_ARTICLE, MACBOOK_PRO_THICKNESS_BLOG_SLUG } from "@/lib/data/macbook-pro-thickness-blog";
 import { SHOPIFY_WOO_SQUARESPACE_ARTICLE, SHOPIFY_WOO_SQUARESPACE_BLOG_SLUG } from "@/lib/data/shopify-woocommerce-squarespace-blog";
 import { COMPARE_CAR_INSURANCE_QUOTES_ARTICLE } from "@/lib/data/compare-car-insurance-quotes-blog";
 import { NAVIGATION_APPS_ARTICLE, NAVIGATION_APPS_BLOG_SLUG } from "@/lib/data/navigation-apps-blog";
@@ -29,6 +31,7 @@ import { CHEAPEST_CAR_INSURANCE_ARTICLE, CHEAPEST_CAR_INSURANCE_BLOG_SLUG } from
 import { KDENLIVE_SHOTCUT_RESOLVE_ARTICLE } from "@/lib/data/kdenlive-shotcut-resolve-blog";
 import { FREE_WORD_ALTERNATIVE_MAC_ARTICLE } from "@/lib/data/free-word-alternative-mac-blog";
 import { BEST_STREAMING_2026_ARTICLE, BEST_STREAMING_2026_BLOG_SLUG } from "@/lib/data/best-streaming-2026-blog";
+import { DISNEY_PLUS_VS_PEACOCK_ARTICLE, DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG } from "@/lib/data/disney-plus-vs-peacock-blog";
 import { BEST_FOOD_DELIVERY_ARTICLE, BEST_FOOD_DELIVERY_BLOG_SLUG } from "@/lib/data/best-food-delivery-apps-blog";
 import { CHASE_CAPITAL_ONE_ARTICLE, CHASE_CAPITAL_ONE_BLOG_SLUG } from "@/lib/data/chase-capital-one-blog";
 import { MARCUS_HYSA_ARTICLE, MARCUS_HYSA_BLOG_SLUG } from "@/lib/data/marcus-hysa-blog";
@@ -55,6 +58,14 @@ import { COURSE_PLATFORM_COST_ARTICLE } from "@/lib/data/course-platform-cost-bl
 import { NEWSLETTER_PLATFORM_COSTS_ARTICLE } from "@/lib/data/newsletter-platform-costs-blog";
 import { LLC_FORMATION_COST_ARTICLE } from "@/lib/data/llc-formation-cost-blog";
 import { BUDGETING_APP_COSTS_ARTICLE } from "@/lib/data/budgeting-app-costs-blog";
+import { BABBEL_COST_ARTICLE } from "@/lib/data/babbel-cost-blog";
+import { PS5_OR_XBOX_ARTICLE } from "@/lib/data/ps5-or-xbox-blog";
+import { ARC_ALTERNATIVES_ARTICLE } from "@/lib/data/arc-alternatives-blog";
+import { ZERO_BASED_BUDGETING_ARTICLE } from "@/lib/data/zero-based-budgeting-apps-blog";
+import { TAX_BRACKETS_ARTICLE } from "@/lib/data/tax-brackets-blog";
+import { HULU_LIVE_SPORTS_ARTICLE, HULU_LIVE_SPORTS_BLOG_SLUG } from "@/lib/data/hulu-live-sports-blog";
+import { YOUTUBE_TV_PRICE_ARTICLE } from "@/lib/data/youtube-tv-price-increase-blog";
+import { MS_TODO_ALTERNATIVES_ARTICLE } from "@/lib/data/microsoft-to-do-alternatives-blog";
 
 export const NBA_SEASON_PREVIEW_BLOG_SLUG = "2026-27-nba-season-preview-10-debates";
 
@@ -180,6 +191,7 @@ export const NBA_SEASON_PREVIEW_ARTICLE: BlogArticle = {
 
 const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   NBA_SEASON_PREVIEW_ARTICLE,
+  VERIZON_PRICE_ARTICLE,
   IPHONE_DUO_ARTICLE,
   GOOGLE_MAPS_ALTERNATIVES_ARTICLE,
   IMAX_DOLBY_ARTICLE,
@@ -191,6 +203,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   COMPARE_CAR_INSURANCE_QUOTES_ARTICLE,
   MACBOOK_PRO_WEIGHT_ARTICLE,
   MACBOOK_AIR_WEIGHT_ARTICLE,
+  MACBOOK_PRO_THICKNESS_ARTICLE,
   SHOPIFY_WOO_SQUARESPACE_ARTICLE,
   NAVIGATION_APPS_ARTICLE,
   BEST_ACCOUNTING_FREELANCERS_ARTICLE,
@@ -201,6 +214,7 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   KDENLIVE_SHOTCUT_RESOLVE_ARTICLE,
   FREE_WORD_ALTERNATIVE_MAC_ARTICLE,
   BEST_STREAMING_2026_ARTICLE,
+  DISNEY_PLUS_VS_PEACOCK_ARTICLE,
   BEST_FOOD_DELIVERY_ARTICLE,
   CHASE_CAPITAL_ONE_ARTICLE,
   MARCUS_HYSA_ARTICLE,
@@ -227,6 +241,14 @@ const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   NEWSLETTER_PLATFORM_COSTS_ARTICLE,
   LLC_FORMATION_COST_ARTICLE,
   BUDGETING_APP_COSTS_ARTICLE,
+  BABBEL_COST_ARTICLE,
+  PS5_OR_XBOX_ARTICLE,
+  ARC_ALTERNATIVES_ARTICLE,
+  ZERO_BASED_BUDGETING_ARTICLE,
+  TAX_BRACKETS_ARTICLE,
+  HULU_LIVE_SPORTS_ARTICLE,
+  YOUTUBE_TV_PRICE_ARTICLE,
+  MS_TODO_ALTERNATIVES_ARTICLE,
 ];
 
 /**
@@ -241,6 +263,7 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   BEST_CLOUD_PLATFORMS_BLOG_SLUG,
   MACBOOK_PRO_WEIGHT_BLOG_SLUG,
   MACBOOK_AIR_WEIGHT_BLOG_SLUG,
+  MACBOOK_PRO_THICKNESS_BLOG_SLUG,
   SHOPIFY_WOO_SQUARESPACE_BLOG_SLUG,
   NAVIGATION_APPS_BLOG_SLUG,
   BEST_ACCOUNTING_FREELANCERS_BLOG_SLUG,
@@ -250,6 +273,7 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   MARVEL_MOVIES_RANKED_BLOG_SLUG,
   // Dec 2026: top-traffic keeper rewrites (answer-first, sourced, FAQ).
   BEST_STREAMING_2026_BLOG_SLUG,
+  DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG,
   BEST_FOOD_DELIVERY_BLOG_SLUG,
   CHASE_CAPITAL_ONE_BLOG_SLUG,
   MARCUS_HYSA_BLOG_SLUG,
@@ -271,6 +295,7 @@ const REPO_BLOG_DB_OVERRIDE_SLUGS: ReadonlySet<string> = new Set([
   BEST_PASSWORD_MANAGERS_BLOG_SLUG,
   BEST_LIVE_TV_BLOG_SLUG,
   AMEX_ZELLE_BLOG_SLUG,
+  HULU_LIVE_SPORTS_BLOG_SLUG,
 ]);
 
 export function findRepoBlogOverride(slug: string): BlogArticle | null {

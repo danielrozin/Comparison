@@ -21,7 +21,7 @@ describe("iphone-duo-features blog (ROO-272)", () => {
 
   it("leads with the answer, leaves labels to the template, and avoids source-talk", () => {
     const text = IPHONE_DUO_ARTICLE.content;
-    expect(text.startsWith("**Updated Oct 2026.**")).toBe(true);
+    expect(text.startsWith("**Updated Dec 2026.**")).toBe(true);
     expect(text.slice(0, 600)).toMatch(/first foldable iPhone/);
     expect(text.slice(0, 600)).toMatch(/folds like a book/);
     expect(text.slice(0, 600)).toMatch(/has not announced a flip-style iPhone/);

@@ -11,6 +11,9 @@
  *   help.rocketmoney.com: Premium+ monthly only; bill negotiation Premium+ only from 2 Nov 2026.
  * - everydollar.help.ramseysolutions.com: Premium $17.99/month or $79.99/year. Trial length conflicts on
  *   that help article (14-day vs 4-day), so no length is stated.
+ * Refreshed 25 December 2026: EveryDollar's help article and ramseysolutions.com/money/everydollar both
+ *   give a 14-day Premium trial for new users (the "4-day" read on 23 Dec was the article's link markup
+ *   splitting "14"); free version with manual entry added; links to the new YNAB compares.
  * Yearly totals for monthly billing are our arithmetic. No affiliate links.
  */
 
@@ -19,11 +22,13 @@ import type { BlogArticle } from "@/lib/services/blog-generator";
 export const BUDGETING_APP_COSTS_BLOG_SLUG = "how-much-do-budgeting-apps-cost";
 
 const PUBLISHED_AT = "2026-12-23T00:00:00Z";
+const UPDATED_AT = "2026-12-25T00:00:00Z";
 
 const YNAB_PRICING = "https://www.ynab.com/pricing";
 const MONARCH_PRICING = "https://www.monarch.com/pricing";
 const COPILOT_PRICING = "https://copilot.money/pricing/";
 const ROCKET_COST = "https://www.rocketmoney.com/learn/personal-finance/how-much-does-rocket-money-cost";
+const EVERYDOLLAR_HOME = "https://www.ramseysolutions.com/money/everydollar";
 const EVERYDOLLAR_COST = "https://everydollar.help.ramseysolutions.com/hc/en-us/articles/21544207900685-EveryDollar-Premium-Subscription-Cost";
 
 export const BUDGETING_APP_COSTS_FAQS = [
@@ -40,7 +45,7 @@ export const BUDGETING_APP_COSTS_FAQS = [
   {
     question: "What is the cheapest budgeting app?",
     answer:
-      "Rocket Money's free plan costs nothing and tracks subscriptions and spending. Among paid plans billed yearly, EveryDollar Premium ($79.99) and Monarch Core ($99.99) cost the least, as of December 2026.",
+      "Rocket Money's free plan tracks subscriptions and spending, and EveryDollar's free version is a full zero-based budget if you enter transactions yourself. Among paid plans billed yearly, EveryDollar Premium ($79.99) and Monarch Core ($99.99) cost the least, as of December 2026.",
   },
   {
     question: "Is it cheaper to pay for a budgeting app yearly?",
@@ -54,14 +59,15 @@ export const BUDGETING_APP_COSTS_FAQS = [
   },
 ];
 
-const CONTENT = `**Updated December 23, 2026.** Most budgeting apps cost **$80 to $110 a year** if you pay yearly, and nearly **$180 a year** if you pay monthly. Rocket Money is the one with a useful free plan. The cheapest paid plans billed yearly are **EveryDollar Premium at $79.99** and **Monarch Core at $99.99**; YNAB and Copilot are both **$109**.
+const CONTENT = `**Updated December 25, 2026.** Most budgeting apps cost **$80 to $110 a year** if you pay yearly, and nearly **$180 a year** if you pay monthly. Rocket Money and EveryDollar both have free versions. The cheapest paid plans billed yearly are **EveryDollar Premium at $79.99** and **Monarch Core at $99.99**; YNAB and Copilot are both **$109**.
 
 ## Price of each app
 
 | App and plan | Paid yearly | Paid monthly | Free trial |
 | --- | --- | --- | --- |
 | Rocket Money Free | $0 | $0 | Free plan |
-| EveryDollar Premium | $79.99 | $17.99 a month | Yes, for new users |
+| EveryDollar (free version) | $0 | $0 | Free, enter transactions yourself |
+| EveryDollar Premium | $79.99 | $17.99 a month | 14 days, new users |
 | Monarch Core | $99.99 | $14.99 a month | First week |
 | YNAB | $109 | $14.99 a month | 34 days |
 | Copilot | $109 (limited time, normally $119) | Not published in its pricing text | 1 month |
@@ -69,9 +75,9 @@ const CONTENT = `**Updated December 23, 2026.** Most budgeting apps cost **$80 t
 | Rocket Money Premium+ | Not offered | $15 a month | None listed |
 | Monarch Plus | $199.99 | Not offered | 7 days |
 
-*Table: list prices in US dollars before tax, read on each company's own pricing or help pages December 22-23, 2026.*
+*Table: list prices in US dollars before tax, read on each company's own pricing or help pages December 22-25, 2026.*
 
-Sources: [YNAB pricing](${YNAB_PRICING}), [Monarch pricing](${MONARCH_PRICING}), [Copilot pricing](${COPILOT_PRICING}), [Rocket Money cost](${ROCKET_COST}), [EveryDollar Premium cost](${EVERYDOLLAR_COST}).
+Sources: [YNAB pricing](${YNAB_PRICING}), [Monarch pricing](${MONARCH_PRICING}), [Copilot pricing](${COPILOT_PRICING}), [Rocket Money cost](${ROCKET_COST}), [EveryDollar](${EVERYDOLLAR_HOME}), [EveryDollar Premium cost](${EVERYDOLLAR_COST}).
 
 ## What paying monthly really costs
 
@@ -91,13 +97,13 @@ If you plan to stick with an app, use the free trial to decide, then pay yearly.
 
 - **YNAB ($109 a year):** a strict zero-based method where every dollar you already have gets a job. One subscription covers up to six people, and college students get a free year. See [YNAB vs Monarch](/compare/ynab-vs-monarch-money).
 - **Monarch Core ($99.99 a year):** budgets, investments and net worth in one app, on web, iOS and Android, with free household logins. Plus ($199.99) adds forecasting and business tracking.
-- **Copilot ($109 a year):** one plan for iPhone, iPad, Mac and the web, for up to 3 people. No Android app is listed. See [Monarch vs Copilot](/compare/monarch-money-vs-copilot-money).
-- **Rocket Money (free, Premium typically $7 to $14 a month):** built around finding and cancelling subscriptions. Premium has its team cancel them for you. Since November 2, 2026, bill negotiation needs Premium+ at $15 a month. See [Monarch vs Rocket Money](/compare/monarch-money-vs-rocket-money).
-- **EveryDollar Premium ($79.99 a year):** Ramsey's zero-based budget app. Premium is for US users.
+- **Copilot ($109 a year):** one plan for iPhone, iPad, Mac and the web, for up to 3 people. No Android app is listed. See [Monarch vs Copilot](/compare/monarch-money-vs-copilot-money) and [Copilot vs YNAB](/compare/copilot-money-vs-ynab).
+- **Rocket Money (free, Premium typically $7 to $14 a month):** built around finding and cancelling subscriptions. Premium has its team cancel them for you. Since November 2, 2026, bill negotiation needs Premium+ at $15 a month. See [Monarch vs Rocket Money](/compare/monarch-money-vs-rocket-money) and [YNAB vs Rocket Money](/compare/ynab-vs-rocket-money).
+- **EveryDollar (free, Premium $79.99 a year):** Ramsey's zero-based budget app. The free version has you enter transactions yourself; Premium connects your bank and adds coaching, and is for US users. See [YNAB vs EveryDollar](/compare/ynab-vs-everydollar).
 
 ## Which one fits your budget
 
-1. **Spend nothing:** Rocket Money Free to see your subscriptions and spending.
+1. **Spend nothing:** Rocket Money Free to see your subscriptions and spending, or EveryDollar's free version for a zero-based budget you fill in by hand.
 2. **Lowest paid price:** EveryDollar Premium at $79.99 a year, or Monarch Core at $99.99 if you also want investments and net worth.
 3. **A strict plan for every dollar:** YNAB at $109 a year, free for a year if you're a college student.
 4. **An all-Apple household:** Copilot at $109 a year for up to 3 people.
@@ -120,6 +126,6 @@ export const BUDGETING_APP_COSTS_ARTICLE: BlogArticle = {
   status: "published",
   publishedAt: PUBLISHED_AT,
   createdAt: PUBLISHED_AT,
-  updatedAt: PUBLISHED_AT,
+  updatedAt: UPDATED_AT,
   viewCount: 0,
 };

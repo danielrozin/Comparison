@@ -62,10 +62,11 @@ const SIPRI_RELEASE =
 const WORLD_BANK_LE = "https://data.worldbank.org/indicator/SP.DYN.LE00.IN";
 const UNDP_HDI =
   "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Statistical_Annex_HDI_Trends_Table.pdf";
-const UBER_10K = "https://www.sec.gov/Archives/edgar/data/1543151/000154315125000008/uber-20241231.htm";
+const UBER_10K = "https://s23.q4cdn.com/407969754/files/doc_events/2026/May/04/2025-Annual-Report.pdf";
 const UBER_RELEASE =
-  "https://investor.uber.com/news-events/news/press-release-details/2025/Uber-Announces-Results-for-Fourth-Quarter-and-Full-Year-2024/";
-const LYFT_10K = "https://www.sec.gov/Archives/edgar/data/1759509/000175950925000025/lyft-20241231.htm";
+  "https://www.businesswire.com/news/home/20260204947622/en/Uber-Announces-Results-for-Fourth-Quarter-and-Full-Year-2025";
+const LYFT_10K =
+  "https://d1io3yog0oux5.cloudfront.net/_2027c2069873875dd570b95b37295382/lyft/db/3723/35179/annual_report/Lyft+Annual+Report+2025.pdf";
 const SONY_PS5 =
   "https://blog.playstation.com/archive/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs";
 const XBOX_SPECS = "https://www.xbox.com/en-US/consoles/xbox-series-x";
@@ -111,8 +112,8 @@ export const JP_LIFE = "84.04 years, World Bank 2024";
 export const CN_LIFE = "78.02 years, World Bank 2024";
 export const JP_HDI = "0.925, Very high, rank 23, UNDP HDR 2025 (2023)";
 export const CN_HDI = "0.797, High, rank 78, UNDP HDR 2025 (2023)";
-export const UBER_REVENUE = "$43.978 billion, FY2024";
-export const LYFT_REVENUE = "$5.786 billion, FY2024";
+export const UBER_REVENUE = "$52.017 billion, FY2025";
+export const LYFT_REVENUE = "$6.316 billion, FY2025";
 export const PS5_GPU = "10.3 TFLOPS, Sony";
 export const XBOX_GPU = "12 TFLOPS, Xbox";
 export const PS5_DRIVE = "825GB SSD (drive size, not usable space), Sony";
@@ -366,9 +367,9 @@ export const LYFT_UBER_SCORECARD = pack(
     ),
   ],
   [
-    { name: "Uber FY2024 Form 10-K", url: UBER_10K },
-    { name: "Uber FY2024 results press release", url: UBER_RELEASE },
-    { name: "Lyft FY2024 Form 10-K", url: LYFT_10K },
+    { name: "Uber 2025 Annual Report (Form 10-K)", url: UBER_10K },
+    { name: "Uber Q4 and full-year 2025 results", url: UBER_RELEASE },
+    { name: "Lyft 2025 Annual Report (Form 10-K)", url: LYFT_10K },
   ],
 );
 

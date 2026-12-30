@@ -10,7 +10,8 @@ import { usePaidAffiliateHref } from "@/lib/hooks/usePaidAffiliateHref";
 import { COMPARE_NEXT_SOFT_HREF } from "@/lib/data/compare-next-constants";
 import { affiliateCtaLabel } from "@/lib/affiliate/affiliate-cta-label";
 import type { CompareNextStepChip } from "@/components/comparison/CompareNextStepCTA";
-import { AffiliateDisclosure } from "./AffiliateDisclosure";
+import { TRACKED_PARTNERS, affiliateRel } from "@/lib/affiliate/programs";
+import { AffiliateDisclosure, PartnerDisclosure } from "./AffiliateDisclosure";
 
 /**
  * Compact affiliate / next-compare action that shares a card with
@@ -63,6 +64,8 @@ export function CompareUnderVerdictNextStep({
     commercial.length > 0 &&
     commercial.every((entity) => commercialLink(entity)?.partner === "amazon");
   const anyAmazon = commercial.some((entity) => commercialLink(entity)?.partner === "amazon");
+  // Approved partner programs (Wix, Hostinger…) need their own plain disclosure.
+  const anyTracked = commercial.some((entity) => TRACKED_PARTNERS.has(commercialLink(entity)?.partner ?? ""));
   const rowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -121,7 +124,7 @@ export function CompareUnderVerdictNextStep({
               />
             ))}
           </div>
-          {anyAmazon ? <AffiliateDisclosure /> : null}
+          {anyAmazon ? <AffiliateDisclosure /> : anyTracked ? <PartnerDisclosure /> : null}
         </div>
       ) : (
         <FallbackNextStep slug={slug} chips={chips} />
@@ -153,7 +156,7 @@ function CommercialNextStep({
     <a
       href={href}
       target="_blank"
-      rel="noopener noreferrer nofollow sponsored"
+      rel={affiliateRel(link.partner)}
       aria-label={named ? label : `${label} — ${entity.name}`}
       data-entity={entity.name}
       className={`inline-flex max-w-full items-center justify-center gap-1.5 min-h-11 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-primary-600 hover:bg-primary-700 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 ${

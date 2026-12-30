@@ -994,328 +994,75 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
     ],
     "retiredClaims": ["55.9 million", "46 million", "60 million", "dependent on your content preferences"]
   },
+  // The page itself is now in editorial-compares; this entry keeps it in the corrections log.
   "netflix-vs-peacock-comparison-2026": {
-    "keyDifferences": {
-      "Monthly Premium Cost": {
-        "entityAValue": "$8.99 (with ads) - $26.99 (Premium)",
-        "entityBValue": "$12.99 (with ads) - $19.99 (Premium Plus)"
-      },
-      "Maximum Streaming Quality": {
-        "entityBValue": "1080p HD (4K on select live events)"
-      },
-      "Free Tier Availability": {
-        "entityBValue": "No free tier for new users (ended 2023)",
-        "winner": "tie"
-      },
-      "Simultaneous Streams": {
-        "entityAValue": "2-4 depending on plan tier",
-        "entityBValue": "3 simultaneous streams (all tiers)",
-        "winner": "tie"
-      },
-      "Live Sports/Events": {
-        "entityAValue": "Limited (WWE Raw, NFL Christmas, MLB events)",
-        "entityBValue": "Extensive (NFL, NBA, Premier League)"
-      }
-    },
-    "attributes": {
-      "scorecard-maximum-quality-streaming": {
-        "Peacock": {
-          "valueText": "1080p HD (4K on select live events)"
-        }
-      },
-      "scorecard-availability-free-tier": {
-        "Peacock": {
-          "valueText": "No free tier for new users (ended 2023)"
-        }
-      },
-      "simultaneous-streams": {
-        "Netflix": {
-          "valueText": "2-4 (tier dependent)"
-        },
-        "Peacock": {
-          "valueText": "3 (all plans)",
-          "valueNumber": 3
-        }
-      },
-      "scorecard-events-live-sports": {
-        "Netflix": {
-          "valueText": "Limited (WWE Raw, NFL Christmas, MLB events)"
-        },
-        "Peacock": {
-          "valueText": "Extensive (NFL, NBA, Premier League)"
-        }
-      },
-      "monthly-price-ad-free-": {
-        "Netflix": {
-          "valueText": "$19.99",
-          "valueNumber": 19.99
-        }
-      },
-      "subscribers": {
-        "Netflix": {
-          "valueText": "325M+",
-          "valueNumber": 325000000
-        }
-      },
-      "entry-level-monthly-price": {
-        "Netflix": {
-          "valueText": "$8.99",
-          "valueNumber": 8.99
-        }
-      },
-      "premium-ad-free-tier-price": {
-        "Netflix": {
-          "valueText": "$26.99",
-          "valueNumber": 26.99
-        }
-      },
-      "live-sports-content": {
-        "Netflix": {
-          "valueText": "WWE Raw, NFL Christmas Day, MLB Opening Night & Home Run Derby"
-        }
-      }
-    },
-    "prosCons": {
-      "Netflix": {
-        "Premium tier at $22.99/month costs 91% more than Peacock Premium": "Premium tier at $26.99/month costs 35% more than Peacock Premium Plus",
-        "No free tier option; lowest ad-supported tier requires $6.99/month": "No free tier option; lowest ad-supported tier requires $8.99/month"
-      },
-      "Peacock": {
-        "Free ad-supported tier with no credit card required (900+ titles available)": "Budget Select plan at $8.99/month for NBC and Bravo library shows",
-        "Lowest Premium cost at $5.99/month with ads or $11.99 ad-free": "Premium at $12.99/month with ads or $19.99 ad-free (Premium Plus)",
-        "Extensive live sports: NFL, Premier League, WWE, Olympics, PGA Tour": "Extensive live sports: NFL, NBA, Premier League, Olympics, PGA Tour",
-        "4 simultaneous streams across all paid tiers": "3 simultaneous streams across all paid tiers",
-        "Maximum resolution capped at 1080p HD (no 4K option)": "Most content tops out at 1080p HD; 4K only for select live events",
-        "Free tier includes ads with limited content; most new releases behind paywall": "No free tier for new users since 2023; cheapest plan (Select) excludes live sports"
-      }
-    },
-    "faqAnswers": {
-      "Is Netflix cheaper than Peacock in 2026?": "It depends on the tier. Netflix's Standard with Ads plan costs $8.99 per month, the same as Peacock's Select plan, but Select excludes live sports and Peacock Originals; Peacock Premium with ads costs $12.99. Ad-free, Netflix costs $19.99 (Standard) to $26.99 (Premium), while Peacock Premium Plus costs $19.99. For sports fans, Peacock offers better value because Premium includes NFL, NBA and Premier League, which Netflix's standard subscription does not.",
-      "Which streaming service is better for watching live sports, Netflix or Peacock?": "Peacock is significantly better than Netflix for watching live sports. Peacock offers live coverage of NFL Sunday Night Football, 100+ NBA games, Premier League soccer, the Olympics and golf, making it a strong choice for sports fans. Netflix has been expanding into live sports events, including WWE Raw, NFL Christmas games, MLB's Opening Night and Home Run Derby, and boxing matches, but its live sports library remains limited compared to Peacock. For dedicated sports viewers who want consistent live coverage alongside on-demand entertainment, Peacock provides considerably more value in 2026.",
-      "What are the biggest updates to Netflix and Peacock in 2026?": "In 2026, Netflix raised US prices in March (Standard with Ads $8.99, Standard $19.99, Premium $26.99) and expanded live sports with MLB's Opening Night, Home Run Derby and Field of Dreams game alongside WWE Raw and NFL Christmas games. Peacock raised prices in August (Select $8.99, Premium $12.99, Premium Plus $19.99), aired its first full NBA season and posted back-to-back profitable quarters. Peacock reached 48 million paid subscribers in 2026, while Netflix last reported more than 325 million paid memberships."
-    },
-    "shortAnswer": "Netflix offers a larger global content library and superior streaming quality up to 4K, while Peacock pairs NBC shows with extensive live sports, and its top Premium Plus tier costs $84/year less than Netflix Premium on monthly billing, making it ideal for budget-conscious sports fans.",
-    "verdict": "Choose Netflix if you prioritize premium video quality (4K), the largest exclusive original content library, and don't mind paying for ad-free viewing. Choose Peacock if you want a cheaper ad-free top tier, live sports like NFL, NBA and Premier League, and NBC and Bravo shows; neither service offers a free tier to new users.",
-    "fanoutFaqs": [
-      {
-        "question": "Is Netflix or Peacock better for movies?",
-        "answer": "Netflix has the bigger film slate, releasing far more original movies than Peacock, whose film strength is Universal and DreamWorks titles after theaters. Choose Peacock if you want recent Universal releases; choose Netflix for volume and international films."
-      },
-      {
-        "question": "How much do Netflix and Peacock cost in 2026?",
-        "answer": "Netflix costs $8.99/month with ads, $19.99 for Standard or $26.99 for Premium, while Peacock costs $8.99 (Select), $12.99 (Premium) or $19.99 (Premium Plus). Only Netflix Premium includes 4K and four streams."
-      },
-      {
-        "question": "Does Netflix or Peacock have a free plan?",
-        "answer": "Neither Netflix nor Peacock offers a free plan to new US subscribers; Peacock closed its free tier to new sign-ups in January 2023. Some Xfinity, Walmart+ and Spectrum customers get Peacock Premium included."
-      }
-    ],
+    "checkedOn": "2026-12-26",
     "sources": [
       {
-        "claim": "Netflix $8.99 / $19.99 / $26.99 from March 2026; 4K Premium only",
-        "url": "https://applescoop.org/story/netflix-plans-prices-2026-standard-with-ads-standard-premium"
+        "claim": "Netflix plans: $8.99, $19.99 and $26.99 a month",
+        "url": "https://help.netflix.com/node/24926"
       },
       {
-        "claim": "Netflix March 2026 increase (Reuters/CNBC cited)",
-        "url": "https://theshowbizclinic.com/showbiz-news/netflix-raises-us-prices-second-time-in-year/"
+        "claim": "Netflix live events on every plan",
+        "url": "https://help.netflix.com/node/129840"
       },
       {
-        "claim": "Netflix 325M+ paid memberships",
-        "url": "https://marketintelligencetools.com/reports/netflix-statistics/"
+        "claim": "Five NFL games on Netflix in 2026",
+        "url": "https://www.netflix.com/tudum/articles/nfl-games-on-netflix"
       },
       {
-        "claim": "Netflix 2026 live events: WWE Raw, NFL Christmas, MLB",
-        "url": "https://help.netflix.com/en/node/129840"
-      },
-      {
-        "claim": "MLB on Netflix 2026",
+        "claim": "Baseball events on Netflix, 2026 to 2028",
         "url": "https://www.netflix.com/tudum/articles/mlb-netflix-opening-day-home-run-derby-field-of-dreams"
       },
       {
-        "claim": "Peacock Aug 2026 prices",
-        "url": "https://deadline.com/2026/08/peacock-raises-prices-across-plans-1237044536/"
+        "claim": "Peacock plans: $8.99, $12.99 and $19.99 a month",
+        "url": "https://www.peacocktv.com/help/article/how-much-does-a-peacock-subscription-cost"
       },
       {
-        "claim": "Peacock 3 concurrent streams",
+        "claim": "What Peacock Select leaves out",
+        "url": "https://www.peacocktv.com/upsell"
+      },
+      {
+        "claim": "Three streams at once on Peacock",
         "url": "https://www.peacocktv.com/help/article/how-many-streams-can-i-view-concurrently"
       },
       {
-        "claim": "Peacock free tier ended for new users Jan 2023; Xfinity/Walmart+/Spectrum include it",
-        "url": "https://www.cabletv.com/peacock/deals"
-      },
-      {
-        "claim": "Peacock 4K only for select live events",
-        "url": "https://www.peacocktv.com/blog/super-bowl-lx-winter-olympics-in-4k-on-peacock-nbc-details"
-      },
-      {
-        "claim": "Peacock 48M subs, profitable Q2/Q3 2026",
-        "url": "https://www.cnbc.com/2026/10/22/comcast-cmcsa-earnings-q3-2026.html"
-      },
-      {
-        "claim": "Peacock NBA 100+ games, Premier League",
-        "url": "https://www.peacocktv.com/blog/all-the-sports-you-can-stream-on-peacock"
+        "claim": "NFL, NBA and Premier League on Peacock",
+        "url": "https://www.nbcuniversal.com/article/how-watch-everything-2026-fall-sports-lineup-across-nbcuniversal"
       }
     ]
   },
+  // The page itself is now in editorial-compares; this entry keeps it in the corrections log.
   "disney-vs-hbo-max": {
-    "keyDifferences": {
-      "Subscriber Base": {
-        "entityAValue": "About 132 million (Sept 2025, last reported)",
-        "entityBValue": "More than 140 million (Mar 2026, WBD streaming)",
-        "winner": "b"
-      },
-      "Price Point (Basic)": {
-        "entityAValue": "$12.49/month",
-        "entityBValue": "$10.99/month",
-        "winner": "b"
-      }
-    },
-    "attributes": {
-      "scorecard-base-subscriber": {
-        "Disney+": {
-          "valueText": "About 132 million (Sept 2025)",
-          "valueNumber": 132000000
-        },
-        "HBO Max": {
-          "valueText": "More than 140 million (Mar 2026)",
-          "valueNumber": 140000000
-        }
-      },
-      "total-subscribers": {
-        "Disney+": {
-          "valueText": "About 132 million (Sept 2025, last reported)",
-          "valueNumber": 132000000
-        },
-        "HBO Max": {
-          "valueText": "More than 140 million (Mar 2026, WBD streaming)",
-          "valueNumber": 140000000
-        }
-      },
-      "basic-plan-price": {
-        "Disney+": {
-          "valueText": "$12.49/month",
-          "valueNumber": 12.49
-        },
-        "HBO Max": {
-          "valueText": "$10.99/month",
-          "valueNumber": 10.99
-        }
-      },
-      "number-of-subscription-tiers": {
-        "Disney+": {
-          "valueText": "2 plans",
-          "valueNumber": 2
-        },
-        "HBO Max": {
-          "valueText": "3 plans",
-          "valueNumber": 3
-        }
-      },
-      "base-subscription-price-ad-supported-": {
-        "Disney+": {
-          "valueText": "$12.49",
-          "valueNumber": 12.49
-        }
-      },
-      "premium-subscription-price-no-ads-": {
-        "Disney+": {
-          "valueText": "$21.49",
-          "valueNumber": 21.49
-        }
-      },
-      "price-base-plan": {
-        "Disney+": {
-          "valueText": "$12.49",
-          "valueNumber": 12.49
-        }
-      },
-      "global-subscribers": {
-        "Disney+": {
-          "valueText": "About 132 million (Sept 2025)",
-          "valueNumber": 132000000
-        }
-      },
-      "watch-party-maximum-participants": {
-        "Disney+": {
-          "valueText": "Not available (GroupWatch removed in 2023)",
-          "valueNumber": null
-        }
-      }
-    },
-    "prosCons": {
-      "Disney+": {
-        "Affordable entry price starting at $7.99/month": "Entry price of $12.49/month with ads"
-      },
-      "HBO Max": {
-        "Higher base price ($9.99/month)": "Live sports need Standard ($18.49/month) or higher",
-        "Smaller subscriber base than Disney+": "Disney+ no longer publishes subscriber counts, so size comparisons are dated"
-      }
-    },
-    "faqAnswers": {
-      "How much does Disney+ cost vs Max in 2025?": "Disney+ costs $12.49/month with ads or $21.49/month ad-free (Premium) after its September 2026 increase. HBO Max (renamed from Max in July 2025) costs $10.99/month with ads, $18.49/month for Standard or $22.99/month for Premium with 4K. Disney also sells a Disney+, Hulu and HBO Max bundle at $21.99/month with ads or $34.99/month without.",
-      "Which has more subscribers — Disney+ or Max?": "Disney+ last reported about 132 million subscribers in September 2025 before Disney stopped publishing the figure. HBO Max owner Warner Bros. Discovery said it ended March 2026 with more than 140 million streaming subscribers across its services. Both companies have since stopped reporting regular subscriber totals.",
-      "Can you get Disney+ and Max bundled together?": "Yes. Disney sells an official Disney+, Hulu and HBO Max bundle for $21.99/month with ads or $34.99/month without ads, with no annual option. Some carriers and cable providers also offer the services in packages."
-    },
-    "shortAnswer": "Disney+ excels with family-friendly content and Marvel, Star Wars and Pixar franchises, while HBO Max offers premium HBO content, a broader range of adult programming and a cheaper $10.99 entry plan. Choice depends on whether you prioritize Disney's entertainment ecosystem or HBO's prestige content library.",
-    "verdict": "Disney+ is ideal for families and Disney enthusiasts seeking iconic franchises. HBO Max appeals to viewers wanting premium prestige content and broader entertainment options, and its ad-supported and Standard plans cost less than Disney+'s, though its 4K Premium tier costs more. Your choice should align with your content preferences and budget.",
-    "fanoutFaqs": [
-      {
-        "question": "Is Disney Plus or HBO Max better value in 2026?",
-        "answer": "HBO Max is cheaper to start than Disney+, at $10.99/month with ads versus $12.49 for Disney+ Basic. Ad-free, HBO Max Standard is $18.49 and Disney+ Premium is $21.49, though HBO Max Premium with 4K costs $22.99."
-      },
-      {
-        "question": "Is HBO Max or Disney Plus better for adults without kids?",
-        "answer": "HBO Max is the stronger pick for adults, with HBO dramas like The White Lotus and The Last of Us, while Disney+ centers on Marvel, Star Wars and Pixar. Adults who mainly want franchise films may still prefer Disney+."
-      },
-      {
-        "question": "Is Disney Plus or HBO Max better for kids and families?",
-        "answer": "Disney+ is the better choice than HBO Max for kids, thanks to its Disney, Pixar, Marvel, Star Wars and National Geographic libraries. HBO Max has kids' titles, but its catalog leans toward adult dramas."
-      },
-      {
-        "question": "ESPN Plus vs HBO Max: which is better for sports?",
-        "answer": "Disney+ users get live ESPN sports only via ESPN Unlimited ($31.99/month alone), while HBO Max includes TNT Sports NHL and MLB games on Standard and Premium. ESPN+ is now called ESPN Select, and HBO Max no longer streams NBA games."
-      }
-    ],
+    "checkedOn": "2026-12-26",
     "sources": [
       {
-        "claim": "Disney+ $12.49 / $21.49 (Sept 2026)",
-        "url": "https://www.howtogeek.com/disney-plus-price-increase-again/"
+        "claim": "Disney+ plans: $12.49 and $21.49 a month",
+        "url": "https://help.disneyplus.com/article/disneyplus-price"
       },
       {
-        "claim": "HBO Max $10.99 / $18.49 / $22.99",
-        "url": "https://applescoop.org/story/hbo-max-plans-prices-2026-basic-ads-standard-premium"
-      },
-      {
-        "claim": "Disney+, Hulu, HBO Max bundle $21.99 / $34.99, no annual",
+        "claim": "Disney+, Hulu and HBO Max bundle: $21.99 and $34.99 a month",
         "url": "https://www.disneyplus.com/welcome/disney-hulu-hbo-max-bundle"
       },
       {
-        "claim": "Disney+ last reported ~132M Sept 2025",
-        "url": "https://www.hollywoodreporter.com/business/digital/disney-stop-reportin-subscribr-numbers-hulu-disney-plus-1236338393/"
+        "claim": "Four devices at once on Disney+",
+        "url": "https://help.disneyplus.com/en-US/article/disneyplus-concurrent-streams"
       },
       {
-        "claim": "WBD >140M streaming subs end of Q1 2026; stopped reporting after Q4 2025",
-        "url": "https://www.sec.gov/Archives/edgar/data/0001437107/000143710726000055/a992wbd1q26earningsshare.htm"
+        "claim": "Super Bowl LXI for all Disney+ subscribers",
+        "url": "https://www.disneyplus.com/explore/articles/how-to-watch-the-super-bowl-2027"
       },
       {
-        "claim": "Max renamed HBO Max July 9, 2025",
+        "claim": "HBO Max plans: $10.99, $18.49 and $22.99 a month",
+        "url": "https://help.hbomax.com/Answer/Detail/000002547"
+      },
+      {
+        "claim": "HBO Max live sports by plan",
+        "url": "https://hbomax.com/information"
+      },
+      {
+        "claim": "Max renamed HBO Max in July 2025",
         "url": "https://variety.com/2025/tv/news/hbo-max-returns-max-name-change-1236450130/"
-      },
-      {
-        "claim": "GroupWatch removed Sept 2023",
-        "url": "https://www.howtogeek.com/disney-quietly-removed-its-groupwatch-feature/"
-      },
-      {
-        "claim": "HBO Max live sports on Standard/Premium only; no NBA",
-        "url": "https://www.cabletv.com/hbo-max/sports"
-      },
-      {
-        "claim": "ESPN Unlimited $31.99 standalone",
-        "url": "https://www.lilachbullock.com/espn-unlimited-price/"
-      },
-      {
-        "claim": "ESPN+ renamed ESPN Select",
-        "url": "https://en.wikipedia.org/wiki/ESPN_(streaming_service)"
       }
     ]
   },
@@ -1465,8 +1212,8 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
   "playstation-plus-vs-steam": {
     "keyDifferences": {
       "Game Library Size": {
-        "entityAValue": "130,000+ titles (2026)",
-        "entityBValue": "Monthly games (Essential) + about 400 catalog games (Extra)"
+        "entityAValue": "150,000+ games released (SteamDB, Dec 2026)",
+        "entityBValue": "Monthly games (Essential) + Game Catalog of hundreds of games (Extra and Premium)"
       },
       "Monthly Subscription Cost (Standard)": {
         "entityBValue": "$10.99 USD/month Essential (2026)"
@@ -1490,6 +1237,10 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
         }
       },
       "playstation-exclusive-aaa-franchises": {
+        "PlayStation Plus": {
+          "valueText": "Sony first-party games (God of War, Spider-Man, Horizon, The Last of Us) at launch",
+          "valueNumber": null
+        },
         "Steam": {
           "valueText": "Many on PC (God of War, Spider-Man, Horizon, The Last of Us)",
           "valueNumber": null
@@ -1504,12 +1255,12 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
     },
     "prosCons": {
       "Steam": {
-        "Massive library of 50,000+ games across all genres and price points": "Massive library of 130,000+ games across all genres and price points",
+        "Massive library of 50,000+ games across all genres and price points": "Massive library of 150,000+ games across all genres and price points",
         "No exclusive AAA franchises—all games available elsewhere": "Few AAA exclusives beyond Valve's own games"
       },
       "PlayStation Plus": {
         "Access to 50+ PlayStation exclusive franchises (God of War, Spider-Man, Horizon)": "Early console access to Sony first-party games (God of War, Spider-Man, Horizon)",
-        "Monthly curated games added to library (500+ games available as of 2025)": "Monthly games plus a catalog of about 400 games on Extra and Premium",
+        "Monthly curated games added to library (500+ games available as of 2025)": "Monthly games, plus a Game Catalog of hundreds of games on Extra and Premium",
         "Limited to PlayStation consoles only—no PC or cross-ecosystem play": "Plus game library is built for PS4/PS5 consoles"
       }
     },
@@ -1518,7 +1269,7 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
       "Which platform has better exclusive games?": "PlayStation consoles get Sony's first-party franchises like God of War, The Last of Us, Horizon and Spider-Man first, but most of these later release on PC through Steam. Steam's own exclusives are mainly Valve games (Counter-Strike 2, Dota 2, Half-Life: Alyx) plus thousands of PC-first indie titles. Choice depends on whether you want Sony games at launch or the biggest overall library.",
       "Can I play my PlayStation Plus games on PC?": "No. Games claimed through PlayStation Plus are tied to your PS4/PS5 console. However, Sony's PS Remote Play app streams your PS5 to a PC, and Sony has released many first-party games (God of War Ragnarök, Spider-Man 2, Horizon) on PC through Steam, usually a year or more after console launch."
     },
-    "shortAnswer": "Steam is a free PC gaming platform with the largest game library (130,000+ titles as of 2026), while PlayStation Plus is a paid subscription for PS4/PS5 consoles (from $10.99/month) offering monthly games, a game catalog on higher tiers and online multiplayer. Steam focuses on ownership and choice; PlayStation Plus emphasizes convenience on console.",
+    "shortAnswer": "Steam is a free PC gaming platform with the largest game library (150,000+ games released, per SteamDB in December 2026), while PlayStation Plus is a paid subscription for PS4/PS5 consoles (from $10.99/month) offering monthly games, a game catalog on higher tiers and online multiplayer. Steam focuses on ownership and choice; PlayStation Plus emphasizes convenience on console.",
     "verdict": "Choose Steam if you want the largest game catalog, prefer permanent ownership, and play on PC with free online multiplayer. Choose PlayStation Plus if you own a PS4/PS5, want monthly games and a rotating catalog, and want to play Sony franchises like God of War and The Last of Us at launch instead of waiting for their PC releases.",
     "fanoutFaqs": [
       {
@@ -1531,25 +1282,32 @@ export const FACT_FIXES_2026_11: Record<string, CompareContentOverride> = {
       },
       {
         "question": "Where can I get free games: Steam or PlayStation Plus?",
-        "answer": "Steam offers thousands of free-to-play games at no cost, while PlayStation Plus gives subscribers monthly games that stay playable only while subscribed. PS Plus Extra adds a catalog of about 400 games for $16.99/month."
+        "answer": "Steam offers thousands of free-to-play games at no cost, while PlayStation Plus gives subscribers monthly games that stay playable only while subscribed. PS Plus Extra adds a Game Catalog of hundreds of games for $16.99/month."
       }
     ],
+    "metaTitle": "Steam vs PlayStation Plus: Price, Library & Exclusives",
+    "metaDescription": "Steam is free, with free online play and 150,000+ games. PlayStation Plus Essential costs $10.99 a month or $79.99 a year. Compare price, library, exclusives.",
+    "entityText": {
+      "Steam": {
+        "shortDesc": "PC gaming store and launcher with 150,000+ games and free online multiplayer."
+      }
+    },
+    "quickAnswerTldr": "Steam wins for PC players who want the biggest library and free online play; PlayStation Plus wins for PS4/PS5 owners who want monthly games, a Game Catalog and online multiplayer on console.",
+    "quickAnswerKeyFact": "Steam is free and lists 150,000+ games you buy to keep; PlayStation Plus costs $10.99 a month or $79.99 a year for Essential, and games from it stay playable only while you subscribe.",
+    "checkedOn": "2026-12-28",
+    "retiredClaims": ["$11.99/mo", "50,000+ PC games", "50,000+ games with permanent", "50+ exclusive", "about 400 games", "about 400 catalog"],
     "sources": [
       {
-        "claim": "PS Plus US prices since May 20, 2026: $10.99/$16.99/$19.99 monthly; $79.99/$134.99/$159.99 annual",
-        "url": "https://platprices.com/blog/87-ps-plus-essential-vs-extra-vs-premium-price-game-list-2026"
+        "claim": "PS Plus US prices: Essential $10.99 / $27.99 / $79.99, Extra $16.99 / $43.99 / $134.99, Premium $19.99 / $54.99 / $159.99 for 1, 3 and 12 months; Game Catalog of hundreds of games",
+        "url": "https://www.playstation.com/en-us/ps-plus/"
       },
       {
-        "claim": "Steam has 130,000+ games (SteamDB-based)",
-        "url": "https://www.steampageanalyzer.com/blog/how-many-games-release-on-steam"
+        "claim": "PS Plus members can save up to 100 GB of PS5 saved data in cloud storage",
+        "url": "https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/"
       },
       {
-        "claim": "SteamDB release stats (cumulative ~150k)",
+        "claim": "157,937 games released on Steam to date (SteamDB, December 2026)",
         "url": "https://steamdb.info/stats/releases/"
-      },
-      {
-        "claim": "PS Plus Extra catalog about 400 games",
-        "url": "https://thecontrollerpeople.com/ps-plus-in-2026-explained/"
       },
       {
         "claim": "PlayStation Studios games sold on Steam (GoW Ragnarök, Spider-Man 2, TLOU Part II, Horizon)",

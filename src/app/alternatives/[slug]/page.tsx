@@ -1,9 +1,9 @@
 
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
-import { getAlternativesForEntity, resolveCanonicalComparisonSlugs } from "@/lib/services/comparison-service";
+import { getAlternativesForEntity } from "@/lib/services/comparison-service";
 import { breadcrumbSchema, contentAuthorArray, entityWikipediaSameAs, webPageSchema, teachesDefinedTerm } from "@/lib/seo/schema";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { ENTITY_CONTENT } from "@/lib/data/entity-content";
@@ -11,7 +11,9 @@ import { humanizeEntityName } from "@/lib/utils/humanize";
 import { getPrisma } from "@/lib/db/prisma";
 import { isEntityPageIndexable, resolveEntityPageStatuses } from "@/lib/seo/entity-page-indexable";
 import { GOOGLE_MAPS_ALTERNATIVES_BLOG_SLUG } from "@/lib/data/google-maps-alternatives-blog";
-import { findTrackedProgram } from "@/lib/affiliate/programs";
+import { ARC_ALTERNATIVES_BLOG_SLUG } from "@/lib/data/arc-alternatives-blog";
+import { findPartnerProgram, withPageLabel } from "@/lib/affiliate/programs";
+import { PartnerVisitLink } from "@/components/affiliate/PartnerVisitLink";
 import {
   buildAlternativesList,
   alternativesTitle,
@@ -19,16 +21,34 @@ import {
   type AlternativeRow,
 } from "@/lib/seo/alternatives-list";
 import { IDLE_ALTERNATIVES_NOINDEX } from "@/lib/seo/alternatives-noindex.generated";
+import { findIndexableCompareSlugs } from "@/lib/seo/compare-links";
+import { alternativesPath, duplicateOfHandBuiltAlternatives } from "@/lib/seo/hand-built-alternatives";
+import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
 import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 /** In-repo guides linked from an alternatives page (ROO-183). */
-const ALTERNATIVES_GUIDES: Record<string, { href: string; label: string; blurb: string }> = {
+const ALTERNATIVES_GUIDES: Record<string, { heading: string; href: string; label: string; blurb: string }> = {
   "google-maps": {
+    heading: "Alternatives that don't use Google",
     href: `/blog/${GOOGLE_MAPS_ALTERNATIVES_BLOG_SLUG}`,
     label: "Google Maps alternatives that don't use Google",
     blurb: "Organic Maps, CoMaps, OsmAnd, Magic Earth, and HERE WeGo on offline maps, privacy, and public transport. Waze is owned by Google.",
   },
+  arc: {
+    heading: "What to use now that Arc has shut down",
+    href: `/blog/${ARC_ALTERNATIVES_BLOG_SLUG}`,
+    label: "Arc has shut down: what to use instead",
+    blurb: "Arc stopped working on December 22, 2026. Dia, Vivaldi, Zen, Brave, Firefox and Chrome, and how to keep your Spaces.",
+  },
 };
+
+/**
+ * Entities whose database links point at unrelated pages, so only the curated
+ * list is shown. "arc" (the browser) is attached in the database to pages that
+ * merely contain the letters, such as Real Madrid vs Barcelona and Monarch Money
+ * (seen live on 27 Dec 2026), which put FC Barcelona on /alternatives/arc.
+ */
+const CURATED_ONLY_ALTERNATIVES = new Set<string>(["arc"]);
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -82,28 +102,23 @@ async function alternativesEntityStatus(
  * One ranked, de-duplicated list shared by <title>, body, schema and FAQs.
  * Curated picks lead (editorial ranking) and keep their row even without a
  * live comparison; the Compare link only renders when the canonical page
- * exists (DAN-2551: never link crawlers at 404s).
+ * exists (DAN-2551: never link crawlers at 404s) and Google may index it.
  */
 async function loadAlternatives(slug: string, name: string): Promise<AlternativeRow[]> {
-  const compared = await getAlternativesForEntity(slug);
+  const compared = CURATED_ONLY_ALTERNATIVES.has(slug) ? [] : await getAlternativesForEntity(slug);
   const curated = ENTITY_CONTENT[slug]?.alternatives ?? [];
-  let liveSlugs = new Set<string>();
-  if (curated.length > 0) {
-    liveSlugs = await resolveCanonicalComparisonSlugs(
-      curated.flatMap((c) => [`${slug}-vs-${c.slug}`, `${c.slug}-vs-${slug}`]),
-    );
-  }
-  const curatedWithLive = curated.map((c) => ({
-    ...c,
-    live: [`${slug}-vs-${c.slug}`, `${c.slug}-vs-${slug}`].find((cand) => liveSlugs.has(cand)) ?? null,
-  }));
+  const curatedSlugs = curated.length > 0 ? await findIndexableCompareSlugs({ slug, name }, curated) : [];
+  const indexable = compared.filter((c) => !isThinCompareNoindex(c.comparisonSlug));
+  const hidden = compared.filter((c) => isThinCompareNoindex(c.comparisonSlug));
   const rows = buildAlternativesList(
     { slug, name },
     [
-      ...compared.map((c) => ({ name: c.name, slug: c.slug, comparisonSlug: c.comparisonSlug })),
-      ...curatedWithLive
-        .filter((c) => c.live)
-        .map((c) => ({ name: c.name, slug: c.slug, comparisonSlug: c.live as string })),
+      ...indexable.map((c) => ({ name: c.name, slug: c.slug, comparisonSlug: c.comparisonSlug })),
+      ...curated.flatMap((c, i) =>
+        curatedSlugs[i] ? [{ name: c.name, slug: c.slug, comparisonSlug: curatedSlugs[i] }] : [],
+      ),
+      // Still a rival worth naming, but its page is kept out of Google: no link.
+      ...hidden.map((c) => ({ name: c.name, slug: c.slug, comparisonSlug: null })),
     ],
     curated,
   );
@@ -116,6 +131,8 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const handBuilt = duplicateOfHandBuiltAlternatives(slug);
+  if (handBuilt) permanentRedirect(handBuilt);
   const name = humanizeEntityName(slug);
   // Unknown slugs 404 in the page below; keep them out of the index and do
   // not emit invented publish/modified dates for them.
@@ -204,6 +221,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function AlternativesPage({ params }: PageProps) {
   const { slug } = await params;
+  // /alternatives/monday-com is a second page about the product that
+  // /alternatives/monday covers by hand. Send it there.
+  const handBuilt = duplicateOfHandBuiltAlternatives(slug);
+  if (handBuilt) permanentRedirect(handBuilt);
   const name = humanizeEntityName(slug);
 
   // DAN-2551: gate on entity status. Draft/archived entities are not canonical
@@ -560,18 +581,14 @@ export default async function AlternativesPage({ params }: PageProps) {
                       </Link>
                     )}
                     {(() => {
-                      const tracked = findTrackedProgram(alt.name);
-                      return tracked ? (
-                        <a
-                          href={tracked.trackingUrl}
-                          target="_blank"
-                          rel="sponsored nofollow noopener"
-                          data-affiliate-partner={tracked.partner}
-                          className="ml-2 inline-flex min-h-[44px] items-center rounded-lg border border-border px-3 text-sm font-semibold text-primary-700 hover:bg-surface-alt"
-                        >
-                          Visit {alt.name}
-                          <span className="sr-only"> (affiliate link, opens in new tab)</span>
-                        </a>
+                      const program = findPartnerProgram(alt.name);
+                      return program ? (
+                        <PartnerVisitLink
+                          name={alt.name}
+                          url={withPageLabel(program.trackingUrl, `alternatives-${slug}`)}
+                          partner={program.partner}
+                          page={`alternatives-${slug}`}
+                        />
                       ) : null;
                     })()}
                   </td>
@@ -579,7 +596,7 @@ export default async function AlternativesPage({ params }: PageProps) {
               ))}
             </tbody>
           </table>
-          {rows.some((alt) => findTrackedProgram(alt.name)) && (
+          {rows.some((alt) => findPartnerProgram(alt.name)) && (
             <p className="px-4 py-3 text-xs text-text-secondary border-t border-border">
               &ldquo;Visit&rdquo; links are affiliate links: we may earn a commission if you sign up, at no extra cost to you.{" "}
               <Link href="/disclaimer" className="underline">How we make money</Link>
@@ -600,7 +617,7 @@ export default async function AlternativesPage({ params }: PageProps) {
 
       {ALTERNATIVES_GUIDES[slug] && (
         <div className="mt-10 rounded-lg border border-border bg-white p-5">
-          <h2 className="text-xl font-bold text-text mb-2">Alternatives that don&apos;t use Google</h2>
+          <h2 className="text-xl font-bold text-text mb-2">{ALTERNATIVES_GUIDES[slug].heading}</h2>
           <p className="text-sm text-text-secondary mb-3">{ALTERNATIVES_GUIDES[slug].blurb}</p>
           <Link href={ALTERNATIVES_GUIDES[slug].href} className="text-primary-600 font-semibold hover:underline">
             {ALTERNATIVES_GUIDES[slug].label}
@@ -619,7 +636,7 @@ export default async function AlternativesPage({ params }: PageProps) {
             {rows.filter((alt) => altPageLive(alt.slug)).slice(0, 12).map((alt) => (
               <Link
                 key={`related-alt-${alt.slug}`}
-                href={`/alternatives/${alt.slug}`}
+                href={alternativesPath(alt.slug)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-border rounded-full text-sm text-primary-600 hover:border-primary-300 hover:bg-primary-50 transition-all"
               >
                 <span className="w-5 h-5 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 shadow-sm">

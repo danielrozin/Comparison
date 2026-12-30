@@ -13,6 +13,7 @@
  * Generated 2026-07-16 against prod: 163 of 286 redirects were broken.
  * Updated 2026-07-26 (DAN-2660): removed wegovy-vs-ozempic and windsurf-vs-cursor
  * after restoring ozempic-vs-wegovy and cursor-vs-windsurf to published status.
+ * Updated 2026-12-27: removed monday-vs-asana, because asana-vs-monday is a page again.
  */
 export const DEAD_REDIRECT_SOURCES_DAN2045: string[] = [
   // -> airpods-4-vs-airpods-pro-2 (archived); source is archived
@@ -91,8 +92,7 @@ export const DEAD_REDIRECT_SOURCES_DAN2045: string[] = [
   "greenhouse-vs-bamboohr",
   // -> apache-spark-vs-hadoop (archived); source is archived
   "hadoop-vs-apache-spark",
-  // -> bluehost-vs-hostinger (archived); source is archived
-  "hostinger-vs-bluehost",
+  // hostinger-vs-bluehost redirects again: bluehost-vs-hostinger is a live editorial page (2026-12-24).
   // -> freshdesk-vs-intercom (archived); source is archived
   "intercom-vs-freshdesk",
   // -> android-vs-iphone (archived); source is archived
@@ -157,8 +157,6 @@ export const DEAD_REDIRECT_SOURCES_DAN2045: string[] = [
   "monday-com-vs-jira",
   // -> notion-vs-monday-com (archived); source is archived
   "monday-com-vs-notion",
-  // -> asana-vs-monday (archived); source is archived
-  "monday-vs-asana",
   // -> firebase-vs-mongodb (archived); source is archived
   "mongodb-vs-firebase",
   // -> express-vs-nestjs (archived); source is archived
@@ -256,8 +254,7 @@ export const DEAD_REDIRECT_SOURCES_DAN2045: string[] = [
   "shopify-vs-etsy",
   // -> nest-vs-simplisafe (archived); source is archived
   "simplisafe-vs-nest",
-  // -> hostinger-vs-siteground (archived); source is archived
-  "siteground-vs-hostinger",
+  // siteground-vs-hostinger redirects again: hostinger-vs-siteground is a live editorial page (2026-12-24).
   // -> adobe-xd-vs-sketch (archived); source is archived
   "sketch-vs-adobe-xd",
   // -> discord-vs-slack (archived); source is archived

@@ -105,5 +105,12 @@ export function excludeRedirectedComparisons<T>(rows: T[], slugOf: (row: T) => s
  * Dec 23 2026: 5 more same-pair duplicates (china-vs-us, brave-vs-duckduckgo-browser,
  * delta-vs-united-airlines, masters-vs-phd, mba-vs-masters-degree) folded into their
  * survivors. 159 − 5 = 154.
+ *
+ * Dec 24 2026: hostinger-vs-bluehost and siteground-vs-hostinger redirect again, to editorial
+ * pages that are live. Both were archived long ago, so no page is lost, but the floor follows
+ * the redirect map: 154 − 2 = 152.
+ *
+ * Dec 27 2026: monday-vs-asana redirects again, to the editorial asana-vs-monday page that is
+ * live. It was archived long ago, so no page is lost: 152 − 1 = 151.
  */
-export const CANONICAL_COMPARISON_COUNT_FALLBACK = 154;
+export const CANONICAL_COMPARISON_COUNT_FALLBACK = 151;

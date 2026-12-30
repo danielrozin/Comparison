@@ -201,6 +201,29 @@ function stripClaimReviewNodes(value: unknown): unknown {
   return next;
 }
 
+/**
+ * Drop `Review` nodes with no reviewRating, wherever they sit. Google validates
+ * each one as a review snippet and marks it invalid. Generated graphs carry the
+ * same text as WebPageElement parts; this catches a stored schemaMarkup graph.
+ */
+export function stripUnratedReviewNodes(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    const next = value.map((item) => stripUnratedReviewNodes(item)).filter((item) => item !== undefined);
+    return next.length === 0 && value.length > 0 ? undefined : next;
+  }
+  if (!value || typeof value !== "object") return value;
+  const obj = value as Record<string, unknown>;
+  const type = obj["@type"];
+  const isReview = type === "Review" || (Array.isArray(type) && type.includes("Review"));
+  if (isReview && !obj.reviewRating) return undefined;
+  const next: Record<string, unknown> = {};
+  for (const [key, child] of Object.entries(obj)) {
+    const stripped = stripUnratedReviewNodes(child);
+    if (stripped !== undefined) next[key] = stripped;
+  }
+  return next;
+}
+
 function isFaqPageType(type: unknown): boolean {
   if (type === "FAQPage") return true;
   return Array.isArray(type) && type.includes("FAQPage");
@@ -570,6 +593,10 @@ export function assembleCompareJsonLd(args: {
   const withoutClaims = stripClaimReviewNodes(document);
   if (withoutClaims && typeof withoutClaims === "object" && !Array.isArray(withoutClaims)) {
     document = withoutClaims as Record<string, unknown>;
+  }
+  const withoutUnratedReviews = stripUnratedReviewNodes(document);
+  if (withoutUnratedReviews && typeof withoutUnratedReviews === "object" && !Array.isArray(withoutUnratedReviews)) {
+    document = withoutUnratedReviews as Record<string, unknown>;
   }
   document = dedupeFaqPages(document);
   document = alignFaqToVisibleFaqs(document, comparison);

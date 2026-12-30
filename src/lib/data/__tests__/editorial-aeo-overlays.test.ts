@@ -104,17 +104,18 @@ const BRIEF_LYFT_UBER_FAQS = [
 
 // Published lyft-vs-uber Key Differences cells only. The slug is not in the mock map.
 const LYFT_UBER_SCORECARD = [
-  "72 countries across 6 continents",
-  "US and Canada only",
   "71%",
   "29%",
   "Rideshare, Uber Eats, Uber Freight, Uber Jump, Uber Elevate",
   "Rideshare only",
   "25-30% platform fee",
   "Approximately 25% platform fee",
-  "$43.978 billion, FY2024",
-  "$5.786 billion, FY2024",
-  "2024",
+  "$52.017 billion, FY2025",
+  "$6.316 billion, FY2025",
+  "2025",
+  "70+ countries",
+  "15,000+ cities",
+  "11 countries: US, Canada and 9 in Europe (FREENOW)",
   "6+ million globally",
   "600,000-700,000 in North America",
   "4.6+ stars to remain active",
@@ -913,8 +914,8 @@ describe("lyft-vs-uber citation AEO overlay", () => {
     expect(next.quickAnswer?.tldr).toBe(overlay!.shortAnswer);
     expect(next.faqs).toEqual(overlay!.faqs);
     const revenue = next.keyDifferences.find((row) => row.label === "Annual Revenue");
-    expect(revenue?.entityAValue).toContain("$43.978 billion");
-    expect(revenue?.entityBValue).toContain("$5.786 billion");
+    expect(revenue?.entityAValue).toContain("$52.017 billion");
+    expect(revenue?.entityBValue).toContain("$6.316 billion");
     expect(next.keyDifferences.some((row) => row.entityAValue === "71%")).toBe(true);
     expect(next.verdict).toBe(page.verdict);
 
@@ -951,9 +952,11 @@ describe("lyft-vs-uber citation AEO overlay", () => {
     const overlay = getEditorialAeoOverlay("lyft-vs-uber")!;
     expect(overlay.quickAnswer.winnerName).toBeNull();
     const prose = overlayProse(overlay);
-    expect(prose).toMatch(/Uber reports 2024 revenue of \$43\.978 billion/);
-    expect(prose).toMatch(/Lyft reports 2024 revenue of \$5\.786 billion/);
-    expect(prose).toMatch(/\$43\.978 billion vs \$5\.786 billion/);
+    expect(prose).toMatch(/Uber reports 2025 revenue of \$52\.017 billion/);
+    expect(prose).toMatch(/Lyft reports 2025 revenue of \$6\.316 billion/);
+    expect(prose).toMatch(/\$52\.017 billion vs \$6\.316 billion/);
+    expect(prose).not.toMatch(/\$43\.978/);
+    expect(prose).not.toMatch(/US and Canada only/);
     expect(prose).toMatch(/United States and Canada/);
     expect(prose).toMatch(/Uber Eats/);
     expect(prose).toMatch(/cities around the world/);
@@ -971,7 +974,6 @@ describe("lyft-vs-uber citation AEO overlay", () => {
     expect(prose).not.toMatch(/\$4\.4B/);
     expect(prose).not.toMatch(/75-80%/);
     expect(prose).not.toMatch(/75–80%/);
-    expect(prose).not.toMatch(/\b70\+/);
   });
 });
 

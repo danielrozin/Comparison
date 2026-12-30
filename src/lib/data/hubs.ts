@@ -38,6 +38,8 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "Choosing a VPN in 2026 means weighing five things at once: connection speed, no-logs verification, streaming unlocks (Netflix, BBC iPlayer, Disney+), server-country coverage, and dollars-per-month after the introductory year. The comparisons below put each major VPN side-by-side on those exact axes, with verified speed-test data and audit dates so you can pick the one that fits your specific use case — heavy streaming, privacy-first browsing, or a budget setup for occasional travel. Start with the top three head-to-heads if you're cross-shopping a household plan, or jump to the FAQ at the bottom for quick answers on legality, kill switches, and split tunneling.",
     comparisonSlugs: [
       "nordvpn-vs-surfshark",
+      "protonvpn-vs-surfshark",
+      "expressvpn-vs-surfshark",
       "expressvpn-vs-nordvpn",
       "protonvpn-vs-mullvad",
     ],
@@ -64,6 +66,47 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       },
     ],
     categoryAnchor: "software/vpn-security",
+  },
+
+  "email-hosting": {
+    slug: "email-hosting",
+    title: "Email Hosting Comparison: Google Workspace, Microsoft 365, Zoho, Proton & Gmail (2026)",
+    description:
+      "Compare email hosting and inboxes side by side: Google Workspace vs Microsoft 365, Zoho Mail, Proton Mail, Fastmail, Outlook and Gmail. December 2026 prices from official pages.",
+    h1: "Email Hosting Comparison Hub (2026)",
+    intro:
+      "Picking an email service comes down to three questions: do you need an address on your own domain, how much do you want to pay per mailbox, and how much privacy do you need. Google Workspace and Microsoft 365 both list $7, $14 and $22 per user per month on annual plans, and differ on apps and storage. Zoho Mail is the low-cost route, with a free plan for up to 5 users on one domain and paid mailboxes from $1 per user per month billed yearly. Proton Mail encrypts your inbox with zero-access encryption, and Fastmail gives 60 GB with custom domains for $5 a month billed yearly. Prices on this hub are US list prices read from each provider in December 2026; check them again before you buy.",
+    comparisonSlugs: [
+      "google-workspace-vs-microsoft-365",
+      "zoho-mail-vs-google-workspace",
+      "outlook-vs-gmail",
+      "proton-mail-vs-gmail",
+      "fastmail-vs-proton-mail",
+      "google-workspace-vs-hostinger-email",
+    ],
+    faqs: [
+      {
+        q: "What is the cheapest business email with my own domain?",
+        a: "Zoho Mail Free covers up to 5 users with 5 GB each on one custom domain, without IMAP, POP or ActiveSync. Zoho Mail Lite costs $1 per user per month billed yearly. Google Workspace Business Starter and Microsoft 365 Business Basic both cost $7 per user per month on an annual plan, as of December 2026.",
+      },
+      {
+        q: "Google Workspace or Microsoft 365 for a small business?",
+        a: "Both list the same prices: $7, $14 or $22 per user per month on annual plans. Microsoft 365 gives every business plan a 100 GB mailbox and 1 TB of OneDrive and adds desktop Office apps from Business Standard. Google Workspace is browser-first and pools 30 GB, 2 TB or 5 TB per user by plan.",
+      },
+      {
+        q: "Is Gmail or Outlook better for a free personal account?",
+        a: "Outlook.com gives a 15 GB mailbox kept apart from 5 GB of OneDrive. Gmail's free 15 GB is shared with Google Drive and Google Photos. Gmail suits Android and Google Docs users; Outlook suits Windows and Office users.",
+      },
+      {
+        q: "Which email service is the most private?",
+        a: "Proton Mail stores mail with zero-access encryption and end-to-end encrypts mail between Proton users, though subject lines are not end-to-end encrypted. Fastmail encrypts mail in transit and at rest but says it does not offer end-to-end encryption in its own apps.",
+      },
+      {
+        q: "Do I need an office suite with my email?",
+        a: "Not always. Google Workspace and Microsoft 365 bundle email with documents, storage and video meetings. Zoho Mail Lite, Fastmail and Proton Mail Plus are email-first and cost less per mailbox. Zoho Workplace adds office apps to Zoho Mail from $3 per user per month billed yearly.",
+      },
+    ],
+    categoryAnchor: "software/email-hosting",
   },
 
   "course-platforms": {
@@ -186,6 +229,80 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/course-platforms",
   },
 
+  "web-hosting": {
+    slug: "web-hosting",
+    title: "Web Hosting Compared: Hostinger, Bluehost, GoDaddy & More (December 2026)",
+    description:
+      "Compare web hosts on what you really pay: first-term totals, renewal prices, backups, website limits and support for Hostinger, Bluehost, GoDaddy, SiteGround, Namecheap and Cloudways.",
+    h1: "Web Hosting Comparison Hub (2026)",
+    intro:
+      "The advertised monthly price of web hosting lasts one term, and you usually pay that whole term up front. After it, Namecheap Stellar renews at $55.88 a year, Hostinger Premium at $10.99 a month, Bluehost Starter at $13.79 and SiteGround StartUp at $17.99. Cloudways starts higher, at $14 a month, but bills monthly and has no first-term discount to lose. All prices here are US list prices from December 2026, before tax.",
+    comparisonSlugs: [
+      "bluehost-vs-hostinger",
+      "godaddy-vs-hostinger",
+      "hostinger-vs-siteground",
+      "cloudways-vs-hostinger",
+      "hostinger-vs-namecheap",
+    ],
+    faqs: [
+      {
+        q: "Which web host is cheapest?",
+        a: "For the first term, Hostinger Premium: $143.52 covers 48 months and 3 websites. For the lowest renewal, Namecheap Stellar at $55.88 a year, also with 3 websites. For a single year only, SiteGround StartUp costs $35.88, then renews at $17.99 a month.",
+      },
+      {
+        q: "Why does web hosting cost more when it renews?",
+        a: "The advertised price is a discount on your first term. Bluehost Starter goes from $4.99 to $13.79 a month on a 12-month plan, and Hostinger Premium from $2.99 to $10.99. Compare the renewal price and the length of the first term, not only the headline.",
+      },
+      {
+        q: "Which hosts include daily backups?",
+        a: "SiteGround and GoDaddy back up every plan daily. Hostinger does from its Unlimited plan and weekly on Premium. Bluehost's shared plans are backed up weekly.",
+      },
+      {
+        q: "Which hosts have phone support?",
+        a: "SiteGround and GoDaddy on every shared plan, and Bluehost from its Business plan. Hostinger offers 24/7 support by chat.",
+      },
+      {
+        q: "When do I need managed cloud hosting instead?",
+        a: "When a store or client site keeps reaching its plan's limits, or downtime costs you sales. Cloudways gives you your own cloud server from $14 a month without having to run it yourself.",
+      },
+    ],
+    categoryAnchor: "software/hosting-domains",
+  },
+
+  "domain-registrars": {
+    slug: "domain-registrars",
+    title: "Domain Registrars Compared: Hostinger, Namecheap, GoDaddy & Cloudflare (December 2026)",
+    description:
+      "Compare what a .com really costs to register and renew at Hostinger, Namecheap, GoDaddy and Cloudflare, with three-year totals and privacy, December 2026.",
+    h1: "Domain Registrar Comparison Hub (2026)",
+    intro:
+      "A one-cent domain is a first-year price. What you pay every year after is the renewal: $10.97 for a .com at Cloudflare, $19.98 at Namecheap, $19.99 at Hostinger and $22.99 at GoDaddy. Verisign, which runs .com, raised its wholesale fee to $10.97 on 1 November 2026, so older price lists are out of date. Prices are before tax and the $0.20 yearly ICANN fee.",
+    comparisonSlugs: ["hostinger-vs-namecheap", "cloudflare-vs-hostinger", "godaddy-vs-hostinger"],
+    faqs: [
+      {
+        q: "Which registrar is cheapest for a .com?",
+        a: "Cloudflare, if you keep the domain: it charges the registry's price, $10.97 a year. For the first three years, Hostinger costs $39.99 in total and Cloudflare $32.91, before the ICANN fee.",
+      },
+      {
+        q: "Is a $0.01 domain really one cent?",
+        a: "Only for the first year. Hostinger's offer needs a three-year purchase that comes to $39.99, and the domain then renews at $19.99 a year.",
+      },
+      {
+        q: "Do I have to pay for WHOIS privacy?",
+        a: "Not at these four. Hostinger, Namecheap, GoDaddy and Cloudflare include it on eligible domains.",
+      },
+      {
+        q: "Should I buy my domain and hosting from the same company?",
+        a: "It's simpler, and hosts such as Hostinger include a domain free for the first year. Keeping them apart makes it easier to change hosts later, and can cost less when the domain renews.",
+      },
+      {
+        q: "Can I move my domain later?",
+        a: "Yes. You can transfer a domain to another registrar, but usually not within 60 days of registering or transferring it. A transfer normally adds a year to the registration.",
+      },
+    ],
+    categoryAnchor: "software/hosting-domains",
+  },
+
   "llc-formation": {
     slug: "llc-formation",
     title: "LLC Formation Services Compared: ZenBusiness, LegalZoom, Northwest & Bizee (December 2026)",
@@ -246,6 +363,140 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: "software/business-formation",
   },
 
+  "language-learning": {
+    slug: "language-learning",
+    title: "Language Learning Apps Compared: Duolingo, Babbel & Rosetta Stone (December 2026)",
+    description:
+      "Compare language learning apps side by side: prices, free options, lifetime plans, languages and teaching method for Duolingo, Babbel and Rosetta Stone, December 2026.",
+    h1: "Language Learning App Comparison Hub (2026)",
+    intro:
+      "Duolingo's courses are free, Babbel is $107.40 a year for one language or $299.99 once for all 14, and Rosetta Stone is $159 a year with all 25 of its languages included. The bigger difference is how each one teaches: short game-style practice, structured lessons that explain the grammar, or immersion from the first lesson. Prices on this hub are list prices read from each company in December 2026.",
+    comparisonSlugs: [
+      "duolingo-vs-babbel",
+      "babbel-vs-rosetta-stone",
+      "duolingo-vs-rosetta-stone",
+    ],
+    lineupBlocks: [
+      {
+        id: "babbel-cost",
+        heading: "What Babbel really costs",
+        intro: "Babbel's plans, when the lifetime plan pays off, and how its price compares with Rosetta Stone and Duolingo.",
+        updated: "2026-12-24",
+        links: [],
+        articles: [
+          {
+            href: "/blog/how-much-does-babbel-cost",
+            label: "How much does Babbel cost?",
+            note: "$107.40 a year or $299.99 lifetime; lifetime comes out ahead in the third year.",
+          },
+        ],
+        sources: [
+          { label: "Babbel: Babbel review", url: "https://www.babbel.com/babbel-review" },
+          { label: "Rosetta Stone: Plans and pricing", url: "https://www.rosettastone.com/buy" },
+          { label: "Duolingo Blog: Is Duolingo free?", url: "https://blog.duolingo.com/is-duolingo-free/" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which language learning app is cheapest?",
+        a: "Duolingo, because every course is free. Among paid plans, Babbel's 12-month plan ($107.40) costs less than Rosetta Stone's yearly plan ($159), as of December 2026.",
+      },
+      {
+        q: "Which app has the most languages?",
+        a: "Of these three, Rosetta Stone teaches 25 languages and includes all of them in every plan. Babbel teaches 14, and its $299.99 lifetime plan covers all of them. Duolingo offers many courses and also teaches chess.",
+      },
+      {
+        q: "Which app explains grammar best?",
+        a: "Babbel's lessons break down each new grammar rule as it comes up. Rosetta Stone teaches by immersion, and Duolingo mainly through practice, with explanations of your mistakes on Duolingo Max.",
+      },
+      {
+        q: "Do any of these apps have a lifetime plan?",
+        a: "Babbel sells lifetime access to all its languages for $299.99 once. Rosetta Stone also offers a lifetime plan but doesn't publish its price on its plans page. Duolingo has no lifetime plan.",
+      },
+      {
+        q: "Can I try them before paying?",
+        a: "Yes. Duolingo's courses are free, Babbel's first lesson is free in every language, and Rosetta Stone lets you try a lesson.",
+      },
+    ],
+    categoryAnchor: "software/language-learning",
+  },
+
+  "website-builders": {
+    slug: "website-builders",
+    title: "Website Builders Compared: Hostinger, Wix, Squarespace & Shopify (December 2026)",
+    description:
+      "Compare website builders on yearly cost, store plans and sales fees: Hostinger AI Builder, Wix, Squarespace, Shopify and WooCommerce, with December 2026 prices.",
+    h1: "Website Builder Comparison Hub (2026)",
+    intro:
+      "Two numbers decide most website builder choices: what a year costs, and what the builder takes from each sale. A simple site is $204 a year on Wix Light and $228 on Squarespace Basic, while Hostinger Premium is $143.52 for four years and then renews at $10.99 a month. For a store, plan on $348 a year for Wix Core, Squarespace Core or Shopify Basic, or $59.88 for the first year on Hostinger Unlimited. These are US list prices from December 2026, before tax.",
+    comparisonSlugs: [
+      "squarespace-vs-wix",
+      "hostinger-vs-wix",
+      "hostinger-vs-squarespace",
+      "hostinger-vs-shopify",
+      "hostinger-vs-lovable",
+      "shopify-vs-woocommerce",
+    ],
+    faqs: [
+      {
+        q: "Which website builder is cheapest?",
+        a: "Wix has a free plan with Wix branding. Without branding, Hostinger Premium costs least: $143.52 for four years with hosting and a first-year domain. You pay it all up front, and it renews at $10.99 a month.",
+      },
+      {
+        q: "Which website builders charge a fee on sales?",
+        a: "Squarespace Basic takes 2% of physical sales and 7% of digital ones. Shopify takes 0.6% to 2% if you don't use Shopify Payments. Hostinger and Wix take no platform fee. Card processing is extra everywhere.",
+      },
+      {
+        q: "Which builder is best for an online store?",
+        a: "Shopify if you sell every day or in person. Hostinger Unlimited if the store is small and price matters most. WooCommerce if you already use WordPress and don't mind running updates yourself.",
+      },
+      {
+        q: "Can I move my website to another builder later?",
+        a: "Usually you keep the domain and text, and rebuild the design. Hostinger's AI Builder lets you download the code, and WordPress sites can move between hosts.",
+      },
+      {
+        q: "Are AI website builders any good?",
+        a: "They're good at a first draft. Hostinger, Wix and Squarespace can all make a site from a short description, and you then edit it. Look at how many AI requests your plan includes before you rely on them.",
+      },
+    ],
+    categoryAnchor: "software/website-builders",
+  },
+
+  "ai-app-builders": {
+    slug: "ai-app-builders",
+    title: "AI App Builders Compared: Lovable, Base44 & Hostinger AI Builder (December 2026)",
+    description:
+      "Compare AI app builders on price, credits, hosting and code export: Lovable, Base44 and Hostinger AI Builder (formerly Horizons), with December 2026 prices.",
+    h1: "AI App Builder Comparison Hub (2026)",
+    intro:
+      "AI app builders turn a description into a working website or web app, and they charge in credits. The monthly price tells you little until you know what a credit covers. Lovable Pro is $25 a month for 100 credits that also pay for hosting. Base44 Starter is $20 a month, with one allowance for building and another for your app's users. Hostinger's AI Builder, formerly Horizons, starts at $2.99 a month on a four-year plan with hosting included and 250 credits given once. Prices are from December 2026, before tax.",
+    comparisonSlugs: ["base44-vs-lovable", "hostinger-vs-lovable"],
+    faqs: [
+      {
+        q: "Which AI app builder is cheapest?",
+        a: "Hostinger's AI Builder, from $2.99 a month if you pay $143.52 for 48 months, with hosting included. By the month, Base44 Starter is $20 and Lovable Pro $25.",
+      },
+      {
+        q: "Can I build an app with AI for free?",
+        a: "Yes, a small one. Lovable gives up to 30 build credits a month and Base44 25 message credits. Hostinger gives new users 500 credits once. Your own domain needs a paid plan.",
+      },
+      {
+        q: "What happens when I run out of credits?",
+        a: "You can't make more AI changes until you buy credits or they renew. On Lovable, apps that use its built-in backend also pause. On Hostinger, a published site stays online while your hosting is paid.",
+      },
+      {
+        q: "Do I own the code?",
+        a: "All three let you take it with you. Lovable syncs to Git on every plan, Base44 lists GitHub from Builder, and Hostinger lets you download the source in Agentic mode on paid plans.",
+      },
+      {
+        q: "Which one should a small business pick?",
+        a: "For a website, booking page or simple shop, Hostinger costs least to keep online. For an internal tool or customer portal that will keep changing, Base44 or Lovable give you new credits every month.",
+      },
+    ],
+    categoryAnchor: "software/ai-tools",
+  },
+
   "budgeting-apps": {
     slug: "budgeting-apps",
     title: "Budgeting Apps Compared: YNAB, Monarch, Copilot & Rocket Money (December 2026)",
@@ -258,6 +509,9 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "ynab-vs-monarch-money",
       "monarch-money-vs-rocket-money",
       "monarch-money-vs-copilot-money",
+      "ynab-vs-everydollar",
+      "ynab-vs-rocket-money",
+      "copilot-money-vs-ynab",
     ],
     lineupBlocks: [
       {
@@ -273,6 +527,11 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
             label: "How much do budgeting apps cost?",
             note: "Free to $199.99 a year; paying monthly costs about $180 a year at YNAB or Monarch.",
           },
+          {
+            href: "/blog/zero-based-budgeting-apps",
+            label: "Zero-based budgeting apps: YNAB, EveryDollar and the alternatives",
+            note: "YNAB $109 a year or EveryDollar free by hand; when a flex budget fits better.",
+          },
         ],
         sources: [
           { label: "YNAB: Pricing", url: "https://www.ynab.com/pricing" },
@@ -285,7 +544,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     faqs: [
       {
         q: "Which budgeting app is cheapest?",
-        a: "Rocket Money's free plan costs nothing. Among paid plans billed yearly, EveryDollar Premium ($79.99) and Monarch Core ($99.99) cost the least, then YNAB and Copilot at $109, as of December 2026.",
+        a: "Rocket Money's free plan and EveryDollar's free version cost nothing; EveryDollar's has you enter transactions yourself. Among paid plans billed yearly, EveryDollar Premium ($79.99) and Monarch Core ($99.99) cost the least, then YNAB and Copilot at $109, as of December 2026.",
       },
       {
         q: "Which budgeting app is best for couples?",
@@ -293,7 +552,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       },
       {
         q: "Which budgeting apps work on Android?",
-        a: "YNAB, Monarch and Rocket Money have Android apps. Copilot lists iPhone, iPad, Mac and the web, with no Android app.",
+        a: "YNAB, Monarch, Rocket Money and EveryDollar have Android apps. Copilot lists iPhone, iPad, Mac and the web, with no Android app.",
       },
       {
         q: "What is zero-based budgeting?",
@@ -307,6 +566,276 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     categoryAnchor: null,
   },
 
+  "web-browsers": {
+    slug: "web-browsers",
+    title: "Web Browsers Compared: Arc's Replacements, Chrome, Firefox, Brave & More",
+    description:
+      "Arc shut down on December 22, 2026. Compare Dia, Vivaldi, Brave, Firefox and Chrome side by side: platforms, ad blocking, AI and tab layouts, from each browser's own site.",
+    h1: "Web Browser Comparison Hub",
+    intro:
+      "The Browser Company shut Arc down for Mac and Windows on December 22, 2026, so many people are choosing a new browser this month. Dia comes from Arc's own team and can import your Spaces while Arc is still installed. Vivaldi and Zen keep tab workspaces without an AI chatbot. Brave and Firefox are free on every platform with tracker blocking, and Chrome now has vertical tabs and split view. Facts on this hub come from each company's own site, read in December 2026.",
+    comparisonSlugs: [
+      "arc-vs-dia",
+      "arc-vs-vivaldi",
+      "brave-vs-arc",
+      "arc-vs-firefox",
+      "arc-vs-google-chrome",
+      "brave-vs-chrome",
+      "chrome-vs-firefox",
+      "chrome-vs-safari",
+    ],
+    lineupBlocks: [
+      {
+        id: "after-arc",
+        heading: "Arc has shut down: what to use instead",
+        intro: "Six replacements for Arc, which stopped working on December 22, 2026, and how to keep your Spaces.",
+        updated: "2026-12-27",
+        links: [],
+        articles: [
+          {
+            href: "/blog/arc-browser-alternatives",
+            label: "Arc has shut down: the best Arc browser alternatives",
+            note: "Dia imports your Spaces; Vivaldi and Zen keep workspaces without AI; Brave, Firefox and Chrome for the rest.",
+          },
+        ],
+        sources: [
+          { label: "Arc: Thank you for using Arc", url: "https://arc.net/" },
+          { label: "Arc Help Center: Arc Sunset, key dates and what to expect", url: "https://resources.arc.net/hc/en-us/articles/44412972248471" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does Arc browser still work?",
+        a: "No. The Browser Company shut Arc down for Mac and Windows on December 22, 2026, and it gets no more updates. Arc Search on iPhone still opens as a basic browser.",
+      },
+      {
+        q: "Which browser is closest to Arc?",
+        a: "Dia, from the same team. Its setup can import Arc's Spaces, Favorites, pinned tabs and folders while Arc is still installed.",
+      },
+      {
+        q: "Which browsers block ads by default?",
+        a: "Brave's Shields block third-party ads and trackers by default, and Vivaldi has a built-in ad and tracker blocker. Firefox blocks ad trackers and fingerprinting.",
+      },
+      {
+        q: "Which browsers have AI built in?",
+        a: "Dia is built around AI, Brave has its Leo assistant, and Chrome has Gemini. Vivaldi has said it won't add an AI chatbot or summaries.",
+      },
+    ],
+    categoryAnchor: "software/web-browsers",
+  },
+
+  "game-consoles": {
+    slug: "game-consoles",
+    title: "Game Consoles Compared: PS5, PS5 Pro, Xbox Series X & Series S (December 2026)",
+    description:
+      "Compare PS5, PS5 Pro, Xbox Series X and Xbox Series S side by side: December 2026 US prices, disc drives, storage, 4K vs 1440p and which console fits you.",
+    h1: "Game Console Comparison Hub (2026)",
+    intro:
+      "New consoles cost $499.99 to $899.99 in the US after Sony raised prices on April 2, 2026 and Xbox on August 1, 2026. The Xbox Series S is the cheapest at $499.99 and aims at 1440p. For a 4K TV, the PS5 is $649.99 with a disc drive, the Xbox Series X $799.99, and the PS5 Pro $899.99 with no drive. Prices on this hub are list prices read from Sony and Microsoft in December 2026.",
+    comparisonSlugs: [
+      "ps5-vs-ps5-pro",
+      "xbox-series-x-vs-xbox-series-s",
+      "ps5-vs-xbox-series-x",
+      "ps5-pro-vs-xbox-series-x",
+      "playstation-plus-vs-xbox-game-pass",
+    ],
+    lineupBlocks: [
+      {
+        id: "which-console",
+        heading: "PS5 or Xbox: which console to buy",
+        intro: "Every PS5 and Xbox at December 2026 prices, with the disc drive, storage and screen each one suits.",
+        updated: "2026-12-26",
+        links: [],
+        articles: [
+          {
+            href: "/blog/ps5-or-xbox",
+            label: "PS5 or Xbox: which console should you buy?",
+            note: "From the $499.99 Series S to the $899.99 PS5 Pro, and which fits your TV and budget.",
+          },
+        ],
+        sources: [
+          { label: "PlayStation Blog: New price changes (March 27, 2026)", url: "https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/" },
+          { label: "Xbox Wire: Updated Xbox console prices (June 25, 2026)", url: "https://news.xbox.com/en-us/2026/06/25/xbox-console-price-update/" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the cheapest new console?",
+        a: "The Xbox Series S at $499.99 with 512GB. It's all-digital and aimed at 1440p screens. The cheapest PlayStation is the PS5 Digital Edition at $599.99. US list prices as of December 2026.",
+      },
+      {
+        q: "Which consoles play discs?",
+        a: "The PS5 ($649.99) and the Xbox Series X ($799.99) have disc drives. The PS5 Digital Edition and PS5 Pro can add Sony's $79 Disc Drive. The Series S and Series X Digital Edition can't play discs.",
+      },
+      {
+        q: "Is the PS5 Pro worth it?",
+        a: "On a 4K TV, for big new games, it can be: Sony says it renders up to 45% faster than the PS5 and it adds AI upscaling and 2TB. At $899.99 it costs $250 more than the PS5, and the drive is extra.",
+      },
+      {
+        q: "Why did console prices go up in 2026?",
+        a: "Sony raised PS5 prices from April 2, 2026, and Xbox raised its console prices from August 1, 2026, by $100 on 512GB models and $150 on 1TB models.",
+      },
+    ],
+    categoryAnchor: "technology/gaming-tech",
+  },
+
+  "streaming-services": {
+    slug: "streaming-services",
+    title: "Streaming Services Compared: HBO Max, Netflix, Disney+, Hulu & Live TV (2026)",
+    description:
+      "Compare streaming services side by side: HBO Max, Netflix, Disney+, Hulu, Peacock and live TV services like YouTube TV, plus what's new, like HBO's Harry Potter series.",
+    h1: "Streaming Service Comparison Hub (2026)",
+    intro:
+      "The comparisons below put the big streaming services side by side on price, what each library holds, ads, screens and live TV. Prices change often, so each page gives the month it was read. New this month: HBO's Harry Potter series, which streams on every HBO Max plan.",
+    comparisonSlugs: [
+      "hbo-max-vs-netflix",
+      "disney-plus-vs-hulu",
+      "disney-vs-netflix",
+      "hulu-vs-peacock",
+      "apple-tv-plus-vs-disney-plus",
+      "youtube-tv-vs-hulu-live",
+      "youtube-tv-vs-directv",
+      "youtube-tv-vs-fubo",
+    ],
+    lineupBlocks: [
+      {
+        id: "youtube-tv-price-2027",
+        heading: "YouTube TV's price rise: what else to consider",
+        intro:
+          "YouTube TV went from $82.99 to $89.99 a month. Existing members pay the new price on bills dated January 6, 2027 or later. How it compares with the other live TV services.",
+        updated: "2026-12-28",
+        links: [
+          {
+            slug: "youtube-tv-vs-directv",
+            label: "YouTube TV vs DIRECTV",
+            note: "$89.99 against $94.99 to $174.99 plus fees, and who carries regional sports.",
+          },
+          {
+            slug: "youtube-tv-vs-fubo",
+            label: "YouTube TV vs Fubo",
+            note: "$1 apart before Fubo's regional sports fee, and TNT, TBS and CNN.",
+          },
+          {
+            slug: "youtube-tv-vs-hulu-live",
+            label: "YouTube TV vs Hulu + Live TV",
+            note: "$89.99 against $99.99 with Disney+, Hulu and ESPN Select.",
+          },
+        ],
+        articles: [
+          {
+            href: "/blog/youtube-tv-price-increase",
+            label: "YouTube TV price increase: what changes on January 6",
+            note: "Dates for new and existing members, the cheaper genre plans and what switching costs.",
+          },
+        ],
+        sources: [
+          { label: "YouTube TV Help: December 2026 price change", url: "https://support.google.com/youtubetv/answer/9285852" },
+          { label: "DIRECTV: TV plans and prices", url: "https://www.directv.com/tv-plans/" },
+          { label: "Fubo: plans and prices", url: "https://www.fubo.tv/welcome/plans" },
+        ],
+      },
+      {
+        id: "harry-potter-series",
+        heading: "New on HBO Max: the Harry Potter series",
+        intro:
+          "HBO's Harry Potter and the Philosopher's Stone premiered on December 25, 2026, with new episodes on Sundays until February 7, 2027. How it compares with the 2001 film, and who plays whom.",
+        updated: "2026-12-26",
+        links: [
+          {
+            slug: "harry-potter-series-vs-movies",
+            label: "Harry Potter series vs movies",
+            note: "Eight episodes vs a 152-minute film, the new cast and what the film cut.",
+          },
+        ],
+        sources: [
+          { label: "HBO Max Help: Harry Potter on HBO Max", url: "https://help.hbomax.com/VC/Answer/Detail/000002823" },
+          { label: "Harry Potter: Every actor confirmed for the HBO series", url: "https://www.harrypotter.com/features/every-actor-confirmed-for-hbo-original-series-harry-potter" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Where can I watch the new Harry Potter series?",
+        a: "On HBO and HBO Max. Every HBO Max plan includes it, and new episodes come out on Sundays until February 7, 2027.",
+      },
+      {
+        q: "Which streaming services include live TV?",
+        a: "YouTube TV, Hulu + Live TV, DIRECTV and Fubo carry live channels, including local networks and sports, in one monthly plan. The live TV comparisons on this hub have current prices and channels for each.",
+      },
+      {
+        q: "How do I pick a streaming service?",
+        a: "Start with the shows and sports you watch most, then compare the price of the plan you'd actually use, with or without ads, and how many screens you need at once.",
+      },
+    ],
+    categoryAnchor: "entertainment/streaming-services",
+  },
+
+  "vps-hosting": {
+    slug: "vps-hosting",
+    title: "VPS Hosting Compared: Hostinger, DigitalOcean, Hetzner & n8n Hosting (December 2026)",
+    description:
+      "Compare VPS hosting on two-year cost, memory, renewals and backups: Hostinger, DigitalOcean and Hetzner, plus hosting n8n yourself, December 2026 prices.",
+    h1: "VPS Hosting Comparison Hub (2026)",
+    intro:
+      "A VPS gives you your own virtual server with root access, and the work of looking after it. For 8 GB of memory, Hostinger charges $8.99 a month if you pay two years up front, then $14.99. DigitalOcean charges $48 a month with twice the vCPU and bills by the second. Hetzner charges €8.99 in Europe, though that server was sold out on 24 December 2026, and €62.99 in the US. Prices are before tax.",
+    comparisonSlugs: ["digitalocean-vs-hostinger", "hetzner-vs-hostinger", "hostinger-vs-n8n-cloud"],
+    faqs: [
+      {
+        q: "Which VPS is cheapest?",
+        a: "In the US, Hostinger: 4 GB of memory from $6.49 a month on a two-year plan. In Europe, Hetzner's CX23 is €5.99 with no long term when it's in stock. For 1 GB, DigitalOcean starts at $6 a month.",
+      },
+      {
+        q: "Do I need a VPS or web hosting?",
+        a: "Web hosting is enough for most websites and looks after the server for you. Pick a VPS to run your own software, such as n8n, a bot or a custom app, or to put many projects on one server.",
+      },
+      {
+        q: "How much memory do I need?",
+        a: "2 GB runs a small app. 4 GB suits a few containers or a busy WordPress site, and 8 GB gives room for databases and automation tools side by side.",
+      },
+      {
+        q: "Are backups included with a VPS?",
+        a: "Hostinger includes weekly backups. DigitalOcean adds 20% of the server's price for weekly backups or 30% for daily ones, and Hetzner also charges extra.",
+      },
+      {
+        q: "Should I host n8n myself?",
+        a: "If you run many executions, yes. Hostinger's n8n plans have no execution limit and start at $119.76 for two years. n8n Cloud is €20 a month for 2,500 executions, with no server to look after.",
+      },
+    ],
+    categoryAnchor: "software/hosting-domains",
+  },
+
+  "email-marketing": {
+    slug: "email-marketing",
+    title: "Email Marketing Compared: Mailchimp, Hostinger Reach & Kit (December 2026)",
+    description:
+      "Compare email marketing tools on free plans, yearly cost at 500 contacts and automations: Mailchimp, Hostinger Reach and Kit, with December 2026 prices.",
+    h1: "Email Marketing Comparison Hub (2026)",
+    intro:
+      "Email marketing tools charge by the size of your list, so start with how many contacts you have. Up to 250, Mailchimp's free plan covers you with 500 sends a month. At 500, Hostinger Reach costs $29.88 for the first year and Mailchimp Essentials $156. If you write a newsletter, Kit is free up to 10,000 subscribers. Prices are US list prices from December 2026, before tax.",
+    comparisonSlugs: ["hostinger-reach-vs-mailchimp", "mailchimp-vs-convertkit"],
+    faqs: [
+      {
+        q: "Which email marketing tool has the best free plan?",
+        a: "Kit, for newsletters: up to 10,000 subscribers with no sending limit. Mailchimp is free for 250 contacts and 500 sends a month. Hostinger Reach is free for one year with 100 recipients.",
+      },
+      {
+        q: "What is the cheapest email marketing tool for a small list?",
+        a: "For 500 contacts with automations, Hostinger Reach Grow at $29.88 for the first year. If you don't need automations, Kit's free plan costs nothing.",
+      },
+      {
+        q: "Is Mailchimp still worth it?",
+        a: "Yes, if you use its integrations, reports or customer journeys. If you only send a monthly newsletter, cheaper tools do the job.",
+      },
+      {
+        q: "Can I send marketing email from my normal inbox?",
+        a: "Not to a list. Ordinary mailboxes have low sending limits and no unsubscribe link, which the law in many countries requires. Use an email marketing tool instead.",
+      },
+    ],
+    categoryAnchor: "software/email-crm",
+  },
+
   "project-management": {
     slug: "project-management",
     title:
@@ -317,10 +846,17 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     intro:
       "The right project management tool depends on three variables: how your team thinks (lists vs boards vs docs), how big your team is (5 vs 50 vs 500), and how much you're willing to pay per seat after the free tier runs out. Notion and Obsidian both flex on flexibility, Monday and Asana win on team coordination at scale, ClickUp and Jira lean engineering-heavy, and Figma and Canva have quietly become collaboration tools in their own right. The comparisons below put each pair head-to-head on pricing, learning curve, integrations, and workflow patterns — pick the comparison that matches the two tools you're already cross-shopping, or scan the FAQ for category-level decisions like \"Notion vs traditional PM\" and \"free tier limits in 2026.\"",
     comparisonSlugs: [
+      "asana-vs-monday",
+      "clickup-vs-monday",
+      "jira-vs-monday",
+      "monday-vs-notion",
+      "monday-vs-trello",
+      "monday-vs-smartsheet",
+      "linear-vs-monday",
+      "asana-vs-clickup",
+      "clickup-vs-notion",
       "notion-vs-obsidian",
-      "monday-vs-asana",
-      "clickup-vs-jira",
-      "figma-vs-canva",
+      "canva-vs-figma",
     ],
     faqs: [
       {
@@ -344,6 +880,33 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
         a: "Generally no — the switching cost (data migration, team retraining, integration rebuilds) almost always exceeds the marginal productivity gain. The exception is when your current tool's pricing scales unfavorably as you grow (common with per-seat tools). The individual comparison pages have a \"migration friction\" section calling out which tool's exports are clean and which lock you in.",
       },
     ],
+    lineupBlocks: [
+      {
+        id: "microsoft-to-do-retiring",
+        heading: "Microsoft To Do is retiring",
+        intro:
+          "Microsoft retires the To Do apps on June 30, 2027, and personal accounts can't move to Planner. Where to take your lists, and how.",
+        updated: "2026-12-29",
+        links: [
+          {
+            slug: "microsoft-to-do-vs-todoist",
+            label: "Microsoft To Do vs Todoist",
+            note: "What Todoist's importer brings over, and its free and $60-a-year plans.",
+          },
+        ],
+        articles: [
+          {
+            href: "/blog/microsoft-to-do-alternatives",
+            label: "Microsoft To Do is retiring: which app to move to",
+            note: "Todoist, TickTick, Google Tasks and Apple Reminders compared.",
+          },
+        ],
+        sources: [
+          { label: "Microsoft Support: moving from To Do to Planner", url: "https://support.microsoft.com/en-us/planner/to-do-to-planner" },
+          { label: "Todoist Help: import from Microsoft To Do", url: "https://www.todoist.com/help/todoist/get-started/import-your-tasks-from-microsoft-to-do-to-todoist-X3sj3sRcO" },
+        ],
+      },
+    ],
     categoryAnchor: "software/productivity",
   },
 
@@ -363,15 +926,29 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "macbook-air-vs-dell-xps",
       "iphone-16-pro-vs-iphone-16-pro-max",
       "samsung-galaxy-s25-ultra-vs-galaxy-s25-plus",
+      "iphone-duo-vs-galaxy-z-fold-8",
+      "iphone-duo-vs-iphone-18-pro-max",
+      "ipad-vs-ipad-air",
+      "ipad-air-vs-ipad-pro",
     ],
     lineupBlocks: [
       {
         id: "iphone-2026-lineup",
         heading: "iPhone 2026 lineup: 17 Pro Max, 18 Pro Max and iPhone Duo",
         intro:
-          "Apple announced iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo, its first foldable iPhone, on September 9, 2026. iPhone 18 Pro and iPhone 18 Pro Max went on sale on September 18, 2026, and iPhone Duo goes on sale on October 23, 2026. These comparisons put the 2026 Pro models next to last year's iPhone 17 Pro and iPhone 17 Pro Max.",
-        updated: "2026-10-19",
+          "Apple announced iPhone 18 Pro, iPhone 18 Pro Max and iPhone Duo, its first foldable iPhone, on September 9, 2026. iPhone 18 Pro and iPhone 18 Pro Max went on sale on September 18, 2026, and iPhone Duo on October 23, 2026. These comparisons put the 2026 models next to each other, last year's iPhone 17 Pro line and Samsung's Galaxy Z Fold8.",
+        updated: "2026-12-25",
         links: [
+          {
+            slug: "iphone-duo-vs-iphone-18-pro-max",
+            label: "iPhone Duo vs iPhone 18 Pro Max",
+            note: "The folding screen for $700 more, or the longer battery life and 4x zoom.",
+          },
+          {
+            slug: "iphone-duo-vs-galaxy-z-fold-8",
+            label: "iPhone Duo vs Galaxy Z Fold8",
+            note: "Two passport-shaped foldables with 7.6-inch inner screens.",
+          },
           {
             slug: "iphone-17-pro-max-vs-iphone-18-pro-max",
             label: "iPhone 17 Pro Max vs iPhone 18 Pro Max",
@@ -409,6 +986,34 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
             label: "Apple Newsroom: Apple unveils iPhone Duo (September 9, 2026)",
             url: "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/",
           },
+        ],
+      },
+      {
+        id: "ipad-lineup",
+        heading: "iPad lineup: iPad, iPad Air and iPad Pro",
+        intro:
+          "Apple's iPads start at $449 for the iPad with A16, $749 for the iPad Air with M4 and $1,199 for the iPad Pro with M5, at December 2026 US prices. Apple Intelligence needs an M1 or later chip on a full-size iPad, so it runs on the Air and Pro but not the A16 iPad.",
+        updated: "2026-12-26",
+        links: [
+          {
+            slug: "ipad-vs-ipad-air",
+            label: "iPad vs iPad Air",
+            note: "$449 vs $749: Apple Intelligence, M4 and Apple Pencil Pro for $300 more.",
+          },
+          {
+            slug: "ipad-air-vs-ipad-pro",
+            label: "iPad Air vs iPad Pro",
+            note: "$749 vs $1,199: the OLED ProMotion screen, Thunderbolt and Face ID.",
+          },
+          {
+            slug: "ipad-air-vs-ipad-mini",
+            label: "iPad Air vs iPad mini",
+            note: "The full-size Air or the 8.5-inch mini.",
+          },
+        ],
+        sources: [
+          { label: "Apple: Buy iPad", url: "https://www.apple.com/shop/buy-ipad" },
+          { label: "Apple Support: Get started with Apple Intelligence", url: "https://support.apple.com/en-us/121115" },
         ],
       },
     ],

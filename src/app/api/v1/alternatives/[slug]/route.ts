@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headerSafe } from "@/lib/utils/header-safe";
-import { getAlternativesForEntity } from "@/lib/services/comparison-service";
+import { alternativesInLiveCatalog } from "@/lib/services/live-catalog";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
 // GET /api/v1/alternatives/{slug}
@@ -42,15 +42,10 @@ export async function GET(
   const { searchParams } = request.nextUrl;
   const limit = Math.min(parseInt(searchParams.get("limit") ?? "20", 10), 50);
 
-  const allAlternatives = await getAlternativesForEntity(slug);
+  // Same list as the AI connector: what the live pages compare it against.
+  const { itemName, alternatives: allAlternatives } = await alternativesInLiveCatalog(slug.replace(/-/g, " "));
   const alternatives = allAlternatives.slice(0, limit);
-
-  const entityName = alternatives[0]
-    ? alternatives[0].comparisonTitle
-        .replace(/ vs .*/i, "")
-        .replace(/ versus .*/i, "")
-        .trim()
-    : slug.replace(/-/g, " ");
+  const entityName = itemName ?? slug.replace(/-/g, " ");
 
   const alternativesPageUrl = `${SITE_URL}/alternatives/${slug}`;
   const etag = `"alt-${slug}-${allAlternatives.length}"`;

@@ -16,6 +16,7 @@
 import { useRef } from "react";
 import type { ComparisonAttribute, ComparisonEntityData } from "@/types";
 import { trackAffiliateClick } from "@/lib/utils/analytics";
+import { affiliateRel } from "@/lib/affiliate/programs";
 import { usePaidAffiliateHref } from "@/lib/hooks/usePaidAffiliateHref";
 import { useCtaViewedOnce } from "@/lib/hooks/useCtaViewedOnce";
 import { GROWTH_EXPERIMENTS, useEngagedExperimentVariant } from "@/lib/experiments/posthog-experiments";
@@ -79,7 +80,7 @@ export function VerdictPickButton({
         <a
           href={href}
           target="_blank"
-          rel="noopener noreferrer nofollow sponsored"
+          rel={affiliateRel(partner)}
           onClick={() =>
             trackAffiliateClick(entity.name, VERDICT_PICK_PLACEMENT, slug, {
               url: href,

@@ -49,6 +49,24 @@ describe('Categorizer (classifyComparison)', () => {
     expect(result.tags).toContain('programming')
   })
 
+  it('classifies data removal and identity theft protection services', () => {
+    for (const [a, b] of [
+      ['DeleteMe', 'Incogni'],
+      ['Aura', 'LifeLock'],
+      ['Aura', 'Incogni'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.category, `${a} vs ${b}`).toBe('technology')
+      expect(result.subcategory, `${a} vs ${b}`).toBe('Privacy & Identity Protection')
+      expect(result.tags).toContain('identity protection')
+    }
+  })
+
+  it('does not treat words that contain "aura" as Aura', () => {
+    const result = classifyComparison('Restaurant POS', 'Laura Mercier')
+    expect(result.subcategory).not.toBe('Privacy & Identity Protection')
+  })
+
   it('classifies online course platforms', () => {
     for (const [a, b] of [
       ['Teachable', 'Thinkific'],
@@ -95,6 +113,29 @@ describe('Categorizer (classifyComparison)', () => {
       expect(result.subcategory, `${a} vs ${b}`).toBe('Budgeting Apps')
     }
     expect(classifyComparison('GitHub Copilot', 'Cursor').subcategory).toBe('AI & ML')
+  })
+
+  it('classifies language learning apps, not programming languages', () => {
+    for (const [a, b] of [
+      ['Duolingo', 'Babbel'],
+      ['Babbel', 'Rosetta Stone'],
+      ['Duolingo', 'Rosetta Stone'],
+    ]) {
+      const result = classifyComparison(a, b)
+      expect(result.subcategory, `${a} vs ${b}`).toBe('Language Learning Apps')
+    }
+    expect(classifyComparison('Go', 'Rust').subcategory).toBe('Programming Languages')
+  })
+
+  it('classifies web hosts and registrars, not cloud platforms or languages', () => {
+    for (const [a, b] of [
+      ['Bluehost', 'Hostinger'],
+      ['Cloudflare', 'Hostinger'],
+      ['Cloudways', 'Hostinger'],
+    ]) {
+      expect(classifyComparison(a, b).subcategory, `${a} vs ${b}`).toBe('Hosting & Domains')
+    }
+    expect(classifyComparison('AWS', 'Cloudflare').subcategory).toBe('Cloud & DevOps')
   })
 
   it('classifies gaming consoles', () => {

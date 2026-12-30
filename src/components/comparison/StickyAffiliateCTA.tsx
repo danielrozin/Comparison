@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import type { ComparisonEntityData } from "@/types";
 import { trackAffiliateClick, trackEvent } from "@/lib/utils/analytics";
 import { useExperiment } from "@/lib/experiments";
+import { affiliateRel } from "@/lib/affiliate/programs";
 import { usePaidAffiliateHref } from "@/lib/hooks/usePaidAffiliateHref";
 import { useCtaViewedOnce } from "@/lib/hooks/useCtaViewedOnce";
 import { GROWTH_EXPERIMENTS, useExperimentVariant } from "@/lib/experiments/posthog-experiments";
@@ -259,7 +260,7 @@ export function StickyAffiliateCTA({
                 <a
                   href={hrefA}
                   target="_blank"
-                  rel={isGenericLink(entityA) ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
+                  rel={isGenericLink(entityA) ? "noopener noreferrer" : affiliateRel(entityA.affiliateLinks?.[0]?.partner ?? "")}
                   aria-label={ctaLabel(entityA)}
                   onClick={() => handleClick(entityA, "left", hrefA)}
                   className={`flex-1 inline-flex flex-col items-center justify-center gap-0.5 px-4 py-2 text-white rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
@@ -291,7 +292,7 @@ export function StickyAffiliateCTA({
                 <a
                   href={hrefB}
                   target="_blank"
-                  rel={isGenericLink(entityB) ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
+                  rel={isGenericLink(entityB) ? "noopener noreferrer" : affiliateRel(entityB.affiliateLinks?.[0]?.partner ?? "")}
                   aria-label={ctaLabel(entityB)}
                   onClick={() => handleClick(entityB, "right", hrefB)}
                   className={`flex-1 inline-flex flex-col items-center justify-center gap-0.5 px-4 py-2 text-white rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${

@@ -51,7 +51,8 @@ describe("robots.txt page parameter rule", () => {
   });
 
   it("keeps every AI crawler group at Allow: / with no disallow", () => {
-    const ai = rules().filter((rule) => rule.userAgent !== "*");
+    // Googlebot is a search crawler with its own disallow list: robots-googlebot.test.ts.
+    const ai = rules().filter((rule) => rule.userAgent !== "*" && rule.userAgent !== "Googlebot");
     expect(ai.length).toBeGreaterThan(100);
     for (const name of ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended"]) {
       expect(ai.find((rule) => rule.userAgent === name)?.allow).toBe("/");

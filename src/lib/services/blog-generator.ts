@@ -737,11 +737,13 @@ const BLOG_LIST_SELECT = {
 } as const;
 
 function mapDbBlogArticle(row: DbBlogRow): BlogArticle {
+  // A post rewritten in the repo keeps its old DB row; its card must not show the old text.
+  const rewrite = findRepoBlogOverride(row.slug);
   return clampPublishedAt({
     id: row.id,
     slug: row.slug,
-    title: row.title,
-    excerpt: row.excerpt || "",
+    title: rewrite?.title ?? row.title,
+    excerpt: rewrite?.excerpt ?? row.excerpt ?? "",
     content: row.content ?? "",
     category: row.category || "",
     tags: row.tags || [],

@@ -2,6 +2,11 @@ import type { ComparisonPageData } from "@/types";
 import { SIGNAL_VS_WHATSAPP } from "./signal-vs-whatsapp";
 import { SIGNAL_VS_TELEGRAM } from "./signal-vs-telegram";
 import { WHATSAPP_VS_TELEGRAM } from "./whatsapp-vs-telegram";
+import { HOSTINGER_VS_WIX } from "./hostinger-vs-wix";
+import { HOSTINGER_VS_SQUARESPACE } from "./hostinger-vs-squarespace";
+import { HOSTINGER_VS_SHOPIFY } from "./hostinger-vs-shopify";
+import { HOSTINGER_VS_LOVABLE } from "./hostinger-vs-lovable";
+import { BASE44_VS_LOVABLE } from "./base44-vs-lovable";
 import { IPHONE_17_VS_17_PRO_VS_16_PRO } from "./iphone-17-vs-iphone-17-pro-vs-iphone-16-pro";
 import { CARHARTT_VS_DICKIES } from "./carhartt-vs-dickies";
 import { SAMSUNG_GALAXY_S24_ULTRA_VS_S25_ULTRA } from "./samsung-galaxy-s24-ultra-vs-samsung-galaxy-s25-ultra";
@@ -36,7 +41,18 @@ import { APPLE_WATCH_SERIES_12_VS_FITBIT_AIR } from "./apple-watch-series-12-vs-
 import { APPLE_WATCH_SERIES_12_VS_WHOOP } from "./apple-watch-series-12-vs-whoop";
 import { MAZDA_CX_5_VS_TOYOTA_RAV4 } from "./mazda-cx-5-vs-toyota-rav4";
 import { GARMIN_VS_WHOOP } from "./garmin-vs-whoop";
+import { DIGITALOCEAN_VS_HOSTINGER } from "./digitalocean-vs-hostinger";
+import { HETZNER_VS_HOSTINGER } from "./hetzner-vs-hostinger";
+import { HOSTINGER_VS_N8N_CLOUD } from "./hostinger-vs-n8n-cloud";
+import { GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL } from "./google-workspace-vs-hostinger-email";
+import { HOSTINGER_REACH_VS_MAILCHIMP } from "./hostinger-reach-vs-mailchimp";
 import { STANLEY_VS_YETI } from "./stanley-vs-yeti";
+import { BLUEHOST_VS_HOSTINGER } from "./bluehost-vs-hostinger";
+import { GODADDY_VS_HOSTINGER } from "./godaddy-vs-hostinger";
+import { HOSTINGER_VS_SITEGROUND } from "./hostinger-vs-siteground";
+import { CLOUDWAYS_VS_HOSTINGER } from "./cloudways-vs-hostinger";
+import { HOSTINGER_VS_NAMECHEAP } from "./hostinger-vs-namecheap";
+import { CLOUDFLARE_VS_HOSTINGER } from "./cloudflare-vs-hostinger";
 import { COLEMAN_VS_YETI } from "./coleman-vs-yeti";
 import { DAMIAN_LILLARD_VS_JA_MORANT } from "./damian-lillard-vs-ja-morant";
 import { LEBRON_JAMES_VS_STEPHEN_CURRY } from "./lebron-james-vs-stephen-curry";
@@ -54,6 +70,15 @@ import { VENMO_VS_ZELLE } from "./venmo-vs-zelle";
 import { KINDLE_VS_KOBO } from "./kindle-vs-kobo";
 import { KINDLE_VS_IPAD } from "./kindle-vs-ipad";
 import { APPLE_TV_PLUS_VS_DISNEY_PLUS } from "./apple-tv-plus-vs-disney-plus";
+import { AMAZON_VS_HULU } from "./amazon-vs-hulu";
+import { HULU_VS_PARAMOUNT_PLUS } from "./hulu-vs-paramount-plus";
+import { DISNEY_PLUS_VS_PEACOCK } from "./disney-plus-vs-peacock";
+import { HBO_MAX_VS_PEACOCK } from "./hbo-max-vs-peacock";
+import { HBO_MAX_VS_NETFLIX } from "./hbo-max-vs-netflix";
+import { NETFLIX_VS_APPLE_TV_PLUS } from "./netflix-vs-apple-tv-plus";
+import { NETFLIX_VS_YOUTUBE_TV } from "./netflix-vs-youtube-tv";
+import { DISNEY_VS_HBO_MAX } from "./disney-vs-hbo-max";
+import { NETFLIX_VS_PEACOCK } from "./netflix-vs-peacock";
 import { CNN_VS_FOX_NEWS } from "./cnn-vs-fox-news";
 import { APPLE_MUSIC_VS_YOUTUBE_MUSIC } from "./apple-music-vs-youtube-music";
 import { GOOGLE_FLIGHTS_VS_SKYSCANNER } from "./google-flights-vs-skyscanner";
@@ -111,6 +136,10 @@ import { AIRPODS_4_VS_AIRPODS_PRO } from "./airpods-4-vs-airpods-pro";
 import { ACTIVE_DUTY_VS_NATIONAL_GUARD } from "./active-duty-vs-national-guard";
 import { SHOPIFY_VS_WOOCOMMERCE } from "./shopify-vs-woocommerce";
 import { GOOGLE_WORKSPACE_VS_MICROSOFT_365 } from "./google-workspace-vs-microsoft-365";
+import { ZOHO_MAIL_VS_GOOGLE_WORKSPACE } from "./zoho-mail-vs-google-workspace";
+import { OUTLOOK_VS_GMAIL } from "./outlook-vs-gmail";
+import { PROTON_MAIL_VS_GMAIL } from "./proton-mail-vs-gmail";
+import { FASTMAIL_VS_PROTON_MAIL } from "./fastmail-vs-proton-mail";
 import { NEST_VS_RING } from "./nest-vs-ring";
 import { RTX_4090_VS_RTX_5080 } from "./rtx-4090-vs-rtx-5080";
 import { CARNIVAL_VS_ROYAL_CARIBBEAN } from "./carnival-vs-royal-caribbean";
@@ -157,10 +186,24 @@ import { ULTRASONIC_VS_EVAPORATIVE_VS_STEAM_HUMIDIFIER } from "./ultrasonic-vs-e
 import { RX_9070_GRE_VS_RX_9060_XT } from "./rx-9070-gre-vs-rx-9060-xt";
 import { DAP_VS_PORTABLE_DAC_AMP } from "./dap-vs-portable-dac-amp";
 import { REFRESH_RATE_VS_RESOLUTION } from "./refresh-rate-vs-resolution";
+import { AHREFS_VS_SEMRUSH } from "./ahrefs-vs-semrush";
+import { DELETEME_VS_INCOGNI } from "./deleteme-vs-incogni";
+import { AURA_VS_LIFELOCK } from "./aura-vs-lifelock";
+import { AURA_VS_INCOGNI } from "./aura-vs-incogni";
 import { TEACHABLE_VS_THINKIFIC } from "./teachable-vs-thinkific";
 import { KAJABI_VS_TEACHABLE } from "./kajabi-vs-teachable";
 import { KAJABI_VS_THINKIFIC } from "./kajabi-vs-thinkific";
+import { ASANA_VS_MONDAY } from "./asana-vs-monday";
+import { CLICKUP_VS_MONDAY } from "./clickup-vs-monday";
+import { JIRA_VS_MONDAY } from "./jira-vs-monday";
+import { LINEAR_VS_MONDAY } from "./linear-vs-monday";
+import { MONDAY_VS_NOTION } from "./monday-vs-notion";
+import { MONDAY_VS_SMARTSHEET } from "./monday-vs-smartsheet";
+import { MONDAY_VS_TRELLO } from "./monday-vs-trello";
 import { BEEHIIV_VS_SUBSTACK } from "./beehiiv-vs-substack";
+import { NORDVPN_VS_SURFSHARK } from "./nordvpn-vs-surfshark";
+import { PROTONVPN_VS_SURFSHARK } from "./protonvpn-vs-surfshark";
+import { EXPRESSVPN_VS_SURFSHARK } from "./expressvpn-vs-surfshark";
 import { GHOST_VS_SUBSTACK } from "./ghost-vs-substack";
 import { MAILCHIMP_VS_CONVERTKIT } from "./mailchimp-vs-convertkit";
 import { LEGALZOOM_VS_ZENBUSINESS } from "./legalzoom-vs-zenbusiness";
@@ -169,6 +212,40 @@ import { BIZEE_VS_ZENBUSINESS } from "./bizee-vs-zenbusiness";
 import { YNAB_VS_MONARCH_MONEY } from "./ynab-vs-monarch-money";
 import { MONARCH_MONEY_VS_ROCKET_MONEY } from "./monarch-money-vs-rocket-money";
 import { MONARCH_MONEY_VS_COPILOT_MONEY } from "./monarch-money-vs-copilot-money";
+import { DUOLINGO_VS_BABBEL } from "./duolingo-vs-babbel";
+import { BABBEL_VS_ROSETTA_STONE } from "./babbel-vs-rosetta-stone";
+import { BRAVE_VS_ARC } from "./brave-vs-arc";
+import { ARC_VS_FIREFOX } from "./arc-vs-firefox";
+import { ARC_VS_VIVALDI } from "./arc-vs-vivaldi";
+import { ARC_VS_GOOGLE_CHROME } from "./arc-vs-google-chrome";
+import { ARC_VS_DIA } from "./arc-vs-dia";
+import { PLAYSTATION_PLUS_VS_XBOX_GAME_PASS } from "./playstation-plus-vs-xbox-game-pass";
+import { SQUARESPACE_VS_WIX } from "./squarespace-vs-wix";
+import { FLAT_WHITE_VS_LATTE } from "./flat-white-vs-latte";
+import { PS5_VS_PS5_PRO } from "./ps5-vs-ps5-pro";
+import { XBOX_SERIES_X_VS_XBOX_SERIES_S } from "./xbox-series-x-vs-xbox-series-s";
+import { IPAD_VS_IPAD_AIR } from "./ipad-vs-ipad-air";
+import { IPAD_AIR_VS_IPAD_PRO } from "./ipad-air-vs-ipad-pro";
+import { HARRY_POTTER_SERIES_VS_MOVIES } from "./harry-potter-series-vs-movies";
+import { YNAB_VS_EVERYDOLLAR } from "./ynab-vs-everydollar";
+import { YNAB_VS_ROCKET_MONEY } from "./ynab-vs-rocket-money";
+import { COPILOT_MONEY_VS_YNAB } from "./copilot-money-vs-ynab";
+import { TRUMP_ACCOUNT_VS_529 } from "./trump-account-vs-529";
+import { IPHONE_DUO_VS_GALAXY_Z_FOLD_8 } from "./iphone-duo-vs-galaxy-z-fold-8";
+import { IPHONE_DUO_VS_IPHONE_18_PRO_MAX } from "./iphone-duo-vs-iphone-18-pro-max";
+import { YOUTUBE_TV_VS_HULU_LIVE } from "./youtube-tv-vs-hulu-live";
+import { YOUTUBE_TV_VS_DIRECTV } from "./youtube-tv-vs-directv";
+import { YOUTUBE_TV_VS_FUBO } from "./youtube-tv-vs-fubo";
+import { PS6_VS_XBOX_SERIES_X } from "./ps6-vs-xbox-series-x";
+import { MICROSOFT_TO_DO_VS_TODOIST } from "./microsoft-to-do-vs-todoist";
+import { GEICO_VS_USAA } from "./geico-vs-usaa";
+import { PETCO_VS_PETSMART } from "./petco-vs-petsmart";
+import { DISNEY_PLUS_VS_HULU } from "./disney-plus-vs-hulu";
+import { NOTION_VS_OBSIDIAN } from "./notion-vs-obsidian";
+import { HULU_VS_PEACOCK } from "./hulu-vs-peacock";
+import { T_MOBILE_VS_VERIZON } from "./t-mobile-vs-verizon";
+import { NISSAN_FRONTIER_VS_TOYOTA_TACOMA } from "./nissan-frontier-vs-toyota-tacoma";
+import { TANK_VS_TANKLESS_WATER_HEATER } from "./tank-vs-tankless-water-heater";
 import type { EditorialComparison } from "./types";
 
 export type { EditorialComparison } from "./types";
@@ -189,6 +266,11 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [SIGNAL_VS_WHATSAPP.slug]: SIGNAL_VS_WHATSAPP,
   [SIGNAL_VS_TELEGRAM.slug]: SIGNAL_VS_TELEGRAM,
   [WHATSAPP_VS_TELEGRAM.slug]: WHATSAPP_VS_TELEGRAM,
+  [HOSTINGER_VS_WIX.slug]: HOSTINGER_VS_WIX,
+  [HOSTINGER_VS_SQUARESPACE.slug]: HOSTINGER_VS_SQUARESPACE,
+  [HOSTINGER_VS_SHOPIFY.slug]: HOSTINGER_VS_SHOPIFY,
+  [HOSTINGER_VS_LOVABLE.slug]: HOSTINGER_VS_LOVABLE,
+  [BASE44_VS_LOVABLE.slug]: BASE44_VS_LOVABLE,
   [IPHONE_17_VS_17_PRO_VS_16_PRO.slug]: IPHONE_17_VS_17_PRO_VS_16_PRO,
   [CARHARTT_VS_DICKIES.slug]: CARHARTT_VS_DICKIES,
   [SAMSUNG_GALAXY_S24_ULTRA_VS_S25_ULTRA.slug]: SAMSUNG_GALAXY_S24_ULTRA_VS_S25_ULTRA,
@@ -223,7 +305,18 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [APPLE_WATCH_SERIES_12_VS_WHOOP.slug]: APPLE_WATCH_SERIES_12_VS_WHOOP,
   [MAZDA_CX_5_VS_TOYOTA_RAV4.slug]: MAZDA_CX_5_VS_TOYOTA_RAV4,
   [GARMIN_VS_WHOOP.slug]: GARMIN_VS_WHOOP,
+  [DIGITALOCEAN_VS_HOSTINGER.slug]: DIGITALOCEAN_VS_HOSTINGER,
+  [HETZNER_VS_HOSTINGER.slug]: HETZNER_VS_HOSTINGER,
+  [HOSTINGER_VS_N8N_CLOUD.slug]: HOSTINGER_VS_N8N_CLOUD,
+  [GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL.slug]: GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL,
+  [HOSTINGER_REACH_VS_MAILCHIMP.slug]: HOSTINGER_REACH_VS_MAILCHIMP,
   [STANLEY_VS_YETI.slug]: STANLEY_VS_YETI,
+  [BLUEHOST_VS_HOSTINGER.slug]: BLUEHOST_VS_HOSTINGER,
+  [GODADDY_VS_HOSTINGER.slug]: GODADDY_VS_HOSTINGER,
+  [HOSTINGER_VS_SITEGROUND.slug]: HOSTINGER_VS_SITEGROUND,
+  [CLOUDWAYS_VS_HOSTINGER.slug]: CLOUDWAYS_VS_HOSTINGER,
+  [HOSTINGER_VS_NAMECHEAP.slug]: HOSTINGER_VS_NAMECHEAP,
+  [CLOUDFLARE_VS_HOSTINGER.slug]: CLOUDFLARE_VS_HOSTINGER,
   [COLEMAN_VS_YETI.slug]: COLEMAN_VS_YETI,
   [DAMIAN_LILLARD_VS_JA_MORANT.slug]: DAMIAN_LILLARD_VS_JA_MORANT,
   [LEBRON_JAMES_VS_STEPHEN_CURRY.slug]: LEBRON_JAMES_VS_STEPHEN_CURRY,
@@ -241,6 +334,15 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [KINDLE_VS_KOBO.slug]: KINDLE_VS_KOBO,
   [KINDLE_VS_IPAD.slug]: KINDLE_VS_IPAD,
   [APPLE_TV_PLUS_VS_DISNEY_PLUS.slug]: APPLE_TV_PLUS_VS_DISNEY_PLUS,
+  [AMAZON_VS_HULU.slug]: AMAZON_VS_HULU,
+  [HULU_VS_PARAMOUNT_PLUS.slug]: HULU_VS_PARAMOUNT_PLUS,
+  [DISNEY_PLUS_VS_PEACOCK.slug]: DISNEY_PLUS_VS_PEACOCK,
+  [HBO_MAX_VS_PEACOCK.slug]: HBO_MAX_VS_PEACOCK,
+  [HBO_MAX_VS_NETFLIX.slug]: HBO_MAX_VS_NETFLIX,
+  [NETFLIX_VS_APPLE_TV_PLUS.slug]: NETFLIX_VS_APPLE_TV_PLUS,
+  [NETFLIX_VS_YOUTUBE_TV.slug]: NETFLIX_VS_YOUTUBE_TV,
+  [DISNEY_VS_HBO_MAX.slug]: DISNEY_VS_HBO_MAX,
+  [NETFLIX_VS_PEACOCK.slug]: NETFLIX_VS_PEACOCK,
   [CNN_VS_FOX_NEWS.slug]: CNN_VS_FOX_NEWS,
   [APPLE_MUSIC_VS_YOUTUBE_MUSIC.slug]: APPLE_MUSIC_VS_YOUTUBE_MUSIC,
   [GOOGLE_FLIGHTS_VS_SKYSCANNER.slug]: GOOGLE_FLIGHTS_VS_SKYSCANNER,
@@ -298,6 +400,10 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [ACTIVE_DUTY_VS_NATIONAL_GUARD.slug]: ACTIVE_DUTY_VS_NATIONAL_GUARD,
   [SHOPIFY_VS_WOOCOMMERCE.slug]: SHOPIFY_VS_WOOCOMMERCE,
   [GOOGLE_WORKSPACE_VS_MICROSOFT_365.slug]: GOOGLE_WORKSPACE_VS_MICROSOFT_365,
+  [ZOHO_MAIL_VS_GOOGLE_WORKSPACE.slug]: ZOHO_MAIL_VS_GOOGLE_WORKSPACE,
+  [OUTLOOK_VS_GMAIL.slug]: OUTLOOK_VS_GMAIL,
+  [PROTON_MAIL_VS_GMAIL.slug]: PROTON_MAIL_VS_GMAIL,
+  [FASTMAIL_VS_PROTON_MAIL.slug]: FASTMAIL_VS_PROTON_MAIL,
   [NEST_VS_RING.slug]: NEST_VS_RING,
   [RTX_4090_VS_RTX_5080.slug]: RTX_4090_VS_RTX_5080,
   [CARNIVAL_VS_ROYAL_CARIBBEAN.slug]: CARNIVAL_VS_ROYAL_CARIBBEAN,
@@ -347,18 +453,66 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [RX_9070_GRE_VS_RX_9060_XT.slug]: RX_9070_GRE_VS_RX_9060_XT,
   [DAP_VS_PORTABLE_DAC_AMP.slug]: DAP_VS_PORTABLE_DAC_AMP,
   [REFRESH_RATE_VS_RESOLUTION.slug]: REFRESH_RATE_VS_RESOLUTION,
+  [AHREFS_VS_SEMRUSH.slug]: AHREFS_VS_SEMRUSH,
+  [DELETEME_VS_INCOGNI.slug]: DELETEME_VS_INCOGNI,
+  [AURA_VS_LIFELOCK.slug]: AURA_VS_LIFELOCK,
+  [AURA_VS_INCOGNI.slug]: AURA_VS_INCOGNI,
   [TEACHABLE_VS_THINKIFIC.slug]: TEACHABLE_VS_THINKIFIC,
   [KAJABI_VS_TEACHABLE.slug]: KAJABI_VS_TEACHABLE,
   [KAJABI_VS_THINKIFIC.slug]: KAJABI_VS_THINKIFIC,
+  [ASANA_VS_MONDAY.slug]: ASANA_VS_MONDAY,
+  [CLICKUP_VS_MONDAY.slug]: CLICKUP_VS_MONDAY,
+  [JIRA_VS_MONDAY.slug]: JIRA_VS_MONDAY,
+  [LINEAR_VS_MONDAY.slug]: LINEAR_VS_MONDAY,
+  [MONDAY_VS_NOTION.slug]: MONDAY_VS_NOTION,
+  [MONDAY_VS_SMARTSHEET.slug]: MONDAY_VS_SMARTSHEET,
+  [MONDAY_VS_TRELLO.slug]: MONDAY_VS_TRELLO,
   [BEEHIIV_VS_SUBSTACK.slug]: BEEHIIV_VS_SUBSTACK,
   [GHOST_VS_SUBSTACK.slug]: GHOST_VS_SUBSTACK,
   [MAILCHIMP_VS_CONVERTKIT.slug]: MAILCHIMP_VS_CONVERTKIT,
+  [NORDVPN_VS_SURFSHARK.slug]: NORDVPN_VS_SURFSHARK,
+  [PROTONVPN_VS_SURFSHARK.slug]: PROTONVPN_VS_SURFSHARK,
+  [EXPRESSVPN_VS_SURFSHARK.slug]: EXPRESSVPN_VS_SURFSHARK,
   [LEGALZOOM_VS_ZENBUSINESS.slug]: LEGALZOOM_VS_ZENBUSINESS,
   [NORTHWEST_VS_ZENBUSINESS.slug]: NORTHWEST_VS_ZENBUSINESS,
   [BIZEE_VS_ZENBUSINESS.slug]: BIZEE_VS_ZENBUSINESS,
   [YNAB_VS_MONARCH_MONEY.slug]: YNAB_VS_MONARCH_MONEY,
   [MONARCH_MONEY_VS_ROCKET_MONEY.slug]: MONARCH_MONEY_VS_ROCKET_MONEY,
   [MONARCH_MONEY_VS_COPILOT_MONEY.slug]: MONARCH_MONEY_VS_COPILOT_MONEY,
+  [DUOLINGO_VS_BABBEL.slug]: DUOLINGO_VS_BABBEL,
+  [BABBEL_VS_ROSETTA_STONE.slug]: BABBEL_VS_ROSETTA_STONE,
+  [BRAVE_VS_ARC.slug]: BRAVE_VS_ARC,
+  [ARC_VS_FIREFOX.slug]: ARC_VS_FIREFOX,
+  [ARC_VS_VIVALDI.slug]: ARC_VS_VIVALDI,
+  [ARC_VS_GOOGLE_CHROME.slug]: ARC_VS_GOOGLE_CHROME,
+  [ARC_VS_DIA.slug]: ARC_VS_DIA,
+  [PLAYSTATION_PLUS_VS_XBOX_GAME_PASS.slug]: PLAYSTATION_PLUS_VS_XBOX_GAME_PASS,
+  [SQUARESPACE_VS_WIX.slug]: SQUARESPACE_VS_WIX,
+  [FLAT_WHITE_VS_LATTE.slug]: FLAT_WHITE_VS_LATTE,
+  [PS5_VS_PS5_PRO.slug]: PS5_VS_PS5_PRO,
+  [XBOX_SERIES_X_VS_XBOX_SERIES_S.slug]: XBOX_SERIES_X_VS_XBOX_SERIES_S,
+  [IPAD_VS_IPAD_AIR.slug]: IPAD_VS_IPAD_AIR,
+  [IPAD_AIR_VS_IPAD_PRO.slug]: IPAD_AIR_VS_IPAD_PRO,
+  [HARRY_POTTER_SERIES_VS_MOVIES.slug]: HARRY_POTTER_SERIES_VS_MOVIES,
+  [YNAB_VS_EVERYDOLLAR.slug]: YNAB_VS_EVERYDOLLAR,
+  [YNAB_VS_ROCKET_MONEY.slug]: YNAB_VS_ROCKET_MONEY,
+  [COPILOT_MONEY_VS_YNAB.slug]: COPILOT_MONEY_VS_YNAB,
+  [TRUMP_ACCOUNT_VS_529.slug]: TRUMP_ACCOUNT_VS_529,
+  [IPHONE_DUO_VS_GALAXY_Z_FOLD_8.slug]: IPHONE_DUO_VS_GALAXY_Z_FOLD_8,
+  [IPHONE_DUO_VS_IPHONE_18_PRO_MAX.slug]: IPHONE_DUO_VS_IPHONE_18_PRO_MAX,
+  [YOUTUBE_TV_VS_HULU_LIVE.slug]: YOUTUBE_TV_VS_HULU_LIVE,
+  [YOUTUBE_TV_VS_DIRECTV.slug]: YOUTUBE_TV_VS_DIRECTV,
+  [YOUTUBE_TV_VS_FUBO.slug]: YOUTUBE_TV_VS_FUBO,
+  [PS6_VS_XBOX_SERIES_X.slug]: PS6_VS_XBOX_SERIES_X,
+  [MICROSOFT_TO_DO_VS_TODOIST.slug]: MICROSOFT_TO_DO_VS_TODOIST,
+  [GEICO_VS_USAA.slug]: GEICO_VS_USAA,
+  [PETCO_VS_PETSMART.slug]: PETCO_VS_PETSMART,
+  [DISNEY_PLUS_VS_HULU.slug]: DISNEY_PLUS_VS_HULU,
+  [NOTION_VS_OBSIDIAN.slug]: NOTION_VS_OBSIDIAN,
+  [HULU_VS_PEACOCK.slug]: HULU_VS_PEACOCK,
+  [T_MOBILE_VS_VERIZON.slug]: T_MOBILE_VS_VERIZON,
+  [NISSAN_FRONTIER_VS_TOYOTA_TACOMA.slug]: NISSAN_FRONTIER_VS_TOYOTA_TACOMA,
+  [TANK_VS_TANKLESS_WATER_HEATER.slug]: TANK_VS_TANKLESS_WATER_HEATER,
 };
 
 /**

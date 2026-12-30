@@ -18,6 +18,8 @@ import type { ComparisonPageData as Comparison, FAQData, KeyDifference } from "@
 import { FACT_FIXES_2026_11 } from "@/lib/data/compare-fact-fixes-2026-11";
 import { FACT_FIXES_2026_12 } from "@/lib/data/compare-fact-fixes-2026-12";
 import { VERDICTS_2026_12 } from "@/lib/data/compare-verdicts-2026-12";
+import { FRESHNESS_2027_01 } from "@/lib/data/compare-freshness-2027-01";
+import { layerCompareOverrides } from "@/lib/data/merge-compare-override";
 import { normalizeMetricLabel } from "@/lib/services/table-consistency-guard";
 
 interface AttributeValueOverride {
@@ -65,6 +67,11 @@ export interface CompareContentOverride {
   expertAnalysisReplacements?: Record<string, string>;
   /** Replaces a stored meta description that states wrong or outdated facts. */
   metaDescription?: string;
+  /**
+   * Replaces a stored meta title that states a wrong year or figure. The page
+   * headline and the schema WebPage name read it, so they agree with <title>.
+   */
+  metaTitle?: string;
   /** entity name → replacement short description and/or "best for" line. */
   entityText?: Record<string, { shortDesc?: string; bestFor?: string }>;
   /** Replaces the stored Quick Answer key fact. */
@@ -99,7 +106,7 @@ export interface FactCheckCredit {
   label: string;
 }
 
-export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> = {
+const BASE_OVERRIDES: Record<string, CompareContentOverride> = {
   ...FACT_FIXES_2026_11,
   ...FACT_FIXES_2026_12,
   ...VERDICTS_2026_12,
@@ -309,29 +316,7 @@ export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> =
         "PlayStation 5 has the stronger exclusive library in 2026, including God of War Ragnarök, Spider-Man 2, Horizon Forbidden West, Gran Turismo 7, Demon's Souls and Ratchet & Clank: Rift Apart. Microsoft has released several former Xbox exclusives on PlayStation. Xbox's main draw is Game Pass Ultimate ($22.99/month), with day-one access to first-party games such as Forza and Halo.",
     },
   },
-  // Same 2026 console prices as ps5-pro-vs-xbox-series-x. The stored row still
-  // listed the Xbox Series X at its 2020 launch price.
-  "ps6-vs-xbox-series-x": {
-    keyDifferences: {
-      "Price Point": { entityBValue: "$799.99 (disc model, US, from August 2026)" },
-    },
-    attributes: {
-      "current-retail-price": {
-        "Xbox Series X": { valueText: "$799.99 (disc model, from August 2026)", valueNumber: 799.99 },
-      },
-      "current-market-price": {
-        "Xbox Series X": { valueText: "Varies by retailer; $799.99 list", valueNumber: null },
-      },
-    },
-    faqAnswers: {
-      "Is PS6 out yet?":
-        "No. As of November 2026 Sony has not released or officially announced the PlayStation 6, its specs, price or release date. Sony's current flagship is the PS5 Pro, which costs $899.99 in the US since April 2026.",
-      "Is Xbox Series X worth buying before PS6?":
-        "Yes, if you want to play now. The Xbox Series X ($799.99 for the disc model in the US) works with Game Pass Ultimate ($22.99/month) for day-one first-party games, hundreds of backward-compatible titles and cloud streaming. If you mainly want PlayStation exclusives, waiting for PS6 news or buying a PS5 makes more sense.",
-      "How much will PS6 cost?":
-        "Sony has not announced PS6 pricing. Console prices rose in 2026 (the PS5 Pro is $899.99 and the Xbox Series X $799.99 in the US), so treat any PS6 price estimate as a guess until Sony confirms it.",
-    },
-  },
+  // ps6-vs-xbox-series-x: rewritten in the repo on 28 Dec 2026 (editorial-compares/ps6-vs-xbox-series-x.ts).
   // GSC Nov 2026: 527 impressions for "ea play vs steam" at position ~8.6,
   // 0 clicks. Stored row gave the EA app a 60-day/10-hour refund window and
   // old EA Play prices. EA refund policy: within 24 hours of first launch or
@@ -372,6 +357,26 @@ export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> =
     ],
   },
 };
+
+/** Date the Nov 2026 fact-check rounds (PRs #573–#575) were researched and shipped. */
+export const NOV_2026_CHECK_DATE = "2026-11-30";
+
+// January 2027 freshness round, layered onto each page's earlier corrections
+// (see merge-compare-override.ts) instead of replacing them.
+export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> = layerCompareOverrides(
+  BASE_OVERRIDES,
+  FRESHNESS_2027_01,
+);
+
+/**
+ * ISO day of the last recorded fact check for a compare page (the date its
+ * "Sources checked" box shows), or null when no checked source is logged.
+ */
+export function compareFactCheckDate(slug: string): string | null {
+  const override = COMPARE_CONTENT_OVERRIDES[slug];
+  if (!override?.sources?.some((source) => /^https?:\/\//.test(source.url))) return null;
+  return override.checkedOn ?? NOV_2026_CHECK_DATE;
+}
 
 function patchList(list: string[], map: Record<string, string>): string[] {
   return (list ?? []).map((item) => map[item] ?? item);
@@ -439,8 +444,14 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
           },
         }
       : {}),
-    ...(o.metaDescription && comparison.metadata
-      ? { metadata: { ...comparison.metadata, metaDescription: o.metaDescription } }
+    ...((o.metaDescription || o.metaTitle) && comparison.metadata
+      ? {
+          metadata: {
+            ...comparison.metadata,
+            ...(o.metaDescription ? { metaDescription: o.metaDescription } : {}),
+            ...(o.metaTitle ? { metaTitle: o.metaTitle } : {}),
+          },
+        }
       : {}),
     ...(o.expertAnalysisReplacements && comparison.expertAnalysis
       ? { expertAnalysis: replacePassages(comparison.expertAnalysis, o.expertAnalysisReplacements) }

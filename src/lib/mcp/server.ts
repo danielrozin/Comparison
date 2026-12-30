@@ -83,6 +83,17 @@ function negotiateVersion(requested: unknown): string {
     : LATEST_PROTOCOL_VERSION;
 }
 
+/**
+ * True when a request names a protocol version this server doesn't speak. The
+ * route answers it with a plain 400: that is what tells an assistant on the
+ * newer handshake-free protocol (2026-07-28 and later) to fall back to
+ * `initialize`. Answering 200 would let it assume we speak the new version.
+ */
+export function isUnsupportedVersionRequest(header: string | null, body: unknown): boolean {
+  if (!header || SUPPORTED_PROTOCOL_VERSIONS.includes(header.trim())) return false;
+  return !(isObject(body) && body.method === "initialize");
+}
+
 function toolResult(outcome: ToolOutcome) {
   return {
     content: [{ type: "text", text: outcome.text }],
@@ -115,7 +126,10 @@ export async function handleMessage(message: unknown, ctx: McpServerContext): Pr
       const clientInfo = isObject(params.clientInfo) ? params.clientInfo : {};
       const name = typeof clientInfo.name === "string" ? clientInfo.name : null;
       const title = typeof clientInfo.title === "string" ? clientInfo.title : null;
-      const client = name || title ? detectClient(name, title) : ctx.client;
+      // A name we don't know must not hide a User-Agent we do: Google's apps
+      // send "Google" there on every request.
+      const named = detectClient(name, title);
+      const client = named === "other" ? ctx.client : named;
       ctx.client = client;
       ctx.onInitialize?.(client, {
         clientName: shortString(name),

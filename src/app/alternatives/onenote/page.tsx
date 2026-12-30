@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CompareLink, RelatedComparisons } from "@/components/comparison/CompareLink";
+import { AlternativeCompareLink } from "@/components/comparison/AlternativeCompareLink";
+import { compareLinksByProduct, type CompareLinkTarget } from "@/lib/seo/compare-links";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 
@@ -283,10 +285,13 @@ const articleSchema = {
   mainEntityOfPage: PAGE_URL,
 };
 
-function TableCells({ row }: { row: AlternativeRow }) {
+function TableCells({ row, link }: { row: AlternativeRow; link: CompareLinkTarget | undefined }) {
   return (
     <>
-      <td className="px-3 py-3 font-bold text-text">{row.name}</td>
+      <td className="px-3 py-3 font-bold text-text">
+        {row.name}
+        <AlternativeCompareLink link={link} />
+      </td>
       <td className="px-3 py-3 text-text">{row.openSource}</td>
       <td className="px-3 py-3 text-text">{row.selfHost}</td>
       <td className="px-3 py-3 text-text">{row.handwriting}</td>
@@ -296,7 +301,11 @@ function TableCells({ row }: { row: AlternativeRow }) {
   );
 }
 
-export default function OneNoteAlternativesPage() {
+export default async function OneNoteAlternativesPage() {
+  const compareLinks = await compareLinksByProduct(
+    { name: "OneNote" },
+    TABLE_ROWS.map((row) => row.name),
+  );
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
@@ -399,7 +408,7 @@ export default function OneNoteAlternativesPage() {
               <tbody>
                 {TABLE_ROWS.map((row) => (
                   <tr key={row.name} className="border-t border-border align-top">
-                    <TableCells row={row} />
+                    <TableCells row={row} link={compareLinks[row.name]} />
                   </tr>
                 ))}
               </tbody>
@@ -409,6 +418,7 @@ export default function OneNoteAlternativesPage() {
             {TABLE_ROWS.map((row) => (
               <div key={row.name} className="rounded-xl border border-border bg-white p-4">
                 <h3 className="text-base font-bold text-text">{row.name}</h3>
+                <AlternativeCompareLink link={compareLinks[row.name]} size="card" />
                 <dl className="mt-3 grid grid-cols-1 gap-2 text-sm">
                   <div>
                     <dt className="text-text-secondary text-xs uppercase tracking-wide">Open source?</dt>

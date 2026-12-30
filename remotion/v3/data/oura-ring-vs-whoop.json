@@ -1,0 +1,145 @@
+{
+  "title": "Oura Ring 4 vs Whoop 4.0",
+  "entityA": "Oura Ring 4",
+  "entityB": "Whoop 4.0",
+  "category": "products",
+  "shortAnswer": "Oura Ring is a discreet smart ring that excels at sleep tracking and readiness scores. Whoop is a wristband focused on strain tracking and recovery for athletes. Oura for sleep and lifestyle; Whoop for athletic performance.",
+  "stats": [
+    {
+      "label": "Form Factor",
+      "valueA": "Ring (discreet)",
+      "valueB": "Wristband",
+      "winner": "a"
+    },
+    {
+      "label": "Sleep Tracking",
+      "valueA": "Best-in-class",
+      "valueB": "Very good",
+      "winner": "a"
+    },
+    {
+      "label": "Workout Tracking",
+      "valueA": "Basic",
+      "valueB": "Detailed strain analysis",
+      "winner": "b"
+    },
+    {
+      "label": "Battery Life",
+      "valueA": "7 days",
+      "valueB": "5 days",
+      "winner": "a"
+    },
+    {
+      "label": "Price Model",
+      "valueA": "$349 + $6/mo",
+      "valueB": "$30/mo (device included)",
+      "winner": "tie"
+    }
+  ],
+  "verdict": "Oura Ring is best for people who want a discreet wearable focused on sleep, recovery, and daily readiness. Whoop is best for serious athletes who want detailed strain analysis and HRV-based recovery metrics. Both require subscriptions.",
+  "slug": "oura-ring-vs-whoop",
+  "imageA": null,
+  "imageB": null,
+  "lines": {
+    "hook": "Oura Ring 4 or Whoop 4.0? The numbers settle it.",
+    "tape": "Five categories. One winner. Here is how they actually compare.",
+    "rounds": [
+      "Oura Ring 4 takes form factor.",
+      "Oura Ring 4 takes sleep tracking.",
+      "Whoop 4.0 takes workout tracking.",
+      "Oura Ring 4 takes battery life.",
+      "On price model, it is dead even."
+    ],
+    "verdict": "Oura Ring 4 wins it 3 to 1."
+  },
+  "audio": {
+    "cold": "video-assets/oura-ring-vs-whoop/audio/cold.mp3",
+    "tape": "video-assets/oura-ring-vs-whoop/audio/tape.mp3",
+    "rounds": [
+      "video-assets/oura-ring-vs-whoop/audio/round-1.mp3",
+      "video-assets/oura-ring-vs-whoop/audio/round-2.mp3",
+      "video-assets/oura-ring-vs-whoop/audio/round-3.mp3",
+      "video-assets/oura-ring-vs-whoop/audio/round-4.mp3",
+      "video-assets/oura-ring-vs-whoop/audio/round-5.mp3"
+    ],
+    "verdict": "video-assets/oura-ring-vs-whoop/audio/verdict.mp3"
+  },
+  "timings": {
+    "cold": 182,
+    "tape": 167,
+    "rounds": [
+      150,
+      150,
+      150,
+      150,
+      150
+    ],
+    "verdict": 195,
+    "leadInFrames": 9
+  },
+  "transcript": "Oura Ring 4 or Whoop 4.0? The numbers settle it. Five categories. One winner. Here is how they actually compare. Oura Ring 4 takes form factor. Oura Ring 4 takes sleep tracking. Whoop 4.0 takes workout tracking. Oura Ring 4 takes battery life. On price model, it is dead even. Oura Ring 4 wins it 3 to 1.",
+  "chapters": [
+    {
+      "id": "cold",
+      "kind": "cold",
+      "text": "Oura Ring 4 or Whoop 4.0? The numbers settle it.",
+      "startOffset": 0,
+      "endOffset": 6.05
+    },
+    {
+      "id": "tape",
+      "kind": "tape",
+      "text": "Five categories. One winner. Here is how they actually compare.",
+      "startOffset": 6.05,
+      "endOffset": 11.62
+    },
+    {
+      "id": "round-1",
+      "kind": "round",
+      "text": "Oura Ring 4 takes form factor.",
+      "startOffset": 11.62,
+      "endOffset": 16.619999999999997
+    },
+    {
+      "id": "round-2",
+      "kind": "round",
+      "text": "Oura Ring 4 takes sleep tracking.",
+      "startOffset": 16.619999999999997,
+      "endOffset": 21.619999999999997
+    },
+    {
+      "id": "round-3",
+      "kind": "round",
+      "text": "Whoop 4.0 takes workout tracking.",
+      "startOffset": 21.619999999999997,
+      "endOffset": 26.619999999999997
+    },
+    {
+      "id": "round-4",
+      "kind": "round",
+      "text": "Oura Ring 4 takes battery life.",
+      "startOffset": 26.619999999999997,
+      "endOffset": 31.619999999999997
+    },
+    {
+      "id": "round-5",
+      "kind": "round",
+      "text": "On price model, it is dead even.",
+      "startOffset": 31.619999999999997,
+      "endOffset": 36.62
+    },
+    {
+      "id": "verdict",
+      "kind": "verdict",
+      "text": "Oura Ring 4 wins it 3 to 1.",
+      "startOffset": 36.62,
+      "endOffset": 43.12
+    }
+  ],
+  "youtubeTitle": "Oura Ring 4 vs Whoop 4.0: Full Comparison",
+  "youtubeDescription": "Oura Ring is a discreet smart ring that excels at sleep tracking and readiness scores. Whoop is a wristband focused on strain tracking and recovery for athletes. Oura for sleep and lifestyle; Whoop for athletic performance.\n\nFigures accurate as of December 2026. Statistics change over time — see the full, maintained comparison at https://www.aversusb.net/compare/oura-ring-vs-whoop",
+  "asOf": "December 2026",
+  "narrationSrc": null,
+  "musicSrc": null,
+  "attribution": []
+}

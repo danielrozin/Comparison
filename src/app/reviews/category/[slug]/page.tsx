@@ -11,15 +11,13 @@ import { breadcrumbSchema } from "@/lib/seo/schema";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { newestChangeDate, hubDateModified, hubCopyrightNotice } from "@/lib/seo/hub-dates";
 
-export const revalidate = 3600; // ISR: 1 hour
+// Rendered per request. The root layout reads the A/B test cookie, so this page
+// can never be static, and its category list can be empty. An empty
+// generateStaticParams list files the route as static: every visit was a 500.
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  const categories = await getReviewCategories();
-  return categories.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

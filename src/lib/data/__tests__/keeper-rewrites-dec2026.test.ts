@@ -5,6 +5,7 @@ import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 
 const SLUGS = [
   "best-streaming-services-of-2026-top-picks-for-movies-tv-sports",
+  "disney-plus-vs-peacock-2026-which-streaming-service-is-worth-it",
   "best-food-delivery-apps-2026-a-complete-comparison",
   "is-chase-owned-by-capital-one-the-relationship-explained",
   "marcus-goldman-sachs-hysa-rate-2026",
@@ -29,6 +30,8 @@ const SLUGS = [
   "best-keurig-pods-2026-ranked-flavor-value-compatibility",
   "does-target-accept-apple-pay",
   "does-walmart-take-apple-pay",
+  // Old streaming prices, Dec 26
+  "does-hulu-have-live-sports",
 ];
 
 describe("Dec 2026 keeper rewrites", () => {

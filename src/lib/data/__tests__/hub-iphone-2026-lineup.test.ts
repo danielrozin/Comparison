@@ -13,9 +13,9 @@ describe("phone-laptop hub: iPhone 2026 lineup block (ROO-275)", () => {
   it("adds one dated block with the live 17/18 compares and the Duo article", () => {
     expect(block).toBeDefined();
     expect(block!.heading).toBe("iPhone 2026 lineup: 17 Pro Max, 18 Pro Max and iPhone Duo");
-    expect(block!.updated).toBe("2026-10-19");
+    expect(block!.updated).toBe("2026-12-25");
     expect(block!.links.map((l) => l.slug).sort()).toEqual(
-      ["iphone-17-pro-max-vs-iphone-18-pro-max", "iphone-17-pro-vs-iphone-18-pro", "iphone-17-pro-vs-pro-max", "iphone-18-pro-vs-iphone-18-pro-max"].sort(),
+      ["iphone-17-pro-max-vs-iphone-18-pro-max", "iphone-17-pro-vs-iphone-18-pro", "iphone-17-pro-vs-pro-max", "iphone-18-pro-vs-iphone-18-pro-max", "iphone-duo-vs-galaxy-z-fold-8", "iphone-duo-vs-iphone-18-pro-max"].sort(),
     );
     for (const link of block!.links) expect(isRedirectedCompareSlug(link.slug)).toBe(false);
   });

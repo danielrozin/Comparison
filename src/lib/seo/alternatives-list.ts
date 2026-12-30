@@ -21,7 +21,8 @@ export interface AlternativeRow {
 export interface ComparedAlternative {
   name: string;
   slug: string;
-  comparisonSlug: string;
+  /** Null when the only comparison is one we keep out of Google. */
+  comparisonSlug: string | null;
 }
 
 export interface CuratedAlternative {

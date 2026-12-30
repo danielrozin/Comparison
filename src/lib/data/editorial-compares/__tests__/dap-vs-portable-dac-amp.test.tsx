@@ -182,7 +182,7 @@ describe("DAP vs portable DAC/amp (ROO-482)", () => {
     expect(screen.queryByText(/Human reviewed/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Deciding factor/)).not.toBeInTheDocument();
     expect(screen.getByText(/Drafted with AI from web research/)).toBeInTheDocument();
-    expect(screen.getAllByText(/Updated November 21, 2026/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Published November 21, 2026/).length).toBeGreaterThan(0);
 
     const visibleFaqs = screen.getAllByText(
       (_, node) => node?.classList?.contains("faq-answer") ?? false,

@@ -8,6 +8,7 @@
  */
 
 import { IMAX_DOLBY_FAQS } from "@/lib/data/imax-dolby-blog";
+import { VERIZON_PRICE_BLOG_SLUG, VERIZON_PRICE_FAQS } from "@/lib/data/verizon-price-increase-blog";
 import { IPHONE_DUO_FAQS } from "@/lib/data/iphone-duo-blog";
 import { CASHIERS_CHECK_FAQS } from "@/lib/data/cashiers-check-blog";
 import { TEMU_SHEIN_AMAZON_FAQS } from "@/lib/data/temu-shein-amazon-blog";
@@ -15,6 +16,7 @@ import { IPHONE_BROWSER_FAQS } from "@/lib/data/iphone-browser-blog";
 import { ANTIMALWARE_SERVICE_EXECUTABLE_FAQS } from "@/lib/data/antimalware-service-executable-blog";
 import { BEST_CLOUD_PLATFORMS_FAQS } from "@/lib/data/best-cloud-platforms-blog";
 import { MACBOOK_PRO_WEIGHT_FAQS } from "@/lib/data/macbook-pro-weight-blog";
+import { MACBOOK_PRO_THICKNESS_FAQS } from "@/lib/data/macbook-pro-thickness-blog";
 import { MACBOOK_AIR_WEIGHT_FAQS } from "@/lib/data/macbook-air-weight-blog";
 import { SHOPIFY_WOO_SQUARESPACE_FAQS } from "@/lib/data/shopify-woocommerce-squarespace-blog";
 import { COMPARE_CAR_INSURANCE_QUOTES_FAQS } from "@/lib/data/compare-car-insurance-quotes-blog";
@@ -27,6 +29,7 @@ import { MARVEL_MOVIES_RANKED_FAQS } from "@/lib/data/marvel-movies-ranked-blog"
 import { KDENLIVE_SHOTCUT_RESOLVE_FAQS } from "@/lib/data/kdenlive-shotcut-resolve-blog";
 import { FREE_WORD_ALTERNATIVE_MAC_FAQS } from "@/lib/data/free-word-alternative-mac-blog";
 import { BEST_STREAMING_2026_BLOG_SLUG, BEST_STREAMING_2026_FAQS } from "@/lib/data/best-streaming-2026-blog";
+import { DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG, DISNEY_PLUS_VS_PEACOCK_FAQS } from "@/lib/data/disney-plus-vs-peacock-blog";
 import { BEST_FOOD_DELIVERY_BLOG_SLUG, BEST_FOOD_DELIVERY_FAQS } from "@/lib/data/best-food-delivery-apps-blog";
 import { CHASE_CAPITAL_ONE_BLOG_SLUG, CHASE_CAPITAL_ONE_FAQS } from "@/lib/data/chase-capital-one-blog";
 import { MARCUS_HYSA_BLOG_SLUG, MARCUS_HYSA_FAQS } from "@/lib/data/marcus-hysa-blog";
@@ -53,6 +56,14 @@ import { COURSE_PLATFORM_COST_BLOG_SLUG, COURSE_PLATFORM_COST_FAQS } from "@/lib
 import { NEWSLETTER_PLATFORM_COSTS_BLOG_SLUG, NEWSLETTER_PLATFORM_COSTS_FAQS } from "@/lib/data/newsletter-platform-costs-blog";
 import { LLC_FORMATION_COST_BLOG_SLUG, LLC_FORMATION_COST_FAQS } from "@/lib/data/llc-formation-cost-blog";
 import { BUDGETING_APP_COSTS_BLOG_SLUG, BUDGETING_APP_COSTS_FAQS } from "@/lib/data/budgeting-app-costs-blog";
+import { BABBEL_COST_BLOG_SLUG, BABBEL_COST_FAQS } from "@/lib/data/babbel-cost-blog";
+import { PS5_OR_XBOX_BLOG_SLUG, PS5_OR_XBOX_FAQS } from "@/lib/data/ps5-or-xbox-blog";
+import { ARC_ALTERNATIVES_BLOG_SLUG, ARC_ALTERNATIVES_FAQS } from "@/lib/data/arc-alternatives-blog";
+import { ZERO_BASED_BUDGETING_BLOG_SLUG, ZERO_BASED_BUDGETING_FAQS } from "@/lib/data/zero-based-budgeting-apps-blog";
+import { TAX_BRACKETS_BLOG_SLUG, TAX_BRACKETS_FAQS } from "@/lib/data/tax-brackets-blog";
+import { HULU_LIVE_SPORTS_BLOG_SLUG, HULU_LIVE_SPORTS_FAQS } from "@/lib/data/hulu-live-sports-blog";
+import { YOUTUBE_TV_PRICE_BLOG_SLUG, YOUTUBE_TV_PRICE_FAQS } from "@/lib/data/youtube-tv-price-increase-blog";
+import { MS_TODO_ALTERNATIVES_BLOG_SLUG, MS_TODO_ALTERNATIVES_FAQS } from "@/lib/data/microsoft-to-do-alternatives-blog";
 import { BLOG_FANOUT } from "@/lib/data/blog-fanout-qa";
 
 export interface BlogFaq {
@@ -79,12 +90,22 @@ export interface BlogSchemaExtras {
 
 export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   // Dec 2026 repo rewrites: FAQs mirror each post's visible FAQ section.
+  [VERIZON_PRICE_BLOG_SLUG]: { faqs: VERIZON_PRICE_FAQS },
   [PRICE_CHECK_DEC_2026_BLOG_SLUG]: { faqs: PRICE_CHECK_DEC_2026_FAQS },
   [COURSE_PLATFORM_COST_BLOG_SLUG]: { faqs: COURSE_PLATFORM_COST_FAQS },
   [NEWSLETTER_PLATFORM_COSTS_BLOG_SLUG]: { faqs: NEWSLETTER_PLATFORM_COSTS_FAQS },
   [LLC_FORMATION_COST_BLOG_SLUG]: { faqs: LLC_FORMATION_COST_FAQS },
   [BUDGETING_APP_COSTS_BLOG_SLUG]: { faqs: BUDGETING_APP_COSTS_FAQS },
+  [BABBEL_COST_BLOG_SLUG]: { faqs: BABBEL_COST_FAQS },
+  [PS5_OR_XBOX_BLOG_SLUG]: { faqs: PS5_OR_XBOX_FAQS },
+  [ARC_ALTERNATIVES_BLOG_SLUG]: { faqs: ARC_ALTERNATIVES_FAQS },
+  [ZERO_BASED_BUDGETING_BLOG_SLUG]: { faqs: ZERO_BASED_BUDGETING_FAQS },
+  [TAX_BRACKETS_BLOG_SLUG]: { faqs: TAX_BRACKETS_FAQS },
+  [HULU_LIVE_SPORTS_BLOG_SLUG]: { faqs: HULU_LIVE_SPORTS_FAQS },
+  [YOUTUBE_TV_PRICE_BLOG_SLUG]: { faqs: YOUTUBE_TV_PRICE_FAQS },
+  [MS_TODO_ALTERNATIVES_BLOG_SLUG]: { faqs: MS_TODO_ALTERNATIVES_FAQS },
   [BEST_STREAMING_2026_BLOG_SLUG]: { faqs: BEST_STREAMING_2026_FAQS },
+  [DISNEY_PLUS_VS_PEACOCK_BLOG_SLUG]: { faqs: DISNEY_PLUS_VS_PEACOCK_FAQS },
   [BEST_FOOD_DELIVERY_BLOG_SLUG]: { faqs: BEST_FOOD_DELIVERY_FAQS },
   [CHASE_CAPITAL_ONE_BLOG_SLUG]: { faqs: CHASE_CAPITAL_ONE_FAQS },
   [MARCUS_HYSA_BLOG_SLUG]: { faqs: MARCUS_HYSA_FAQS },
@@ -117,6 +138,7 @@ export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   "what-is-antimalware-service-executable": { faqs: ANTIMALWARE_SERVICE_EXECUTABLE_FAQS },
   // ROO-235: FAQs mirror the visible FAQ section of the repo article; no personal byline.
   "macbook-pro-weight-2025-2026-complete-specs-comparison-guide": { faqs: MACBOOK_PRO_WEIGHT_FAQS },
+  "macbook-pro-thickness-2024-2026-how-the-latest-models-compare": { faqs: MACBOOK_PRO_THICKNESS_FAQS },
   // ROO-406: FAQs mirror the visible FAQ section of the repo override.
   "macbook-air-weight-comparison-2025-2026-which-model-is-right-for-you": { faqs: MACBOOK_AIR_WEIGHT_FAQS },
   // ROO-276: FAQs mirror the visible FAQ section of the repo article.

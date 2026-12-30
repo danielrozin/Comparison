@@ -220,6 +220,18 @@ describe("CompareUnderVerdictNextStep", () => {
     );
   });
 
+  it("discloses partner links on a row with no Amazon link", () => {
+    const { container } = render(
+      <CompareUnderVerdictNextStep
+        slug="squarespace-vs-wix"
+        chips={[]}
+        entities={[entity("Wix", "impact", "https://wix.pxf.io/x")]}
+      />,
+    );
+    expect(container).toHaveTextContent("we earn a commission if you buy through them");
+    expect(container).not.toHaveTextContent("Amazon Associate");
+  });
+
   it("records one under-verdict exposure when half the shop row is on screen", () => {
     const previous = window.IntersectionObserver;
     window.IntersectionObserver = visibleObserver();

@@ -26,7 +26,7 @@ import {
 import { resolveUsChinaGdpRedirect } from "@/lib/redirects/us-china-gdp-cluster";
 import { videoObjectSchema, selfHostedVideoObjectSchema, type ComparisonVoteData } from "@/lib/seo/schema";
 import { assembleCompareJsonLd } from "@/lib/seo/compare-jsonld";
-import { presentComparisonMetrics } from "@/lib/comparison/metric-table-guard";
+import { toLivePage } from "@/lib/comparison/live-page";
 import { resolveEntityPageStatuses } from "@/lib/seo/entity-page-indexable";
 import { getPrisma } from "@/lib/db/prisma";
 import { provisionalPageNeedsRegeneration } from "@/lib/generation/comparison-content";
@@ -58,7 +58,7 @@ import { generateResources } from "@/lib/services/resources";
 import { getPartnerReviews } from "@/lib/data/partner-reviews";
 import { enrichEntitiesWithAffiliateLinks } from "@/lib/services/affiliate";
 import { applyAffiliateCompareRule, classifyAffiliateCompare } from "@/lib/affiliate/buyable-compare";
-import { enrichEntitiesWithImages } from "@/lib/services/image-service";
+import { enrichEntitiesWithImages, isBlockedAutoImage } from "@/lib/services/image-service";
 import {
   parseComparisonSlug,
   sortComparisonSlug,
@@ -78,7 +78,6 @@ import { FocusedCompareSlot } from "@/components/comparison/FocusedCompareSlot";
 import { CompareChangeAlert } from "@/components/comparison/CompareChangeAlert";
 import { KeyDifferencesSummary } from "@/components/comparison/KeyDifferencesSummary";
 import { ShortAnswerBlock } from "@/components/comparison/ShortAnswerBlock";
-import { applyCompareContentOverride } from "@/lib/data/compare-content-overrides";
 import { KeyTakeaways } from "@/components/comparison/KeyTakeaways";
 import { SmartReviewLinks, type SmartReviewEntry } from "@/components/comparison/SmartReviewLinks";
 import { getEntityAggregation } from "@/lib/services/review-service";
@@ -275,7 +274,8 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
       "NFL vs NBA viewership: Super Bowl vs Finals audiences, regular-season TV ratings and global reach compared with data. See the numbers.",
   },
   "nfl-vs-nba-revenue": {
-    title: "NFL vs NBA Revenue: $18.6B vs $10.3B Explained",
+    // Dec 24, 2026: was "$18.6B vs $10.3B" (2023 figures); page now cites 2025 and 2025-26.
+    title: "NFL vs NBA Revenue: $23.5B vs $13.7B Explained",
     description:
       "Which league makes more money? NFL vs NBA revenue, TV deals, salary caps and team values compared side by side. See the full breakdown.",
   },
@@ -322,6 +322,8 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
   },
   "playstation-plus-vs-steam": {
     title: "Steam vs PlayStation Plus: Price, Library & Exclusives",
+    description:
+      "Steam is free, with free online play and 150,000+ games. PlayStation Plus Essential costs $10.99 a month or $79.99 a year. Compare price, library, exclusives.",
   },
   "ps5-pro-vs-xbox-series-x": {
     title: "PS5 Pro vs Xbox Series X: Specs, Power & Price Compared (2026)",
@@ -358,7 +360,7 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
   // "hulu live vs youtube tv" ~4,800/mo at 16. The stored Norton/McAfee meta
   // description still quoted the retired 99.7% vs 98.5% detection figures; this
   // one uses only the AV-TEST result checked in the Nov 2026 fact-fix round.
-  // The YouTube TV/Hulu description states no prices until they are checked.
+  // The YouTube TV/Hulu prices match the repo page, sourced 25 December 2026.
   "mcafee-vs-norton": {
     title: "Norton vs McAfee 2026: Which Antivirus Is Better?",
     description:
@@ -367,7 +369,7 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
   "youtube-tv-vs-hulu-live": {
     title: "Hulu Live TV vs YouTube TV 2026: Which Is Worth It?",
     description:
-      "Hulu + Live TV or YouTube TV? Compare monthly price, channels, cloud DVR, live sports and the streaming apps each plan includes, then see which to pick.",
+      "YouTube TV is $89.99 a month and Hulu + Live TV is $99.99 with Disney+, Hulu and ESPN Select. Compare channels, DVR, screens and the January 2027 price rise.",
   },
 };
 
@@ -694,7 +696,10 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   });
   const mergedEntities = applyAffiliateCompareRule(entitiesWithAffiliates, affiliateClass).map((e, i) => ({
     ...e,
-    imageUrl: entitiesWithImages[i]?.imageUrl || e.imageUrl,
+    // Without the check, `||` would bring back a stored picture the entity opted out of.
+    imageUrl:
+      entitiesWithImages[i]?.imageUrl ||
+      (isBlockedAutoImage(e.slug, e.imageUrl, e.name) ? null : e.imageUrl),
   }));
 
   // Same robots status the entity page uses. Only published entities may be
@@ -705,15 +710,13 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
     status: entityStatusBySlug.get(entity.slug) ?? "draft",
   }));
 
-  // ROO-154: collapse duplicate and contradictory metric rows before the table
-  // and JSON-LD are built. The stored attributes are left unchanged.
-  // Nov 2026: hand-checked fact corrections + fan-out Q&A (compare-content-overrides.ts).
-  const enrichedComparison = presentComparisonMetrics(
-    applyCompareContentOverride(slug, {
-      ...comparison,
-      entities: mergedEntitiesWithStatus,
-    } as Comparison),
-  ) as Comparison;
+  // Hand-checked fact corrections, then duplicate metric rows collapsed
+  // (ROO-154). The AI connector and the public APIs read the same function, so
+  // apply content changes there, not here.
+  const enrichedComparison = toLivePage({
+    ...comparison,
+    entities: mergedEntitiesWithStatus,
+  } as Comparison);
 
   // Fallback to trending if fewer than 3 related comparisons
   let sidebarComparisons = enrichedComparison.relatedComparisons;
@@ -1175,6 +1178,7 @@ export default function ComparisonPage(props: Props) {
       {isHumanReviewedSlug(slug) && (
       <AuthorByline
         updatedAt={comparison.metadata.updatedAt}
+        publishedAt={comparison.metadata.publishedAt}
         isHumanReviewed
         wordCount={[
           comparison.shortAnswer,
@@ -1458,6 +1462,7 @@ export default function ComparisonPage(props: Props) {
               entityAName={comparison.entities[0]?.name ?? ""}
               entityBName={comparison.entities[1]?.name ?? ""}
               updatedAt={comparison.metadata.updatedAt}
+              publishedAt={comparison.metadata.publishedAt}
             />
           )}
 
@@ -1626,6 +1631,7 @@ function MultiEntityLayout({
       {isHumanReviewedSlug(slug) && (
       <AuthorByline
         updatedAt={comparison.metadata.updatedAt}
+        publishedAt={comparison.metadata.publishedAt}
         isHumanReviewed
         wordCount={[
           comparison.shortAnswer,
@@ -1755,6 +1761,7 @@ function MultiEntityLayout({
               heading={`Analysis: ${comparison.entities.map((entity) => entity.name).join(" vs ")}`}
               slug={comparison.slug}
               updatedAt={comparison.metadata.updatedAt}
+              publishedAt={comparison.metadata.publishedAt}
             />
           )}
 

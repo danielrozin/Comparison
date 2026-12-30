@@ -15,8 +15,8 @@ export const FAQ_EXPANSION: Record<string, { question: string; answer: string }[
     { question: "Can I switch from iPhone to Samsung easily?", answer: "Samsung provides a Smart Switch app that transfers contacts, photos, messages, and apps from iPhone. Some iMessage features won't transfer, and you'll need to replace Apple-specific apps with Android alternatives." },
   ],
   "ps5-vs-xbox-series-x": [
-    { question: "Which console has better exclusives?", answer: "PS5 traditionally has stronger exclusives like God of War, Spider-Man, and Horizon. Xbox has bolstered its library with Bethesda and Activision acquisitions (Starfield, Call of Duty), though many Xbox exclusives also come to PC." },
-    { question: "Is Game Pass better than PS Plus?", answer: "Xbox Game Pass includes day-one first-party releases and a larger library for a similar price. PS Plus Premium offers classic game streaming and trials. For value, Game Pass is generally considered the better deal." },
+    { question: "Which console has better exclusives?", answer: "PS5 traditionally has stronger exclusives like God of War, Spider-Man, and Horizon. Xbox has grown its library with the Bethesda and Activision acquisitions, but many of those games also come to PC and some to PS5 (Starfield reached PS5 in April 2026)." },
+    { question: "Is Game Pass better than PS Plus?", answer: "Xbox Game Pass Ultimate ($22.99/month) includes day-one releases of most Microsoft first-party games and lists 500+ games. PS Plus Premium ($19.99/month) offers classic game streaming and trials. For value, Game Pass is generally considered the better deal." },
     { question: "Which console is more powerful?", answer: "Microsoft rates the Xbox Series X GPU at 12 TFLOPS and Sony rates the PS5 GPU at 10.3 TFLOPS. Sony rates the PS5 SSD at 5.5 GB/s raw and lists 825GB as the drive size, not usable space." },
   ],
   "chatgpt-vs-claude": [

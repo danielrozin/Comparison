@@ -6,6 +6,7 @@ import Link from "next/link";
 import { isEntityPageIndexable } from "@/lib/seo/entity-page-indexable";
 import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
 import { SITE_NAME } from "@/lib/utils/constants";
+import { pageDateLine } from "@/lib/seo/content-dates";
 import { AffiliateButton } from "./AffiliateButton";
 import { HeroShareButton } from "./HeroShareButton";
 
@@ -296,6 +297,7 @@ export function visibleCompareHeading(raw: string): string {
 }
 
 export function ComparisonHero({ comparison }: { comparison: ComparisonPageData }) {
+  const dateLine = pageDateLine(comparison.metadata?.publishedAt, comparison.metadata?.updatedAt);
   const entityA = comparison.entities[0];
   const entityB = comparison.entities[1];
 
@@ -353,14 +355,14 @@ export function ComparisonHero({ comparison }: { comparison: ComparisonPageData 
               <span className="font-semibold">{SITE_NAME}</span>
             )}
           </span>
-          {comparison.metadata?.updatedAt && (
+          {dateLine && (
             <>
               <span aria-hidden="true" className="text-primary-300/40">·</span>
-              <time dateTime={comparison.metadata.updatedAt} className="flex items-center gap-1">
+              <time dateTime={dateLine.iso} className="flex items-center gap-1">
                 <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>
-                Updated {new Date(comparison.metadata.updatedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+                {dateLine.label} {new Date(dateLine.iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
               </time>
             </>
           )}

@@ -11,6 +11,11 @@ export const MCP_CLIENTS = [
   "gemini",
   "copilot",
   "cursor",
+  "grok",
+  "mistral",
+  "muse",
+  "manus",
+  "vscode",
   "other",
 ] as const;
 
@@ -23,6 +28,11 @@ const CLIENT_PATTERNS: Array<[McpClient, RegExp]> = [
   ["gemini", /gemini|google/i],
   ["copilot", /copilot|microsoft/i],
   ["cursor", /cursor/i],
+  ["grok", /grok|\bx\.?ai\b/i],
+  ["mistral", /mistral|le ?chat/i],
+  ["muse", /\bmuse\b|\bmeta-?(ai|external)/i],
+  ["manus", /\bmanus\b/i],
+  ["vscode", /visual studio code|\bvs ?code\b/i],
 ];
 
 /** Map an MCP clientInfo.name or a User-Agent string to a known client. */
@@ -66,3 +76,29 @@ export function trackedUrl(url: string, client: McpClient, tool: string): string
   });
   return `${base}${sep}${params.toString()}${fragment ? `#${fragment}` : ""}`;
 }
+
+/** Opens Gemini's "Connect to an MCP server" box with the address filled in. The visitor still confirms it there. */
+export function geminiConnectUrl(mcpUrl: string): string {
+  return `https://gemini.google.com/customize/connectors?mcp_url=${encodeURIComponent(mcpUrl)}`;
+}
+
+/**
+ * Opens Claude's "Add custom connector" box with the name and address filled in.
+ * Format: claude.com/docs/connectors/building/directory-vs-custom, "Custom connector install link".
+ */
+export function claudeConnectUrl(mcpUrl: string, name: string): string {
+  return `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(name)}&connectorUrl=${encodeURIComponent(mcpUrl)}`;
+}
+
+/**
+ * Opens VS Code on the server's details, where the visitor reviews and installs it.
+ * Goes through vscode.dev, because some browsers drop links that start with vscode:.
+ * Format: code.visualstudio.com/api/extension-guides/ai/mcp, "Create an MCP installation URL".
+ */
+export function vscodeConnectUrl(mcpUrl: string, id: string): string {
+  const config = JSON.stringify({ name: id, type: "http", url: mcpUrl });
+  return `https://vscode.dev/redirect?url=${encodeURIComponent(`vscode:mcp/install?${encodeURIComponent(config)}`)}`;
+}
+
+/** Our listing on Cursor's marketplace. Seen live on December 29, 2026. */
+export const CURSOR_LISTING_URL = "https://cursor.com/marketplace/cursor/a-versus-b";

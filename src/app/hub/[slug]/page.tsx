@@ -4,11 +4,14 @@ import { notFound } from "next/navigation";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { HUB_CONFIG } from "@/lib/data/hubs";
 import { getComparisonBySlug } from "@/lib/services/comparison-service";
+import { toLivePage } from "@/lib/comparison/live-page";
 import { filterLiveCompareSlugs } from "@/lib/seo/resolve-internal-links";
 import { hubSchemas } from "@/lib/seo/hub-schemas";
 import type { ComparisonPageData } from "@/types";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
+import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
+import { partnerLinksForNames } from "@/lib/affiliate/programs";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -98,11 +101,21 @@ export default async function HubPage({ params }: PageProps) {
   const spokeResults = await Promise.allSettled(
     liveSlugs.map((s) => getComparisonBySlug(s))
   );
+  // The compare page applies hand-checked corrections (compare-content-overrides.ts)
+  // on top of the stored row; the hub cards show the same short answer, so apply
+  // them here too. Without this, ps5-pro-vs-xbox-series-x's card still quoted the
+  // row's old "$499 vs $699" while the page itself said $799.99 vs $899.99.
   const spokes = spokeResults
     .map((r) => (r.status === "fulfilled" ? r.value : null))
-    .filter((c): c is ComparisonPageData => c !== null);
+    .filter((c): c is ComparisonPageData => c !== null)
+    .map(toLivePage);
 
   const schemas = hubSchemas(hub, spokes);
+  // Approved partner programs for the brands compared here (programs.ts). Usually empty.
+  const partnerLinks = partnerLinksForNames(
+    spokes.flatMap((spoke) => spoke.entities.map((entity) => entity.name)),
+    `hub-${hub.slug}`,
+  );
 
   // ROO-275: optional dated lineup blocks; every link passes the same live gate.
   const lineupBlocks = await Promise.all(
@@ -216,6 +229,8 @@ export default async function HubPage({ params }: PageProps) {
             </ul>
           )}
         </section>
+
+        <PartnerLinksBox links={partnerLinks} page={`hub-${hub.slug}`} />
 
         {/* ROO-275: lineup blocks (links only; no FAQs, no schema) */}
         {lineupBlocks

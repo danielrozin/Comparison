@@ -6,6 +6,7 @@ import { useExperiment } from "@/lib/experiments";
 import { usePaidAffiliateHref } from "@/lib/hooks/usePaidAffiliateHref";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
 import { affiliateCtaLabel } from "@/lib/affiliate/affiliate-cta-label";
+import { AFFILIATE_PROGRAMS, affiliateRel } from "@/lib/affiliate/programs";
 
 export { AffiliateDisclosure };
 
@@ -39,7 +40,7 @@ function partnerLabel(partner: string): string {
     ninja: "Ninja",
     dyson: "Dyson",
   };
-  return labels[partner] || "Shop";
+  return labels[partner] || AFFILIATE_PROGRAMS.find((p) => p.partner === partner)?.name || "Shop";
 }
 
 
@@ -112,7 +113,7 @@ export function AffiliateButton({
     <a
       href={href}
       target="_blank"
-      rel={isGeneric ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
+      rel={isGeneric ? "noopener noreferrer" : affiliateRel(link.partner)}
       aria-label={`${ctaText} — ${link.label}`}
       className={`${baseClasses} ${sizeClasses} ${variantClasses}`}
       onClick={() => {
@@ -175,7 +176,7 @@ function WhereToBuyCard({
     <a
         href={href}
       target="_blank"
-      rel={isGeneric ? "noopener noreferrer" : "noopener noreferrer nofollow sponsored"}
+      rel={isGeneric ? "noopener noreferrer" : affiliateRel(link.partner)}
       className={`group flex items-center gap-3 p-3 rounded-lg border border-border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1 ${
         isGeneric
           ? "hover:border-blue-300 hover:bg-blue-50/50"

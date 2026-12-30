@@ -223,6 +223,23 @@ export function trackAffiliateCtaViewed(
 }
 
 /**
+ * Presses that lead to the AI connector (/connectors).
+ *   connector_address_copied: { assistant }  the address or a command was copied
+ *   connector_link_clicked: { assistant, kind }  a link out to an assistant
+ *   connector_promo_clicked: { surface }  a link to /connectors from the menu or home page
+ *
+ * PostHog only, and only when analytics is allowed. Visits are the page's
+ * ordinary pageviews. Real use is counted on the server (`mcp_tool_called`).
+ */
+export function trackConnectorAction(
+  event: "connector_address_copied" | "connector_link_clicked" | "connector_promo_clicked",
+  props: Record<string, string>,
+) {
+  if (typeof window === "undefined" || !analyticsAllowed()) return;
+  posthog.capture(event, props);
+}
+
+/**
  * Merge the anonymous browsing identity into the email identity the server
  * events use as distinctId. This is what stitches pageview → signup →
  * welcome email → pricing → checkout into ONE person in PostHog.

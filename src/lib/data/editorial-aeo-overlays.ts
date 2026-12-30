@@ -452,24 +452,27 @@ const USA_CHINA_QUICK_ANSWER: QuickAnswerTLDR = {
     "The IMF estimates US nominal GDP at $32.38 trillion in 2026 and China’s at $20.85 trillion. SIPRI estimates 2024 military expenditure at $997 billion for the United States and an estimated $314 billion for China. China’s population is larger. Neither is named the winner.",
 };
 
+// FY2025 revenue (Uber and Lyft Q4/FY2025 releases) and Lyft's FREENOW
+// purchase (closed July 31, 2025), checked Dec 19, 2026. Same text as the
+// lyft-vs-uber entry in compare-freshness-2027-01, which wins at render time.
 const LYFT_UBER_SHORT_ANSWER =
-  "Uber reports 2024 revenue of $43.978 billion. Lyft reports 2024 revenue of $5.786 billion. Uber’s revenue is larger ($43.978 billion vs $5.786 billion). Uber offers rides and restaurant delivery in cities around the world. Lyft offers rides in the United States and Canada. Neither is named the winner.";
+  "Uber reports 2025 revenue of $52.017 billion. Lyft reports 2025 revenue of $6.316 billion. Uber’s revenue is larger ($52.017 billion vs $6.316 billion). Uber offers rides and restaurant delivery in cities around the world. Lyft offers rides in the United States and Canada, and in Europe through FREENOW. Neither is named the winner.";
 
 const LYFT_UBER_FAQS: FAQData[] = [
   {
     question: "Which is bigger, Uber or Lyft?",
     answer:
-      "Neither is named the winner. Uber reports 2024 revenue of $43.978 billion. Lyft reports 2024 revenue of $5.786 billion. Uber’s revenue is larger ($43.978 billion vs $5.786 billion). Uber offers rides and restaurant delivery in cities around the world. Lyft offers rides in the United States and Canada.",
+      "Neither is named the winner. Uber reports 2025 revenue of $52.017 billion. Lyft reports 2025 revenue of $6.316 billion. Uber’s revenue is larger ($52.017 billion vs $6.316 billion). Uber offers rides and restaurant delivery in cities around the world. Lyft offers rides in the United States and Canada, and in Europe through FREENOW.",
   },
   {
     question: "Where do Uber and Lyft operate?",
     answer:
-      "Lyft offers rides in the United States and Canada. Uber offers rides in cities around the world, including outside those two countries.",
+      "Uber operates in over 70 countries and more than 15,000 cities. Lyft offers rides in the United States and Canada and, since buying FREENOW in 2025, in nine European countries, 11 countries in all.",
   },
   {
     question: "What services do Uber and Lyft offer?",
     answer:
-      "Uber offers rides and restaurant delivery through Uber Eats. Lyft offers rides in the United States and Canada.",
+      "Uber offers rides and restaurant delivery through Uber Eats. Lyft offers rides, plus taxis in Europe through FREENOW and bikes and scooters in some cities.",
   },
 ];
 
@@ -477,9 +480,9 @@ const LYFT_UBER_QUICK_ANSWER: QuickAnswerTLDR = {
   tldr: LYFT_UBER_SHORT_ANSWER,
   winnerName: null,
   winnerReason:
-    "By metric only: Uber operates beyond the United States and Canada and offers restaurant delivery; Lyft offers rides in the United States and Canada.",
+    "By metric only: Uber operates in 70+ countries and offers restaurant delivery; Lyft offers rides in North America and, through FREENOW, in Europe.",
   keyFact:
-    "Uber reports 2024 revenue of $43.978 billion. Lyft reports 2024 revenue of $5.786 billion. Neither is named the winner.",
+    "Uber reports 2025 revenue of $52.017 billion. Lyft reports 2025 revenue of $6.316 billion. Neither is named the winner.",
 };
 
 /**

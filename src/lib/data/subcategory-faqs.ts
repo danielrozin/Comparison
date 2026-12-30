@@ -25,6 +25,23 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "For streaming, the key factors are the ability to unblock region-locked libraries (Netflix US, BBC iPlayer, Disney+), server speed, and consistency of unblocking over time. A Versus B streaming-specific VPN comparisons highlight these factors in a dedicated attribute row.",
       },
     ],
+    "email-hosting": [
+      {
+        question: "What is the cheapest way to get email on my own domain?",
+        answer:
+          "As of December 2026, Zoho Mail has a free plan for up to 5 users with 5 GB each on one custom domain, without IMAP, POP or ActiveSync. Paid Zoho Mail Lite starts at $1 per user per month billed yearly. Google Workspace and Microsoft 365 business plans both start at $7 per user per month on an annual plan.",
+      },
+      {
+        question: "Is Google Workspace or Microsoft 365 better for business email?",
+        answer:
+          "Their list prices match: $7, $14 or $22 per user per month on annual plans. Microsoft 365 gives every business plan a 100 GB mailbox and 1 TB of OneDrive; Google Workspace pools 30 GB, 2 TB or 5 TB per user shared by Gmail and Drive. Choose by the apps your team already uses.",
+      },
+      {
+        question: "Which email service is the most private?",
+        answer:
+          "Proton Mail stores mail with zero-access encryption and end-to-end encrypts mail between Proton users; subject lines are not end-to-end encrypted. Fastmail encrypts mail in transit and at rest but says it does not offer end-to-end encryption in its own apps. Gmail does not offer end-to-end encryption on personal accounts.",
+      },
+    ],
     "hosting-domains": [
       {
         question: "How does A Versus B compare web hosting providers?",
@@ -166,6 +183,23 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
           "No. Their free trials are 7 days on Teachable, 30 days on Thinkific and 14 days on Kajabi, as of December 2026.",
       },
     ],
+    "language-learning": [
+      {
+        question: "How does A Versus B compare language learning apps?",
+        answer:
+          "Language app comparisons cover list prices by plan length, lifetime plans, what you can use for free, how many languages each plan includes, and how each app teaches: game-style practice, structured grammar lessons or immersion.",
+      },
+      {
+        question: "Which language learning app is cheapest?",
+        answer:
+          "Duolingo, whose courses are all free. Among paid plans, Babbel's 12-month plan ($107.40) costs less than Rosetta Stone's yearly plan ($159), which includes all 25 of its languages, as of December 2026.",
+      },
+      {
+        question: "Is a lifetime language app plan worth it?",
+        answer:
+          "Babbel Lifetime ($299.99 once) costs less than three years of its 12-month plan ($322.20) and covers all 14 of its languages, so it pays off if you keep learning past the second year.",
+      },
+    ],
     "business-formation": [
       {
         question: "How does A Versus B compare LLC formation services?",
@@ -198,6 +232,23 @@ export const SUBCATEGORY_FAQS: Record<string, Record<string, CategoryFaq[]>> = {
         question: "Is HubSpot or Salesforce better for a growing team?",
         answer:
           "HubSpot is the better choice for teams up to ~200 employees — simpler onboarding, generous free tier, and native marketing/sales/service alignment. Salesforce scales better for enterprise deal complexity and advanced reporting. A Versus B compares them on setup time, total cost, automation depth, and CRM customisation.",
+      },
+    ],
+    "seo-tools": [
+      {
+        question: "How does A Versus B compare SEO tools?",
+        answer:
+          "SEO tool comparisons cover regular list prices on monthly and yearly billing, tracked keywords and how often rankings update, projects, included users and the price of extra seats, free plans and trials, and AI search tracking, with a note on which buyer each tool fits.",
+      },
+      {
+        question: "What SEO tool comparisons are on A Versus B?",
+        answer:
+          "Semrush vs Ahrefs covers both tools' plans, rank tracking and free options. This hub lists comparisons of SEO and keyword research tools such as Semrush, Ahrefs, Moz, Similarweb, SE Ranking and Ubersuggest as they are published.",
+      },
+      {
+        question: "Is Semrush or Ahrefs cheaper to start with?",
+        answer:
+          "As of December 2026, Ahrefs Starter is $29 a month and Ahrefs Lite is $129 a month. The Semrush SEO plan is $139 a month billed monthly, or $117.33 a month billed annually. Semrush updates tracked keywords daily; Ahrefs Rank Tracker updates weekly.",
       },
     ],
     "finance-accounting": [

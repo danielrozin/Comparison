@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
+import { namesInCompareSlugs, partnerLinksForNames } from "@/lib/affiliate/programs";
 import { notFound } from "next/navigation";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import { GUIDE_CONFIG } from "@/lib/data/guides";
@@ -212,6 +214,11 @@ export default async function GuidePage({ params }: PageProps) {
 
   const schemas = guideSchemas(guide);
   const totalLinks = guide.sections.reduce((n, s) => n + s.links.length, 0);
+  // Approved partner programs for the brands compared in this guide (programs.ts). Usually empty.
+  const partnerLinks = partnerLinksForNames(
+    namesInCompareSlugs(guide.sections.flatMap((s) => s.links).filter((l) => l.type === "compare").map((l) => l.slug)),
+    `guides-${guide.slug}`,
+  );
 
   return (
     <>
@@ -360,6 +367,8 @@ export default async function GuidePage({ params }: PageProps) {
             </li>
           </ol>
         </nav>
+
+        <PartnerLinksBox links={partnerLinks} page={`guides-${guide.slug}`} />
 
         {/* Sections */}
         <div className="space-y-14 mb-14">

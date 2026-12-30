@@ -24,6 +24,8 @@ import {
 import { canonicalComparisonWhere } from "@/lib/db/canonical-comparisons";
 import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 import { isRedirectedBlogSlug } from "@/lib/redirects/blog-redirects";
+import { findRepoBlogOverride } from "@/lib/data/nba-season-preview-blog";
+import { blogExcerptFix } from "@/lib/data/blog-fanout-qa";
 
 // Category affinity map (same as InternalLinks component)
 const RELATED_CATEGORIES: Record<string, string[]> = {
@@ -429,6 +431,29 @@ export function relatedBlogScore(comparisonSlug: string, blog: { slug: string; t
   return score;
 }
 
+export interface RelatedBlogRow {
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  category: string | null;
+}
+
+/**
+ * Card for a related post. A post rewritten in the repo keeps its old DB row, so the
+ * row's title and excerpt can carry prices the page itself no longer has.
+ */
+export function relatedBlogTeaser(row: RelatedBlogRow): RelatedBlogPost {
+  const rewrite = findRepoBlogOverride(row.slug);
+  return {
+    slug: row.slug,
+    title: rewrite?.title ?? row.title,
+    // A corrected excerpt (blog fact fixes) replaces the stored one here too,
+    // so the card on a comparison page says what the post now says.
+    excerpt: rewrite?.excerpt ?? blogExcerptFix(row.slug) ?? row.excerpt ?? "",
+    category: rewrite?.category ?? row.category,
+  };
+}
+
 export async function getRelatedBlogPosts(
   comparisonSlug: string,
   category: string | null,
@@ -436,20 +461,15 @@ export async function getRelatedBlogPosts(
 ): Promise<RelatedBlogPost[]> {
   // v2 (Dec 2026): topical fallback replaced most-viewed-in-category, which put
   // Philo streaming posts on cash-app-vs-paypal.
-  const cacheKey = `linking:blogs:v2:${comparisonSlug}:${limit}`;
+  // v3: teasers of repo-rewritten posts come from the repo (see relatedBlogTeaser).
+  const cacheKey = `linking:blogs:v3:${comparisonSlug}:${limit}`;
   const cached = await getFromCache<RelatedBlogPost[]>(cacheKey);
   if (cached) return cached;
 
   const prisma = getPrismaClient();
   if (!prisma) return [];
 
-  type Row = { slug: string; title: string; excerpt: string | null; category: string | null };
-  const toPost = (b: Row): RelatedBlogPost => ({
-    slug: b.slug,
-    title: b.title,
-    excerpt: b.excerpt || "",
-    category: b.category,
-  });
+  type Row = RelatedBlogRow;
 
   try {
     // 1. Posts that explicitly reference this comparison.
@@ -462,7 +482,7 @@ export async function getRelatedBlogPosts(
       orderBy: { viewCount: "desc" },
       take: limit * 3,
     });
-    let results: RelatedBlogPost[] = blogs.filter((b) => isRecommendableBlog(b.slug)).slice(0, limit).map(toPost);
+    let results: RelatedBlogPost[] = blogs.filter((b) => isRecommendableBlog(b.slug)).slice(0, limit).map(relatedBlogTeaser);
 
     // 2. Fill only with posts that share an entity word with the comparison
     //    (e.g. "paypal", "cash"). Fewer cards beats off-topic cards.
@@ -485,7 +505,7 @@ export async function getRelatedBlogPosts(
         .filter((x) => x.score > 0)
         .sort((x, y) => y.score - x.score || x.i - y.i)
         .slice(0, limit - results.length)
-        .map((x) => toPost(x.b));
+        .map((x) => relatedBlogTeaser(x.b));
       results = [...results, ...scored];
     }
 

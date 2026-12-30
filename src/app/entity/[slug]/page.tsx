@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
+import { partnerLinksForNames } from "@/lib/affiliate/programs";
 import { SITE_URL, SITE_NAME, CATEGORIES } from "@/lib/utils/constants";
 import { getComparisonsForEntity } from "@/lib/services/comparison-service";
-import { breadcrumbSchema, aggregateRatingSchema, profilePageSchema, faqSchema } from "@/lib/seo/schema";
-import { StarRating } from "@/components/ui/StarRating";
+import { breadcrumbSchema, profilePageSchema, faqSchema } from "@/lib/seo/schema";
 import { EntityCompareSearch } from "@/components/ui/EntityCompareSearch";
 import { ENTITY_CONTENT, ENTITY_LEDE, entityIntroFallback } from "@/lib/data/entity-content";
 import { humanizeEntityName } from "@/lib/utils/humanize";
@@ -12,27 +13,11 @@ import { prisma } from "@/lib/db/prisma";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { categoryPagePath } from "@/lib/seo/category-page-path";
 import { entityPageRobotsStatus, isEntityPageIndexable, resolveEntityPageStatuses, shouldEntityPage404 } from "@/lib/seo/entity-page-indexable";
+import { alternativesPath } from "@/lib/seo/hand-built-alternatives";
 import { isoDay, TEMPLATE_CONTENT_YEAR } from "@/lib/seo/content-dates";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-}
-
-// Generate deterministic rating from slug
-function getEntityRating(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 31 + slug.charCodeAt(i)) & 0x7fffffff;
-  }
-  return 3.2 + (hash % 17) / 10;
-}
-
-function getReviewCount(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 37 + slug.charCodeAt(i)) & 0x7fffffff;
-  }
-  return 12 + (hash % 200);
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -163,8 +148,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function EntityPage({ params }: PageProps) {
   const { slug } = await params;
   const name = humanizeEntityName(slug);
-  const rating = getEntityRating(slug);
-  const reviewCount = getReviewCount(slug);
   const entityContent = ENTITY_CONTENT[slug];
 
   // DAN-2551: gate on entity status. Draft/archived entities are not canonical
@@ -278,13 +261,6 @@ export default async function EntityPage({ params }: PageProps) {
   const faqNodeId = `${SITE_URL}/entity/${slug}#faq`;
   const entityGraphItems: Record<string, unknown>[] = [
     breadcrumbSchema(breadcrumbItems),
-    aggregateRatingSchema({
-      name,
-      slug,
-      entityType: inferredEntityType,
-      ratingValue: rating,
-      reviewCount,
-    }),
     {
       ...profilePageSchema({
         name,
@@ -451,10 +427,7 @@ export default async function EntityPage({ params }: PageProps) {
             <div className="flex-1 min-w-0 pt-1">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight leading-tight">{name}</h1>
               <div className="mt-2.5 flex items-center gap-3 flex-wrap">
-                <StarRating rating={rating} size="lg" reviewCount={reviewCount} inverted />
                 <span className="text-primary-200/80 text-sm font-medium">
-                  {/* On phones this wraps under the stars, where a leading dot reads as a stray mark. */}
-                  <span className="hidden sm:inline" aria-hidden="true">· </span>
                   {relatedComparisons.length} comparison{relatedComparisons.length !== 1 ? "s" : ""}
                 </span>
               </div>
@@ -514,6 +487,9 @@ export default async function EntityPage({ params }: PageProps) {
             {intro}
           </p>
         </section>
+
+        {/* Only on the page of a brand with an approved program (programs.ts). */}
+        <PartnerLinksBox links={partnerLinksForNames([name], `entity-${slug}`)} page={`entity-${slug}`} />
 
         {/* Rich Content Section */}
         {entityContent && (
@@ -628,7 +604,7 @@ export default async function EntityPage({ params }: PageProps) {
                 {alternativesLive && (
                   <div className="mt-3 text-center">
                     <Link
-                      href={`/alternatives/${slug}`}
+                      href={alternativesPath(slug)}
                       className="inline-flex items-center min-h-11 sm:min-h-0 text-sm text-primary-600 hover:text-primary-700 font-medium"
                     >
                       View all alternatives to {name} <span aria-hidden="true">&rarr;</span>
@@ -650,7 +626,7 @@ export default async function EntityPage({ params }: PageProps) {
               </p>
             </div>
             <Link
-              href={`/alternatives/${slug}`}
+              href={alternativesPath(slug)}
               className="flex-shrink-0 px-5 py-2.5 bg-gradient-to-r from-primary-600 to-accent-600 hover:from-primary-700 hover:to-accent-700 text-white text-sm font-semibold rounded-lg transition-all duration-150 hover:shadow-md"
             >
               View alternatives <span aria-hidden="true">&rarr;</span>

@@ -1,7 +1,8 @@
 /**
  * SmartReview Service
  * Handles product review CRUD, aggregation, and category-level queries.
- * Uses Prisma when DATABASE_URL is set, falls back to mock data otherwise.
+ * Uses Prisma when DATABASE_URL is set. With no database, or when a query fails,
+ * it returns nothing: no stand-in ratings are ever shown (Dec 24, 2026).
  */
 
 import { getPrisma } from "@/lib/db/prisma";
@@ -76,28 +77,6 @@ export interface ReviewedEntity {
 }
 
 // ============================================================
-// Mock data fallback
-// ============================================================
-
-const MOCK_REVIEWED_ENTITIES: ReviewedEntity[] = [
-  {
-    id: "mock-1", slug: "chatgpt", name: "ChatGPT", shortDesc: "AI chatbot by OpenAI",
-    imageUrl: null, entityType: { slug: "technology", name: "Technology" },
-    reviewAggregation: { entityId: "mock-1", averageRating: 4.5, totalReviews: 187, smartScore: 92, sourceBreakdown: { reddit: { avg: 4.3, count: 89 }, g2: { avg: 4.7, count: 98 } }, avgSentiment: 0.72, positivePct: 85, negativePct: 8, topPros: ["Easy to use", "Versatile", "Fast responses"], topCons: ["Can hallucinate", "Subscription cost"], lastAggregatedAt: new Date() },
-  },
-  {
-    id: "mock-2", slug: "claude", name: "Claude", shortDesc: "AI assistant by Anthropic",
-    imageUrl: null, entityType: { slug: "technology", name: "Technology" },
-    reviewAggregation: { entityId: "mock-2", averageRating: 4.6, totalReviews: 142, smartScore: 94, sourceBreakdown: { reddit: { avg: 4.5, count: 65 }, producthunt: { avg: 4.8, count: 77 } }, avgSentiment: 0.78, positivePct: 88, negativePct: 5, topPros: ["Thoughtful answers", "Long context", "Safe and honest"], topCons: ["Availability", "No image generation"], lastAggregatedAt: new Date() },
-  },
-  {
-    id: "mock-3", slug: "iphone-16", name: "iPhone 16", shortDesc: "Apple flagship smartphone",
-    imageUrl: null, entityType: { slug: "product", name: "Product" },
-    reviewAggregation: { entityId: "mock-3", averageRating: 4.3, totalReviews: 312, smartScore: 88, sourceBreakdown: { reddit: { avg: 4.1, count: 156 }, trustpilot: { avg: 4.5, count: 156 } }, avgSentiment: 0.65, positivePct: 79, negativePct: 11, topPros: ["Great camera", "Fast chip", "Build quality"], topCons: ["Price", "Battery could be better"], lastAggregatedAt: new Date() },
-  },
-];
-
-// ============================================================
 // Queries
 // ============================================================
 
@@ -113,8 +92,7 @@ export async function getReviewsByEntity(
 
   const prisma = getPrisma();
   if (!prisma) {
-    const mockEntity = MOCK_REVIEWED_ENTITIES.find((e) => e.slug === entitySlug);
-    return { reviews: [], total: mockEntity?.reviewAggregation?.totalReviews ?? 0 };
+    return { reviews: [], total: 0 };
   }
 
   try {
@@ -138,9 +116,8 @@ export async function getReviewsByEntity(
     await setCache(cacheKey, result, CACHE_TTL_REVIEW);
     return result;
   } catch (e) {
-    console.warn("Prisma query failed for getReviewsByEntity, falling back to mock:", e);
-    const mockEntity = MOCK_REVIEWED_ENTITIES.find((em) => em.slug === entitySlug);
-    return { reviews: [], total: mockEntity?.reviewAggregation?.totalReviews ?? 0 };
+    console.warn("Prisma query failed for getReviewsByEntity:", e);
+    return { reviews: [], total: 0 };
   }
 }
 
@@ -151,8 +128,7 @@ export async function getEntityAggregation(entitySlug: string): Promise<Aggregat
 
   const prisma = getPrisma();
   if (!prisma) {
-    const mock = MOCK_REVIEWED_ENTITIES.find((e) => e.slug === entitySlug);
-    return mock?.reviewAggregation ?? null;
+    return null;
   }
 
   try {
@@ -179,9 +155,8 @@ export async function getEntityAggregation(entitySlug: string): Promise<Aggregat
     await setCache(cacheKey, result, CACHE_TTL_AGGREGATION);
     return result;
   } catch (e) {
-    console.warn("Prisma query failed for getEntityAggregation, falling back to mock:", e);
-    const mock = MOCK_REVIEWED_ENTITIES.find((em) => em.slug === entitySlug);
-    return mock?.reviewAggregation ?? null;
+    console.warn("Prisma query failed for getEntityAggregation:", e);
+    return null;
   }
 }
 
@@ -200,11 +175,7 @@ export async function getReviewedEntities(options: {
 
   const prisma = getPrisma();
   if (!prisma) {
-    let entities = [...MOCK_REVIEWED_ENTITIES];
-    if (minRating) {
-      entities = entities.filter((e) => (e.reviewAggregation?.averageRating ?? 0) >= minRating);
-    }
-    return { entities: entities.slice(offset, offset + limit), total: entities.length };
+    return { entities: [], total: 0 };
   }
 
   try {
@@ -242,12 +213,8 @@ export async function getReviewedEntities(options: {
     await setCache(cacheKey, result, CACHE_TTL_AGGREGATION);
     return result;
   } catch (e) {
-    console.warn("Prisma query failed for getReviewedEntities, falling back to mock:", e);
-    let entities = [...MOCK_REVIEWED_ENTITIES];
-    if (minRating) {
-      entities = entities.filter((em) => (em.reviewAggregation?.averageRating ?? 0) >= minRating);
-    }
-    return { entities: entities.slice(offset, offset + limit), total: entities.length };
+    console.warn("Prisma query failed for getReviewedEntities:", e);
+    return { entities: [], total: 0 };
   }
 }
 
@@ -257,12 +224,7 @@ export async function getReviewCategories(): Promise<{ slug: string; name: strin
   if (cached) return cached;
 
   const prisma = getPrisma();
-  if (!prisma) {
-    return [
-      { slug: "technology", name: "Technology", count: 2 },
-      { slug: "product", name: "Product", count: 1 },
-    ];
-  }
+  if (!prisma) return [];
 
   try {
     const result = await prisma.$queryRaw<{ slug: string; name: string; count: bigint }[]>`
@@ -280,11 +242,8 @@ export async function getReviewCategories(): Promise<{ slug: string; name: strin
     await setCache(cacheKey, categories, CACHE_TTL_AGGREGATION);
     return categories;
   } catch (e) {
-    console.warn("Prisma query failed for getReviewCategories, falling back to mock:", e);
-    return [
-      { slug: "technology", name: "Technology", count: 2 },
-      { slug: "product", name: "Product", count: 1 },
-    ];
+    console.warn("Prisma query failed for getReviewCategories:", e);
+    return [];
   }
 }
 

@@ -10,7 +10,7 @@
  *  - ClaimReview is not emitted. The site is not a fact-checking organization.
  */
 import { describe, it, expect } from "vitest";
-import { comparisonPageSchema, type ComparisonVoteData } from "../schema";
+import { comparisonPageSchema, entityCompareSearchAction, webSiteSchema, type ComparisonVoteData } from "../schema";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import type { ComparisonPageData, ComparisonEntityData } from "@/types";
 
@@ -352,21 +352,14 @@ describe("comparisonPageSchema — FAQ dates are the page's real dates (Google D
   });
 });
 
-describe("comparisonPageSchema — unrated pros/cons reviews are not review snippets", () => {
-  const SNIPPET_TYPES = new Set([
-    "Book", "Course", "CreativeWorkSeason", "CreativeWorkSeries", "Episode", "Event", "Game",
-    "HowTo", "LocalBusiness", "MediaObject", "Movie", "MusicPlaylist", "MusicRecording",
-    "Organization", "Product", "Recipe", "SoftwareApplication",
-  ]);
-
-  function reviews(schemas: unknown): Array<Record<string, unknown>> {
+describe("comparisonPageSchema — verdict and pros/cons are not review snippets", () => {
+  function nodes(schemas: unknown): Array<Record<string, unknown>> {
     const out: Array<Record<string, unknown>> = [];
     const walk = (x: unknown) => {
       if (Array.isArray(x)) x.forEach(walk);
       else if (x && typeof x === "object") {
-        const o = x as Record<string, unknown>;
-        if (o["@type"] === "Review") out.push(o);
-        Object.values(o).forEach(walk);
+        out.push(x as Record<string, unknown>);
+        Object.values(x).forEach(walk);
       }
     };
     walk(schemas);
@@ -376,17 +369,28 @@ describe("comparisonPageSchema — unrated pros/cons reviews are not review snip
   it.each([
     ["2-way", 2],
     ["3-way", 3],
-  ])("%s: a review without reviewRating never names a snippet-eligible item", (_label, n) => {
+  ])("%s: emits no unrated Review and keeps the pros and cons text", (_label, n) => {
     const entities = Array.from({ length: n }, (_, i) =>
       entity(i, `Brand ${i}`, `brand-${i}`, { entityType: i === 0 ? "company" : "software", pros: ["Fast"], cons: ["Pricey"] }),
     );
-    const found = reviews(comparisonPageSchema(baseComparison("x-vs-y", "X vs Y", entities)));
-    expect(found.length).toBeGreaterThan(0);
-    for (const r of found) {
-      if (r.reviewRating) continue;
-      const item = r.itemReviewed as Record<string, unknown>;
-      expect(SNIPPET_TYPES.has(item["@type"] as string)).toBe(false);
-      expect(item["@id"]).toBeUndefined();
+    const found = nodes(comparisonPageSchema(baseComparison("x-vs-y", "X vs Y", entities)));
+    expect(found.filter((o) => o["@type"] === "Review" && !o.reviewRating)).toEqual([]);
+    const parts = found.filter((o) => o["@type"] === "WebPageElement" && String(o["@id"]).includes("#pros-cons-"));
+    expect(parts).toHaveLength(n);
+    for (const part of parts) {
+      expect(JSON.stringify(part.mainEntity)).toContain("Fast");
+      expect(JSON.stringify(part.mainEntity)).toContain("Pricey");
     }
+  });
+});
+
+describe("no placeholder address in JSON-LD except the search template", () => {
+  it.each([
+    ["webSiteSchema", () => webSiteSchema()],
+    ["comparisonPageSchema", () => comparisonPageSchema(baseComparison("x-vs-y", "X vs Y", [entity(0, "X", "x"), entity(1, "Y", "y")]))],
+    ["entityCompareSearchAction", () => entityCompareSearchAction("Slack")],
+  ])("%s", (_name, build) => {
+    const placeholders = JSON.stringify(build()).match(/https?:[^"]*\{[^"}]+\}/g) ?? [];
+    expect(placeholders.filter((url) => !url.endsWith("{search_term_string}"))).toEqual([]);
   });
 });

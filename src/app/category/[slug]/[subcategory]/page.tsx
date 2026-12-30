@@ -11,10 +11,9 @@ import {
 } from "@/lib/categories/hub-comparisons";
 import { breadcrumbSchema, faqSchema, teachesDefinedTerm } from "@/lib/seo/schema";
 import { faqAnswerPlainText, faqAnswerSegments, getSubcategoryFaqs } from "@/lib/data/subcategory-faqs";
-import { StarRating } from "@/components/ui/StarRating";
 import { Pagination } from "@/components/ui/Pagination";
 import { CategoryFilters } from "@/components/ui/CategoryFilters";
-import type { SortOption, RatingFilter } from "@/components/ui/CategoryFilters";
+import type { SortOption } from "@/components/ui/CategoryFilters";
 import { NewsletterSignup } from "@/components/engagement/NewsletterSignup";
 import { newestChangeDate, hubDateModified, hubCopyrightNotice } from "@/lib/seo/hub-dates";
 
@@ -44,45 +43,18 @@ interface PageProps {
   searchParams: Promise<{ page?: string; sort?: string; rating?: string }>;
 }
 
-function getComparisonRating(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 31 + slug.charCodeAt(i)) & 0x7fffffff;
-  }
-  return 3.2 + (hash % 17) / 10;
-}
-
-function getReviewCount(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 37 + slug.charCodeAt(i)) & 0x7fffffff;
-  }
-  return 12 + (hash % 200);
-}
-
 function sortComparisons<T extends { slug: string; title: string }>(
   comparisons: T[],
   sort: SortOption
 ): T[] {
   const sorted = [...comparisons];
   switch (sort) {
-    case "rating":
-      return sorted.sort((a, b) => getComparisonRating(b.slug) - getComparisonRating(a.slug));
     case "alphabetical":
       return sorted.sort((a, b) => a.title.localeCompare(b.title));
     case "trending":
     default:
       return sorted;
   }
-}
-
-function filterByRating<T extends { slug: string }>(
-  comparisons: T[],
-  ratingFilter: RatingFilter
-): T[] {
-  if (ratingFilter === "all") return comparisons;
-  const threshold = ratingFilter === "4+" ? 4 : 3;
-  return comparisons.filter((c) => getComparisonRating(c.slug) >= threshold);
 }
 
 const CATEGORIES_WITH_SUBS = ["products", "software", "sports", "countries", "technology", "companies", "entertainment", "automotive"];
@@ -170,15 +142,14 @@ export default async function SubcategoryPage({ params, searchParams }: PageProp
   const sp = await searchParams;
 
   const page = Math.max(1, parseInt(sp.page || "1", 10) || 1);
-  const sort = (sp.sort as SortOption) || "trending";
-  const ratingFilter = (sp.rating as RatingFilter) || "all";
+  const sort: SortOption = sp.sort === "alphabetical" ? "alphabetical" : "trending";
 
   const { comparisons } = await getComparisonsByCategory(slug, 500);
   const categoryComparisons = mergeEditorialCategoryComparisons(slug, comparisons);
   const subcatComparisons = comparisonsForSubcategory(categoryComparisons, subcat);
 
   // Apply filters and sorting
-  const filtered = filterByRating(subcatComparisons, ratingFilter);
+  const filtered = subcatComparisons;
   const sorted = sortComparisons(filtered, sort);
   const total = sorted.length;
   const pageSize = subcategoryPageSize(slug, subcategory);
@@ -440,7 +411,6 @@ export default async function SubcategoryPage({ params, searchParams }: PageProp
           <CategoryFilters
             basePath={basePath}
             currentSort={sort}
-            currentRating={ratingFilter}
             totalResults={total}
           />
         </Suspense>
@@ -451,15 +421,13 @@ export default async function SubcategoryPage({ params, searchParams }: PageProp
             <ul role="list" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 list-none">
               {paginated.map((comp) => {
                 const parts = comp.title.split(/\s+vs\.?\s+/i);
-                const rating = getComparisonRating(comp.slug);
-                const reviewCount = getReviewCount(comp.slug);
                 return (
                   <li key={comp.slug} className="flex">
                   <Link
                     href={`/compare/${comp.slug}`}
                     className="flex flex-col p-5 bg-white border border-border rounded-xl hover:border-primary-300 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 group w-full"
                   >
-                    <div className="flex items-center gap-4 mb-3">
+                    <div className="flex items-center gap-4">
                       <div className="relative flex-shrink-0 h-11" style={{ width: "72px" }}>
                         <div className="absolute left-0 top-0 w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-sm font-bold text-white ring-2 ring-white shadow-sm z-10">
                           {(parts[0] || "A").charAt(0)}
@@ -476,9 +444,6 @@ export default async function SubcategoryPage({ params, searchParams }: PageProp
                           {comp.title}
                         </h3>
                       </div>
-                    </div>
-                    <div className="mt-auto">
-                      <StarRating rating={rating} size="sm" reviewCount={reviewCount} />
                     </div>
                   </Link>
                   </li>

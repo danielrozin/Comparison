@@ -39,8 +39,12 @@ const TAXONOMY: {
       { name: "Computers", patterns: /macbook|laptop|desktop|pc|imac|dell|lenovo|thinkpad|surface|chromebook/i, tags: ["computers", "laptops"] },
       { name: "Gaming", patterns: /ps5|xbox|playstation|nintendo|switch|steam deck|gaming|console|pc gaming/i, tags: ["gaming", "consoles"] },
       { name: "AI & ML", patterns: /chatgpt|claude|gemini|gpt|llm|ai\b|artificial intelligence|copilot(?! money)|midjourney|dall.e|stable diffusion|openai|anthropic|perplexity/i, tags: ["ai", "machine learning"] },
+      // Before Programming Languages, whose /go\b/ would catch "Duolingo".
+      { name: "Language Learning Apps", patterns: /duolingo|babbel|rosetta stone|busuu|pimsleur|language learning app/i, tags: ["language learning", "education apps"] },
       { name: "Programming Languages", patterns: /python|javascript|java\b|typescript|rust|go\b|swift|kotlin|ruby|php|c\+\+|c#/i, tags: ["programming", "coding"] },
       { name: "Web Frameworks", patterns: /react|angular|vue|next\.?js|svelte|django|flask|laravel|rails|express/i, tags: ["frameworks", "web development"] },
+      // Before Cloud & DevOps and Software & Tools, whose patterns catch "Cloudflare" and "Wix".
+      { name: "Hosting & Domains", patterns: /hostinger|bluehost|siteground|cloudways|godaddy|namecheap|web hosting|domain registrar/i, tags: ["web hosting", "domains"] },
       { name: "Cloud & DevOps", patterns: /aws|azure|gcp|google cloud|docker|kubernetes|vercel|netlify|heroku|cloudflare/i, tags: ["cloud", "devops"] },
       // Before Software & Tools, whose /zoom/ would catch "LegalZoom".
       { name: "LLC & Business Formation", patterns: /zenbusiness|legalzoom|northwest registered agent|bizee|incfile|llc formation/i, tags: ["llc", "business formation"] },
@@ -49,6 +53,7 @@ const TAXONOMY: {
       { name: "Operating Systems", patterns: /windows|macos|linux|android|ios|chrome.?os/i, tags: ["os", "operating systems"] },
       { name: "Browsers", patterns: /chrome|firefox|safari|edge|brave|opera|browser/i, tags: ["browsers", "web"] },
       { name: "Streaming & Music", patterns: /spotify|apple music|tidal|youtube music|deezer|soundcloud/i, tags: ["music", "streaming"] },
+      { name: "Privacy & Identity Protection", patterns: /incogni|deleteme|optery|lifelock|identity guard|data removal|identity theft|\baura\b/i, tags: ["privacy", "identity protection"] },
       { name: "Course Platforms", patterns: /teachable|thinkific|kajabi|podia|learnworlds|online course platform/i, tags: ["online courses", "creator platforms"] },
       { name: "Newsletter Platforms", patterns: /beehiiv|substack|newsletter platform/i, tags: ["newsletters", "creator platforms"] },
     ],

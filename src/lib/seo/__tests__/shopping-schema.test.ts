@@ -120,14 +120,15 @@ describe("compare JSON-LD does not emit incomplete Product markup", () => {
   it("keeps a phone comparison free of Product even when pros and cons exist", () => {
     assertEditorialCompare(IPHONE_16E_VS_IPHONE_17E);
     const schemas = comparisonPageSchema(IPHONE_16E_VS_IPHONE_17E);
-    const reviewed: Record<string, unknown>[] = [];
+    const parts: Record<string, unknown>[] = [];
     walk(schemas, (node) => {
-      if (typeNames(node).includes("Review") && node.itemReviewed) {
-        reviewed.push(node.itemReviewed as Record<string, unknown>);
+      expect(typeNames(node)).not.toContain("Review");
+      if (typeNames(node).includes("WebPageElement") && node.about) {
+        parts.push(node.about as Record<string, unknown>);
       }
     });
-    expect(reviewed.length).toBeGreaterThan(0);
-    for (const item of reviewed) {
+    expect(parts.length).toBeGreaterThan(0);
+    for (const item of parts) {
       expect(typeNames(item)).not.toContain("Product");
     }
   });
