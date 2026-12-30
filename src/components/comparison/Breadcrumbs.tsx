@@ -1,11 +1,11 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { PRODUCT_SUBCATEGORIES } from "@/lib/utils/constants";
-import { categoryPagePath } from "@/lib/seo/category-page-path";
+import { comparisonBreadcrumbLevels } from "@/lib/seo/breadcrumb-trail";
 
 interface BreadcrumbsProps {
   title: string;
   slug: string;
-  category: string | null;
+  category?: string | null;
 }
 
 function ChevronSep() {
@@ -17,17 +17,10 @@ function ChevronSep() {
 }
 
 export function Breadcrumbs({ title, slug, category }: BreadcrumbsProps) {
-  const lower = (title?.toLowerCase() || "") + " " + (slug || "");
-  const subcat =
-    category === "products"
-      ? PRODUCT_SUBCATEGORIES.find((s) =>
-          s.keywords.some((kw) => lower.includes(kw))
-        )
-      : undefined;
-
-  // Raw stored categories ("general", "social_media") are not pages. Link the
-  // crumb only when it maps to a live category URL.
-  const categoryHref = category ? categoryPagePath(category) : null;
+  // Same levels as the BreadcrumbList in comparisonPageSchema(): Home, the
+  // category, its sub-page when one fits (Software > Productivity & PM), then
+  // the page. Each level is a real page (see breadcrumb-trail.ts).
+  const levels = comparisonBreadcrumbLevels(category, { title, slug });
 
   // BreadcrumbList JSON-LD is emitted from comparisonPageSchema() in lib/seo/schema.ts
   // — do not duplicate it here. (DAN-410)
@@ -48,33 +41,19 @@ export function Breadcrumbs({ title, slug, category }: BreadcrumbsProps) {
             </Link>
           </li>
 
-          {category && categoryHref && (
-            <>
+          {levels.map((level) => (
+            <Fragment key={level.path}>
               <li aria-hidden="true"><ChevronSep /></li>
               <li>
                 <Link
-                  href={categoryHref}
-                  className="inline-flex items-center min-h-11 -my-2 px-1 text-text-secondary hover:text-primary-600 transition-colors font-medium capitalize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1 rounded"
-                >
-                  {category}
-                </Link>
-              </li>
-            </>
-          )}
-
-          {subcat && categoryHref && (
-            <>
-              <li aria-hidden="true"><ChevronSep /></li>
-              <li>
-                <Link
-                  href={`/category/${category}/${subcat.slug}`}
+                  href={level.path}
                   className="inline-flex items-center min-h-11 -my-2 px-1 text-text-secondary hover:text-primary-600 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1 rounded"
                 >
-                  {subcat.name}
+                  {level.name}
                 </Link>
               </li>
-            </>
-          )}
+            </Fragment>
+          ))}
 
           <li aria-hidden="true"><ChevronSep /></li>
           <li className="flex items-center gap-1.5" aria-current="page">

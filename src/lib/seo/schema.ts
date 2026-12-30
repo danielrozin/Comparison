@@ -4,6 +4,7 @@
  */
 
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/utils/constants";
+import { breadcrumbSchemaItems, comparisonBreadcrumbLevels } from "@/lib/seo/breadcrumb-trail";
 import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
 import { resolveEntityWikipediaUrl } from "@/lib/services/wikipedia-url";
@@ -1592,18 +1593,14 @@ export function comparisonPageSchema(
     });
   }
 
-  // 5. BreadcrumbList — always 3 levels: Home → Category (or "Comparisons") → Title
-  // Ensures rich BreadcrumbList rich results even when comparison.category is null.
-  const categoryDisplayName = comparison.category
-    ? comparison.category.charAt(0).toUpperCase() + comparison.category.slice(1)
-    : null;
-  const breadcrumbs = [
-    { name: "Home", url: SITE_URL },
-    ...(categoryDisplayName
-      ? [{ name: categoryDisplayName, url: `${SITE_URL}/category/${comparison.category}` }]
-      : [{ name: "Comparisons", url: `${SITE_URL}/trending` }]),
+  // 5. BreadcrumbList — the same levels as the visible bar (<Breadcrumbs>):
+  // Home → category → its sub-page when one fits → title. A comparison with
+  // no category page gets "Comparisons" (/compare), so there are always 3+.
+  const breadcrumbs = breadcrumbSchemaItems(
+    SITE_URL,
+    comparisonBreadcrumbLevels(comparison.category, comparison),
     { name: comparison.title, url },
-  ];
+  );
   schemas.push(breadcrumbSchema(breadcrumbs, `${url}#breadcrumbs`));
 
   // 5. Dataset for structured comparison data (enriched with citation stats)
@@ -2262,16 +2259,11 @@ function buildMultiEntityGraph(
     locationCreated: { "@type": "Country", name: "United States" },
   };
 
-  const multiCategoryDisplay = comparison.category
-    ? comparison.category.charAt(0).toUpperCase() + comparison.category.slice(1)
-    : null;
-  const breadcrumbs = [
-    { name: "Home", url: SITE_URL },
-    ...(multiCategoryDisplay
-      ? [{ name: multiCategoryDisplay, url: `${SITE_URL}/category/${comparison.category}` }]
-      : [{ name: "Comparisons", url: `${SITE_URL}/trending` }]),
+  const breadcrumbs = breadcrumbSchemaItems(
+    SITE_URL,
+    comparisonBreadcrumbLevels(comparison.category, comparison),
     { name: comparison.title, url },
-  ];
+  );
   const breadcrumbList = {
     "@type": "BreadcrumbList",
     "@id": `${url}#breadcrumbs`,

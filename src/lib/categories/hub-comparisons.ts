@@ -10,6 +10,7 @@ import {
   isRedirectedCompareSlug,
 } from "@/lib/redirects/compare-redirects";
 import type { SubcategoryDef } from "@/lib/utils/constants";
+import { isSubcategoryHubExcluded } from "@/lib/categories/subcategory-keywords";
 
 export type CategoryComparisonRef = {
   slug: string;
@@ -79,15 +80,7 @@ export function categoryHubCount(
   return dbTotal + added;
 }
 
-/**
- * Stale standings page. The basketball keyword `thunder` would otherwise
- * turn it into an 18th hub card. Leave it out until it is refreshed or 301'd.
- */
-export const BASKETBALL_HUB_EXCLUDED_SLUGS = [
-  "houston-rockets-vs-oklahoma-city-thunder-match-player-stats",
-] as const;
-
-const BASKETBALL_HUB_EXCLUDED = new Set<string>(BASKETBALL_HUB_EXCLUDED_SLUGS);
+export { BASKETBALL_HUB_EXCLUDED_SLUGS } from "@/lib/categories/subcategory-keywords";
 
 /** Other subcategory hubs stay at 16. Basketball has 17 canonical cards. */
 export const SUBCATEGORY_PAGE_SIZE = 16;
@@ -105,7 +98,7 @@ export function comparisonsForSubcategory<T extends { slug: string; title: strin
   subcat: SubcategoryDef,
 ): T[] {
   return comparisons.filter((comp) => {
-    if (subcat.slug === "basketball" && BASKETBALL_HUB_EXCLUDED.has(comp.slug)) return false;
+    if (isSubcategoryHubExcluded(subcat.slug, comp.slug)) return false;
     const lower = `${comp.title} ${comp.slug}`.toLowerCase();
     return subcat.keywords.some((keyword) => lower.includes(keyword.toLowerCase()));
   });
