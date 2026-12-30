@@ -24,6 +24,14 @@ describe("getUxReview", () => {
 });
 
 describe("the pages listed in pairs.ts", () => {
+  it("never show the same drawing twice, side by side", () => {
+    for (const [slug, pair] of Object.entries(UX_PAIRS)) {
+      const entities = pair.databaseProducts ?? getEditorialComparison(slug)?.entities.map((e) => e.slug) ?? [];
+      const drawings = getUxReview(slug, entities)?.products.map((p) => (p.media.kind === "image" ? p.media.src : p.media.drawing));
+      expect(new Set(drawings).size, slug).toBe(2);
+    }
+  });
+
   it.each(Object.keys(UX_PAIRS))("%s shows the section with its own products", (slug) => {
     // A page is either in the repo or, marked with databaseProducts, in the database: never both.
     const inRepo = getEditorialComparison(slug)?.entities.map((e) => e.slug);
@@ -35,7 +43,7 @@ describe("the pages listed in pairs.ts", () => {
 
 describe("user experience profiles", () => {
   it("has one profile per product", () => {
-    const slugs = UX_PROFILES.map((p) => p.slug);
+    const slugs = UX_PROFILES.flatMap((p) => [p.slug, ...(p.aliases ?? [])]);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 

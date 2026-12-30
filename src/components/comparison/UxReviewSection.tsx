@@ -206,6 +206,11 @@ const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   "sidebar-list": sidebarList,
   sheet: sheet,
   "page-and-table": pageAndTable,
+  "chat-channels": () => chatWindow({ lists: ["Channels", "Messages"], foldedReplies: [1] }),
+  "chat-apps": () => chatWindow({ edge: "apps", lists: ["Chats", "Channels"] }),
+  "chat-threads": () => chatWindow({ lists: ["Favorites", "Channels"], foldedReplies: [0, 1, 2] }),
+  "chat-voice": () => chatWindow({ edge: "servers", lists: ["Text", "Voice"] }),
+  "video-call": videoCall,
 };
 
 /** Our own plain layouts. Generic on purpose: they copy no product's screen. */
@@ -406,6 +411,100 @@ function pageAndTable() {
             </g>
           ))}
         </g>
+      ))}
+    </>
+  );
+}
+
+/**
+ * A chat app: lists on the left, a conversation on the right. `edge` adds a
+ * narrow strip of apps or servers, `foldedReplies` marks the messages that have
+ * their replies tucked under them.
+ */
+function chatWindow({
+  edge,
+  lists,
+  foldedReplies = [],
+}: {
+  edge?: "apps" | "servers";
+  lists: string[];
+  foldedReplies?: number[];
+}) {
+  const left = edge ? 42 : 14;
+  return (
+    <>
+      <rect x="14" y="8" width="292" height="164" rx="6" className="fill-white" />
+      <rect x="14" y="8" width={left + 78} height="164" rx="6" className="fill-slate-200" />
+      <rect x={left + 82} y="8" width="10" height="164" className="fill-white" />
+      {edge && <rect x="14" y="8" width="28" height="164" rx="6" className="fill-slate-300" />}
+      {edge === "servers" &&
+        [0, 1, 2, 3].map((i) => <circle key={i} cx="28" cy={27 + i * 26} r="9" className={i === 0 ? "fill-slate-700" : "fill-slate-400"} />)}
+      {edge === "apps" && (
+        <>
+          {/* A speech bubble, a calendar page and a phone handset */}
+          <path d="M20 20 h16 v11 h-9 l-4 5 v-5 h-3 Z" className="fill-slate-700" />
+          <rect x="20" y="52" width="16" height="14" rx="2" className="fill-slate-400" />
+          <rect x="22" y="57" width="12" height="7" className="fill-slate-300" />
+          <path d="M21 84 l4 -3 4 5 -2 3 q2 4 6 5 l3 -2 4 4 -3 4 Q23 99 21 84 Z" className="fill-slate-400" />
+        </>
+      )}
+      {lists.map((title, l) => (
+        <g key={title}>
+          <text x={left + 10} y={27 + l * 76} fontSize="11" fontWeight="600" className="fill-slate-700">
+            {title}
+          </text>
+          {[46, 34, 52].map((width, i) => (
+            <g key={i}>
+              <rect x={left + 10} y={36 + l * 76 + i * 16} width="7" height="7" rx="2" className="fill-slate-400" />
+              <rect x={left + 21} y={37 + l * 76 + i * 16} width={width} height="5" rx="2.5" className="fill-slate-300" />
+            </g>
+          ))}
+        </g>
+      ))}
+      {[0.62, 0.8, 0.5].map((share, i) => {
+        const x = left + 94;
+        const room = 296 - x - 20;
+        const y = 24 + i * 43;
+        return (
+          <g key={i}>
+            <circle cx={x + 7} cy={y + 5} r="7" className="fill-slate-300" />
+            <rect x={x + 20} y={y - 1} width="34" height="5" rx="2.5" className="fill-slate-400" />
+            <rect x={x + 20} y={y + 8} width={room * share} height="5" rx="2.5" className="fill-slate-300" />
+            {foldedReplies.includes(i) && (
+              <>
+                <circle cx={x + 24} cy={y + 22} r="4" className="fill-slate-400" />
+                <circle cx={x + 32} cy={y + 22} r="4" className="fill-slate-300" />
+                <text x={x + 41} y={y + 25.5} fontSize="9" fontWeight="600" className="fill-slate-600">
+                  {i + 2} replies
+                </text>
+              </>
+            )}
+          </g>
+        );
+      })}
+      <rect x={left + 94} y="148" width={296 - left - 94} height="16" rx="4" strokeWidth="1" className="fill-white stroke-slate-300" />
+    </>
+  );
+}
+
+/** Four people in a grid, with a bar of round buttons below. */
+function videoCall() {
+  return (
+    <>
+      <rect x="14" y="8" width="292" height="164" rx="6" className="fill-slate-700" />
+      {[0, 1, 2, 3].map((i) => {
+        const x = 24 + (i % 2) * 139;
+        const y = 16 + Math.floor(i / 2) * 62;
+        return (
+          <g key={i}>
+            <rect x={x} y={y} width="133" height="57" rx="4" className="fill-slate-300" />
+            <circle cx={x + 66.5} cy={y + 22} r="10" className="fill-slate-500" />
+            <path d={`M${x + 46} ${y + 57} a20.5 20 0 0 1 41 0 Z`} className="fill-slate-500" />
+          </g>
+        );
+      })}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={93 + i * 28} y="147" width="20" height="18" rx="9" className={i === 4 ? "fill-red-500" : "fill-slate-500"} />
       ))}
     </>
   );

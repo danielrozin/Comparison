@@ -72,4 +72,55 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
       source: { name: "G2: Notion vs Smartsheet", url: "https://www.g2.com/compare/notion-vs-smartsheet" },
     },
   },
+  "slack-vs-microsoft-teams": {
+    databaseProducts: ["slack", "microsoft-teams"],
+    summary:
+      "Slack is mostly about messages: channels, direct messages and threads, with calls you start from a conversation. Microsoft Teams adds scheduled meetings and a calendar to the same app, so there is more to find your way around, and more of the work happens in one place.",
+    reviewers: {
+      text: "Reviewers on G2 rate Slack higher than Microsoft Teams for ease of use and administration, and slightly higher for setup (December 2026).",
+      source: { name: "G2: Microsoft Teams vs Slack", url: "https://www.g2.com/compare/microsoft-teams-vs-slack" },
+    },
+  },
+  "zoom-vs-microsoft-teams": {
+    databaseProducts: ["zoom", "microsoft-teams"],
+    summary:
+      "Both can call and chat, so the difference is what comes first. Zoom is built around the meeting, with chat and calendar in tabs outside it. Microsoft Teams is built around your chats and channels, and meetings are one part of it. Go by what fills your team's day, calls or messages.",
+    reviewers: {
+      text: "Reviewers on G2 rate Zoom Workplace higher than Microsoft Teams for ease of use and administration, and the two level for setup (December 2026).",
+      source: { name: "G2: Microsoft Teams vs Zoom Workplace", url: "https://www.g2.com/compare/microsoft-teams-vs-zoom-workplace" },
+    },
+  },
+  "mattermost-vs-slack": {
+    databaseProducts: ["mattermost-licensing", "slack"],
+    summary:
+      "Day to day the two work alike: channels, direct messages and threads. The difference comes earlier. With Slack you sign up and start, while Mattermost is usually installed on your organization's own server first.",
+    reviewers: {
+      text: "Reviewers on G2 rate Slack easier to use, set up and administer, and say Mattermost can take more effort when you host it yourself (November 2026).",
+      source: { name: "G2: Mattermost vs Slack", url: "https://www.g2.com/compare/mattermost-vs-slack" },
+    },
+  },
+  "google-meet-vs-microsoft-teams": {
+    databaseProducts: ["google-meet", "microsoft-teams"],
+    summary:
+      "Google Meet does one thing, meetings, and on a computer they open in the browser. Microsoft Teams puts meetings beside chats, channels and a calendar. If you only need calls, Meet has less to learn; if you want your team's messages in the same app, that is what Teams is for.",
+  },
+  "discord-vs-microsoft-teams": {
+    databaseProducts: ["discord", "microsoft-teams"],
+    summary:
+      "On Discord you click a voice channel and you are talking, with no meeting to set up. Microsoft Teams is arranged around work: teams, scheduled meetings and a calendar. Discord suits communities and informal groups; Teams suits a company that plans its calls.",
+  },
+  "mattermost-vs-microsoft-teams": {
+    databaseProducts: ["mattermost-focus", "microsoft-teams"],
+    summary:
+      "Mattermost centers on channels and threads, and usually runs on your organization's own server, so someone has to install it first. Microsoft Teams has no server to run, and adds scheduled meetings and a calendar.",
+    reviewers: {
+      text: "Reviewers on G2 rate the two almost level for ease of use, and Microsoft Teams easier to set up and administer (December 2026).",
+      source: { name: "G2: Mattermost vs Microsoft Teams", url: "https://www.g2.com/compare/mattermost-vs-microsoft-teams" },
+    },
+  },
+  "discord-vs-telegram": {
+    databaseProducts: ["discord", "telegram"],
+    summary:
+      "Telegram is one list of chats: open the app, pick a chat, write. Discord is built from servers, each with its own text and voice channels, so there is more to learn and more room to keep a big community's topics apart.",
+  },
 };

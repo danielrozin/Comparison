@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.googleusercontent.com" },
       // Press kit pictures, for the user experience section (src/lib/data/ux-reviews)
       { protocol: "https", hostname: "monday.com", pathname: "/p/wp-content/uploads/**" },
+      // Telegram's public domain screenshots (src/lib/data/ux-reviews/telegram.ts).
+      { protocol: "https", hostname: "telegram.org", pathname: "/file/**" },
     ],
   },
   async redirects() {
