@@ -76,6 +76,11 @@ export interface UxPair {
   summary: string;
   /** What published user reviews say, in words. No scores: see pairs.ts. */
   reviewers?: { text: string; source: UxSource };
+  /**
+   * Only for pages kept in the database: the two products' slugs, so the tests
+   * can check both have a profile. Pages in editorial-compares/ don't need it.
+   */
+  databaseProducts?: [string, string];
 }
 
 export interface UxReview extends UxPair {

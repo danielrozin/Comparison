@@ -63,4 +63,40 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
       source: { name: "G2: Linear vs monday", url: "https://www.g2.com/compare/linear-vs-monday-com" },
     },
   },
+  "asana-vs-clickup": {
+    databaseProducts: ["asana", "clickup"],
+    summary:
+      "In Asana you start with a project, its sections and its tasks. ClickUp puts tasks, docs and chat in one place and offers more kinds of view, but suggests arranging your Spaces and Lists before you bring work in.",
+    reviewers: {
+      text: "Reviewers on G2 rate Asana higher than ClickUp for setup, and the two nearly level for ease of use and administration (December 2026).",
+      source: { name: "G2: Asana vs ClickUp", url: "https://www.g2.com/compare/asana-vs-clickup" },
+    },
+  },
+  "clickup-vs-notion": {
+    databaseProducts: ["notion", "clickup"],
+    summary:
+      "ClickUp starts with tasks: Lists come with a list and a board view from the first day. Notion starts from a page, and you add a database when you want to track work. Choose by what your team uses most, task lists or documents.",
+    reviewers: {
+      text: "Reviewers on G2 rate the two nearly level. ClickUp is slightly ahead for ease of use and administration, and Notion for setup (December 2026).",
+      source: { name: "G2: ClickUp vs Notion", url: "https://www.g2.com/compare/clickup-vs-notion" },
+    },
+  },
+  "clickup-vs-trello": {
+    databaseProducts: ["clickup", "trello"],
+    summary:
+      "Trello keeps to a board, lists and cards. ClickUp has a board too, inside a larger set of Spaces, Lists, docs and chat, so there is more to arrange and learn at the start.",
+    reviewers: {
+      text: "Reviewers on G2 rate Trello higher than ClickUp for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: ClickUp vs Trello", url: "https://www.g2.com/compare/clickup-vs-trello" },
+    },
+  },
+  "notion-vs-smartsheet": {
+    databaseProducts: ["notion", "smartsheet"],
+    summary:
+      "Notion is a set of pages that can hold tables. Smartsheet is a grid first, and its other views are drawn from that grid. If your team writes and plans in the same place, Notion is the closer fit; if it already plans in spreadsheets, Smartsheet is.",
+    reviewers: {
+      text: "Reviewers on G2 rate the two nearly level for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Notion vs Smartsheet", url: "https://www.g2.com/compare/notion-vs-smartsheet" },
+    },
+  },
 };
