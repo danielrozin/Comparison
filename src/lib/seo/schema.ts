@@ -4,7 +4,7 @@
  */
 
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/utils/constants";
-import { breadcrumbSchemaItems, comparisonBreadcrumbLevels } from "@/lib/seo/breadcrumb-trail";
+import { breadcrumbSchemaItems, categoryLevels, comparisonBreadcrumbLevels } from "@/lib/seo/breadcrumb-trail";
 import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
 import { resolveEntityWikipediaUrl } from "@/lib/services/wikipedia-url";
@@ -1037,11 +1037,14 @@ export function comparisonPageSchema(
       // Category hub back-reference — strengthens internal hierarchy signal for AI crawlers
       // and Google's topic cluster detection. Lets Perplexity/ChatGPT navigate from
       // individual comparisons up to the full category collection.
-      ...(comparison.category
-        ? [{ "@type": "CollectionPage", "@id": `${SITE_URL}/category/${comparison.category}#collectionpage`,
-            name: `${comparison.category.charAt(0).toUpperCase() + comparison.category.slice(1)} Comparisons`,
-            url: `${SITE_URL}/category/${comparison.category}` }]
-        : []),
+      // Dec 2026: the closest real hub (the sub-page when one fits), not the
+      // raw stored value, which is not always a page (/category/gaming).
+      ...categoryLevels(comparison.category, comparison).slice(-1).map((hub) => ({
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}${hub.path}#collectionpage`,
+        name: `${hub.name} Comparisons`,
+        url: `${SITE_URL}${hub.path}`,
+      })),
     ],
     inLanguage: "en-US",
     creativeWorkStatus: "Published",
