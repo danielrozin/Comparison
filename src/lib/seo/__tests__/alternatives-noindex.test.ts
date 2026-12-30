@@ -28,6 +28,6 @@ describe("idle alternatives noindex list", () => {
     const page = readFileSync(path.resolve(process.cwd(), "src/app/alternatives/[slug]/page.tsx"), "utf8");
     expect(page).toMatch(/IDLE_ALTERNATIVES_NOINDEX\.has\(slug\)\s*\?\s*\{ index: false, follow: true/);
     const sitemap = readFileSync(path.resolve(process.cwd(), "src/app/sitemap.ts"), "utf8");
-    expect(sitemap).toMatch(/filter\(\(e\) => !IDLE_ALTERNATIVES_NOINDEX\.has\(e\.slug\)\)/);
+    expect(sitemap).toMatch(/\.filter\(\(e\) => [^\n]*!IDLE_ALTERNATIVES_NOINDEX\.has\(e\.slug\)\)/);
   });
 });
