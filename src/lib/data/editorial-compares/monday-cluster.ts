@@ -26,7 +26,7 @@ import type { EditorialComparison } from "./types";
  * - trello.com/pricing: Free up to 10 collaborators and 10 boards; Standard $5 / $6;
  *   Premium $10 / $12.50.
  * - notion.com/pricing: Plus $10, Business $20 per seat a month; yearly saves up to 20%.
- * - atlassian.com Jira pricing: Free to 10 users; Standard $8.48, Premium $15.56;
+ * - atlassian.com Jira pricing: Free to 10 users; Standard $9.70, Premium $19.60 for 15 to 100 users billed monthly ($8.48, $15.56 at 300);
  *   annual saves up to 17%, and the rate moves with team size.
  * - linear.app/pricing: Free 250 issues and 2 teams; Basic $10, Business $16, yearly.
  * - smartsheet.com/pricing and seat types: Pro $9 / $12, 1 to 10 members; Business
@@ -92,7 +92,7 @@ export const SOURCES = {
   jira: {
     name: "Atlassian: Jira pricing",
     url: "https://www.atlassian.com/software/jira/pricing",
-    description: "Free for 10 users; Standard $8.48 and Premium $15.56 per user a month.",
+    description: "Free for 10 users; Standard $9.70 and Premium $19.60 per user a month for teams of up to 100, billed monthly; $8.48 and $15.56 at 300 users.",
   },
   jiraPlans: {
     name: "Atlassian Support: Explore Jira Cloud plans",

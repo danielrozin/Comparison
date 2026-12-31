@@ -1,6 +1,6 @@
 // Azure DevOps vs Jira (/compare/azure-devops-vs-jira), checked Dec 31, 2026.
 //
-// The page priced Jira Standard at $7.50 (it is listed at $8.48 per user a month),
+// The page priced Jira Standard at $7.50 (it is $9.70 per user a month for teams of up to 100, $8.48 at 300),
 // gave market shares, setup hours and exact app counts with no source, said Jira
 // is cloud-only with "legacy" servers (Data Center is no longer sold to new customers
 // and ends on March 28, 2029), and presented TFVC as a normal choice (Microsoft is
@@ -37,13 +37,13 @@ export const AZURE_DEVOPS_VS_JIRA: Record<string, CompareContentOverride> = {
     metaDescription:
       "Compare Azure DevOps and Jira: prices, free users, code and pipelines, sprint planning and integrations, and which one fits your team.",
     shortAnswer:
-      "Azure DevOps puts planning, code, builds, tests and packages in one Microsoft product. The first five users are free, then the Basic plan is $6 per user a month. Jira covers planning and tracking only, and connects to the code tools you already use. It is free for up to 10 users, and Standard is listed at $8.48 per user a month. Pick Azure DevOps to keep everything in one place, and Jira if your code lives elsewhere.",
+      "Azure DevOps puts planning, code, builds, tests and packages in one Microsoft product. The first five users are free, then the Basic plan is $6 per user a month. Jira covers planning and tracking only, and connects to the code tools you already use. It is free for up to 10 users, and Standard is $9.70 per user a month for teams of up to 100. Pick Azure DevOps to keep everything in one place, and Jira if your code lives elsewhere.",
     verdict:
       "Choose Azure DevOps if you want code, pipelines and planning together at a lower price per person, above all if your team already works with Microsoft tools. Choose Jira if you mainly need backlogs, sprints and boards, want a wide choice of apps, or have up to 10 people and want to start free.",
     quickAnswerTldr:
       "Azure DevOps is the better pick if you want planning, code and pipelines in one product, at $6 per user a month after five free users. Jira is the better pick if you want planning alone, with thousands of apps and a free plan for up to 10 users.",
     quickAnswerKeyFact:
-      "For 50 people, Azure DevOps costs $270 a month, because the first five users are free and the other 45 pay $6 each. Jira Standard at its listed $8.48 comes to $424 a month.",
+      "For 50 people, Azure DevOps costs $270 a month, because the first five users are free and the other 45 pay $6 each. Jira Standard at $9.70 comes to $485 a month.",
     quickAnswerWinnerName: null,
     quickAnswerWinnerReason:
       "They cover different ground: Azure DevOps includes code hosting and pipelines, and Jira plans the work and connects to other tools for those.",
@@ -54,7 +54,7 @@ export const AZURE_DEVOPS_VS_JIRA: Record<string, CompareContentOverride> = {
       "Core Pricing Model (per user/month)": {
         label: "First Paid Plan (per user a month)",
         entityAValue: "Basic: $6, after five free users",
-        entityBValue: "Standard: listed at $8.48",
+        entityBValue: "Standard: $9.70, up to 100 users",
         winner: "a",
       },
       "Native Version Control Integration": {
@@ -100,7 +100,7 @@ export const AZURE_DEVOPS_VS_JIRA: Record<string, CompareContentOverride> = {
     attributes: {
       "base-monthly-cost-per-user": {
         "Azure DevOps": { valueText: "$6 (Basic); $52 with Test Plans", valueNumber: 6, winner: true },
-        Jira: { valueText: "$8.48 (Standard); $15.56 (Premium)", valueNumber: 8.48, winner: false },
+        Jira: { valueText: "$9.70 (Standard); $19.60 (Premium), up to 100 users", valueNumber: 9.7, winner: false },
       },
       "free-tier-user-seats": {
         "Azure DevOps": { valueText: "5 users", valueNumber: 5, winner: false },
@@ -167,7 +167,7 @@ export const AZURE_DEVOPS_VS_JIRA: Record<string, CompareContentOverride> = {
         "Requires external tools for version control, CI/CD, and testing; no native equivalents":
           "Code hosting and builds need another tool, such as Bitbucket, GitHub or GitLab",
         "Higher per-user costs if scaling team ($7.50/month standard) plus plugin expenses":
-          "Costs more per person: Standard is listed at $8.48 per user a month, against $6 for Azure DevOps Basic",
+          "Costs more per person: Standard is $9.70 per user a month for teams of up to 100, against $6 for Azure DevOps Basic",
         "Cloud-only modern versions; legacy on-premise users face continued licensing costs":
           "New customers can only buy the cloud version. Data Center, the self-hosted one, ends on March 28, 2029",
       },
@@ -176,7 +176,7 @@ export const AZURE_DEVOPS_VS_JIRA: Record<string, CompareContentOverride> = {
       "Can I use Jira and Azure DevOps together?":
         "Yes. Atlassian has its own guide to connecting Azure DevOps to Jira, so a team can plan in Jira and see builds and deployments from Azure DevOps there. You then pay for and look after two products, so this mostly makes sense when different teams already use each one.",
       "Which is cheaper for a 50-person development team?":
-        "Azure DevOps. The first five users are free, so 50 people on Basic cost $270 a month (45 times $6). Jira Standard at its listed price of $8.48 comes to $424 a month, and Atlassian says yearly billing saves up to 17%. Remember that Azure DevOps includes code hosting and pipelines, while Jira needs another tool for those. Test Plans is separate: with it, Azure DevOps costs $52 per user a month.",
+        "Azure DevOps. The first five users are free, so 50 people on Basic cost $270 a month (45 times $6). Jira Standard at $9.70 comes to $485 a month billed monthly, and Atlassian says yearly billing saves up to 17%. Remember that Azure DevOps includes code hosting and pipelines, while Jira needs another tool for those. Test Plans is separate: with it, Azure DevOps costs $52 per user a month.",
       "Is Jira or Azure DevOps better for remote teams?":
         "Both run in the browser and let people comment on and update the same work from anywhere. Jira is stronger on a phone, with iPhone and Android apps for updates, comments and boards. Azure DevOps has a phone view in the browser, but you can't create work items there. If the remote team also shares code and pipelines, Azure DevOps keeps them in one place.",
       "Can Azure DevOps replace Jira, or vice versa?":
@@ -198,7 +198,7 @@ export const AZURE_DEVOPS_VS_JIRA: Record<string, CompareContentOverride> = {
       { claim: "Azure DevOps: burndown, velocity, cumulative flow, pipeline and test reports, Power BI", url: AZURE_REPORTS },
       {
         claim:
-          "Jira: Free for 10 users with 2 GB; Standard $8.48 and Premium $15.56 per user a month; yearly billing saves up to 17%; thousands of apps; custom reports with 7+ chart types",
+          "Jira: Free for 10 users with 2 GB; Standard $9.70 and Premium $19.60 per user a month for up to 100 users, billed monthly; yearly billing saves up to 17%; thousands of apps; custom reports with 7+ chart types",
         url: JIRA_PRICING,
       },
       { claim: "Jira: connected code tools and what they show in Jira", url: JIRA_DEV_TOOLS },

@@ -8,13 +8,13 @@
 // tools to share notes (shared vaults are part of Sync). The search speeds, the
 // "5-10" people limit and the 1,000+ and 50-100 plugin counts had no source.
 //
-// Price: Atlassian's pricing page shows $5.78 per user a month for Standard but
-// its text doesn't say for which team size or billing. Atlassian says the rate
-// falls as a team grows. So no total for a team is worked out here.
+// Price: Atlassian's calculator shows Standard at $7.15 and Premium at $14.10 per
+// user a month for 25 and for 100 users billed monthly, and $5.78 and $11.16 at
+// its default of 300 users (read in the page itself, Dec 31, 2026).
 
 import type { CompareContentOverride } from "@/lib/data/compare-content-overrides";
 
-const CONFLUENCE_PRICING = "https://www.atlassian.com/software/confluence/pricing?tab=data-center";
+const CONFLUENCE_PRICING = "https://www.atlassian.com/software/confluence/pricing";
 const CONFLUENCE_LICENSING = "https://www.atlassian.com/licensing/confluence";
 const CONFLUENCE_PLANS = "https://support.atlassian.com/confluence-cloud/docs/learn-about-confluence-cloud-plans/";
 const CONFLUENCE_OFFLINE = "https://support.atlassian.com/confluence-cloud/docs/edit-content-offline/";
@@ -38,7 +38,7 @@ const OBSIDIAN_FILES = "https://obsidian.md/help/data-storage";
 const OBSIDIAN_LINKS = "https://obsidian.md/help/link-notes";
 const OBSIDIAN_COMMUNITY = "https://community.obsidian.md/";
 
-const CONFLUENCE_PRICE = "Free for up to 10 users; Standard is listed at $5.78 per user a month";
+const CONFLUENCE_PRICE = "Free for up to 10 users; Standard is $7.15 per user a month for up to 100 people";
 const OBSIDIAN_PRICE = "Free; Sync from $4 per user a month billed yearly";
 const CONFLUENCE_OFFLINE_TEXT = "Edits to pages you opened while online; no new pages";
 const OBSIDIAN_OFFLINE_TEXT = "All your notes, always";
@@ -118,7 +118,7 @@ export const CONFLUENCE_VS_OBSIDIAN: Record<string, CompareContentOverride> = {
     },
     attributes: {
       "monthly-cost-per-user-individual-standard-tier-as-of-2026-": {
-        Confluence: { valueText: CONFLUENCE_PRICE, valueNumber: 5.78, winner: false },
+        Confluence: { valueText: CONFLUENCE_PRICE, valueNumber: 7.15, winner: false },
         Obsidian: { valueText: OBSIDIAN_PRICE, valueNumber: 0, winner: true },
       },
       "maximum-team-size-for-real-time-collaboration": {
@@ -208,7 +208,7 @@ export const CONFLUENCE_VS_OBSIDIAN: Record<string, CompareContentOverride> = {
       "Can I work offline with Confluence or Obsidian?":
         "Obsidian works fully offline, because your notes are files on your device. Confluence works offline in part: you can edit pages, live docs, blog posts and slides that you opened while online, and your changes sync when the connection returns. You can't create anything new offline, and Atlassian clears offline copies after 30 days, or 7 days in Safari.",
       "How much does it cost to scale each platform to 100 users?":
-        "Obsidian's app costs $0 for 100 people. Sync is extra, at $4 per user a month billed yearly, so $400 a month if all 100 want it, but one shared vault holds 20 people at most. For Confluence, 100 users need a paid plan. Atlassian's pricing page lists Standard at $5.78 per user a month. The rate changes with the number of people, so enter 100 in its calculator for the exact total.",
+        "Obsidian's app costs $0 for 100 people. Sync is extra, at $4 per user a month billed yearly, so $400 a month if all 100 want it, but one shared vault holds 20 people at most. For Confluence, 100 users need a paid plan. Standard is $7.15 per user a month at that size, so $715 a month billed monthly. Atlassian says yearly billing saves up to 17%.",
       "Which platform is better for SEO documentation or developer wikis?":
         "For a team's internal wiki, Confluence, because everyone can search and edit the same pages. Both can publish to the web. On a paid Confluence plan, an admin can open a space to anonymous visitors, and search engines can then index it. Obsidian Publish turns notes into a website for $8 per site a month billed yearly.",
     },
@@ -227,7 +227,7 @@ export const CONFLUENCE_VS_OBSIDIAN: Record<string, CompareContentOverride> = {
     ],
 
     sources: [
-      { claim: "Confluence: Standard listed at $5.78 per user a month; version history on every plan; Rovo; audit logs from Standard", url: CONFLUENCE_PRICING },
+      { claim: "Confluence: Standard $7.15 per user a month for up to 100 users, billed monthly ($5.78 at 300); version history on every plan; Rovo; audit logs from Standard", url: CONFLUENCE_PRICING },
       { claim: "Confluence: volume discounts as you add people", url: CONFLUENCE_LICENSING },
       { claim: "Confluence: Free for up to 10 users with 2 GB and fixed permissions; Standard with 250 GB, permissions, audit logs, data residency and Rovo", url: CONFLUENCE_PLANS },
       { claim: "Confluence: what you can edit offline and for how long", url: CONFLUENCE_OFFLINE },
