@@ -18,7 +18,7 @@ export const WEBFLOW_UX: UxProfile = {
     videoTitle: "Welcome to the Webflow UI",
     alt: "Simple drawing of a website editor with one web page in the middle, a list of its parts on the left and a panel of spacing and style settings on the right",
     caption: "Our drawing of the layout. Press play for the real screen in Webflow's own beginner lesson, which carries no date.",
-    credit: { name: "Video: Webflow University", url: "https://university.webflow.com/videos/welcome-to-the-webflow-ui" },
+    credit: { name: "Video: Webflow on YouTube", url: "https://www.youtube.com/watch?v=9M63heCYpFg" },
   },
   notes: {
     setup: {

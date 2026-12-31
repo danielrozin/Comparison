@@ -22,7 +22,7 @@ export const AMAZON_UX: UxProfile = {
     alt: "Simple drawing of a seller's home page with a search bar and menu on top, a row of tabs, a panel of alerts on the left and small charts beside it",
     caption:
       "Our drawing of the layout. Press play for Amazon's own tour of Seller Central from September 2022. Some screens may look different now.",
-    credit: { name: "Video: Amazon on YouTube", url: "https://www.youtube.com/watch?v=dqOAV0Q1h2U" },
+    credit: { name: "Video: Amazon Seller University on YouTube", url: "https://www.youtube.com/watch?v=dqOAV0Q1h2U" },
   },
   notes: {
     setup: {

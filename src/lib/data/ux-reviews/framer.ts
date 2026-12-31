@@ -20,7 +20,7 @@ export const FRAMER_UX: UxProfile = {
     videoTitle: "Learn the Framer interface",
     alt: "Simple drawing of a design canvas holding several screens, with a list of layers on the left and a panel of settings on the right",
     caption: "Our drawing of the layout. Press play for the real screen in Framer's own lesson from September 2026.",
-    credit: { name: "Video: Framer Academy", url: "https://www.framer.com/academy/lessons/framer-interface" },
+    credit: { name: "Video: Framer on YouTube", url: "https://www.youtube.com/watch?v=oy0ZhuYUGJo" },
   },
   notes: {
     setup: {
