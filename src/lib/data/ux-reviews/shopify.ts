@@ -31,7 +31,7 @@ export const SHOPIFY_UX: UxProfile = {
       sources: ["admin"],
     },
     daily: {
-      text: "The home page shows sales and visits, with reminders such as payments you still have to collect. A search bar finds pages and records. The free trial lasts 3 days, and then the regular plans cost a monthly fee.",
+      text: "The home page shows sales and visits, with reminders such as payments you still have to collect. A search bar finds pages and records. You can try it free for 3 days, then for $1 a month for 3 months, and after that you pay the regular price.",
       sources: ["admin", "pricing"],
     },
     phone: {

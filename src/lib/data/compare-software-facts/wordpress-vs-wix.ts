@@ -68,14 +68,12 @@ export const WORDPRESS_VS_WIX: Record<string, CompareContentOverride> = {
       "starting-price",
       "hosting-management",
       "current-version",
-      "real-time-collaboration-2026-",
       "ai-powered-features-native-",
     ],
     attributeUnits: {
       "starting-price": null,
       "hosting-management": null,
       "current-version": null,
-      "real-time-collaboration-2026-": null,
       "ai-powered-features-native-": null,
     },
     attributes: {
@@ -90,10 +88,6 @@ export const WORDPRESS_VS_WIX: Record<string, CompareContentOverride> = {
       "current-version": {
         WordPress: { valueText: "7.2, released in December 2026", winner: false },
         Wix: { valueText: "No versions to install; the newest editor is Wix Harmony, from January 2026", winner: false },
-      },
-      "real-time-collaboration-2026-": {
-        WordPress: { valueText: "Not built in: planned for 7.0, then taken out; people can leave each other notes", winner: false },
-        Wix: { valueText: "2 to 100 collaborators, depending on the paid plan", winner: false },
       },
       "ai-powered-features-native-": {
         WordPress: { valueText: "In a separate AI plugin", winner: false },

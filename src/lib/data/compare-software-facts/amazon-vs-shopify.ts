@@ -75,6 +75,7 @@ export const AMAZON_VS_SHOPIFY: Record<string, CompareContentOverride> = {
     },
 
     quickAnswerWinnerName: null,
+    metaTitle: "Amazon vs Shopify: Fees, Selling and Who Each One Suits",
     keepAttributeSlugs: [
       "base-monthly-subscription-cost",
       "average-transaction-fees-per-sale-",

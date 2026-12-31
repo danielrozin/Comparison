@@ -37,7 +37,7 @@ export const HOSTINGER_VS_SHOPIFY = buildHostingerPage({
     ["renewal", "Second year", "Pricing", "$203.88 plus any store fee", "$348"],
     ["card", "Online card rate", "Selling", "Set by your payment provider", "2.9% + 30¢ on Basic in the US"],
     ["cheapest", "Cheapest way to sell", "Pricing", "Ecommerce Growth $1.99 a month", "Basic $29 a month, billed yearly; the free Agentic plan sells only in AI chats"],
-    ["trial", "Trial", "Terms", "30-day money-back guarantee", "3 days free, then $1 a month for 3 months"],
+    ["trial", "Trial", "Terms", "Free trial with 500 credits, and a 30-day money-back guarantee", "3 days free, then $1 a month for 3 months"],
   ],
   takeaways: [
     "Hostinger Unlimited costs $35.88 for the first year and $203.88 the next. Shopify Basic is $348 every year.",

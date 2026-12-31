@@ -120,8 +120,8 @@ export function UxReviewSection({ review, slug }: { review: UxReview; slug: stri
 
       <div className="mt-4 text-sm text-text-secondary leading-relaxed">
         <p>
-          Drafted with AI from each maker&apos;s own guides and help pages, as they stood on{" "}
-          <time dateTime={review.checkedOn}>{formatDay(review.checkedOn)}</time>
+          Drafted with AI from each maker&apos;s own guides and help pages, in copies from{" "}
+          <time dateTime={review.checkedOn}>{formatDay(review.checkedOn)}</time> or later
           {review.reviewers && ", and from the user reviews linked above"}. We haven&apos;t tested either product
           ourselves.
         </p>

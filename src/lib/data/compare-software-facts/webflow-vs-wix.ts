@@ -87,6 +87,7 @@ export const WEBFLOW_VS_WIX: Record<string, CompareContentOverride> = {
     dropKeyDifferences: ["Setup Time for Beginners"],
 
     quickAnswerWinnerName: null,
+    metaTitle: "Webflow vs Wix: Prices, Design Control and Ease of Use",
     keepAttributeSlugs: [
       "monthly-starting-price",
       "e-commerce-transaction-fee",

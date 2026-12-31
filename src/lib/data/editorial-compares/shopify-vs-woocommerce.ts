@@ -15,7 +15,7 @@ const SHORT_ANSWER = "Shopify is a hosted platform you rent by the month: Basic 
 
 const EXPERT_ANALYSIS = `${SHORT_ANSWER}
 
-Key takeaways
+## Key takeaways
 
 - Shopify is hosted; WooCommerce is a free WordPress plugin you host yourself.
 - Shopify Basic is $39 a month billed monthly or $29 a month billed yearly.
@@ -23,21 +23,21 @@ Key takeaways
 - WooCommerce has no monthly platform fee; hosting, domain and paid extensions are separate.
 - WooCommerce has more than 7 million active installations on WordPress.org.
 
-Pricing model
+## Pricing model
 
 Shopify lists four plans for an online store: Basic ($39 a month, or $29 billed yearly), Grow ($105 or $79), Advanced ($399 or $299) and Plus from $2,300 a month. There are no setup fees, and new stores get 3 days free, then $1 a month for 3 months. WooCommerce is free to install; the costs are hosting, a domain, and any paid extensions or themes you choose.
 
-Payment fees
+## Payment fees
 
 Shopify adds a third-party transaction fee when you use a payment provider other than Shopify Payments: 2% on Basic, 1% on Grow, 0.6% on Advanced and 0.2% on Plus. Payment processing fees from your provider apply on both platforms.
 
-Control and requirements
+## Control and requirements
 
 1. Shopify runs the hosting, security updates and checkout for you.
 2. WooCommerce runs inside your WordPress site. It requires WordPress 7.1 or higher and PHP 7.4 or higher, and you handle updates and backups.
 3. WooCommerce is open source, so developers can change any part of the store.
 
-Who should pick which
+## Who should pick which
 
 Pick Shopify if you want a store running quickly without managing servers. Pick WooCommerce if you already use WordPress, want to own the stack and can handle hosting. Squarespace vs Wix and WordPress vs Wix cover other site builders. This is general information, not financial or legal advice.`;
 

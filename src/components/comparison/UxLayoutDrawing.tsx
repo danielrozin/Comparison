@@ -907,10 +907,10 @@ function productForm() {
       {["General", "Stock", "Shipping"].map((text, i) => label(90, 75 + i * 20, text, i === 0 ? "fill-slate-800" : "fill-slate-500", 9))}
       {["Price", "Sale"].map((text, i) => (
         <g key={text}>
-          <text x="142" y={126 + i * 22} fontSize="9" className="fill-slate-600">
+          <text x="142" y={132 + i * 20} fontSize="9" className="fill-slate-600">
             {text}
           </text>
-          <rect x="168" y={116 + i * 22} width="50" height="14" rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />
+          <rect x="168" y={122 + i * 20} width="50" height="14" rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />
         </g>
       ))}
       <rect x="234" y="16" width="64" height="62" rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />

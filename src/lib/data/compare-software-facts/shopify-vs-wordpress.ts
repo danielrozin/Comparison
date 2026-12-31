@@ -83,13 +83,11 @@ export const SHOPIFY_VS_WORDPRESS: Record<string, CompareContentOverride> = {
     keepAttributeSlugs: [
       "payment-processing-fees-per-transaction-",
       "code-customization-access",
-      "customer-support-response-time",
       "security-compliance-automatic-updates-",
     ],
     attributeUnits: {
       "payment-processing-fees-per-transaction-": null,
       "code-customization-access": null,
-      "customer-support-response-time": null,
       "security-compliance-automatic-updates-": null,
     },
     attributes: {
@@ -100,10 +98,6 @@ export const SHOPIFY_VS_WORDPRESS: Record<string, CompareContentOverride> = {
       "code-customization-access": {
         Shopify: { valueText: "Theme code: Liquid, HTML, CSS and JavaScript", winner: false },
         WordPress: { valueText: "All of it, because the software is open source", winner: true },
-      },
-      "customer-support-response-time": {
-        Shopify: { valueText: "Chat open 24/7 on all plans; phone on Plus and with POS Pro", valueNumber: null, winner: true },
-        WordPress: { valueText: "Public forums, plus whatever your web host offers", valueNumber: null, winner: false },
       },
       "security-compliance-automatic-updates-": {
         Shopify: { valueText: "Done for you: certified PCI DSS Level 1, with SSL switched on by default", winner: true },
