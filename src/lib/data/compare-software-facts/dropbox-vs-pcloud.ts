@@ -81,7 +81,7 @@ export const DROPBOX_VS_PCLOUD: Record<string, CompareContentOverride> = {
       "File Recovery Window": {
         label: "How Long Deleted Files and Old Versions Are Kept",
         entityAValue: "30 days on Basic and Plus, 180 on Standard, 365 on Advanced",
-        entityBValue: "30 days on the free plan, 60 on paid plans, 365 with a paid extra",
+        entityBValue: "30 days on the free plan. Paid plans: 60 by its help page, 30 by its pricing page. 365 with a paid extra",
         winner: "tie",
       },
     },
@@ -165,7 +165,7 @@ export const DROPBOX_VS_PCLOUD: Record<string, CompareContentOverride> = {
       "Is pCloud more private than Dropbox?":
         "Only for files that you put in its Crypto folder. Those are encrypted on your device and only you hold the key, but the folder is a paid extra: $4.99 a month, $49.99 a year or $150 once. The lifetime Premium and Premium Plus plans don't include it. Dropbox encrypts files too, but offers end-to-end encryption only for team folders, on Advanced and higher.",
       "Can I avoid paying subscriptions with pCloud lifetime plans?":
-        "Yes. pCloud charges once: $219 for 500 GB, $499 for 2 TB or $1,499 for 10 TB. It defines a lifetime as 99 years or the lifetime of the account holder, whichever is shorter. Dropbox has no one-time plan. Dropbox Plus costs $9.99 a month billed yearly ($119.88), or $11.99 month to month.",
+        "Yes. pCloud charges once: $219 for 500 GB, $499 for 2 TB or $1,499 for 10 TB on December 31, 2026, shown as marked down from $279, $709 and $2,799. It defines a lifetime as 99 years or the lifetime of the account holder, whichever is shorter. Dropbox has no one-time plan. Dropbox Plus costs $9.99 a month billed yearly ($119.88), or $11.99 month to month.",
       "How much storage can each service provide?":
         "pCloud goes up to 10 TB for one person, on its Ultra plan. Dropbox Plus has 2 TB for one person. Dropbox Standard, which starts at one person, begins at 3 TB, and Advanced, for three people or more, begins at 15 TB. Free accounts start at 2 GB on both, and pCloud's can grow to 10 GB when you finish its tutorial or invite friends.",
       "Which integrates better with other apps?":
