@@ -81,7 +81,8 @@ export default async function ProductReviewRoute({ params }: PageProps) {
       dateModified: review.updatedAt,
       author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
       publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
-      about: { "@type": "SoftwareApplication", name: profile.name },
+      // Not a SoftwareApplication: Search Console wants a price and a rating on every one of those.
+      about: { "@type": "Thing", name: profile.name },
       citation: sources.map((s) => s.url),
     },
   ];

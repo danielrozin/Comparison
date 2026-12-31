@@ -44,7 +44,7 @@ describe("/reviews/[slug]", () => {
     }
     const article = jsonLd(container).find((s) => s["@type"] === "Article");
     expect(article.citation).toEqual(listed);
-    expect(JSON.stringify(jsonLd(container))).not.toMatch(/ratingValue|reviewRating|aggregateRating/);
+    expect(JSON.stringify(jsonLd(container))).not.toMatch(/ratingValue|reviewRating|aggregateRating|SoftwareApplication|"Product"/);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/review$/);
     const untested = /We haven't tested .+ ourselves/;
     if (getProductReview(slug)!.review.handsOn) expect(container.textContent).not.toMatch(untested);
