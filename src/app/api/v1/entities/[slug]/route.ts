@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import { headerSafe } from "@/lib/utils/header-safe";
 import { prisma } from "@/lib/db/prisma";
 import { getComparisonsForEntity } from "@/lib/services/comparison-service";
+import { hasProductReview } from "@/lib/data/product-reviews/slugs";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 
 // Fields advertised as `rating` on the entity profile. Kept off the entity
@@ -215,7 +216,8 @@ export async function GET(
     schemaJsonLdUrl: `${SITE_URL}/api/v1/entities/${entity.slug}`,
     alternativesUrl: `${SITE_URL}/alternatives/${entity.slug}`,
     alternativesApiUrl: `${SITE_URL}/api/v1/alternatives/${entity.slug}`,
-    reviewsUrl: `${SITE_URL}/reviews/${entity.slug}`,
+    // Only for products that have a review page.
+    ...(hasProductReview(entity.slug) && { reviewsUrl: `${SITE_URL}/reviews/${entity.slug}` }),
     shortDesc: entity.shortDesc,
     description: entity.description,
     imageUrl: entity.imageUrl,

@@ -42,7 +42,6 @@ export function MobileBottomNav() {
   const isHome = pathname === "/";
   const isTrending = pathname === "/trending";
   const isBlog = pathname?.startsWith("/blog") ?? false;
-  const isReviews = pathname?.startsWith("/reviews") ?? false;
   const isComparePage = pathname?.startsWith("/compare/") ?? false;
 
   return (
@@ -104,17 +103,17 @@ export function MobileBottomNav() {
         {/* Blog / Reviews — active on either */}
         <Link
           href="/blog"
-          aria-current={isBlog || isReviews ? "page" : undefined}
+          aria-current={isBlog ? "page" : undefined}
           className={`flex flex-col items-center justify-center gap-0.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset rounded-lg ${
-            isBlog || isReviews ? "text-violet-600" : "text-text-secondary/70"
+            isBlog ? "text-violet-600" : "text-text-secondary/70"
           }`}
         >
-          <div className={`p-1.5 rounded-xl transition-all duration-150 ${isBlog || isReviews ? "bg-violet-100" : ""}`}>
-            <svg className="w-[19px] h-[19px]" viewBox="0 0 24 24" fill={isBlog || isReviews ? "currentColor" : "none"} stroke={isBlog || isReviews ? "none" : "currentColor"} strokeWidth={1.75} aria-hidden="true">
+          <div className={`p-1.5 rounded-xl transition-all duration-150 ${isBlog ? "bg-violet-100" : ""}`}>
+            <svg className="w-[19px] h-[19px]" viewBox="0 0 24 24" fill={isBlog ? "currentColor" : "none"} stroke={isBlog ? "none" : "currentColor"} strokeWidth={1.75} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
             </svg>
           </div>
-          <span className={`text-xs font-semibold tracking-tight ${isBlog || isReviews ? "text-violet-600" : "text-text-secondary/60"}`}>Blog</span>
+          <span className={`text-xs font-semibold tracking-tight ${isBlog ? "text-violet-600" : "text-text-secondary/60"}`}>Blog</span>
         </Link>
       </div>
     </nav>
