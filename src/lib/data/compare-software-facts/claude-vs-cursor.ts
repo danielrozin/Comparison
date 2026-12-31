@@ -33,7 +33,7 @@ export const CLAUDE_VS_CURSOR: Record<string, CompareContentOverride> = {
       "Context Window Size": {
         entityAValue: "Up to 1 million tokens, depending on the model",
         entityBValue:
-          "256,000 tokens with Grok 4.7 on the Plus plan, and there is a 500,000 version. Up to 1 million with some Claude, GPT and Gemini models, which cost extra.",
+          "256,000 tokens with Grok 4.7 on the Plus plan. Up to 1 million with some Claude, GPT and Gemini models, which cost extra.",
         winner: "tie",
       },
       "Code Editing Integration": {
@@ -68,13 +68,11 @@ export const CLAUDE_VS_CURSOR: Record<string, CompareContentOverride> = {
       "free-tier-availability",
       "ide-integration",
       "best-use-case",
-      "programming-required-to-use",
     ],
     attributeUnits: {
       "free-tier-availability": null,
       "ide-integration": null,
       "best-use-case": null,
-      "programming-required-to-use": null,
     },
     attributes: {
       "free-tier-availability": {
@@ -96,10 +94,6 @@ export const CLAUDE_VS_CURSOR: Record<string, CompareContentOverride> = {
       "best-use-case": {
         Claude: { valueText: "Writing, research, analysis and general questions", valueNumber: null },
         Cursor: { valueText: "Writing and changing code", valueNumber: null },
-      },
-      "programming-required-to-use": {
-        Claude: { valueText: "No, you chat in plain words", valueNumber: null, winner: true },
-        Cursor: { valueText: "Yes, it is made for developers", valueNumber: null, winner: false },
       },
     },
     entityText: {

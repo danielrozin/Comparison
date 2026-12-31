@@ -12,6 +12,7 @@ export const CURSOR_VS_CLAUDE_CODE: Record<string, CompareContentOverride> = {
   "cursor-vs-claude-code": {
     checkedOn: "2026-12-31",
     replacesStoredSources: true,
+    quickAnswerWinnerName: null,
     metaDescription:
       "Cursor, now called Grok Build, is a code editor with AI agents. Claude Code is an agent for your terminal. Compare plans, limits, AI models and automation.",
     shortAnswer:

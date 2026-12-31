@@ -13,6 +13,7 @@ export const CURSOR_VS_JETBRAINS: Record<string, CompareContentOverride> = {
   "cursor-vs-jetbrains": {
     checkedOn: "2026-12-31",
     replacesStoredSources: true,
+    metaTitle: "Cursor vs JetBrains IDEs 2026: AI Editor or Language IDE?",
     metaDescription:
       "Cursor, now called Grok Build, is one editor built around AI agents. JetBrains makes an IDE for each language. Compare free plans, AI and refactoring.",
     shortAnswer:
@@ -92,7 +93,7 @@ export const CURSOR_VS_JETBRAINS: Record<string, CompareContentOverride> = {
       "free-tier-ai-access": {
         Cursor: { valueText: "Agent, chat and Tab suggestions, with limited usage", valueNumber: null, winner: false },
         "JetBrains IDEs": {
-          valueText: "Junie Lite, JetBrains' own agent, free with a JetBrains account; AI Free plan with 3 credits every 30 days, not in the free PyCharm",
+          valueText: "Junie Lite, JetBrains' own agent, free with a JetBrains account; AI Free plan with 3 AI credits every 30 days, which the free PyCharm doesn't have",
           valueNumber: null,
           winner: false,
         },

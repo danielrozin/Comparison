@@ -39,6 +39,7 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
         winner: "tie",
       },
       "Agentic capabilities": {
+        label: "AI agents",
         entityAValue:
           "Agents search the project, edit files, run commands and can test an app in a browser. The Agents Window runs many of them side by side, on your computer or in the cloud. Cloud agents need Premium or higher.",
         entityBValue:
@@ -53,6 +54,7 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
         winner: "tie",
       },
       "IDE model (fork vs plugin)": {
+        label: "Own editor or add-on",
         entityAValue:
           "Its own editor, based on VS Code. You install a new app, which can import your VS Code settings, shortcuts and extensions. New extensions come from the Open VSX registry, which may not have all of them.",
         entityBValue:
@@ -197,7 +199,7 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
     },
     faqAnswers: {
       "Which is better, Cursor or GitHub Copilot?":
-        "It depends on how you work. GitHub Copilot is the better fit if you want to keep your editor, or if your code and reviews are on GitHub. Cursor, now called Grok Build, is the better fit if you want an editor built around AI agents that run side by side. Reviewers on G2 rate Copilot slightly higher for ease of use, and the two level for setup.",
+        "It depends on how you work. GitHub Copilot is the better fit if you want to keep your editor, or if your code and reviews are on GitHub. Cursor, now called Grok Build, is the better fit if you want an editor built around AI agents that run side by side. Reviewers on G2 rate Copilot slightly higher for ease of use, and rate the two the same for setup.",
       "How much do Cursor and GitHub Copilot cost?":
         "GitHub Copilot is free with limits, then $10 a month for Pro, $39 for Pro+ and $100 for Max. Cursor, now called Grok Build, is free with limits, then $8 a month for Plus, $30 for Premium, $100 for Super and $200 for Ultra. Paying yearly is cheaper: $80 for Plus and $300 for Premium. Plus has no cloud agents and no models from other companies. If you already have an older Cursor plan, such as Pro at $20 a month, it keeps working.",
       "Which works in more editors, Cursor or GitHub Copilot?":

@@ -24,7 +24,7 @@ export const CLAUDE_CODE_UX: UxProfile = {
   },
   notes: {
     setup: {
-      text: "Paste an install command into a terminal, start Claude Code in your project's folder and log in with a paid Claude plan or a pay-by-use account. If you'd rather not use a terminal, there is a desktop app, a web version and an extension for VS Code.",
+      text: "Paste an install command into a terminal, start Claude Code in your project's folder and log in with a paid Claude plan or a pay-by-use account. If you'd rather not use a terminal, there is a desktop app, a web version, and an extension for VS Code and JetBrains IDEs.",
       sources: ["quickstart", "overview"],
     },
     learning: {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applyCompareContentOverride, compareFactCheckDate } from "@/lib/data/compare-content-overrides";
+import { toLivePage } from "@/lib/comparison/live-page";
 import { SOFTWARE_FACTS } from "@/lib/data/compare-software-facts";
 import type { ComparisonPageData } from "@/types";
 
@@ -87,5 +88,25 @@ describe("software facts corrected with the user experience section", () => {
     }
     expect(out.citationStats?.lastResearched).toBe(fix.checkedOn);
     expect(out.citationStats?.sourceCount).toBe(new Set(fix.sources?.map((source) => source.url)).size);
+  });
+
+  it("keeps the price row when the corrections run on a page that already has them", () => {
+    const values = ["0", "1"].map((entityId) => ({ entityId, valueText: "old", valueNumber: null, valueBoolean: null }));
+    const stored = {
+      slug: "cursor-vs-copilot",
+      title: "Cursor vs GitHub Copilot",
+      shortAnswer: "",
+      verdict: "",
+      keyDifferences: [{ label: "Pricing", entityAValue: "old", entityBValue: "old", winner: "a" }],
+      attributes: [
+        { id: "1", slug: "pricing", name: "Pricing", unit: null, category: null, dataType: "text", higherIsBetter: null, values },
+      ],
+      // A stored name the correction doesn't know, so the table rebuilds the row from the key difference.
+      entities: ["Cursor", "Copilot"].map((name, id) => ({ id: String(id), name, slug: name, pros: [], cons: [] })),
+      faqs: [],
+    } as unknown as ComparisonPageData;
+    const once = toLivePage(stored);
+    expect(once.attributes.map((row) => row.name)).toEqual(["Pricing"]);
+    expect(toLivePage(once).attributes).toEqual(once.attributes);
   });
 });

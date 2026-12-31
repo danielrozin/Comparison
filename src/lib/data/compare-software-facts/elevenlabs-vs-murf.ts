@@ -49,6 +49,7 @@ export const ELEVENLABS_VS_MURF: Record<string, CompareContentOverride> = {
         winner: "a",
       },
       "Voice Cloning Quality": {
+        label: "Plans with voice cloning",
         entityAValue: "Instant clones from the Starter plan, professional clones from Creator",
         entityBValue: "Custom voice clones as an add-on to the Enterprise plan",
         winner: "a",
@@ -59,6 +60,7 @@ export const ELEVENLABS_VS_MURF: Record<string, CompareContentOverride> = {
         winner: "tie",
       },
       "Real-time Collaboration": {
+        label: "Working with others",
         entityAValue: "Shared projects and comments in Studio; 11 full seats on every plan you buy online",
         entityBValue: "Sharing and comments on Enterprise plans",
         winner: "a",
@@ -69,6 +71,7 @@ export const ELEVENLABS_VS_MURF: Record<string, CompareContentOverride> = {
         winner: "a",
       },
       "Free Tier Monthly Characters": {
+        label: "Free plan allowance",
         entityAValue: "10,000 credits a month, about 10 minutes of audio",
         entityBValue: "10 minutes of voice generation in total, without downloads or commercial rights",
         winner: "a",
@@ -103,11 +106,11 @@ export const ELEVENLABS_VS_MURF: Record<string, CompareContentOverride> = {
       },
       "professional-plan-monthly-cost": {
         ElevenLabs: {
-          valueText: "Pro: $99 billed monthly, or $82.50 billed yearly, for about 600 minutes a month",
+          valueText: "Pro: $99 billed monthly, or $82.50 a month billed yearly, for about 600 minutes a month",
           valueNumber: 82.5,
           winner: false,
         },
-        Murf: { valueText: "Business: $66 billed yearly, for 96 hours of audio a year", valueNumber: 66, winner: false },
+        Murf: { valueText: "Business: $66 a month billed yearly, for 96 hours of audio a year", valueNumber: 66, winner: false },
       },
       "voice-cloning-capability": {
         ElevenLabs: { valueText: "Instant clones from the Starter plan, professional clones from Creator", valueNumber: null, winner: true },

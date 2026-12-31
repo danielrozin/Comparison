@@ -26,6 +26,8 @@ export const CHATGPT_VS_GEMINI: Record<string, CompareContentOverride> = {
   "chatgpt-vs-gemini": {
     checkedOn: "2026-12-31",
     replacesStoredSources: true,
+    title: "ChatGPT vs Gemini",
+    entityNames: { "ChatGPT (GPT-5.2)": "ChatGPT", "Gemini (3.0 Pro)": "Gemini" },
     metaTitle: "ChatGPT vs Gemini 2026: Plans, Limits and Features",
     metaDescription:
       "ChatGPT and Gemini both have a free plan. Compare paid prices, free limits, context windows, file and video uploads, and who each one suits.",
@@ -41,13 +43,13 @@ export const CHATGPT_VS_GEMINI: Record<string, CompareContentOverride> = {
     quickAnswerWinnerName: null,
     keyDifferences: {
       "Native Multimodal Support": {
-        entityAValue: "Text, images, documents and voice, plus voice with live video. Audio and video files on paid plans.",
+        entityAValue: "Text, images, documents and voice, plus voice with live video. Audio and video files on some paid plans.",
         entityBValue: "Text, images, documents, audio and video files, plus live voice",
         winner: "tie",
       },
       "Context Window Size": {
-        entityAValue: "Plus: 54K tokens with Instant, 256K with reasoning",
-        entityBValue: "Google AI Pro: 1 million tokens; 32K without a paid plan",
+        entityAValue: "Free 27K tokens with Instant; Plus 54K with Instant and 256K with reasoning",
+        entityBValue: "Free 32K tokens; Google AI Plus 128K; Google AI Pro and Ultra 1 million",
         winner: "b",
       },
     },
@@ -80,7 +82,7 @@ export const CHATGPT_VS_GEMINI: Record<string, CompareContentOverride> = {
       },
       "real-time-search-integration": {
         "ChatGPT (GPT-5.2)": { valueText: "Searches the web in the chat, also on the free plan", valueNumber: null, winner: false },
-        "Gemini (3.0 Pro)": { valueText: "Links to web sources on some answers, in a side panel", valueNumber: null, winner: false },
+        "Gemini (3.0 Pro)": { valueText: "Can use the web, and links to its sources on some answers", valueNumber: null, winner: false },
       },
       "multimodal-capabilities": {
         "ChatGPT (GPT-5.2)": { valueText: "Makes and edits images, limited on the free plan", valueNumber: null, winner: false },

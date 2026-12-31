@@ -30,7 +30,7 @@ export const PERPLEXITY_UX: UxProfile = {
       sources: ["howItWorks", "getStarted"],
     },
     daily: {
-      text: "You read the answer, open the sources you want to check and ask on. The free plan has practically unlimited basic searches, three Pro Searches a day and one Research query a month. Making documents or spreadsheets needs a paid plan.",
+      text: "You read the answer, open the sources you want to check, and ask follow-up questions. The free plan has practically unlimited basic searches, three Pro Searches a day and one Research query a month. Making documents or spreadsheets needs a paid plan.",
       sources: ["howItWorks", "plans", "assets"],
     },
     phone: {
