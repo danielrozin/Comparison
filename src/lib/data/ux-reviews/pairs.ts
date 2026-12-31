@@ -401,7 +401,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "Obsidian gives you plain notes in a folder, with links between them to learn first. Notion starts as a blank page too, but its databases take longer to learn and suit people who want tables, dates and projects next to their notes.",
     reviewers: {
-      text: "Reviewers on G2 rate Obsidian higher than Notion for ease of use and setup (October 2026).",
+      text: "Reviewers on G2 rate Obsidian higher than Notion for ease of use and setup, going by only a few answers about Obsidian (October 2026).",
       source: { name: "G2: Notion vs Obsidian", url: "https://www.g2.com/compare/notion-vs-obsidian" },
     },
   },

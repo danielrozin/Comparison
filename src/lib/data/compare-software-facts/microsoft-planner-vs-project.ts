@@ -126,7 +126,7 @@ export const MICROSOFT_PLANNER_VS_PROJECT: Record<string, CompareContentOverride
         "Seamless integration with Teams, Outlook, and SharePoint": "Runs inside Teams, and basic plans work with the Outlook calendar and SharePoint",
         "Mobile app with full offline-first capabilities": "Phone app for iPhone and Android, for work and school accounts",
         "No Gantt charts, critical path analysis, or advanced scheduling":
-          "Gantt timeline, goals and custom fields need Planner Plan 1, and critical path needs Plan 3",
+          "Gantt timeline and custom fields need Planner Plan 1, and critical path needs Plan 3",
         "Cannot track budgets, costs, or resource utilization across projects": "No budget or cost tracking in Microsoft's feature list",
         "Limited scalability—struggles with projects exceeding 100+ tasks":
           "Links between tasks work only in premium plans, which hold up to 3,000 tasks against 9,000 in basic ones",
@@ -146,7 +146,7 @@ export const MICROSOFT_PLANNER_VS_PROJECT: Record<string, CompareContentOverride
         "Significantly higher cost ($55-$75 per user/month vs. Planner's inclusion in M365)":
           "Costs more: $30 per user a month billed yearly, or from $679.99 once for one PC",
         "Can be over-engineered for simple projects, creating administrative overhead":
-          "Windows only, with no web version since Project Online closed on September 30, 2026",
+          "Windows only; Microsoft's online version, Project Online, closed on September 30, 2026",
       },
     },
 
@@ -176,6 +176,7 @@ export const MICROSOFT_PLANNER_VS_PROJECT: Record<string, CompareContentOverride
           "Planner: included in Microsoft 365; Planner Plan 1 $10 and Planner and Project Plan 3 $30 per user a month billed yearly; which plan has the timeline, task links, people view, goals, custom fields, sprints and critical path",
         url: PLANNER_PRICING,
       },
+      { claim: "Project imports Excel files", url: "https://support.microsoft.com/en-us/project/import-excel-data-into-project" },
       {
         claim:
           "Project Online retired on September 30, 2026, without affecting the desktop program or Planner; importing .mpp files; export to Excel; links between tasks only in premium plans for now",

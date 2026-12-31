@@ -38,7 +38,7 @@ export const JIRA_VS_MONDAY = buildMondayClusterPage({
     bestFor: "Mixed teams where most people don't write code",
   },
   shortAnswer:
-    "Pick Jira if you build software: it is free for up to 10 people, with a backlog, boards and a timeline, and Standard is $9.70 per person a month for teams of up to 100. Pick Monday.com if marketing, operations or sales will share the tool: its boards suit any kind of work, from $9 a seat billed yearly. For sprints, Monday.com sells a separate product, monday dev, from $9 a seat. Prices as of December 2026.",
+    "Pick Jira if you build software: it is free for up to 10 people, with a backlog, boards and a timeline, and Standard is $9.70 per person a month billed monthly for teams of up to 100. Pick Monday.com if marketing, operations or sales will share the tool: its boards suit any kind of work, from $9 a seat billed yearly. For sprints, Monday.com sells a separate product, monday dev, from $9 a seat. Prices as of December 2026.",
   verdict:
     "Jira is the clear pick for a software team of 10 or fewer, because it costs nothing and is built for that work. Monday.com is the better home for mixed teams: people who never touch code can build and read a board without learning Jira's terms. Larger companies often keep both, with engineers in Jira.\n\nPrices as of December 2026.",
   winnerReason: "Jira for software teams, free up to 10 people; Monday.com for mixed and non-technical teams.",
@@ -95,8 +95,8 @@ If Jira feels heavy, look at [Linear vs Monday.com](/compare/linear-vs-monday). 
   ],
   rows: [
     ["Pricing", "Free plan", "10 people, 2 GB", "2 seats, 3 boards, 3 docs"],
-    ["Pricing", "Standard plan", "$9.70 a person a month, up to 100 people", "$12 a seat a month, yearly billing"],
-    ["Pricing", "Upper plan", "Premium: $19.60, up to 100 people", "Pro: $19, yearly billing"],
+    ["Pricing", "Standard plan", "$9.70 a person a month, monthly billing, up to 100 people", "$12 a seat a month, yearly billing"],
+    ["Pricing", "Upper plan", "Premium: $19.60, monthly billing, up to 100 people", "Pro: $19, yearly billing"],
     ["Features", "Backlog and boards", "Every plan", "Boards on every plan; sprints in monday dev"],
     ["Features", "Timeline", "Every plan", "From Standard"],
     ["Limits", "Automations on Standard", "400 steps per person a month", "250 actions a month in total"],

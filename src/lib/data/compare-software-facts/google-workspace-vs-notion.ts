@@ -1,6 +1,6 @@
 // Google Workspace vs Notion (/compare/google-workspace-vs-notion), checked Dec 31, 2026.
 //
-// The page priced Google Workspace at $6 (Business Starter is $7 billed yearly) and
+// The page priced Google Workspace at $6 (Business Starter is $7 with a one-year commitment) and
 // named a Notion "Team plan" (it is Plus), gave Notion's free plan 10 GB (it is
 // 512 MB of files), 10,000 templates (30,000+) and Google unlimited people in a file
 // (up to 100). Hours to learn, "~500" Google templates and API rates had no source.
@@ -38,13 +38,13 @@ export const GOOGLE_WORKSPACE_VS_NOTION: Record<string, CompareContentOverride> 
     metaDescription:
       "Compare Google Workspace and Notion: plan prices, email, databases, storage and offline work, and which one fits your team.",
     shortAnswer:
-      "Google Workspace is a set of office apps: Gmail at your company's own address, Calendar, Drive, Docs, Sheets and Meet, from $7 per user a month billed yearly. Notion is one workspace for documents, wikis and linked databases, with a free plan and Plus at $10 per seat a month. Notion has no email inbox, so many teams that choose it still need an email service such as Gmail.",
+      "Google Workspace is a set of office apps: Gmail at your company's own address, Calendar, Drive, Docs, Sheets and Meet, from $7 per user a month with a one-year commitment. Notion is one workspace for documents, wikis and linked databases, with a free plan and Plus at $10 per seat a month billed yearly. Notion has no email inbox, so many teams that choose it still need an email service such as Gmail.",
     verdict:
       "Choose Google Workspace if you need company email, a calendar, video meetings and ordinary documents and spreadsheets. Choose Notion if you want a wiki, linked databases and project tracking in one place, and someone on the team will set it up. They overlap in documents, but one doesn't replace the other, and some teams use both.",
     quickAnswerTldr:
-      "Google Workspace is the better pick for company email, calendars and shared files, from $7 per user a month billed yearly. Notion is the better pick for a wiki and linked databases, with a free plan and Plus at $10 per seat a month.",
+      "Google Workspace is the better pick for company email, calendars and shared files, from $7 per user a month with a one-year commitment. Notion is the better pick for a wiki and linked databases, with a free plan and Plus at $10 per seat a month billed yearly.",
     quickAnswerKeyFact:
-      "Business Starter includes Gmail at your own address and 30 GB of storage per user for $7 a month billed yearly. Notion has no email inbox, but it has a free plan and databases that link to each other.",
+      "Business Starter includes Gmail at your own address and 30 GB of storage per user for $7 a month with a one-year commitment. Notion has no email inbox, but it has a free plan and databases that link to each other.",
     quickAnswerWinnerName: null,
     quickAnswerWinnerReason: "It depends on what you need: Google Workspace for email and files, and Notion for a wiki and databases.",
 
@@ -58,8 +58,8 @@ export const GOOGLE_WORKSPACE_VS_NOTION: Record<string, CompareContentOverride> 
       },
       "Starting Price (USD/month per user)": {
         label: "Lowest Paid Plan",
-        entityAValue: "Business Starter: $7 per user a month billed yearly, $8.40 billed monthly",
-        entityBValue: "Plus: $10 per seat a month",
+        entityAValue: "Business Starter: $7 per user a month with a one-year commitment, $8.40 without a commitment",
+        entityBValue: "Plus: $10 per seat a month billed yearly",
         winner: "a",
       },
       "Built-in Email": {
@@ -86,8 +86,8 @@ export const GOOGLE_WORKSPACE_VS_NOTION: Record<string, CompareContentOverride> 
     attributeUnits: { "starting-price-usd-month-per-user-": null, "template-library-size": null, "free-tier-storage": null },
     attributes: {
       "starting-price-usd-month-per-user-": {
-        "Google Workspace": { valueText: "$7 billed yearly (Business Starter)", valueNumber: 7, winner: true },
-        Notion: { valueText: "$10 (Plus)", valueNumber: 10, winner: false },
+        "Google Workspace": { valueText: "$7 with a one-year commitment (Business Starter)", valueNumber: 7, winner: true },
+        Notion: { valueText: "$10 billed yearly (Plus)", valueNumber: 10, winner: false },
       },
       "template-library-size": {
         "Google Workspace": { valueText: GOOGLE_TEMPLATES, valueNumber: null, winner: false },
@@ -132,11 +132,11 @@ export const GOOGLE_WORKSPACE_VS_NOTION: Record<string, CompareContentOverride> 
         "Tight integration with Google Drive and 100+ third-party apps":
           "Calendar, notes and tasks open in a panel beside Gmail, Drive and Docs",
         "Starting at $6/month per user—most affordable enterprise option":
-          "Business Starter is $7 per user a month billed yearly, with 30 GB of storage",
+          "Business Starter is $7 per user a month with a one-year commitment, with 30 GB of storage",
         "Limited database and relational data management (Sheets lack Notion's advanced features)":
           "Structured data lives in spreadsheets, not in linked databases",
         "Fewer customization options for complex workflows—primarily built for document collaboration":
-          "Gemini inside Docs and Sheets needs Business Standard, $14 per user a month billed yearly",
+          "Gemini inside Docs and Sheets needs Business Standard, $14 per user a month with a one-year commitment",
       },
       Notion: {
         "Advanced database features (relational tables, rollups, filters, sort, group-by operations)":
@@ -145,7 +145,7 @@ export const GOOGLE_WORKSPACE_VS_NOTION: Record<string, CompareContentOverride> 
         "Flexible page hierarchy and custom properties for knowledge organization":
           "Pages sit inside pages, so a wiki can grow with the team",
         "AI-powered features (Notion AI) for content generation and summarization":
-          "Notion AI included from Business, $20 per seat a month",
+          "Notion AI included from Business, $20 per seat a month billed yearly",
         "Offline mode support and markdown export compatibility": "Saved pages work offline in the desktop and phone apps",
         "No native email integration—requires third-party services (Gmail, Zapier)":
           "No email inbox, so you still need an email service",
@@ -158,7 +158,7 @@ export const GOOGLE_WORKSPACE_VS_NOTION: Record<string, CompareContentOverride> 
       "Does Notion have email like Google Workspace?":
         "No. Notion has no email inbox and no company email addresses. You can connect a Gmail or Outlook account, and Notion's Custom Agents can then read, sort, draft and send messages for you, on plans that include them. Google Workspace includes Gmail at your company's own address on every business plan, so it is the better choice if you need email.",
       "Which is cheaper for a small team of 5 people?":
-        "On the lowest paid plans, Google Workspace: five people cost $35 a month on Business Starter billed yearly ($7 each), or $42 billed monthly. Notion Plus lists $10 per seat, so $50 a month. Notion also has a free plan, but it limits the number of blocks and stops files at 5 MB each. Google Workspace has a 14-day trial and no free plan. Personal Google Accounts are free, with 15 GB of storage and no company email address.",
+        "On the lowest paid plans, Google Workspace: five people cost $35 a month on Business Starter with a one-year commitment ($7 each), or $42 without one. Notion Plus is $10 per seat billed yearly, so $50 a month. Notion also has a free plan, but it limits the number of blocks and stops files at 5 MB each. Google Workspace has a 14-day trial and no free plan. Personal Google Accounts are free, with 15 GB of storage and no company email address.",
       "Can I use Notion as a replacement for Google Sheets?":
         "Partly. Notion's databases are better for lists you want to link, filter and show in different views, such as projects, contacts or content. Google Sheets is better for calculations, budgets and models, because every cell can hold its own formula. Some teams use both.",
       "Which tool is better for project management?":
@@ -168,7 +168,7 @@ export const GOOGLE_WORKSPACE_VS_NOTION: Record<string, CompareContentOverride> 
     },
 
     sources: [
-      { claim: "Google Workspace: Business Starter $7 and Business Standard $14 per user a month on annual plans; $8.40 for Starter billed monthly", url: WORKSPACE_PRICES },
+      { claim: "Google Workspace: Business Starter $7 and Business Standard $14 per user a month with a one-year commitment; $8.40 for Starter without one", url: WORKSPACE_PRICES },
       { claim: "Google Workspace: storage by plan, Gemini in Docs and Sheets from Business Standard, 14-day trial", url: WORKSPACE_PRICING },
       { claim: "Google Workspace: the apps it includes, and 15 GB free for personal use", url: WORKSPACE_WHAT_IS },
       { claim: "Google Workspace: ISO 27001, SOC 2 and SOC 3", url: WORKSPACE_SECURITY },
@@ -181,7 +181,7 @@ export const GOOGLE_WORKSPACE_VS_NOTION: Record<string, CompareContentOverride> 
       { claim: "Google: Calendar, Keep and Tasks beside Gmail, Drive and Docs", url: GOOGLE_SIDE_PANEL },
       {
         claim:
-          "Notion: Plus $10 and Business $20 per seat a month; Free with limited blocks, 5 MB files and 512 MB of files; AI credits from Business",
+          "Notion: Plus $10 and Business $20 per seat a month billed yearly; Free with limited blocks, 5 MB files and 512 MB of files; AI credits from Business",
         url: NOTION_PRICING,
       },
       { claim: "Notion: 30,000+ templates from its community", url: NOTION_TEMPLATES },

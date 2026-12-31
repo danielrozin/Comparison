@@ -23,7 +23,7 @@ export const MONDAY_VS_NOTION = buildMondayClusterPage({
     shortDesc: "Docs, wiki and databases in one workspace, with tasks you set up yourself.",
     pros: [
       "Docs, wiki and tasks live in the same pages",
-      "Plus is $10 a seat with subtasks and dependencies",
+      "Plus is $10 a seat billed yearly, with subtasks and dependencies",
       "Guests are free",
     ],
     cons: [
@@ -33,14 +33,14 @@ export const MONDAY_VS_NOTION = buildMondayClusterPage({
     bestFor: "Teams whose work starts in documents",
   },
   shortAnswer:
-    "Pick Monday.com if you run projects with deadlines and owners: boards, timelines and automations are ready to use, with Gantt charts from $12 a seat billed yearly. Pick Notion if your work lives in documents: Plus is $10 a seat a month and keeps notes, a wiki and tasks in one place, but you design the task tracker yourself. Prices as of December 2026.",
+    "Pick Monday.com if you run projects with deadlines and owners: boards, timelines and automations are ready to use, with Gantt charts from $12 a seat billed yearly. Pick Notion if your work lives in documents: Plus is $10 a seat a month billed yearly and keeps notes, a wiki and tasks in one place, but you design the task tracker yourself. Prices as of December 2026.",
   verdict:
     "Monday.com is the better project manager and Notion is the better home for documents. If you would otherwise pay for both a wiki and a task tool, try Notion Plus first at $10 a seat. If missed deadlines are the problem, Monday.com Standard gives you timelines and automations without building anything.\n\nPrices per seat a month, as of December 2026.",
   winnerReason: "Monday.com for running projects; Notion for documents with light task tracking.",
   keyFact: "Notion Plus is $10 a seat. Monday.com's first plan with a timeline is $12 a seat, sold from 3 seats.",
   body: `Key takeaways
 
-- Notion Plus is $10 and Business is $20 a seat a month. Notion says yearly billing saves up to 20%.
+- Notion Plus is $10 and Business is $20 a seat a month billed yearly, or $12 and $24 billed monthly.
 - Monday.com is $9 (Basic), $12 (Standard) or $19 (Pro) a seat billed yearly, from 3 seats.
 - Monday.com comes with project boards, a timeline and automations. In Notion you build them from databases or a template.
 - Notion includes Notion Agent, meeting notes and AI credits from Business. Free and Plus get a limited trial.
@@ -55,7 +55,7 @@ export const MONDAY_VS_NOTION = buildMondayClusterPage({
 | 10 people | $120 | $100 | $190 | $200 |
 | 15 people | $180 | $150 | $285 | $300 |
 
-*Table: our arithmetic from the prices listed in December 2026, before tax. Monday.com's are for yearly billing and use its seat steps.*
+*Table: our arithmetic from the prices listed in December 2026, before tax. Both are for yearly billing, and Monday.com's use its seat steps.*
 
 Price won't settle this one. The plans land within $20 a month of each other for a team of 10.
 
@@ -91,8 +91,8 @@ Other ways to combine docs and tasks: [ClickUp vs Notion](/compare/clickup-vs-no
   ],
   rows: [
     ["Pricing", "Free plan", "2 seats, 3 boards, 3 docs", "Block limit, 5 MB per file"],
-    ["Pricing", "First paid plan", "Basic: $9 a seat, yearly billing", "Plus: $10 a seat"],
-    ["Pricing", "Upper plan", "Pro: $19 a seat, yearly billing", "Business: $20 a seat"],
+    ["Pricing", "First paid plan", "Basic: $9 a seat, yearly billing", "Plus: $10 a seat, yearly billing"],
+    ["Pricing", "Upper plan", "Pro: $19 a seat, yearly billing", "Business: $20 a seat, yearly billing"],
     ["Pricing", "Smallest paid purchase", "3 seats, then 5, 10, 15", "1 seat"],
     ["Features", "Automations", "250 a month on Standard; 25,000 on Pro", "Database automations from Plus"],
     ["Features", "Task dependencies", "Pro", "From Plus"],
@@ -101,7 +101,7 @@ Other ways to combine docs and tasks: [ClickUp vs Notion](/compare/clickup-vs-no
   faqs: [
     [
       "Is Notion cheaper than Monday.com?",
-      "Slightly, at the plans most teams use. Notion Plus is $10 a seat a month and Monday.com Standard is $12 billed yearly, so 10 people pay $100 or $120. Monday.com Basic is $9 but has no timeline or automations.",
+      "Slightly, at the plans most teams use. Billed yearly, Notion Plus is $10 a seat a month and Monday.com Standard is $12, so 10 people pay $100 or $120. Monday.com Basic is $9 but has no timeline or automations.",
     ],
     [
       "Can Notion replace Monday.com?",

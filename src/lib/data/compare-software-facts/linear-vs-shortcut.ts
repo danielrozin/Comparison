@@ -16,6 +16,7 @@ const SHORTCUT_PRICING = "https://www.shortcut.com/pricing/";
 const SHORTCUT_FAQ = "https://www.shortcut.com/faq/";
 const SHORTCUT_GITHUB = "https://www.shortcut.com/help/integrations/github/";
 const SHORTCUT_AUTOMATIONS = "https://www.shortcut.com/help/fields-and-features/automations/";
+const SHORTCUT_AGENTS = "https://www.shortcut.com/help/agents/open-agents/";
 const SHORTCUT_MOBILE = "https://shortcut.com/blog/evolving-our-mobile-experience";
 const SHORTCUT_FACTS = "https://www.shortcut.com/llms.txt";
 
@@ -97,7 +98,7 @@ export const LINEAR_VS_SHORTCUT: Record<string, CompareContentOverride> = {
       },
       "custom-automation-rules": {
         Linear: { valueText: "Yes, with up to 8 conditions each; they use AI credits", winner: true },
-        Shortcut: { valueText: "Ready-made ones to switch on, from the Team plan", winner: false },
+        Shortcut: { valueText: "Ready-made ones from the Team plan; your own take code", winner: false },
       },
       "api-webhook-support": {
         Linear: { valueText: "API and webhooks on every plan", winner: false },
@@ -146,7 +147,7 @@ export const LINEAR_VS_SHORTCUT: Record<string, CompareContentOverride> = {
         "GitHub integration limited to basic webhooks; no bi-directional sync":
           "GitHub integration covers branches, commits and pull requests; we found no sync of GitHub issues in its help",
         "Limited automation capabilities compared to enterprise tools":
-          "Automations start at the Team plan and are ready-made, with no rule builder described in its help",
+          "Ready-made automations start at the Team plan. For a rule of your own you build an agent, which takes code",
         "Mobile app offers read-only or limited functionality; desktop-focused":
           "No phone app since 2021: you use the phone's browser, without phone notifications",
       },
@@ -159,7 +160,7 @@ export const LINEAR_VS_SHORTCUT: Record<string, CompareContentOverride> = {
       "Can I use Shortcut on my phone effectively?":
         "Yes, but only in the phone's browser. Shortcut closed its iPhone and Android apps in 2021 and points people to the mobile web version, which has no phone notifications of its own. Linear has apps for iPhone and Android, where you can create issues and work with projects, initiatives and documents.",
       "Which tool has better automation capabilities?":
-        "Linear. Its automations run on a schedule or after an event and can have up to eight conditions, though they use AI credits. From the Team plan, Shortcut has ready-made automations you switch on, such as finishing an epic when all its stories are done or moving unfinished stories to the next iteration. Its GitHub integration can also move stories when a pull request is opened, approved or merged.",
+        "Linear. Its automations run on a schedule or after an event and can have up to eight conditions, though they use AI credits. From the Team plan, Shortcut has ready-made automations you switch on, such as finishing an epic when all its stories are done or moving unfinished stories to the next iteration. Its GitHub integration can also move stories when a pull request is opened, approved or merged. For rules of your own, Shortcut has Open Agents, but you have to build and run them yourself.",
       "What is the total cost comparison for a 10-person team?":
         "Both can be free for 10 people: Shortcut allows up to 10 users, and Linear any number of people up to 250 issues. On the first paid plans, 10 people cost $85 a month on Shortcut Team and $100 a month on Linear Basic, both billed yearly. Shortcut's monthly billing makes that $100.",
     },
@@ -180,6 +181,7 @@ export const LINEAR_VS_SHORTCUT: Record<string, CompareContentOverride> = {
       { claim: "Shortcut: Team $10 and Business $16 per user a month billed monthly", url: SHORTCUT_FAQ },
       { claim: "Shortcut: links branches, commits and pull requests, and moves stories after GitHub events", url: SHORTCUT_GITHUB },
       { claim: "Shortcut: ready-made automations for epics, iterations and sub-tasks", url: SHORTCUT_AUTOMATIONS },
+      { claim: "Shortcut: Open Agents act on changes, and you build and run them yourself", url: SHORTCUT_AGENTS },
       { claim: "Shortcut: iPhone and Android apps closed, mobile web instead", url: SHORTCUT_MOBILE },
       { claim: "Shortcut: formerly Clubhouse, renamed in 2021; REST API and MCP server", url: SHORTCUT_FACTS },
     ],

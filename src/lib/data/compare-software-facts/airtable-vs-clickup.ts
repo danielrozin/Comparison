@@ -20,6 +20,7 @@ const AIRTABLE_AUTOMATIONS =
 const AIRTABLE_MOBILE =
   "https://support.airtable.com/articles/9609457174-airtable-desktop-and-mobile-feature-differences";
 const AIRTABLE_TRUST = "https://www.airtable.com/company/trust-and-security";
+const AIRTABLE_HIPAA = "https://www.airtable.com/company/hipaa-airtable";
 const CLICKUP_PRICING = "https://clickup.com/pricing";
 const CLICKUP_FAQS = "https://clickup.com/faqs";
 const CLICKUP_MOBILE = "https://help.clickup.com/hc/en-us/articles/15145935126679-Intro-to-the-mobile-app";
@@ -178,11 +179,11 @@ export const AIRTABLE_VS_CLICKUP: Record<string, CompareContentOverride> = {
       "Can I use Airtable as a project management tool?":
         "Yes. Airtable has boards and calendars on every plan, and Gantt charts with dependencies, milestones and critical path from Team, $20 per user a month billed yearly. You design the task table yourself or start from a template. ClickUp comes with task lists, goals and time tracking ready to use, from $9 per user a month billed yearly, so it is the quicker choice if projects are all you need.",
       "Can I use ClickUp to build a custom database like Airtable?":
-        "For simple cases. ClickUp has custom fields, relationships between tasks and rollup fields that total up linked tasks. Everything in it is still a task in a List. In Airtable each table can hold anything, such as customers, products or orders, and tables link to each other, so it is the better base for a catalog, a customer list or a content library.",
+        "For simple cases. ClickUp has custom fields (from Core), relationships between tasks and rollup fields that total up linked tasks. Everything in it is still a task in a List. In Airtable each table can hold anything, such as customers, products or orders, and tables link to each other, so it is the better base for a catalog, a customer list or a content library.",
       "Which tool is better for a small team on a tight budget?":
         "ClickUp. Its free plan has unlimited tasks and members, with 60 MB of storage and 5 Spaces, and Core is $9 per user a month billed yearly. Airtable's free plan stops at 1,000 records per base and five people who can edit, and Team is $20 per user a month billed yearly. People who only read an Airtable base are free on every plan.",
       "How does data security and compliance compare?":
-        "Both have a SOC 2 Type 2 report. Airtable also lists ISO 27001 and ISO 27701 certificates and a privacy program designed for GDPR. ClickUp supports HIPAA on its Enterprise plan once you sign a business associate agreement. If you need a particular certificate, ask for it before you choose a plan, because some controls come only with the Enterprise plans.",
+        "Both have a SOC 2 Type 2 report. Both also list ISO 27001. Airtable adds ISO 27701 and a privacy program designed for GDPR, and ClickUp adds ISO 27017, 27018 and 42001. Both support HIPAA only on their Enterprise plans, once you sign a business associate agreement. If you need a particular certificate, ask for it before you choose a plan, because some controls come only with the Enterprise plans.",
       "Which has better mobile functionality?":
         "They are close, and neither shows Gantt charts on a phone. ClickUp's app has list, board, calendar, table and doc views, but no whiteboards or templates. Airtable's app has grid, calendar, gallery and board views, but no timeline or automations, and formula and lookup fields can only be read. Pick ClickUp if you mostly update tasks on the go, and Airtable if you mostly look up and edit records.",
     },
@@ -201,12 +202,13 @@ export const AIRTABLE_VS_CLICKUP: Record<string, CompareContentOverride> = {
       { claim: "Airtable: automations per base and runs a month by plan", url: AIRTABLE_AUTOMATIONS },
       { claim: "Airtable: what the phone apps do and do not do", url: AIRTABLE_MOBILE },
       { claim: "Airtable: SOC 2 Type 2, ISO 27001, ISO 27701 and GDPR", url: AIRTABLE_TRUST },
+      { claim: "Airtable: HIPAA support on Enterprise Scale with a signed agreement", url: AIRTABLE_HIPAA },
       {
         claim:
           "ClickUp: Core $9 and Business $17 per user a month billed yearly; Free Forever with 60 MB, 5 Spaces and unlimited members; automation actions and views by plan",
         url: CLICKUP_PRICING,
       },
-      { claim: "ClickUp: 15+ views, SOC 2 Type 2, HIPAA support on Enterprise", url: CLICKUP_FAQS },
+      { claim: "ClickUp: 15+ views, SOC 2 Type 2, ISO 27001, 27017, 27018 and 42001, HIPAA support on Enterprise", url: CLICKUP_FAQS },
       { claim: "ClickUp: what is not in the phone app", url: CLICKUP_MOBILE },
       { claim: "ClickUp: rollup fields on every plan", url: CLICKUP_ROLLUPS },
       { claim: "ClickUp: API limit of 100 requests a minute per token", url: CLICKUP_API },

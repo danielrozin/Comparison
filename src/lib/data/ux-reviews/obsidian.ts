@@ -36,8 +36,8 @@ export const OBSIDIAN_UX: UxProfile = {
       sources: ["mobileApp", "mobileHelp", "sync"],
     },
     accessibility: {
-      text: "We found no public accessibility report on Obsidian's site or in its help. Its July 2026 desktop update added keyboard control to the settings and says nothing about screen readers.",
-      sources: ["keyboard"],
+      text: "We found no public accessibility report on Obsidian's site or in its help. Its 2026 desktop updates added keyboard control to the settings in July, and names for screen readers on the sidebar buttons in December.",
+      sources: ["keyboard", "buttons"],
     },
   },
   sources: {
@@ -51,6 +51,7 @@ export const OBSIDIAN_UX: UxProfile = {
     mobileHelp: { name: "Obsidian Help: Mobile app", url: "https://obsidian.md/help/mobile" },
     sync: { name: "Obsidian Sync: plans", url: "https://obsidian.md/sync" },
     keyboard: { name: "Obsidian: Desktop 1.13.4 changelog", url: "https://obsidian.md/changelog/2026-07-30-desktop-v1.13.4/" },
+    buttons: { name: "Obsidian: Desktop 1.16.2 changelog", url: "https://obsidian.md/changelog/2026-12-22-desktop-v1.16.2/" },
   },
   checkedOn: "2026-12-23",
 };

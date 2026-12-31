@@ -44,10 +44,14 @@ export const MICROSOFT_TO_DO_UX: UxProfile = {
     },
     accessibility: {
       text: "Microsoft says it tests To Do with the Narrator, JAWS and NVDA screen readers, and has screen reader guides for the Windows, Mac, iPhone, Android and web versions.",
-      sources: ["screenReader"],
+      sources: ["screenReader", "screenReaderTests"],
     },
   },
   sources: {
+    screenReaderTests: {
+      name: "Microsoft Support: Explore To Do with a screen reader",
+      url: "https://support.microsoft.com/en-US/accessibility/todo/use-a-screen-reader-to-explore-and-navigate-to-do",
+    },
     requirements: {
       name: "Microsoft Support: To Do requirements and accounts",
       url: "https://support.microsoft.com/en-us/todo/microsoft-to-do-system-requirements",

@@ -38,7 +38,7 @@ export const GOOGLE_WORKSPACE_UX: UxProfile = {
       sources: ["sidePanel", "pricing"],
     },
     phone: {
-      text: "iPhone and Android, with an app for each service rather than one for everything. Google suggests installing Gmail and Calendar first. Drive can keep files for offline use.",
+      text: "iPhone and Android, with an app for each service rather than one for everything. Google's welcome page names Gmail and Calendar among the apps to install. Drive can keep files for offline use.",
       sources: ["learningCenter", "devices"],
     },
     accessibility: {

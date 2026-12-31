@@ -41,7 +41,7 @@ export const CONFLUENCE_UX: UxProfile = {
       sources: ["mobile"],
     },
     accessibility: {
-      text: "Atlassian publishes an accessibility report for Confluence Cloud, updated May 2026, which covers criteria from WCAG 2.2 AA. Check it if your team relies on a screen reader or a keyboard.",
+      text: "Atlassian publishes an accessibility report for Confluence Cloud, updated October 2026, which covers criteria from WCAG 2.2 AA. Check it if your team relies on a screen reader or a keyboard.",
       sources: ["accessibility"],
     },
   },

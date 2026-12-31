@@ -143,7 +143,7 @@ export const MONDAY_ALTERNATIVES: MondayAlternative[] = [
     heading: "Jira: best for software teams",
     bestFor: "Engineering teams with backlogs and releases",
     freeTier: "Yes, 10 people",
-    paidEntry: "Standard $9.70",
+    paidEntry: "Standard $9.70, billed monthly",
     advantage: "Backlog, boards and timeline free for 10 people",
     why: "Jira is made for software work, and a team of 10 pays nothing for it. Monday.com sells its sprint tools as a separate product, monday dev, from $9 a seat with sprint management at $12. Jira's rate also drops as a team grows. People outside engineering usually find it harder to learn than Monday.com.",
     choose: [
@@ -155,7 +155,7 @@ export const MONDAY_ALTERNATIVES: MondayAlternative[] = [
       "Marketing, operations or sales share the tool",
       "Nobody wants to look after the setup",
     ],
-    pricing: "Free for 10 · Standard $9.70 · Premium $19.60 · Enterprise on request",
+    pricing: "Free for 10 · Standard $9.70 · Premium $19.60 (billed monthly, up to 100 people) · Enterprise on request",
     compareSlug: "jira-vs-monday",
     compareLabel: "Jira vs Monday.com",
   },

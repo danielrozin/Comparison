@@ -20,6 +20,7 @@ const QUIP_API = "https://quip.com/dev/automation/documentation";
 const QUIP_TOUR = "https://trailhead.salesforce.com/content/learn/modules/quip-basics/take-a-tour-of-quip";
 const RENAMED = "https://help.superhuman.com/hc/en-us/articles/46962825240077-Coda-is-becoming-Superhuman-Docs";
 const SUPERHUMAN_PLANS = "https://superhuman.com/plans";
+const SUPERHUMAN_DOCS_PLANS = "https://superhuman.com/plans/docs";
 const CODA_BILLING = "https://help.superhuman.com/hc/en-us/articles/46210161369741-Superhuman-Docs-billing-and-pricing-basics";
 const CODA_FREE_LIMITS = "https://help.superhuman.com/hc/en-us/articles/46210192940429-Doc-limits-on-Free-plan";
 const CODA_TABLES = "https://help.superhuman.com/hc/en-us/articles/46210185731341-Overview-Tables";
@@ -33,8 +34,8 @@ const QUIP_TABLE_TEXT = "Spreadsheets inside documents, up to a recommended 100,
 const CODA_AUTOMATION =
   "Built in: rules that run on a row change, a schedule, a form or a webhook; limited monthly runs on Free and Pro";
 const QUIP_AUTOMATION = "Through Salesforce Flow or the Quip API";
-const CODA_SALESFORCE_TEXT = "Salesforce Pack: included in Enterprise, and sold separately on Docs-only plans";
-const QUIP_SALESFORCE_TEXT = "Live records, lists and reports inside documents, and edits sync back";
+const CODA_SALESFORCE_TEXT = "Salesforce Pack: for new customers, only with the Enterprise plan";
+const QUIP_SALESFORCE_TEXT = "Live records, lists and reports inside documents; edits to records and lists sync back";
 
 export const CODA_VS_QUIP: Record<string, CompareContentOverride> = {
   "coda-vs-quip": {
@@ -97,7 +98,7 @@ export const CODA_VS_QUIP: Record<string, CompareContentOverride> = {
         Quip: { valueText: QUIP_TABLE_TEXT, winner: false },
       },
       "built-in-integrations-packs-": {
-        Coda: { valueText: "600+ Packs, including Slack, Jira, Gmail and Salesforce", valueNumber: null, winner: true },
+        Coda: { valueText: "600+ Packs, depending on the plan: Slack and Gmail from Pro, Jira from Business, Salesforce on Enterprise", valueNumber: null, winner: true },
         Quip: { valueText: "Mainly Salesforce", valueNumber: null, winner: false },
       },
       "salesforce-native-integration": {
@@ -169,7 +170,7 @@ export const CODA_VS_QUIP: Record<string, CompareContentOverride> = {
       "Can I use Coda as a database replacement?":
         "For lists such as tasks, roadmaps or inventory, yes. Tables can link to each other, use formulas and appear as cards, a calendar, a timeline or a chart. On the free plan a shared doc stops at 1,000 table rows. For very large or complex data, a real database is still the better tool.",
       "Is Quip better for Salesforce users?":
-        "Not for a new team, because Quip no longer accepts new customers. It did have the closer link: live Salesforce records, lists and reports inside a document, with edits that sync back. Salesforce says it will rebuild the most common Quip uses in Slack, Agentforce Sales and its other products. Coda has a Salesforce Pack that keeps a Salesforce report up to date in a table and can send edits back. It is included in the Enterprise plan. On other plans it is sold separately, and not to teams on the Superhuman bundle.",
+        "Not for a new team, because Quip no longer accepts new customers. It did have the closer link: live Salesforce records, lists and reports inside a document, and edits to records and lists sync back. Salesforce says it will rebuild the most common Quip uses in Slack, Agentforce Sales and its other products. Coda has a Salesforce Pack that keeps a Salesforce report up to date in a table and can send edits back. New customers get it only with the Enterprise plan. Existing customers on an older Docs-only paid plan can buy it separately.",
       "Which platform has better mobile experience?":
         "Coda, because it has apps for iPhone and Android. You can edit and share docs there, but not add or edit formulas or change how a table looks. Quip still has an iPhone app. Its Android app stopped working on June 6, 2024, so on Android you open Quip in a browser.",
       "Can I automate workflows in Coda?":
@@ -200,6 +201,7 @@ export const CODA_VS_QUIP: Record<string, CompareContentOverride> = {
       { claim: "Coda: tables, views and links between tables", url: CODA_TABLES },
       { claim: "Coda: automation triggers and monthly limits on Free and Pro", url: CODA_AUTOMATIONS },
       { claim: "Coda: 600+ Packs", url: CODA_PACKS },
+      { claim: "Coda: which tools connect on which plan", url: SUPERHUMAN_DOCS_PLANS },
       { claim: "Coda: the Salesforce Pack and which plan includes it", url: CODA_SALESFORCE },
       { claim: "Coda: what the phone app can't do", url: CODA_MOBILE },
     ],

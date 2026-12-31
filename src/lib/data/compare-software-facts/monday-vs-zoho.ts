@@ -16,7 +16,6 @@ const MONDAY_DEPENDENCIES =
 const MONDAY_COLUMNS = "https://developer.monday.com/api-reference/reference/column-types-reference";
 const MONDAY_MOBILE = "https://support.monday.com/hc/en-us/articles/360015740220-Mobile-app-board-views";
 const MONDAY_OFFLINE = "https://support.monday.com/hc/en-us/articles/360017712819-Mobile-app-Offline-Mode";
-const ZOHO_PRICES = "https://www.zoho.com/projects/project-management-tools.html";
 const ZOHO_PLANS = "https://www.zoho.com/projects/zohoprojects-pricing.html";
 const ZOHO_COMPARE = "https://www.zoho.com/projects/pricing-comparison.html";
 const ZOHO_INTEGRATIONS = "https://www.zoho.com/projects/integrations.html";
@@ -32,13 +31,13 @@ export const MONDAY_VS_ZOHO: Record<string, CompareContentOverride> = {
     metaDescription:
       "Compare Monday.com and Zoho Projects: prices, free plans, Gantt charts, time tracking and automation, and which one fits your team.",
     shortAnswer:
-      "Zoho Projects costs less and is built for classic project planning: Premium is listed at $5 per user a month, with time tracking, and Gantt charts come with every plan, including the free one for up to 5 users. Monday.com's boards suit any kind of work and are easier to shape, at $9 (Basic), $12 (Standard) or $19 (Pro) per seat a month billed yearly, from 3 seats. Pick Zoho Projects for planned projects on a small budget, and Monday.com for visual boards shared by several departments.",
+      "Zoho Projects costs less and is built for classic project planning: Premium is $4 per user a month billed yearly ($5 billed monthly), with time tracking, and Gantt charts come with every plan, including the free one for up to 5 users. Monday.com's boards suit any kind of work and are easier to shape, at $9 (Basic), $12 (Standard) or $19 (Pro) per seat a month billed yearly, from 3 seats. Pick Zoho Projects for planned projects on a small budget, and Monday.com for visual boards shared by several departments.",
     verdict:
       "Choose Monday.com if marketing, operations and other teams will share one tool and you want boards with your own columns that are quick to read. Choose Zoho Projects if you plan projects with task dependencies and track hours, want to pay less, or already use other Zoho apps such as Zoho CRM or Zoho Books.",
     quickAnswerTldr:
       "Zoho Projects is the better pick for Gantt charts and time tracking at a low price. Monday.com is the better pick for visual boards that any department can shape for its own work.",
     quickAnswerKeyFact:
-      "Time tracking shows the price gap. Zoho Projects includes it in Premium, listed at $5 per user a month. Monday.com includes it in Pro, $19 per seat a month billed yearly.",
+      "Time tracking shows the price gap. Zoho Projects includes it in Premium, $4 per user a month billed yearly. Monday.com includes it in Pro, $19 per seat a month billed yearly.",
     quickAnswerWinnerName: null,
     quickAnswerWinnerReason:
       "It depends on the work: Zoho Projects for planned projects, hours and a lower price, and Monday.com for flexible boards shared by many teams.",
@@ -47,7 +46,7 @@ export const MONDAY_VS_ZOHO: Record<string, CompareContentOverride> = {
       "Starting Price (USD/month per user, 2025)": {
         label: "First Paid Plan",
         entityAValue: "Basic: $9 per seat a month billed yearly, from 3 seats",
-        entityBValue: "Premium: listed at $5 per user a month",
+        entityBValue: "Premium: $4 per user a month billed yearly ($5 billed monthly)",
         winner: "b",
       },
       "Automation Workflows (built-in templates, 2025)": {
@@ -59,7 +58,7 @@ export const MONDAY_VS_ZOHO: Record<string, CompareContentOverride> = {
       "Custom Fields Available": {
         label: "Custom Fields",
         entityAValue: "Boards are built from columns you choose, with more than 30 types",
-        entityBValue: "Custom task fields need Enterprise, listed at $10 per user a month",
+        entityBValue: "Custom task fields need Enterprise, $9 per user a month billed yearly",
         winner: "a",
       },
       "Mobile App Rating (iOS/Android, 2025)": {
@@ -83,7 +82,7 @@ export const MONDAY_VS_ZOHO: Record<string, CompareContentOverride> = {
       "Time Tracking Integration": {
         label: "Time Tracking",
         entityAValue: "Built in, from Pro ($19 per seat a month billed yearly)",
-        entityBValue: "Built in, from Premium (listed at $5 per user a month)",
+        entityBValue: "Built in, from Premium ($4 per user a month billed yearly)",
         winner: "b",
       },
     },
@@ -100,7 +99,7 @@ export const MONDAY_VS_ZOHO: Record<string, CompareContentOverride> = {
     attributes: {
       "base-monthly-price-per-user": {
         "Monday.com": { valueText: "$9 (Basic), $12 (Standard) or $19 (Pro), billed yearly", valueNumber: 9, winner: false },
-        "Zoho Projects": { valueText: "$5 (Premium) or $10 (Enterprise)", valueNumber: 5, winner: true },
+        "Zoho Projects": { valueText: "$4 (Premium), $9 (Enterprise) or $14 (Ultimate), billed yearly", valueNumber: 4, winner: true },
       },
       "custom-fields-capacity": {
         "Monday.com": { valueText: "Your own columns on every plan", valueNumber: null, winner: true },
@@ -151,7 +150,7 @@ export const MONDAY_VS_ZOHO: Record<string, CompareContentOverride> = {
         "Native time tracking eliminates need for third-party tools and integration overhead":
           "Time logs and timesheets are built in, from Premium",
         "Starting at $5/user/month makes it 50% cheaper than Monday for scaling teams":
-          "Low price: Premium is listed at $5 and Enterprise at $10 per user a month",
+          "Low price: Premium is $4 and Enterprise $9 per user a month billed yearly",
         "Free plan supports up to 3 users vs Monday's 2-user limit":
           "Free for up to 5 users, with 3 projects and 5 GB of storage",
         "Industry-standard Gantt charts with dependency management for traditional project workflows":
@@ -166,13 +165,13 @@ export const MONDAY_VS_ZOHO: Record<string, CompareContentOverride> = {
     },
     faqAnswers: {
       "Which tool is better for small teams with tight budgets?":
-        "Zoho Projects. It is free for up to 5 users with 3 projects, and Premium is listed at $5 per user a month, so 5 people pay $25 a month. Zoho doesn't say there whether that is with yearly or monthly billing. Monday.com is free for 2 people. Five seats cost $45 a month on Basic, which has no automations or Gantt charts, and $60 on Standard, both billed yearly.",
+        "Zoho Projects. It is free for up to 5 users with 3 projects, and Premium is $4 per user a month billed yearly, so 5 people pay $20 a month, or $25 billed monthly. Monday.com is free for 2 people. Five seats cost $45 a month on Basic, which has no automations or Gantt charts, and $60 on Standard, both billed yearly.",
       "Does Monday.com or Zoho have better time tracking?":
-        "Both have it built in, on different plans. Zoho Projects includes time logs and timesheets, with approvals, from Premium, listed at $5 per user a month. Monday.com has a time tracking column from Pro, $19 per seat a month billed yearly. If hours matter most, for example to bill clients, Zoho Projects gives you more for less.",
+        "Both have it built in, on different plans. Zoho Projects includes time logs and timesheets, with approvals, from Premium, $4 per user a month billed yearly. Monday.com has a time tracking column from Pro, $19 per seat a month billed yearly. If hours matter most, for example to bill clients, Zoho Projects gives you more for less.",
       "Which platform is easier to learn for non-technical users?":
         "Monday.com, according to reviewers on G2, who rate it higher than Zoho Projects for ease of use and setup. Its main idea is a board with rows and columns, whatever the work is. Zoho Projects follows classic project planning, with phases, task lists and Gantt charts, which will feel familiar if you have planned projects that way before.",
       "Can I use either tool without paying per-user fees?":
-        "Yes, within limits. Zoho Projects is free for up to 5 users, with 3 projects and 5 GB of storage. Monday.com's free plan covers 2 seats, 3 boards and 200 items. Beyond that both charge per person, and Monday.com sells its paid plans from 3 seats up, then in steps of 5, 10 and 15.",
+        "Yes, within limits. Zoho Projects is free for up to 5 users, with 3 projects and 5 GB of storage. Monday.com's free plan covers 2 seats, 3 boards and 200 items. Beyond that both charge per person, and Monday.com sells its paid plans in blocks of 3, 5, 10, 15 and more seats.",
       "Which tool integrates better with other software?":
         "It depends on what you use. Zoho Projects connects to Slack, Microsoft Teams, Google Drive and OneDrive on every plan, and to other Zoho apps such as CRM, Books and Desk, some of which need a paid plan. Monday.com allows 250 integration actions a month on Standard and 25,000 on Pro, and none on Free or Basic. If your company already runs on Zoho, Zoho Projects is the natural choice.",
     },
@@ -189,7 +188,7 @@ export const MONDAY_VS_ZOHO: Record<string, CompareContentOverride> = {
       { claim: "Monday.com: column types", url: MONDAY_COLUMNS },
       { claim: "Monday.com: board views in the phone app", url: MONDAY_MOBILE },
       { claim: "Monday.com: what works offline in the phone app", url: MONDAY_OFFLINE },
-      { claim: "Zoho Projects: Premium $5 and Enterprise $10 per user a month (the page does not say how it is billed)", url: ZOHO_PRICES },
+      { claim: "Zoho Projects: Premium $4, Enterprise $9 and Ultimate $14 per user a month billed yearly; $5, $10 and $15 billed monthly", url: ZOHO_PLANS },
       {
         claim: "Zoho Projects: Free with 5 users, 3 projects and 5 GB; workflow actions a month by plan; time logs and timesheets from Premium",
         url: ZOHO_PLANS,

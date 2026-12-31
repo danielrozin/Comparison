@@ -10,6 +10,7 @@ import type { CompareContentOverride } from "@/lib/data/compare-content-override
 
 const RENAMED = "https://help.superhuman.com/hc/en-us/articles/46962825240077-Coda-is-becoming-Superhuman-Docs";
 const SUPERHUMAN_PLANS = "https://superhuman.com/plans";
+const SUPERHUMAN_DOCS_PLANS = "https://superhuman.com/plans/docs";
 const CODA_BILLING = "https://help.superhuman.com/hc/en-us/articles/46210161369741-Superhuman-Docs-billing-and-pricing-basics";
 const CODA_FREE_LIMITS = "https://help.superhuman.com/hc/en-us/articles/46210192940429-Doc-limits-on-Free-plan";
 const CODA_TABLES = "https://help.superhuman.com/hc/en-us/articles/46210185731341-Overview-Tables";
@@ -25,12 +26,13 @@ const DOCS_LINKED = "https://support.google.com/docs/answer/7009814?hl=en-GB&ref
 const DOCS_OFFLINE = "https://support.google.com/docs/answer/6388102?hl=en&co=GENIE.Platform%3DDesktop";
 const DOCS_OFFLINE_IPHONE = "https://support.google.com/docs/answer/6388102?hl=en&co=GENIE.Platform%3DiOS";
 const DOCS_IPHONE = "https://support.google.com/docs/answer/7068618?hl=en&co=GENIE.Platform%3DiOS";
+const DOCS_APPS_SCRIPT = "https://developers.google.com/apps-script/guides/docs";
 const WORKSPACE_STUDIO = "https://support.google.com/workspace-studio/answer/16444479?hl=en";
 const SIDE_PANEL = "https://support.google.com/mail/answer/106237?hl=en&co=GENIE.Platform%3DDesktop";
 
 const DOCS_TABLE_TEXT = "Tables you can sort, and tables linked from Google Sheets, up to 400 cells";
 const CODA_TABLE_TEXT = "Linked tables with formulas, shown as cards, a calendar, a timeline or a chart";
-const DOCS_AUTOMATION = "Not in Docs itself; Google Workspace Studio is a separate tool";
+const DOCS_AUTOMATION = "No ready-made rules; scripts through Apps Script, or Google Workspace Studio, a separate tool";
 const CODA_AUTOMATION =
   "Built in: rules that run on a row change, a schedule, a form or a webhook; limited monthly runs on Free and Pro";
 const DOCS_OFFLINE_TEXT = "Create and edit offline in Chrome or Edge with an extension, or in the phone apps";
@@ -110,7 +112,7 @@ export const CODA_VS_GOOGLE_DOCS: Record<string, CompareContentOverride> = {
       },
       "integration-ecosystem": {
         "Google Docs": { valueText: "Google Sheets, Drive, Calendar, Tasks and other Google apps", winner: false },
-        Coda: { valueText: "600+ Packs, including Slack, Jira, Gmail and Salesforce, plus an API", valueNumber: null, winner: true },
+        Coda: { valueText: "600+ Packs, depending on the plan: Slack and Gmail from Pro, Jira from Business, Salesforce on Enterprise, plus an API", valueNumber: null, winner: true },
       },
       "mobile-app-editing-capability": {
         "Google Docs": { valueText: "iPhone and Android apps; create and edit, including Word files", winner: true },
@@ -135,7 +137,7 @@ export const CODA_VS_GOOGLE_DOCS: Record<string, CompareContentOverride> = {
         "Table functionality limited to basic layouts without relational queries":
           "Tables are simple: you can sort them, but not link one to another",
         "No automation or conditional logic for workflows":
-          "No automations inside a document; Google Workspace Studio is a separate tool",
+          "No ready-made automation rules: you need Apps Script code or Google Workspace Studio, a separate tool",
         "Cannot embed databases or aggregate data from multiple sources":
           "A table linked from Google Sheets stops at 400 cells",
       },
@@ -169,9 +171,9 @@ export const CODA_VS_GOOGLE_DOCS: Record<string, CompareContentOverride> = {
       "Which is better for managing databases and structured data?":
         "Coda. Its tables can link to each other, use formulas and appear as cards, a calendar, a timeline or a chart. In Google Docs you can sort a table and link one from Google Sheets, up to 400 cells. If your data already lives in Google Sheets, keep it there and link the part you need.",
       "Is there a free version of Coda?":
-        "Yes. The free plan has no size limit for docs you keep to yourself. A doc you share stops at 50 objects, such as pages, tables and buttons, and 1,000 table rows, and becomes read-only if it stays over the limit for 14 days. Superhuman Pro removes the limit at $12 per member a month billed yearly, or $15 billed monthly. People who only edit or view docs are free. Google Docs is free with a Google Account.",
+        "Yes. On the free plan, docs you keep to yourself have no limit on pages or table rows. A doc you share stops at 50 objects, such as pages, tables and buttons, and 1,000 table rows, and becomes read-only if it stays over the limit for 14 days. Superhuman Pro removes the limit at $12 per member a month billed yearly, or $15 billed monthly. People who only edit or view docs are free. Google Docs is free with a Google Account.",
       "Can I automate tasks in Google Docs or Coda?":
-        "In Coda, yes: rules can run when a row changes, on a schedule, when a form is sent or through a webhook, and buttons can start actions by hand. Free and Pro have a monthly limit on runs. Google Docs has no automations of its own. Google Workspace Studio, a separate tool, can automate tasks across Google's apps. It comes with Business Starter and higher, and many school plans.",
+        "In Coda, yes: rules can run when a row changes, on a schedule, when a form is sent or through a webhook, and buttons can start actions by hand. Free and Pro have a monthly limit on runs. Google Docs has no ready-made rules, but people who code can add scripts from its Extensions menu. Google Workspace Studio, a separate tool, can automate tasks across Google's apps. It comes with Business Starter and higher, and many school plans.",
       "How do these tools compare for team collaboration?":
         "Both let several people edit the same document and leave comments. Up to 100 people can work in one Google Docs file at a time. Google Docs is the simpler place to write together. Coda suits a team that wants its notes, tables and task lists in the same doc.",
     },
@@ -187,6 +189,7 @@ export const CODA_VS_GOOGLE_DOCS: Record<string, CompareContentOverride> = {
       { claim: "Coda: tables, views and links between tables", url: CODA_TABLES },
       { claim: "Coda: automation triggers and monthly limits on Free and Pro", url: CODA_AUTOMATIONS },
       { claim: "Coda: 600+ Packs", url: CODA_PACKS },
+      { claim: "Coda: which tools connect on which plan", url: SUPERHUMAN_DOCS_PLANS },
       { claim: "Coda: what works offline", url: CODA_OFFLINE },
       { claim: "Coda: what the phone app can't do", url: CODA_MOBILE },
       { claim: "Google: Docs and 15 GB of storage free for personal use", url: GOOGLE_FREE },
@@ -198,6 +201,7 @@ export const CODA_VS_GOOGLE_DOCS: Record<string, CompareContentOverride> = {
       { claim: "Google Docs: offline files on iPhone", url: DOCS_OFFLINE_IPHONE },
       { claim: "Google Docs: what the iPhone app does", url: DOCS_IPHONE },
       { claim: "Google Workspace Studio: which accounts can use it", url: WORKSPACE_STUDIO },
+      { claim: "Google Docs: scripts written from inside a document", url: DOCS_APPS_SCRIPT },
       { claim: "Google Docs: side panel with Calendar, Keep and Tasks", url: SIDE_PANEL },
     ],
     retiredClaims: [

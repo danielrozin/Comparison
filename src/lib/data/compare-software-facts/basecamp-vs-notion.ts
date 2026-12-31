@@ -26,13 +26,13 @@ export const BASECAMP_VS_NOTION: Record<string, CompareContentOverride> = {
     metaDescription:
       "Compare Basecamp and Notion: fixed team prices against per-seat plans, free plans, chat, views and setup, and which one fits your team.",
     shortAnswer:
-      "Basecamp gives each project its own page with to-dos, messages, files, a calendar and a chat, for one fixed price per team: $29 a month for up to 5 people, $79 for up to 10 and $99 for up to 15. Notion is a workspace for documents, wikis and databases, priced per person: Plus is $10 per seat a month. Both have a free plan. Pick Basecamp for ready-made project tools with chat, and Notion for documents and a setup you design yourself.",
+      "Basecamp gives each project its own page with to-dos, messages, files, a calendar and a chat, for one fixed price per team: $29 a month for up to 5 people, $79 for up to 10 and $99 for up to 15. Notion is a workspace for documents, wikis and databases, priced per person: Plus is $10 per seat a month billed yearly ($12 billed monthly). Both have a free plan. Pick Basecamp for ready-made project tools with chat, and Notion for documents and a setup you design yourself.",
     verdict:
       "Choose Basecamp if you want project tools that work without building anything, with team chat included and a price that doesn't change with each person you add, up to the plan's limit. Choose Notion if you need a wiki, documents and linked databases next to your projects, and someone on the team will set them up.",
     quickAnswerTldr:
       "Basecamp is the better pick for running projects with chat, to-dos and files ready to use at a fixed team price. Notion is the better pick for documents, wikis and databases you shape yourself.",
     quickAnswerKeyFact:
-      "For 10 people, Basecamp Pro costs $79 a month in total and allows 8 active projects. Notion Plus costs $100 a month at $10 per seat.",
+      "For 10 people, Basecamp Pro costs $79 a month in total and allows 8 active projects. Notion Plus costs $100 a month billed yearly, or $120 billed monthly.",
     quickAnswerWinnerName: null,
     quickAnswerWinnerReason:
       "It depends on the work: Basecamp for project tools and chat that are ready to use, and Notion for documents and databases you can shape.",
@@ -40,7 +40,7 @@ export const BASECAMP_VS_NOTION: Record<string, CompareContentOverride> = {
     keyDifferences: {
       "Pricing Model": {
         entityAValue: "Fixed per team: $29 a month (5 people), $79 (10) or $99 (15)",
-        entityBValue: "Per person: Plus $10 or Business $20 per seat a month",
+        entityBValue: "Per person: Plus $10 or Business $20 per seat a month billed yearly",
         winner: "tie",
       },
       "Best For": {
@@ -87,7 +87,7 @@ export const BASECAMP_VS_NOTION: Record<string, CompareContentOverride> = {
     attributes: {
       "cost-for-10-person-team-annual-": {
         Basecamp: { valueText: "$948 (Pro, $79 a month, up to 8 active projects)", valueNumber: 948, winner: true },
-        Notion: { valueText: "$1,200 (Plus, $10 per seat a month)", valueNumber: 1200, winner: false },
+        Notion: { valueText: "$1,200 (Plus, $10 per seat a month billed yearly)", valueNumber: 1200, winner: false },
       },
       "project-view-types": {
         Basecamp: {
@@ -146,12 +146,12 @@ export const BASECAMP_VS_NOTION: Record<string, CompareContentOverride> = {
         "Steep learning curve requiring significant time investment to build custom workflows and databases":
           "You build your own project setup, or start from a template",
         "Per-user pricing ($10–$25/month) becomes expensive for large teams compared to Basecamp's flat rate":
-          "The price grows with the team: 10 people on Plus cost $100 a month, against $79 for Basecamp Pro",
+          "The price grows with the team: 10 people on Plus cost $100 a month billed yearly, against $79 for Basecamp Pro",
       },
     },
     faqAnswers: {
       "Which tool is cheaper for a 20-person team?":
-        "They come out about level. Twenty people need Basecamp Pro Unlimited, which its price list shows at $199 a month billed yearly, for any number of people. Another passage on the same page says $329 a month, so check the price before you buy. Notion Plus for 20 people is $200 a month, and Business is $400. Below that size Basecamp is often cheaper: $79 a month for up to 10 people and $99 for up to 15.",
+        "At Basecamp's listed price they come out about level. Twenty people need Basecamp Pro Unlimited, which its price list shows at $199 a month billed yearly, for any number of people. Another passage on the same page says $329 a month, so check the price before you buy. Notion Plus for 20 people is $200 a month billed yearly, and Business is $400. Below that size Basecamp is often cheaper: $79 a month for up to 10 people and $99 for up to 15.",
       "Can I use Notion instead of Basecamp for project management?":
         "Yes, but you set it up yourself. You make a database of tasks, or start from a template, and show it as a table, board, calendar or timeline. In Basecamp you add ready-made tools to a project instead. Teams that want to talk where they work should also know that Notion has no team chat.",
       "Does Notion have built-in team chat like Basecamp?":
@@ -174,7 +174,7 @@ export const BASECAMP_VS_NOTION: Record<string, CompareContentOverride> = {
       { claim: "Basecamp: third-party integrations", url: BASECAMP_INTEGRATIONS },
       { claim: "Basecamp: HTML export for account owners", url: BASECAMP_EXPORT },
       {
-        claim: "Notion: Plus $10 and Business $20 per seat a month; Free with limited blocks, 5 MB files and 7 days of page history; free guests",
+        claim: "Notion: Plus $10 and Business $20 per seat a month billed yearly, $12 and $24 billed monthly; Free with limited blocks, 5 MB files and 7 days of page history; free guests",
         url: NOTION_PRICING,
       },
       { claim: "Notion: views, comments, backlinks, web clipper, API; no team chat listed", url: NOTION_FEATURES },

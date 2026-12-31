@@ -35,7 +35,7 @@ export const BASECAMP_UX: UxProfile = {
       sources: ["mobile"],
     },
     accessibility: {
-      text: "Basecamp says it aims to meet WCAG 2.2 AA and tests that everything works with a keyboard. It recommends its desktop app with a screen reader, VoiceOver on iPhone and TalkBack on Android. We found no public accessibility report.",
+      text: "Basecamp says it aims to meet WCAG 2.2 AA and tests that everything works with a keyboard. It recommends its desktop app with a screen reader, VoiceOver on iPhone and TalkBack on Android. It publishes no report, but you can ask for a copy of its latest accessibility review.",
       sources: ["accessibility"],
     },
   },

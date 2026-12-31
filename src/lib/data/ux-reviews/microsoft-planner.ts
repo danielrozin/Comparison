@@ -35,7 +35,7 @@ export const MICROSOFT_PLANNER_UX: UxProfile = {
       sources: ["createPlan", "unified"],
     },
     daily: {
-      text: "Every plan has grid and board views and charts. The timeline (Gantt) and goals need Planner Plan 1 or higher. Links between tasks work only in premium plans for now. A basic plan holds up to 9,000 tasks.",
+      text: "Every plan has grid and board views and charts. The timeline (Gantt) needs Planner Plan 1 or higher; goals need that or a Microsoft 365 Copilot license. Links between tasks work only in premium plans for now. A basic plan holds up to 9,000 tasks.",
       sources: ["compare", "pricing", "faq"],
     },
     phone: {

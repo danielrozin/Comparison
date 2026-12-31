@@ -26,7 +26,7 @@ export const AIRTABLE_UX: UxProfile = {
       sources: ["quickStart"],
     },
     learning: {
-      text: "A base holds everything for one job, and inside it are tables, records (the rows) and fields (the columns). Linking a record in one table to another table is the bigger idea to learn, and the guide leaves it for later.",
+      text: "A base holds everything for one job, and inside it are tables, records (the rows) and fields (the columns). Linking a record in one table to another table is the bigger idea to learn, and the beginner guide doesn't cover it.",
       sources: ["quickStart", "fields"],
     },
     daily: {

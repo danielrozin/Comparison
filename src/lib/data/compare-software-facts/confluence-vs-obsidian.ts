@@ -38,7 +38,7 @@ const OBSIDIAN_FILES = "https://obsidian.md/help/data-storage";
 const OBSIDIAN_LINKS = "https://obsidian.md/help/link-notes";
 const OBSIDIAN_COMMUNITY = "https://community.obsidian.md/";
 
-const CONFLUENCE_PRICE = "Free for up to 10 users; Standard is $7.15 per user a month for up to 100 people";
+const CONFLUENCE_PRICE = "Free for up to 10 users; Standard is $7.15 per user a month billed monthly, for up to 100 people";
 const OBSIDIAN_PRICE = "Free; Sync from $4 per user a month billed yearly";
 const CONFLUENCE_OFFLINE_TEXT = "Edits to pages you opened while online; no new pages";
 const OBSIDIAN_OFFLINE_TEXT = "All your notes, always";
