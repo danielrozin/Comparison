@@ -74,7 +74,19 @@ export type UxDrawing =
   | "store-three-menus"
   | "seller-workspaces"
   | "chat-and-preview"
-  | "chat-and-dashboard";
+  | "chat-and-dashboard"
+  | "assistant-chat-list"
+  | "assistant-sources-panel"
+  | "assistant-home-modes"
+  | "assistant-chat-and-document"
+  | "answer-with-citations"
+  | "prompt-and-image-feed"
+  | "voice-text-box"
+  | "voice-script-timeline"
+  | "agents-window"
+  | "editor-and-chat"
+  | "terminal-agent"
+  | "ide-tool-windows";
 
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import type { UxDrawing } from "@/lib/data/ux-reviews/types";
+import { AI_DRAWINGS } from "./ux-drawings/ai";
+import { bar, button, chatPanel, frame, label, layerRows, topStrip } from "./ux-drawings/parts";
 
 const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   "columns-board": columnsBoard,
@@ -31,6 +33,7 @@ const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   "seller-workspaces": sellerWorkspaces,
   "chat-and-preview": chatAndPreview,
   "chat-and-dashboard": chatAndDashboard,
+  ...AI_DRAWINGS,
 };
 
 /** Our own plain layouts for the user experience section. Generic on purpose: they copy no product's screen. */
@@ -330,21 +333,6 @@ function videoCall() {
   );
 }
 
-/** A line of text, as a rounded bar. */
-function bar(x: number, y: number, width: number, shade = "fill-slate-300") {
-  return <rect key={`${x}-${y}`} x={x} y={y} width={width} height="5" rx="2.5" className={shade} />;
-}
-
-/** The outer window, with an optional darker strip on the left. */
-function frame(left = 0) {
-  return (
-    <>
-      <rect x="14" y="8" width="292" height="164" rx="6" className="fill-white" />
-      {left > 0 && <path d={`M20 8 H${14 + left} V172 H20 A6 6 0 0 1 14 166 V14 A6 6 0 0 1 20 8 Z`} className="fill-slate-200" />}
-    </>
-  );
-}
-
 /** One page being designed, with a panel of things to add beside it. */
 function designSidePanel() {
   return (
@@ -436,16 +424,6 @@ function photoEditor() {
       ))}
     </>
   );
-}
-
-/** Rows in a list of layers, some tucked under others. */
-function layerRows(x: number, y: number, rows: [indent: number, width: number][]) {
-  return rows.map(([indent, width], i) => (
-    <g key={i}>
-      <rect x={x + indent} y={y + i * 15} width="7" height="7" rx="1.5" className="fill-slate-400" />
-      {bar(x + indent + 11, y + 1 + i * 15, width)}
-    </g>
-  ));
 }
 
 /** Pairs of number boxes under short headings, for the selected item. */
@@ -693,32 +671,6 @@ function whiteboard() {
       </text>
     </>
   );
-}
-
-/** A word in a menu, a heading or a tab. */
-function label(x: number, y: number, text: string, shade = "fill-slate-700", size = 11) {
-  return (
-    <text key={`${x}-${y}`} x={x} y={y} fontSize={size} fontWeight="600" className={shade}>
-      {text}
-    </text>
-  );
-}
-
-/** A dark button with a word on it. */
-function button(x: number, y: number, width: number, text: string) {
-  return (
-    <g key={`${x}-${y}`}>
-      <rect x={x} y={y} width={width} height="15" rx="4" className="fill-slate-700" />
-      <text x={x + width / 2} y={y + 10.8} fontSize="9" fontWeight="600" textAnchor="middle" className="fill-white">
-        {text}
-      </text>
-    </g>
-  );
-}
-
-/** The strip along the top of a window. */
-function topStrip(shade = "fill-slate-200") {
-  return <path d="M20 8 H300 A6 6 0 0 1 306 14 V30 H14 V14 A6 6 0 0 1 20 8 Z" className={shade} />;
 }
 
 /** A small web page: a picture, a heading, two lines and a button. */
@@ -976,21 +928,6 @@ function sellerWorkspaces() {
         </g>
       ))}
       {[0, 1, 2, 3].map((i) => chart(112 + (i % 2) * 95, 60 + Math.floor(i / 2) * 54, 89, 48))}
-    </>
-  );
-}
-
-/** What you asked for and what came back, with a box to type in below. */
-function chatPanel(width: number) {
-  return (
-    <>
-      <rect x="44" y="20" width={width - 40} height="20" rx="5" className="fill-slate-300" />
-      {bar(51, 27.5, width - 62, "fill-slate-500")}
-      {[width - 22, width - 34, width - 28].map((w, i) => bar(24, 50 + i * 11, w))}
-      <rect x="56" y="88" width={width - 52} height="18" rx="5" className="fill-slate-300" />
-      {bar(63, 94.5, width - 72, "fill-slate-500")}
-      {[width - 30, width - 22].map((w, i) => bar(24, 116 + i * 11, w))}
-      <rect x="22" y="142" width={width - 18} height="22" rx="5" strokeWidth="1" className="fill-white stroke-slate-400" />
     </>
   );
 }

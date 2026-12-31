@@ -12,9 +12,17 @@ import { AMAZON_VS_SHOPIFY } from "./amazon-vs-shopify";
 import { ASANA_VS_CLICKUP } from "./asana-vs-clickup";
 import { CANVA_VS_FIGMA } from "./canva-vs-figma";
 import { CANVA_VS_PHOTOSHOP } from "./canva-vs-photoshop";
+import { CHATGPT_VS_COPILOT } from "./chatgpt-vs-copilot";
+import { CHATGPT_VS_GEMINI } from "./chatgpt-vs-gemini";
+import { CLAUDE_VS_CURSOR } from "./claude-vs-cursor";
+import { CLAUDE_VS_PERPLEXITY } from "./claude-vs-perplexity";
 import { CLICKUP_VS_NOTION } from "./clickup-vs-notion";
 import { CLICKUP_VS_TRELLO } from "./clickup-vs-trello";
+import { CURSOR_VS_CLAUDE_CODE } from "./cursor-vs-claude-code";
+import { CURSOR_VS_COPILOT } from "./cursor-vs-copilot";
+import { CURSOR_VS_JETBRAINS } from "./cursor-vs-jetbrains";
 import { DISCORD_VS_TELEGRAM } from "./discord-vs-telegram";
+import { ELEVENLABS_VS_MURF } from "./elevenlabs-vs-murf";
 import { FIGMA_VS_PHOTOSHOP } from "./figma-vs-photoshop";
 import { FIGMA_VS_SKETCH } from "./figma-vs-sketch";
 import { FRAMER_VS_WIX } from "./framer-vs-wix";
@@ -38,9 +46,17 @@ export const SOFTWARE_FACTS: Record<string, CompareContentOverride> = {
   ...ASANA_VS_CLICKUP,
   ...CANVA_VS_FIGMA,
   ...CANVA_VS_PHOTOSHOP,
+  ...CHATGPT_VS_COPILOT,
+  ...CHATGPT_VS_GEMINI,
+  ...CLAUDE_VS_CURSOR,
+  ...CLAUDE_VS_PERPLEXITY,
   ...CLICKUP_VS_NOTION,
   ...CLICKUP_VS_TRELLO,
+  ...CURSOR_VS_CLAUDE_CODE,
+  ...CURSOR_VS_COPILOT,
+  ...CURSOR_VS_JETBRAINS,
   ...DISCORD_VS_TELEGRAM,
+  ...ELEVENLABS_VS_MURF,
   ...FIGMA_VS_PHOTOSHOP,
   ...FIGMA_VS_SKETCH,
   ...FRAMER_VS_WIX,

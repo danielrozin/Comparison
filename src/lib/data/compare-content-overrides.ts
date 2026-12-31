@@ -53,8 +53,8 @@ export interface CompareContentOverride {
   keepAttributeSlugs?: string[];
   /** attribute slug → unit shown beside the row's name, or null when the corrected text says it itself. */
   attributeUnits?: Record<string, string | null>;
-  /** keyDifferences patched by label. */
-  keyDifferences?: Record<string, Partial<Pick<KeyDifference, "entityAValue" | "entityBValue" | "winner">>>;
+  /** keyDifferences patched by stored label. A patch may reword the label itself. */
+  keyDifferences?: Record<string, Partial<Pick<KeyDifference, "label" | "entityAValue" | "entityBValue" | "winner">>>;
   /** attribute slug → entity name → value. A product with no stored value for the row gets one. */
   attributes?: Record<string, Record<string, AttributeValueOverride>>;
   /** entity name → old pro/con text → new text. */
@@ -82,6 +82,10 @@ export interface CompareContentOverride {
    * headline and the schema WebPage name read it, so they agree with <title>.
    */
   metaTitle?: string;
+  /** Replaces a stored page title that names an old version of a product. Goes with entityNames. */
+  title?: string;
+  /** Stored entity name → the name shown. Every other patch stays keyed by the stored name. */
+  entityNames?: Record<string, string>;
   /** entity name → replacement short description and/or "best for" line. */
   entityText?: Record<string, { shortDesc?: string; bestFor?: string }>;
   /** Replaces the stored Quick Answer key fact. */
@@ -441,7 +445,8 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
 
   const attributes = (comparison.attributes ?? [])
     .filter((attr) => !droppedRows.has(normalizeMetricLabel(attr.name)) && !droppedSlugs.has(attr.slug))
-    .filter((attr) => !keptSlugs || keptSlugs.has(attr.slug))
+    // A "scorecard:" id marks a row the metric table wrote itself for a kept row, on an earlier pass.
+    .filter((attr) => !keptSlugs || keptSlugs.has(attr.slug) || attr.id.startsWith("scorecard:"))
     .map((attr) => (o.attributeUnits && attr.slug in o.attributeUnits ? { ...attr, unit: o.attributeUnits[attr.slug] } : attr))
     .map((attr) => {
     const byName = o.attributes?.[attr.slug];
@@ -465,7 +470,8 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
     const map = o.prosCons?.[e.name];
     const text = o.entityText?.[e.name];
     const patched = map ? { ...e, pros: patchList(e.pros, map), cons: patchList(e.cons, map) } : e;
-    return text ? { ...patched, ...text } : patched;
+    const name = o.entityNames?.[e.name];
+    return { ...patched, ...text, ...(name ? { name } : {}) };
   });
 
   const existing = (comparison.faqs ?? [])
@@ -477,6 +483,7 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
 
   return {
     ...comparison,
+    ...(o.title ? { title: o.title } : {}),
     ...(o.shortAnswer ? { shortAnswer: o.shortAnswer } : {}),
     ...(o.verdict ? { verdict: o.verdict } : {}),
     ...((o.quickAnswerTldr || o.quickAnswerKeyFact || o.quickAnswerWinnerReason || o.quickAnswerWinnerName !== undefined) &&

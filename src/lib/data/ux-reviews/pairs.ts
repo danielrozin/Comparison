@@ -113,7 +113,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "Both can call and chat, so the difference is what comes first. Zoom is built around the meeting, with chat and calendar in tabs outside it. Microsoft Teams is built around your chats and channels, and meetings are one part of it. Go by what fills your team's day, calls or messages.",
     reviewers: {
-      text: "Reviewers on G2 rate Zoom Workplace higher than Microsoft Teams for ease of use and administration, and the two level for setup (December 2026).",
+      text: "Reviewers on G2 rate Zoom Workplace higher than Microsoft Teams for ease of use and administration, and rate the two the same for setup (December 2026).",
       source: { name: "G2: Microsoft Teams vs Zoom Workplace", url: "https://www.g2.com/compare/microsoft-teams-vs-zoom-workplace" },
     },
   },
@@ -222,7 +222,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "Both build a page from sections that you fill by dragging things in. Wix can start you off with an AI assistant that asks questions and has a free plan, while Squarespace has one set of features for every design and a 14-day trial.",
     reviewers: {
-      text: "Reviewers on G2 rate Wix slightly higher for ease of use, the two level for setup, and Squarespace slightly higher for administration (December 2026).",
+      text: "Reviewers on G2 rate Wix slightly higher for ease of use, the same for setup, and Squarespace slightly higher for administration (December 2026).",
       source: { name: "G2: Squarespace vs Wix", url: "https://www.g2.com/compare/squarespace-vs-wix" },
     },
   },
@@ -231,7 +231,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "Wix will feel easier if you have never designed a page: its assistant can build a first version, and you change it by clicking and dragging. Framer will feel familiar if you know design tools, with an open canvas, layers on the left and settings on the right.",
     reviewers: {
-      text: "Reviewers on G2 rate Wix slightly higher for ease of use, the two level for setup, and Framer slightly higher for administration (November 2026).",
+      text: "Reviewers on G2 rate Wix slightly higher for ease of use, the same for setup, and Framer slightly higher for administration (November 2026).",
       source: { name: "G2: Framer vs Wix", url: "https://www.g2.com/compare/framer-vs-wix" },
     },
   },
@@ -303,5 +303,61 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "base44-vs-lovable": {
     summary:
       "Both put a chat on the left and your app on the right. Base44 adds a mode that only plans and lets you click text and colors to change them. Lovable gives you tabs for the code and files.",
+  },
+  "chatgpt-vs-gemini": {
+    databaseProducts: ["chatgpt-gpt-5-2", "gemini-3-0-pro"],
+    summary:
+      "Both start with a question in a text box, and both let you pick a stronger model or setting when you need it. ChatGPT groups related chats and files into projects, while Gemini opens its source links in a panel beside the answer.",
+    reviewers: {
+      text: "Reviewers on G2 rate ChatGPT slightly higher than Gemini for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: ChatGPT vs Google Gemini", url: "https://www.g2.com/compare/chatgpt-vs-google-gemini" },
+    },
+  },
+  "chatgpt-vs-copilot": {
+    databaseProducts: ["chatgpt", "microsoft-copilot"],
+    summary:
+      "ChatGPT is one place to chat, with projects that keep related chats and files together. It has an add-in for Word, Excel and PowerPoint that you install. Copilot has Chat, and on some plans Cowork for longer jobs. With a Microsoft 365 plan for individuals, or a paid Copilot plan at work, it is built into Word, Excel, PowerPoint and Outlook, so it will feel closer if you already work there.",
+  },
+  "claude-vs-perplexity": {
+    databaseProducts: ["claude-by-anthropic", "perplexity-ai"],
+    summary:
+      "Perplexity works like a search page: you ask, and each answer comes with numbered links to its sources. Claude is a chat that opens longer results in a window beside it, so there is a little more to learn if you mainly want to look things up.",
+    reviewers: {
+      text: "Reviewers on G2 rate Claude slightly higher than Perplexity for ease of use and higher for administration, and rate the two the same for setup (December 2026).",
+      source: { name: "G2: Claude vs Perplexity", url: "https://www.g2.com/compare/claude-vs-perplexity" },
+    },
+  },
+  "elevenlabs-vs-murf": {
+    databaseProducts: ["elevenlabs-cloning", "murf"],
+    summary:
+      "ElevenLabs starts from one text box and a voice, with a separate Studio for longer projects. Murf opens as an editor with the script in paragraphs and a timeline below, which is closer to how a video voiceover is put together.",
+    reviewers: {
+      text: "Reviewers on G2 rate Murf higher than ElevenLabs for ease of use, setup and administration (November 2026).",
+      source: { name: "G2: ElevenLabs vs Murf AI", url: "https://www.g2.com/compare/elevenlabsio-vs-murf-ai" },
+    },
+  },
+  "cursor-vs-copilot": {
+    databaseProducts: ["cursor", "github-copilot"],
+    summary:
+      "GitHub Copilot is added to the editor you already use, so there is less to change at the start. Cursor, now Grok Build, is mainly an editor of its own, which will feel familiar if you know VS Code, and adds a separate window for running AI agents.",
+    reviewers: {
+      text: "Reviewers on G2 rate GitHub Copilot slightly higher than Cursor (listed there as Grok Build) for ease of use and higher for administration, and rate the two the same for setup (December 2026).",
+      source: { name: "G2: GitHub Copilot vs Grok Build, formerly Cursor", url: "https://www.g2.com/compare/github-copilot-vs-grok-build-formerly-cursor" },
+    },
+  },
+  "cursor-vs-claude-code": {
+    databaseProducts: ["cursor", "claude-code"],
+    summary:
+      "Cursor, now Grok Build, will feel familiar if you know VS Code, and you can write code yourself or hand tasks to agents. Claude Code is a conversation in the terminal, so it is easier if you are used to one, though there is also a desktop app and an extension for VS Code.",
+  },
+  "claude-vs-cursor": {
+    databaseProducts: ["claude", "cursor"],
+    summary:
+      "Claude is a chat where you ask in plain words, so it needs no technical background. Cursor, now Grok Build, is a code editor, and suits people who already work with code.",
+  },
+  "cursor-vs-jetbrains": {
+    databaseProducts: ["cursor", "jetbrains-ides"],
+    summary:
+      "Cursor, now Grok Build, is one editor for many languages, and familiar if you know VS Code. A JetBrains IDE is made for one main language and has more panels and commands to learn, with refactoring built in.",
   },
 };

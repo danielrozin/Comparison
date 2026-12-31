@@ -47,7 +47,7 @@ export function toLiveCard<T extends { slug: string; title: string; shortAnswer:
   const editorial = getEditorialComparison(row.slug);
   return {
     ...row,
-    title: overlay?.title ?? editorial?.title ?? row.title,
+    title: overlay?.title ?? override?.title ?? editorial?.title ?? row.title,
     shortAnswer: override?.shortAnswer || (overlay?.shortAnswer ?? editorial?.shortAnswer ?? row.shortAnswer),
   };
 }
