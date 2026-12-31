@@ -44,6 +44,29 @@ const GROUPS: readonly { name: string; slugs: readonly string[] }[] = [
       "libreoffice", "dropbox", "microsoft-onedrive", "pcloud", "nextcloud", "opencloud",
     ],
   },
+  {
+    name: "Accounting, payments and staff",
+    slugs: [
+      "quickbooks-online", "freshbooks", "xero", "wave", "honeybook", "stripe", "square", "clover", "gusto", "bamboohr",
+      "hibob", "greenhouse", "lattice",
+    ],
+  },
+  {
+    name: "Sales, email marketing and newsletters",
+    slugs: [
+      "hubspot", "salesforce", "zoho-crm", "pipedrive", "intercom", "mailchimp", "klaviyo", "activecampaign", "brevo",
+      "constant-contact", "omnisend", "drip", "postscript", "hostinger-reach", "kit", "substack", "beehiiv", "ghost",
+      "medium",
+    ],
+  },
+  { name: "Online courses", slugs: ["kajabi", "teachable", "thinkific"] },
+  {
+    name: "Analytics and search tools",
+    slugs: [
+      "google-analytics", "microsoft-clarity", "plausible-analytics", "fathom-analytics", "amplitude", "pendo",
+      "microsoft-power-bi", "sigma", "semrush", "ahrefs",
+    ],
+  },
   { name: "Phones and computers", slugs: ["windows-11", "linux", "android", "grapheneos", "lineageos"] },
 ];
 

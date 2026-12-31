@@ -31,6 +31,20 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["petsmart", null],
 
   // Another subject has the title
+  ["amplitude", null], // the height of a wave; ours is the analytics company
+  ["clover", null], // the plant; ours is the till
+  ["drip", null], // a list of meanings; ours is the email tool
+  ["greenhouse", null], // a glass house; ours is the hiring software
+  ["gusto", null], // a list of meanings; ours is the payroll software
+  ["intercom", null], // a door phone; ours is the support inbox
+  ["klaviyo", null], // a photo of its office building
+  ["lattice", null], // a list of meanings; ours is the HR software
+  ["medium", null], // a list of meanings; ours is the publishing site
+  ["pendo", null], // a Kenyan TV series; ours is the product analytics tool
+  ["postscript", null], // the P.S. in a letter; ours is the text message tool
+  ["sigma", null], // the Greek letter; ours is the analytics tool
+  ["stripe", null], // a list of meanings; ours is the payments company
+  ["wave", null], // the sea; ours is the accounting software
   ["basecamp", null], // a mountain camp; ours is the project app
   ["coda", null], // the end of a piece of music; ours is the document app
   ["confluence", null], // where two rivers meet; ours is the team wiki

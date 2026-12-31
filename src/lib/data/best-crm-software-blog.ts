@@ -8,9 +8,8 @@
  *   Enterprise from $150 + required $3,500 onboarding). Starter showed a limited-time
  *   new-customer discount ($7/seat annual, $10/seat monthly; "65% off" / "50% off"),
  *   so the copy only says Starter's list price is $20 and that a promo may apply.
- *   NOTE for lead: in a real browser hubspot.com/pricing/sales redirected to the
- *   unified hubspot.com/pricing page, which lists Enterprise at $175/seat. The copy
- *   says "from $150 (Sales Hub) ... the all-in-one platform page lists $175".
+ *   Read again on 31 December 2026 in a real browser: the same prices, and no page
+ *   lists Enterprise at $175 a seat any more, so that sentence is gone.
  * - Salesforce: salesforce.com/sales/pricing (Starter Suite $25 billed monthly or
  *   annually; Pro Suite $100, Core $195, Advanced $395, Max $550, all billed annually;
  *   Free Suite $0; 30-day free trial; Core/Advanced/Max replace Enterprise/Unlimited/
@@ -123,7 +122,7 @@ HubSpot's [Sales Hub pricing page](${HUBSPOT_PRICING}) lists:
 - **Free:** $0, for up to 2 users, no credit card required.
 - **Starter:** $20 per seat per month list price. When we checked, HubSpot showed a limited-time discount for new customers ($7 per seat billed annually, $10 billed monthly), so check the page for the current offer.
 - **Professional:** $90 per seat per month with an annual commitment, or $100 paid monthly, plus a required one-time Professional Onboarding fee of $1,500.
-- **Enterprise:** from $150 per seat per month, plus a required one-time Enterprise Onboarding fee of $3,500. HubSpot's all-in-one platform pricing page lists Enterprise at $175 per seat.
+- **Enterprise:** from $150 per seat per month, plus a required one-time Enterprise Onboarding fee of $3,500.
 
 HubSpot says its Smart CRM comes included with any paid HubSpot subscription, and the same platform sells marketing and customer service tools. Official site: hubspot.com.
 

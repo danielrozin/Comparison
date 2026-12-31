@@ -13,13 +13,13 @@ const PAGES: { slug: string; related: string[]; facts: string[] }[] = [
   { slug: "hetzner-vs-hostinger", related: ["digitalocean-vs-hostinger", "hostinger-vs-n8n-cloud"], facts: ["€8.99", "€62.99", "$8.99", "sold out on 24 December 2026"] },
   { slug: "hostinger-vs-n8n-cloud", related: ["digitalocean-vs-hostinger", "hetzner-vs-hostinger"], facts: ["$119.76", "€480", "2,500", "10,000", "$9.99"] },
   { slug: "google-workspace-vs-hostinger-email", related: ["hostinger-reach-vs-mailchimp"], facts: ["$47.52", "$84", "$1,680", "$237.60", "$2.79"] },
-  { slug: "hostinger-reach-vs-mailchimp", related: ["mailchimp-vs-convertkit", "google-workspace-vs-hostinger-email"], facts: ["$29.88", "$156", "250 contacts", "3,500", "$5.99"] },
+  { slug: "hostinger-reach-vs-mailchimp", related: ["mailchimp-vs-convertkit", "google-workspace-vs-hostinger-email"], facts: ["$20.92", "$29.88", "$156", "250 contacts", "3,500"] },
 ];
 
 describe("VPS and email compares with Hostinger (Dec 2026)", () => {
   for (const page of PAGES) {
     it(page.slug, () => {
-      expectRoo224Page(page.slug, { category: "software", updatedAt: page.slug === "google-workspace-vs-hostinger-email" ? "2026-12-31T00:00:00Z" : UPDATED, related: page.related, sourceHosts: HOSTS, facts: page.facts });
+      expectRoo224Page(page.slug, { category: "software", updatedAt: ["google-workspace-vs-hostinger-email", "hostinger-reach-vs-mailchimp"].includes(page.slug) ? "2026-12-31T00:00:00Z" : UPDATED, related: page.related, sourceHosts: HOSTS, facts: page.facts });
     });
   }
 

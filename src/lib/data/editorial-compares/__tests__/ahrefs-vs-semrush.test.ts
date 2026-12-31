@@ -102,11 +102,11 @@ describe("Semrush vs Ahrefs", () => {
 
   it("dates the page 19 December 2026 with no future dates", () => {
     expect(page.metadata.publishedAt).toBe("2026-12-19T00:00:00Z");
-    expect(page.metadata.updatedAt).toBe("2026-12-19T00:00:00Z");
-    expect(page.citationStats?.lastResearched).toBe("2026-12-19");
+    expect(page.metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
+    expect(page.citationStats?.lastResearched).toBe("2026-12-31");
     const dates = allDates(page);
     expect(dates.length).toBeGreaterThan(0);
-    expect(dates[dates.length - 1] <= "2026-12-19").toBe(true);
+    expect(dates[dates.length - 1] <= "2026-12-31").toBe(true);
     expect(readerText(page)).not.toMatch(/\b2027\b/);
   });
 

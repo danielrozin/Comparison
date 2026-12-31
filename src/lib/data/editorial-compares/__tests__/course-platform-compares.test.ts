@@ -6,7 +6,7 @@ import { COURSE_PLATFORM_COST_BLOG_SLUG } from "@/lib/data/course-platform-cost-
 import { SOFTWARE_SUBCATEGORIES } from "@/lib/utils/constants";
 
 /** Course platforms category, daily build of 20 December 2026: three no-winner compares, one blog, one hub. */
-const UPDATED = "2026-12-20T00:00:00Z";
+const UPDATED = "2026-12-31T00:00:00Z";
 const SLUGS = ["teachable-vs-thinkific", "kajabi-vs-teachable", "kajabi-vs-thinkific"];
 
 describe("course platform compares (Dec 2026)", () => {

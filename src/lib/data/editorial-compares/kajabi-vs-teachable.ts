@@ -11,17 +11,17 @@ import type { EditorialComparison } from "./types";
  *   fee 2% / 1% / 0.5% (not PayPal or Kajabi Payments). Unlimited landing pages, funnels and
  *   marketing emails on all plans; affiliate program from Growth; extra contacts 25,000 for $125
  *   a month. 14-day trial, 30-day money-back guarantee, no free plan.
- * - teachable.com/pricing/comparison: Starter $39 / $29 (7.5% fee, 5 products, 1 admin),
- *   Builder $89 / $69 (0%, 10 products, 1 admin, community, affiliate program), Growth $189 /
+ * - teachable.com/pricing: Starter $39 / $29 (7.5% fee, 5 products, 1 admin),
+ *   Builder $89 / $69 (0%, 10 products, 1 admin, affiliate program), Growth $189 /
  *   $139 (0%, 50 products, 5 admins). 7-day trial, 30-day money-back guarantee. Teachable
- *   Payments US 2.9% + 30 cents. Built-in email marketing on all plans.
+ *   Payments US 2.9% + 30 cents. Built-in email marketing from Builder.
  * winnerName null; rows tie; the verdict says who should pick which. No affiliate links.
  */
 
 const PUBLISHED = "2026-12-20T00:00:00Z";
 
 const KAJABI_PRICING = "https://kajabi.com/pricing";
-const TEACHABLE_PRICING = "https://teachable.com/pricing/comparison/";
+const TEACHABLE_PRICING = "https://teachable.com/pricing";
 
 const SHORT_ANSWER =
   "Pick Teachable if you mainly sell courses and want to spend less: Builder is $69 a month billed annually with no transaction fee and 10 products. Pick Kajabi if you want courses, a website, sales funnels and unlimited marketing email in one subscription: Basic is $143 a month billed annually ($1,716 a year) for 5 products and 2,500 contacts. Kajabi Basic costs $888 a year more than Teachable Builder at list price, as of December 2026.";
@@ -44,7 +44,7 @@ Key takeaways
 - Kajabi's cheapest plan, Basic, is $143 a month billed annually. Teachable's cheapest fee-free plan, Builder, is $69.
 - Kajabi charges no platform fee when you use Kajabi Payments, and US card processing drops from 2.9% on Basic to 2.8% on Growth and 2.7% on Pro, plus 30 cents.
 - Kajabi includes unlimited landing pages, funnels and marketing emails on every plan, priced by contacts: 2,500 on Basic, 25,000 on Growth, 100,000 on Pro.
-- Teachable lists built-in email marketing on every plan and prices by products: 5, 10 or 50.
+- Teachable lists built-in email marketing from Builder and prices by products: 5, 10 or 50.
 - Kajabi gives 2 admins on Basic; Teachable gives 1 admin until Growth, which has 5.
 
 ## Prices side by side
@@ -55,17 +55,17 @@ ${PRICE_TABLE}
 
 Kajabi sells itself as the whole business in one tool. Every plan includes unlimited landing pages, funnels and marketing emails with no per-email charge, a website and a community. Growth adds live cohort courses, advanced automations, an affiliate program and webhooks; Pro adds a branded app in the App Store, API access, site code editing and 3 websites.
 
-Teachable is narrower. It focuses on selling courses, downloads, coaching and memberships through its own checkout, lists built-in email marketing on every plan, and adds a community and an affiliate program from Builder.
+Teachable is narrower. It focuses on selling courses, downloads, coaching and memberships through its own checkout, and adds built-in email marketing and an affiliate program from Builder.
 
 If you already pay for an email tool and a website, Teachable plus those tools may still cost less than Kajabi. If you would otherwise buy them, add their cost to Teachable before you compare.
 
 ## Fees on each sale
 
-Both run their own checkout at 2.9% + 30 cents for a US card on the entry plan. Kajabi's rate falls to 2.8% on Growth and 2.7% on Pro. If you use an outside processor other than PayPal, Kajabi adds 2% on Basic, 1% on Growth and 0.5% on Pro. Teachable Starter adds a 7.5% transaction fee; Builder and Growth add none.
+Both run their own checkout at 2.9% + 30 cents for a US card on the entry plan. Kajabi's rate falls to 2.8% on Growth and 2.7% on Pro. If you use an outside processor other than PayPal, Kajabi adds 2% on Basic, 1% on Growth and 0.5% on Pro. Teachable Starter adds a 7.5% transaction fee; Builder and Growth add none when you use Teachable Payments. US schools that connect their own Stripe account pay a 2% integration fee.
 
 ## Limits to watch
 
-Kajabi Basic allows 5 products, the same as Teachable Starter and half of Teachable Builder. Kajabi also caps contacts: past 2,500 on Basic you upgrade, or on any plan buy 25,000 more for $125 a month.
+Kajabi Basic allows 5 products, the same as Teachable Starter and half of Teachable Builder. They count differently, though: on Kajabi all your downloads together take one product slot, while on Teachable every published download counts. Kajabi also caps contacts: past 2,500 on Basic you upgrade, or on any plan buy 25,000 more for $125 a month.
 
 ## Who should pick which
 
@@ -83,7 +83,7 @@ const BUILT = buildEditorialComparison({
     "Teachable Builder, at $69 a month billed annually with no transaction fee, is the better buy for creators who mainly sell courses and already have a website or email tool. Kajabi Basic, at $143 a month billed annually, suits creators who want courses, a website, funnels and unlimited marketing email in one subscription.\n\nPrices as of December 2026.",
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: "2026-12-31T00:00:00Z",
   entities: [
     {
       id: "kajabi",
@@ -115,8 +115,8 @@ const BUILT = buildEditorialComparison({
       position: 1,
       pros: [
         "Builder at $69 a month billed annually with 0% transaction fee",
-        "Built-in email marketing on every plan",
-        "Community and affiliate program from Builder",
+        "Built-in email marketing from Builder",
+        "Affiliate program from Builder",
       ],
       cons: [
         "Starter adds a 7.5% transaction fee",
@@ -129,17 +129,17 @@ const BUILT = buildEditorialComparison({
   keyDifferences: [
     { label: "Lowest plan with no platform fee, billed annually", entityAValue: "Basic $143 a month", entityBValue: "Builder $69 a month", winner: "tie" },
     { label: "Products on that plan", entityAValue: "5", entityBValue: "10", winner: "tie" },
-    { label: "Marketing email and funnels", entityAValue: "Unlimited emails, landing pages and funnels", entityBValue: "Built-in email marketing", winner: "tie" },
+    { label: "Marketing email and funnels", entityAValue: "Unlimited emails, landing pages and funnels", entityBValue: "Built-in email marketing from Builder", winner: "tie" },
     { label: "Free trial", entityAValue: "14 days", entityBValue: "7 days", winner: "tie" },
   ],
   attributes: [
-    textAttr("price-entry", "Entry plan", "Pricing", "kajabi", "teachable", "Basic: $143 annual ($1,716 a year), $179 monthly", "Starter: $29 annual, $39 monthly"),
-    textAttr("price-mid", "Middle plan", "Pricing", "kajabi", "teachable", "Growth: $199 annual, $249 monthly", "Builder: $69 annual, $89 monthly"),
-    textAttr("price-upper", "Upper plan", "Pricing", "kajabi", "teachable", "Pro: $399 annual, $499 monthly", "Growth: $139 annual, $189 monthly"),
-    textAttr("platform-fee", "Platform fee on sales", "Fees", "kajabi", "teachable", "None on Kajabi Payments; 2% / 1% / 0.5% with an outside processor", "7.5% on Starter; 0% on Builder and Growth"),
+    textAttr("price-entry", "Entry plan", "Pricing", "kajabi", "teachable", "Basic: $143 a month billed annually ($1,716 a year), $179 billed monthly", "Starter: $29 a month billed annually, $39 billed monthly"),
+    textAttr("price-mid", "Middle plan", "Pricing", "kajabi", "teachable", "Growth: $199 a month billed annually, $249 billed monthly", "Builder: $69 a month billed annually, $89 billed monthly"),
+    textAttr("price-upper", "Upper plan", "Pricing", "kajabi", "teachable", "Pro: $399 a month billed annually, $499 billed monthly", "Growth: $139 a month billed annually, $189 billed monthly"),
+    textAttr("platform-fee", "Platform fee on sales", "Fees", "kajabi", "teachable", "None on Kajabi Payments; 2% / 1% / 0.5% with an outside processor", "7.5% on Starter; 0% on Builder and Growth with Teachable Payments"),
     textAttr("card-fee", "US card processing", "Fees", "kajabi", "teachable", "2.9% / 2.8% / 2.7% + 30 cents by plan", "2.9% + 30 cents"),
-    textAttr("products", "Products", "Limits", "kajabi", "teachable", "5 / 50 / unlimited", "5 / 10 / 50"),
-    textAttr("admins", "Admins", "Limits", "kajabi", "teachable", "2 / 11 / 26", "1 / 1 / 5"),
+    textAttr("products", "Products", "Limits", "kajabi", "teachable", "5 on Basic, 50 on Growth, unlimited on Pro", "5 on Starter, 10 on Builder, 50 on Growth"),
+    textAttr("admins", "Admins", "Limits", "kajabi", "teachable", "2 on Basic, 11 on Growth, 26 on Pro", "1 on Starter and Builder, 5 on Growth"),
     textAttr("contacts", "Contacts or students", "Limits", "kajabi", "teachable", "2,500 / 25,000 / 100,000", "Unlimited students through Teachable checkout"),
   ],
   faqs: [
@@ -156,7 +156,7 @@ const BUILT = buildEditorialComparison({
     {
       question: "Does Teachable charge transaction fees?",
       answer:
-        "Only on Starter, at 7.5% per sale. Builder and Growth charge 0%, and Teachable Payments charges 2.9% + 30 cents for a US card.",
+        "Only on Starter, at 7.5% per sale. Builder and Growth charge 0% when you use Teachable Payments, which costs 2.9% + 30 cents for a US card.",
     },
     {
       question: "How many products can I sell on Kajabi Basic?",
@@ -171,7 +171,7 @@ const BUILT = buildEditorialComparison({
     {
       question: "Can I send marketing emails from Kajabi and Teachable?",
       answer:
-        "Yes on both. Kajabi includes unlimited marketing emails with no per-email charge on every plan, priced by contacts (2,500, 25,000 or 100,000). Teachable lists built-in email marketing on every plan.",
+        "Yes on both, though not on Teachable's cheapest plan. Kajabi includes unlimited marketing emails with no per-email charge on every plan, priced by contacts (2,500, 25,000 or 100,000). Teachable lists built-in email marketing from Builder.",
     },
   ],
   relatedComparisons: [
@@ -191,7 +191,7 @@ const BUILT = buildEditorialComparison({
     reviewsAnalyzed: null,
     preferencePercent: null,
     preferenceEntity: null,
-    lastResearched: "2026-12-20",
+    lastResearched: "2026-12-31",
     sources: [
       { name: "Kajabi: Pricing", url: KAJABI_PRICING },
       { name: "Teachable: Plans and pricing comparison", url: TEACHABLE_PRICING },

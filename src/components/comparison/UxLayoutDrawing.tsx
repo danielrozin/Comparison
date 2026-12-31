@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import type { UxDrawing } from "@/lib/data/ux-reviews/types";
 import { AI_DRAWINGS } from "./ux-drawings/ai";
 import { MAIL_AND_FILE_DRAWINGS } from "./ux-drawings/mail-files";
+import { MONEY_AND_SALES_DRAWINGS } from "./ux-drawings/money";
 import { bar, button, chatPanel, frame, label, layerRows, topStrip } from "./ux-drawings/parts";
+import { PEOPLE_AND_MAIL_DRAWINGS } from "./ux-drawings/people-mail";
+import { PUBLISHING_AND_STATS_DRAWINGS } from "./ux-drawings/publish-stats";
 import { SCREEN_DRAWINGS } from "./ux-drawings/screens";
 import { WORK_DRAWINGS } from "./ux-drawings/work";
 
@@ -41,6 +44,9 @@ const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   ...WORK_DRAWINGS,
   ...MAIL_AND_FILE_DRAWINGS,
   ...SCREEN_DRAWINGS,
+  ...MONEY_AND_SALES_DRAWINGS,
+  ...PEOPLE_AND_MAIL_DRAWINGS,
+  ...PUBLISHING_AND_STATS_DRAWINGS,
 };
 
 /** Our own plain layouts for the user experience section. Generic on purpose: they copy no product's screen. */

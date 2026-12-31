@@ -12,7 +12,7 @@ const QUESTION = "HubSpot vs Zoho CRM";
 
 const SOURCES = [
   "https://www.hubspot.com/pricing/sales",
-  "https://www.hubspot.com/pricing",
+  "https://www.hubspot.com/pricing/suite",
   "https://www.zoho.com/crm/zohocrm-pricing.html",
 ];
 
@@ -86,8 +86,8 @@ describe("HubSpot vs Zoho CRM", () => {
 
   it("uses honest, non-future dates", () => {
     expect(page.metadata.publishedAt).toBe("2026-12-09T00:00:00Z");
-    expect(page.metadata.updatedAt).toBe("2026-12-09T00:00:00Z");
-    expect(page.citationStats?.lastResearched).toBe("2026-12-09");
+    expect(page.metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
+    expect(page.citationStats?.lastResearched).toBe("2026-12-31");
     const text = readerText(page);
     expect(text).not.toMatch(/\b2027\b/);
     expect(text).toContain("as of December 2026");
@@ -117,7 +117,7 @@ describe("HubSpot vs Zoho CRM", () => {
     expect(main.map((item) => item.acceptedAnswer?.text)).toEqual(page.faqs.map((faq) => faq.answer));
   });
 
-  it("states the verified prices, the $150 vs $175 discrepancy, and internal links", () => {
+  it("states the verified prices and internal links, without the old $175 Enterprise figure", () => {
     const text = readerText(page);
     for (const fact of [
       "up to 2 users",
@@ -133,7 +133,6 @@ describe("HubSpot vs Zoho CRM", () => {
       "$90",
       "$100",
       "$150",
-      "$175",
       "$1,500",
       "$3,500",
       "34%",
