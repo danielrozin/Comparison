@@ -223,9 +223,6 @@ export function Header() {
             <Link href="/blog" aria-current={pathname?.startsWith("/blog") ? "page" : undefined} className={`flex-shrink-0 px-2.5 py-2 text-[13px] font-medium hover:bg-surface-alt/60 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${pathname?.startsWith("/blog") ? "text-text bg-surface-alt" : "text-text-secondary hover:text-text"}`}>
               Blog
             </Link>
-            <Link href="/reviews" aria-current={pathname?.startsWith("/reviews") ? "page" : undefined} className={`hidden xl:inline-flex flex-shrink-0 px-2.5 py-2 text-[13px] font-medium hover:bg-surface-alt/60 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${pathname?.startsWith("/reviews") ? "text-text bg-surface-alt" : "text-text-secondary hover:text-text"}`}>
-              Reviews
-            </Link>
             <Link href="/connectors" onClick={() => trackConnectorAction("connector_promo_clicked", { surface: "menu" })} aria-current={pathname === "/connectors" ? "page" : undefined} className={`flex-shrink-0 px-2.5 py-2 text-[13px] font-medium hover:bg-surface-alt/60 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${pathname === "/connectors" ? "text-text bg-surface-alt" : "text-text-secondary hover:text-text"}`}>
               AI connector
             </Link>
@@ -368,7 +365,7 @@ export function Header() {
 
           <div className="mx-4 h-px bg-border/50" />
 
-          <div className="p-4 grid grid-cols-4 gap-2">
+          <div className="p-4 grid grid-cols-3 gap-2">
             <Link href="/trending" onClick={() => setMobileMenuOpen(false)} className="flex flex-col items-center gap-1 py-3 text-text bg-surface-alt rounded-xl active:bg-primary-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset">
               <svg className="w-5 h-5 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -380,12 +377,6 @@ export function Header() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
               <span className="text-xs font-semibold">Blog</span>
-            </Link>
-            <Link href="/reviews" onClick={() => setMobileMenuOpen(false)} className="flex flex-col items-center gap-1 py-3 text-text bg-surface-alt rounded-xl active:bg-primary-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-inset">
-              <svg className="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-              </svg>
-              <span className="text-xs font-semibold">Reviews</span>
             </Link>
             <Link href="/requests" onClick={() => setMobileMenuOpen(false)} className="flex flex-col items-center gap-1 py-3 text-accent-600 bg-accent-50 rounded-xl active:bg-accent-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-inset">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
