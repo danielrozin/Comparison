@@ -31,7 +31,7 @@ const SMARTSHEET_RESOURCES = "https://www.smartsheet.com/platform/resource-plann
 
 const NOTION_GANTT = "Built-in timeline view with dependencies";
 const SMARTSHEET_GANTT = "Built-in Gantt charts with critical path, from Pro";
-const NOTION_AI = "Included from Business, $20 per seat a month; limited trial on Free and Plus";
+const NOTION_AI = "Included from Business, $20 per seat a month billed yearly; limited trial on Free and Plus";
 const SMARTSHEET_AI_TEXT = "Smart Assist and other AI features on every plan, from Pro";
 
 export const NOTION_VS_SMARTSHEET: Record<string, CompareContentOverride> = {
@@ -41,19 +41,19 @@ export const NOTION_VS_SMARTSHEET: Record<string, CompareContentOverride> = {
     metaDescription:
       "Compare Notion and Smartsheet: plan prices, Gantt and timeline views, AI, automations and compliance, and which one fits your team.",
     shortAnswer:
-      "Notion is a workspace for documents, wikis and linked databases, with a free plan and Plus at $10 per seat a month. Smartsheet is a spreadsheet-style project manager with Gantt charts and critical path, from $9 per member a month billed yearly (Pro) and no free plan. Pick Notion if your team writes and plans in one place, and Smartsheet if you plan in rows, dates and formulas.",
+      "Notion is a workspace for documents, wikis and linked databases, with a free plan and Plus at $10 per seat a month billed yearly. Smartsheet is a spreadsheet-style project manager with Gantt charts and critical path, from $9 per member a month billed yearly (Pro) and no free plan. Pick Notion if your team writes and plans in one place, and Smartsheet if you plan in rows, dates and formulas.",
     verdict:
       "Choose Notion if you want documents, a wiki, linked databases and light project tracking in one workspace, or if you need a free plan. Choose Smartsheet if you run projects from a grid and need Gantt charts with critical path, workload tracking, or FedRAMP authorization through Smartsheet Gov. Both offer SAML sign-in and HIPAA support, on different plans.",
     quickAnswerTldr:
       "Notion is the better pick for documents and databases in one flexible workspace, with a free plan. Smartsheet is the better pick for project plans in a grid, with Gantt charts and critical path from $9 per member a month billed yearly.",
     quickAnswerKeyFact:
-      "Smartsheet Pro includes Gantt charts, critical path and 250 automations a month at $9 per member a month billed yearly, but stops at 10 members. Notion Plus is $10 per seat a month and has a timeline view, while full Notion AI needs Business at $20.",
+      "Smartsheet Pro includes Gantt charts, critical path and 250 automations a month at $9 per member a month billed yearly, but stops at 10 members. Notion Plus is $10 per seat a month billed yearly and has a timeline view, while full Notion AI needs Business at $20.",
     quickAnswerWinnerReason:
       "It depends on the work: Notion for documents, linked databases and a free plan, and Smartsheet for project plans with Gantt charts and critical path.",
 
     keyDifferences: {
       "Starting Price": {
-        entityAValue: "Free plan; Plus is $10 per seat a month",
+        entityAValue: "Free plan; Plus is $10 per seat a month billed yearly",
         entityBValue: "Pro is $9 per member a month billed yearly; free trial only",
         winner: "a",
       },
@@ -75,7 +75,7 @@ export const NOTION_VS_SMARTSHEET: Record<string, CompareContentOverride> = {
         winner: "a",
       },
       "Enterprise SSO & Compliance": {
-        entityAValue: "SAML from Business ($20 per seat a month); SOC 2 Type 2; HIPAA on Enterprise",
+        entityAValue: "SAML from Business ($20 per seat a month billed yearly); SOC 2 Type 2; HIPAA on Enterprise",
         entityBValue: "SAML and HIPAA on Enterprise; SOC 2 Type 2; FedRAMP for Smartsheet Gov",
         winner: "tie",
       },
@@ -99,7 +99,7 @@ export const NOTION_VS_SMARTSHEET: Record<string, CompareContentOverride> = {
         Smartsheet: { valueText: "$9 billed yearly (Pro)", valueNumber: 9, winner: false },
       },
       "team-plan-cost-per-user-month": {
-        Notion: { valueText: "$10 (Plus) or $20 (Business)", valueNumber: null },
+        Notion: { valueText: "$10 (Plus) or $20 (Business), billed yearly", valueNumber: null },
         Smartsheet: { valueText: "$9 (Pro, up to 10 members) or $19 (Business), billed yearly", valueNumber: null },
       },
       "relational-database-capabilities": {
@@ -138,7 +138,7 @@ export const NOTION_VS_SMARTSHEET: Record<string, CompareContentOverride> = {
         "Free tier with unlimited blocks for individuals":
           "Free plan, with a limited number of blocks and files up to 5 MB each",
         "Notion AI included on paid plans for content generation and summarization":
-          "Notion AI included from Business, $20 per seat a month",
+          "Notion AI included from Business, $20 per seat a month billed yearly",
         "Gantt charts require third-party integrations or manual workarounds":
           "You build your own project setup, or start from a template",
         "Limited native automation compared to enterprise alternatives":
@@ -176,7 +176,7 @@ export const NOTION_VS_SMARTSHEET: Record<string, CompareContentOverride> = {
     sources: [
       {
         claim:
-          "Notion: Free with limited blocks and 5 MB files; Plus $10 and Business $20 per seat a month; file storage by plan; AI credits from Business and a limited trial on Free and Plus",
+          "Notion: Free with limited blocks and 5 MB files; Plus $10 and Business $20 per seat a month billed yearly; file storage by plan; AI credits from Business and a limited trial on Free and Plus",
         url: NOTION_PRICING,
       },
       { claim: "Notion: timeline view with dependencies", url: NOTION_TIMELINE },

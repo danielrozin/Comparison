@@ -24,6 +24,12 @@ describe("getUxReview", () => {
 });
 
 describe("the pages listed in pairs.ts", () => {
+  it("credit a video at the address where it can be watched", () => {
+    for (const p of UX_PROFILES) {
+      if (p.media.kind === "drawing-video") expect(p.media.credit.url, p.slug).toContain(p.media.youtubeId);
+    }
+  });
+
   it("never show the same drawing twice, side by side", () => {
     for (const [slug, pair] of Object.entries(UX_PAIRS)) {
       const entities = pair.databaseProducts ?? getEditorialComparison(slug)?.entities.map((e) => e.slug) ?? [];

@@ -229,8 +229,8 @@ export default async function MondayAlternativesPage() {
             Best Monday.com Alternatives in 2026: 7 Project Management Apps Compared
           </h1>
           <p className="mt-3 text-sm text-text-secondary">
-            Updated December 30, 2026. Prices are per person a month for yearly billing, read on
-            each maker&rsquo;s own pricing page.
+            Updated December 30, 2026. Prices are per person a month for yearly billing, except
+            Jira&rsquo;s, which are for monthly billing, read on each maker&rsquo;s own pricing page.
           </p>
         </header>
 
@@ -390,7 +390,7 @@ export default async function MondayAlternativesPage() {
               <strong>Software sprints:</strong> Jira (free for 10 people) or Linear (free to 250 issues)
             </li>
             <li>
-              <strong>Time tracking:</strong> stay on Monday.com Pro ($19), which is cheaper than Asana Advanced ($24.99)
+              <strong>Time tracking:</strong> ClickUp Core ($9), or Monday.com Pro ($19) if you stay
             </li>
           </ul>
         </section>

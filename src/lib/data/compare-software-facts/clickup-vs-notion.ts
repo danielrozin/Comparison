@@ -40,7 +40,7 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
     metaDescription:
       "Compare Notion and ClickUp: plan prices, free plan limits, AI, phone apps and task tools, and which one fits your team.",
     shortAnswer:
-      "Notion is a workspace for documents, wikis and databases where you build your own task tracker. ClickUp is a project management tool with task lists, Gantt charts and time tracking ready to use. Their first paid plans are priced close together: Notion Plus is listed at $10 per seat a month, and ClickUp Core is $9 per user a month billed yearly. Choose by what your team uses most, documents or task lists.",
+      "Notion is a workspace for documents, wikis and databases where you build your own task tracker. ClickUp is a project management tool with task lists, Gantt charts and time tracking ready to use. Their first paid plans are priced close together: Notion Plus is $10 per seat a month and ClickUp Core $9 per user a month, both billed yearly. Choose by what your team uses most, documents or task lists.",
     verdict:
       "Choose Notion if your work lives in documents, a wiki and linked databases, and someone on the team will set up and look after the task tracker. Choose ClickUp if you mainly track tasks and deadlines and want lists, boards, Gantt charts, goals and time tracking without building them. The entry prices are about $1 apart, so let the kind of work decide.",
 
@@ -49,9 +49,8 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
     keyDifferences: {
       "Primary Use Case": { winner: "tie" },
       "Pricing Entry Point": {
-        entityAValue: "Plus: $10 per seat a month",
+        entityAValue: "Plus: $10 per seat a month billed yearly",
         entityBValue: "Core: $9 per user a month billed yearly",
-        // Notion's price list does not say which billing its $10 is for.
         winner: "tie",
       },
       "Learning Curve": { entityAValue: NOTION_LEARNING, entityBValue: CLICKUP_LEARNING, winner: "tie" },
@@ -103,7 +102,7 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
         ClickUp: { valueText: "Relationships and rollup fields that connect tasks, on every plan" },
       },
       "native-ai-features": {
-        Notion: { valueText: "Included from Business, $20 per seat a month; limited trial on Free and Plus" },
+        Notion: { valueText: "Included from Business, $20 per seat a month billed yearly; limited trial on Free and Plus" },
         ClickUp: { valueText: "ClickUp Brain, with 1,000 AI credits per user a month on Core and 1,500 on Business; none on Free" },
       },
       "automation-sophistication": {
@@ -145,7 +144,7 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
     },
     faqAnswers: {
       "Is ClickUp or Notion better for a small startup?":
-        "It depends on what you write down first. Notion works well for a small team that needs a company wiki, meeting notes, a product roadmap and basic task tracking in one place, with Plus at $10 per seat a month. ClickUp fits better once deadlines and handoffs matter more than documents: Core is $9 per user a month billed yearly, and its free plan has no limit on members. Some teams use Notion for knowledge and ClickUp for projects.",
+        "It depends on what you write down first. Notion works well for a small team that needs a company wiki, meeting notes, a product roadmap and basic task tracking in one place, with Plus at $10 per seat a month billed yearly. ClickUp fits better once deadlines and handoffs matter more than documents: Core is $9 per user a month billed yearly, and its free plan has no limit on members. Some teams use Notion for knowledge and ClickUp for projects.",
       "Can ClickUp replace Notion?":
         "For project work, yes. ClickUp Docs can also handle basic documentation and wikis, linked to your tasks. Notion is still the stronger home for knowledge: pages nest inside pages, and databases can be linked to each other with relations and rollups. If your team writes and looks things up all day, keep Notion.",
       "Which has a better free plan, ClickUp or Notion?":
@@ -166,7 +165,7 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
       ", but Notion's relational database capabilities — linking databases and rolling up values — exceed ClickUp's for data-model-heavy use cases.":
         ". Linking databases and rolling up values is at the center of how Notion works. ClickUp has relationships and rollup fields too, but they connect tasks.",
       "Notion's 2026 pricing: Free (limited blocks for guests), Plus $10/user/month, Business $15/user/month, Enterprise custom.":
-        "Notion's pricing in December 2026: Free (a limited number of blocks), Plus at $10 per seat a month, Business at $20 per seat a month and Enterprise (custom).",
+        "Notion's pricing in December 2026: Free (a limited number of blocks), Plus at $10 per seat a month, Business at $20 per seat a month, both billed yearly, and Enterprise (custom).",
       "Weakness: Notion's task management lacks ClickUp's depth — no native time tracking, basic automation, and weaker recurring task handling make it a less complete project management tool.":
         "Weakness: you build the task setup yourself, time tracking is not in its plan list, and database automations need a paid plan, so it is a less complete project management tool than ClickUp.",
       "Many mature teams use both: Notion for docs and wikis, ClickUp for project execution.":
@@ -176,7 +175,7 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
     sources: [
       {
         claim:
-          "Notion: Plus $10 and Business $20 per seat a month; Free with limited blocks, 5 MB files, 512 MB of files and 7 days of page history; AI credits from Business; free guests",
+          "Notion: Plus $10 and Business $20 per seat a month billed yearly; Free with limited blocks, 5 MB files, 512 MB of files and 7 days of page history; AI credits from Business; free guests",
         url: NOTION_PRICING,
       },
       { claim: "Notion: what the phone app does and does not do", url: NOTION_MOBILE },

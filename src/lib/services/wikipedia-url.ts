@@ -127,6 +127,12 @@ const TITLE_BY_SLUG: Record<string, string> = {
   // The plain names are the idea and the rock.
   notion: "Notion_(productivity_software)",
   obsidian: "Obsidian_(software)",
+  // A mountain camp, a musical ending, a river junction and a witty remark.
+  basecamp: "37signals",
+  coda: "Coda_(document_editor)",
+  confluence: "Confluence_(software)",
+  quip: "Quip_(software)",
+  shortcut: "Shortcut_Software",
   "mac-macos": "MacOS",
   "keto-diet": "Ketogenic_diet",
   "s-corp": "S_corporation",

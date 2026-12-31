@@ -85,7 +85,7 @@ export function UxReviewSection({ review, slug }: { review: UxReview; slug: stri
                     {product.notes[key].text}
                     {product.notes[key].sources.map((id) => {
                       const source = product.sources[id];
-                      const n = sources.indexOf(source) + 1;
+                      const n = sources.findIndex((s) => s.url === source.url) + 1;
                       return (
                         <a
                           key={id}
@@ -243,7 +243,9 @@ function numberSources(review: UxReview): UxSource[] {
   for (const { key } of UX_TOPICS) {
     for (const product of review.products) {
       for (const id of product.notes[key].sources) {
-        if (!list.includes(product.sources[id])) list.push(product.sources[id]);
+        const source = product.sources[id];
+        // Two notes, or two products, can rest on the same page: list it once.
+        if (!list.some((s) => s.url === source.url)) list.push(source);
       }
     }
   }
