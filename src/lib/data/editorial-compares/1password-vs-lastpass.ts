@@ -75,7 +75,7 @@ As of December 2026, 1Password Individual is $3.99 a month and Families is $5.99
 
 LastPass lists Premium at $36 a year ($3 a month), Families at $48 a year ($4 a month for 6 Premium accounts) and Plus at $84 a year ($7 a month). LastPass says its monthly price is billed annually. Premium and Families come with a 30-day free trial, no credit card required. Plus adds LastPass VPN, which LastPass says runs on Windows only for now.
 
-Over a year for one person, the list prices come to $36 for LastPass Premium and $47.88 for 1Password Individual on yearly billing, a $11.88 difference. On monthly billing, 1Password Individual is $4.99 a month, which is $59.88 over twelve months.
+Over a year for one person, the list prices come to $36 for LastPass Premium and $47.88 for 1Password Individual on yearly billing, an $11.88 difference. On monthly billing, 1Password Individual is $4.99 a month, which is $59.88 over twelve months.
 
 ## The free plan
 

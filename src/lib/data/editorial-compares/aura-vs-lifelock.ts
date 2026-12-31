@@ -128,7 +128,7 @@ const FAQS = [
   {
     question: "Is Aura or LifeLock cheaper?",
     answer:
-      "LifeLock Core is the lower entry price at $124.99 a year for one adult, or $12.49 a month. Aura Individual is $12 a month billed annually or $15 a month billed monthly, and it adds antivirus, a VPN and a password manager. Prices are for the United States as of December 2026.",
+      "LifeLock Core is the lower entry price at $124.99 a year for one adult, or $12.49 a month. Aura Individual is $12 a month billed annually, about $144 a year, or $15 a month billed monthly, and it adds antivirus, a VPN and a password manager. Prices are for the United States as of December 2026.",
   },
   {
     question: "Which has more identity theft coverage?",
@@ -158,7 +158,7 @@ const FAQS = [
   {
     question: "What happened to LifeLock Standard, Advantage and Ultimate Plus?",
     answer:
-      "They are no longer sold to new customers. LifeLock's current plans are Core, Advanced and Total, at $124.99, $199.99 and $349.99 a year for one adult. Existing Standard, Advantage and Ultimate Plus subscriptions can still renew.",
+      "They are no longer sold to new customers. LifeLock's current plans are Core, Advanced and Total, at $124.99, $199.99 and $349.99 a year for one adult. Existing Standard, Advantage and Ultimate Plus subscriptions can still renew. Norton still uses the names Advantage and Ultimate Plus for its Norton 360 with LifeLock bundles.",
   },
 ];
 

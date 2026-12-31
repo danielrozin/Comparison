@@ -102,7 +102,7 @@ In August 2019 someone got into a Hostinger server and, through it, a client dat
     {
       question: "When should I move from Hostinger to Cloudways?",
       answer:
-        "When your site regularly reaches its plan's limits, or an hour of downtime costs more than the difference in price. Before then, a higher Hostinger plan is the cheaper step.",
+        "When your site regularly reaches its plan's limits, or an hour of downtime costs more than the difference in price. Before then, compare a higher Hostinger plan, looking at its renewal price too.",
     },
   ],
   related: [

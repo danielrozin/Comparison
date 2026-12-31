@@ -67,7 +67,7 @@ export const ESET_VS_KASPERSKY: Record<string, CompareContentOverride> = {
       },
       "Annual License Cost (Single User, Home)": {
         label: "Yearly Price",
-        entityAValue: "Depends on the plan and on 1 to 10 devices. The price shown is for the first term only",
+        entityAValue: "Essential: $49.99 for 1 device, $69.99 for 5, for the first year. No renewal price given",
         entityBValue: "Not sold in the US. On its Middle East site, Plus for 1 device renews at $42.99 a year",
         winner: "tie",
       },
@@ -144,7 +144,7 @@ export const ESET_VS_KASPERSKY: Record<string, CompareContentOverride> = {
         "Requires separate purchases for VPN and password manager features":
           "No VPN in the Essential plan, and no password manager for new customers",
         "$49.99 annual cost is higher than Kaspersky entry tier":
-          "The price is for the first term only, and US phone support is closed at weekends",
+          "ESET's US plan page gives no renewal price, and US phone support is closed at weekends",
       },
       "Kaspersky Internet Security": {
         "99.8% malware detection rate (highest in 2025 AV-TEST)":
@@ -165,7 +165,7 @@ export const ESET_VS_KASPERSKY: Record<string, CompareContentOverride> = {
 
     faqAnswers: {
       "What is the price difference between ESET and Kaspersky?":
-        "There is no US price to compare, because Kaspersky can't be sold in the United States. ESET's US shop shows the price once you pick a plan and 1 to 10 devices, and says it is valid for the first term only. Look for the renewal price before you pay. Kaspersky's Middle East site lists renewal prices in dollars for one device, as of October 15, 2026: $29.99 a year for Standard, $42.99 for Plus and $48.99 for Premium. Its first year of Premium costs $40.99 there. Prices differ by country.",
+        "There is no US price to compare, because Kaspersky can't be sold in the United States. On December 31, 2026, ESET's US prices for one year were $49.99 for one device to $69.99 for five on Essential. Premium was on offer at $49.59 to $61.99 (regular price $79.99 to $99.99), so it cost less than Essential. Ultimate was on offer at $89.99 for five devices (regular price $179.99). ESET gives no renewal figure, so check it before you pay. Kaspersky's Middle East site lists renewal prices in dollars for one device, as of October 15, 2026: $29.99 a year for Standard, $42.99 for Plus and $48.99 for Premium. Its first year of Premium costs $40.99 there. Prices differ by country.",
       "Which antivirus is better for older computers with limited resources?":
         "The lab results favor Kaspersky slightly, but it can't be sold in the US. In AV-Comparatives' September 2026 test, it had an impact score of 3.3 and ESET 9.5. Lower is better, and both earned the top award, ADVANCED+. That test ran on a fast computer, so an old one may behave differently. ESET has a 30-day trial that needs no card, so you can try it on your own PC.",
       "Does Kaspersky include VPN and password manager without extra cost?":
@@ -179,14 +179,14 @@ export const ESET_VS_KASPERSKY: Record<string, CompareContentOverride> = {
       {
         question: "Is Kaspersky banned in the United States?",
         answer:
-          "Yes. Kaspersky may not sell its antivirus software in the United States, or to US persons, and may not send updates since September 29, 2024. New sales had to stop on July 20, 2024. The US Commerce Department says people who keep using it face no legal penalty, but take on the security risk themselves. It advises them to move to another product.",
+          "Yes. Kaspersky may not sell its antivirus software in the United States, or to US persons, and has not been allowed to send updates since September 29, 2024. New sales had to stop on July 20, 2024. The US Commerce Department says people who keep using it face no legal penalty, but take on the security risk themselves. It advises them to move to another product.",
       },
     ],
 
     sources: [
       { claim: "US Commerce Department: no Kaspersky sales from July 20, 2024, no updates or resale after September 29, 2024", url: BAN },
       { claim: "US Commerce Department: its reasons, no penalty for people who keep using Kaspersky, and its advice to switch", url: BAN_PRESS },
-      { claim: "ESET: plans, 1 to 10 devices, VPN from Premium, 30-day trial without a card", url: ESET_PLANS },
+      { claim: "ESET: plans and US prices for one year on December 31, 2026, 1 to 10 devices, VPN from Premium, 30-day trial without a card", url: ESET_PLANS },
       { claim: "ESET: the price is valid for the first term only", url: ESET_PRICE_NOTE },
       { claim: "ESET: ESET Internet Security is the Windows app of ESET HOME Security Essential; VPN from Premium", url: ESET_PORTAL },
       { claim: "ESET: sale of its password manager ended on October 21, 2025, with no replacement", url: ESET_PASSWORDS },
@@ -201,6 +201,6 @@ export const ESET_VS_KASPERSKY: Record<string, CompareContentOverride> = {
       { claim: "AV-Comparatives: attacks blocked and false alarms, July to October 2026 (tested: ESET HOME Security Essential and Kaspersky Premium)", url: AVC_REAL },
       { claim: "AV-Comparatives: impact on PC speed, September 2026 (the same two products)", url: AVC_SPEED },
     ],
-    retiredClaims: ["42 min", "68 min", "99.8%", "99.2%", "8-12%", "15-18%", "85-95 MB", "120-140 MB", "$49.99", "$39.99", "4-6 hour", "2-3 hour", "10% lower CPU"],
+    retiredClaims: ["42 min", "68 min", "99.8%", "99.2%", "8-12%", "15-18%", "85-95 MB", "120-140 MB", "$39.99", "4-6 hour", "2-3 hour", "10% lower CPU"],
   },
 };

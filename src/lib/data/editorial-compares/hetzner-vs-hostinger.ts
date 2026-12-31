@@ -64,7 +64,7 @@ export const HETZNER_VS_HOSTINGER = buildHostingerPage({
     "",
     "*Table: prices in December 2026, before tax and VAT. Hetzner's page opens in euros; the dollar prices beside them are its own. Hostinger is in US dollars.*",
   ],
-  body: `For the first two years, Hostinger costs less in both places. After that KVM 2 renews at $14.99 a month, against $10.59 at Hetzner in Europe, so a server you keep for many years there can end up cheaper at Hetzner.
+  body: `For the first two years, Hostinger costs less in both places. After that KVM 2 renews at $14.99 a month, against $10.59 at Hetzner in Europe, so over four years the 8 GB server there costs less at Hetzner: $508.32 against $570.72.
 
 ## Ease of use
 
@@ -88,7 +88,7 @@ In August 2019 someone got into a Hostinger server and, through it, a client dat
     {
       question: "Is Hetzner cheaper than Hostinger?",
       answer:
-        "In Europe, only over many years: 8 GB is €8.99 ($10.59) a month, while Hostinger's $8.79 becomes $14.99 after two years. On December 31, 2026, that Hetzner server could not be ordered. In the US, Hostinger is far cheaper: $8.79 against €62.99.",
+        "In Europe, not for the first two years, but over four, yes: 8 GB comes to $508.32 at Hetzner and $570.72 at Hostinger, because Hostinger's $8.79 a month becomes $14.99. On December 31, 2026, that Hetzner server could not be ordered. In the US, Hostinger is far cheaper: $8.79 against €62.99.",
     },
     {
       question: "Are Hetzner's cheap servers always available?",

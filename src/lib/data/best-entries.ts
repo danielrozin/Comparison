@@ -691,17 +691,17 @@ Passkeys — the FIDO2 standard that replaces passwords with on-device biometric
 
 ## How we evaluated them {#methodology}
 
-We scored each password manager on: **security architecture** (encryption standard, zero-knowledge model, third-party audit history), **UX and autofill reliability** (how seamlessly it fills on mobile and desktop browsers), **passkey support** (storage, sync across devices, cross-platform portability), **family and sharing features** (vault sharing, emergency access, family plans), and **value** (free tier usefulness, cost versus features, breach history). We disqualified any product with an unresolved confirmed breach of vault data.
+We compared each maker's own pages on security, passkeys, sharing, plans and price. We haven't tested the apps ourselves. Security incidents are listed under each product, and the order is our own view.
 
 ## The 6 best password managers, ranked {#the-list}
 
 ### 1. 1Password {#1password}
 
-**Best for:** Individuals and families who want the most polished password manager experience available. **Price:** $3.99 a month for one person and $5.99 a month for families (5 people), both billed yearly. **Free tier:** none, only a 14-day trial.
+**Best for:** People who want a Secret Key on top of their password, and Travel Mode. **Price:** $3.99 a month for one person and $5.99 a month for families (5 people), both billed yearly. **Free tier:** none, only a 14-day trial.
 
-**Why it wins:** 1Password has consistently led the category on UX. The browser extensions autofill reliably across edge-case websites that trip up competitors. The Watchtower feature flags reused passwords, weak passwords, and compromised credentials in real time. The Travel Mode feature — which lets you temporarily hide selected vaults when crossing borders — is a genuinely unique security feature no competitor offers. The families plan costs $71.88 a year for five people. In November 2026, 1Password said an attacker who got into an employee's GitHub account ran code on its live service, and copied source code and account records of some customers, such as names and email addresses. It says vault contents were not accessed. Passkey sync works across iOS, Android, macOS, and Windows and was among the first to launch passkey import from browsers.
+**Why it wins:** The Watchtower feature flags reused passwords, weak passwords, and compromised credentials in real time. The Travel Mode feature — which lets you temporarily hide selected vaults when crossing borders — is rare among password managers. The families plan costs $71.88 a year for five people. In November 2026, 1Password said an attacker who got into an employee's GitHub account ran code on its live service, and copied source code and account records of some customers, such as names and email addresses. It says vault contents were not accessed. Passkey sync works across iOS, Android, macOS, and Windows.
 
-**Pros:** Best-in-class autofill UX; Travel Mode for border crossings; excellent family plan value; passkey sync; a Secret Key that a new device needs as well as your password. **Cons:** No free plan; no emergency contact who can ask for access; costs more than twice as much as Bitwarden Premium; account records of some customers were copied in November 2026.
+**Pros:** Travel Mode for border crossings; Watchtower warnings; passkey sync; a Secret Key that a new device needs as well as your password. **Cons:** No free plan; no emergency contact who can ask for access; costs more than twice as much as Bitwarden Premium; account records of some customers were copied in November 2026.
 
 **Pricing:** $47.88 a year for one person, $71.88 a year for families of 5. New customers who pay yearly on 1Password's website pay $2.99 and $4.49 a month for the first 12 months.
 
@@ -713,7 +713,7 @@ We scored each password manager on: **security architecture** (encryption standa
 
 **Why it wins:** Bitwarden is the most transparent password manager available — all client and server code is open source, with several outside tests listed for 2025, by Cure53 and ETH Zurich among others, and the self-hosting option means you can run your own vault server if you don't trust Bitwarden's cloud. The free tier is genuinely unlimited: no device cap, no password cap. Premium costs $19.80 a year and adds a built-in authenticator for login codes, 5 GB for files, emergency access and reports on weak, reused and exposed passwords. In April 2026, a harmful copy of Bitwarden's command-line tool, version 2026.4.0, was handed out through npm for about an hour and a half. Bitwarden says it found no evidence that vault data was accessed.
 
-**Pros:** Open source (auditable); unlimited free tier across all devices; Premium costs $19.80 a year; self-hosting option; SOC 2 Type 2 and ISO 27001; passkeys on every plan. **Cons:** UI is functional but less polished than 1Password or Dashlane; autofill can fail on unusual form implementations; most vault reports need Premium; without internet you can read your vault but not change it.
+**Pros:** Open source (auditable); unlimited free tier across all devices; Premium costs $19.80 a year; self-hosting option; SOC 2 Type 2 and ISO 27001; passkeys on every plan. **Cons:** Most vault reports need Premium; without internet you can read your vault but not change it.
 
 **Pricing:** Free, $19.80 a year for Premium, $47.88 a year for Families (up to 6 people), before tax.
 
@@ -725,7 +725,7 @@ We scored each password manager on: **security architecture** (encryption standa
 
 **Why it wins:** Dashlane's differentiation in 2026 is its security layer beyond vault storage. Phishing alerts flag suspicious login page redirects in real time before you enter credentials. Dark web monitoring scans breach databases for your email addresses and alerts you with the specific breach, credential type, and recommended action. The Password Health score gives a single number for your overall credential hygiene, updated dynamically. In a brute force attack that began on May 31, 2026, the encrypted vaults of fewer than 20 Dashlane personal users were copied. Dashlane says a vault can't be opened without the Master Password, and that it found no evidence that its own systems were affected.
 
-**Pros:** Best real-time phishing protection; dark web monitoring included; the Hotspot Shield VPN is included with Premium; Friends & Family covers 10 people. **Cons:** No free plan and no monthly billing; costs more than 1Password; encrypted vaults of fewer than 20 personal users were copied in 2026; no Windows app; no emergency contact.
+**Pros:** Phishing alerts; dark web monitoring included; the Hotspot Shield VPN is included with Premium; Friends & Family covers 10 people. **Cons:** No free plan and no monthly billing; costs more than 1Password; encrypted vaults of fewer than 20 personal users were copied in 2026; no Windows app; no emergency contact.
 
 **Pricing:** $64.99 a year for Premium and $97.90 a year for Friends & Family (up to 10 people), in the US App Store.
 
@@ -735,7 +735,7 @@ We scored each password manager on: **security architecture** (encryption standa
 
 **Best for:** Users in regulated industries who need a password manager with SOC2 Type 2, FedRAMP, and HIPAA compliance documentation. **Price:** $4.87/mo individual (annual). **Free tier:** Extremely limited.
 
-**Why it wins:** Keeper's business is selling to enterprises that need compliance documentation — SOC2 Type 2, ISO 27001, FedRAMP Authorized, HIPAA Business Associate Agreement. The individual tier inherits the same underlying architecture. BreachWatch (dark web monitoring) is Keeper's consumer differentiator. The Vault-outside-the-Vault zero-knowledge model means even Keeper's own infrastructure cannot access your encrypted vault. For individual users who work in finance, healthcare, or legal and want their personal password manager to match their employer's compliance standards, Keeper is the clearest fit.
+**Why it wins:** Keeper's business is selling to enterprises that need compliance documentation — SOC2 Type 2, ISO 27001, FedRAMP Authorized, HIPAA Business Associate Agreement. The individual tier inherits the same underlying architecture. BreachWatch (dark web monitoring) is Keeper's consumer differentiator. Keeper says it can't read your vault. For individual users who work in finance, healthcare, or legal and want their personal password manager to match their employer's compliance standards, Keeper is the clearest fit.
 
 **Pros:** Best compliance coverage (FedRAMP, HIPAA, SOC2 Type 2); zero-knowledge architecture; BreachWatch dark web monitoring; strong biometric support; secure file storage included. **Cons:** Most expensive family plan in the guide ($10.99/mo); free tier is almost non-functional for daily use; less polished browser extension autofill compared to 1Password; less intuitive UX for non-technical users.
 
@@ -745,11 +745,11 @@ We scored each password manager on: **security architecture** (encryption standa
 
 ### 5. NordPass {#nordpass}
 
-**Best for:** Users who want the simplest possible onboarding and day-to-day experience, especially coming from a NordVPN subscription bundle. **Price:** $1.99 a month for 1 year ($23.88), then $35.88 a year. **Free tier:** Unlimited passwords, logged in on 1 device at a time.
+**Best for:** People who want a free plan with desktop apps, or who already get it with a NordVPN plan. **Price:** $1.99 a month for 1 year ($23.88), then $35.88 a year. **Free tier:** Unlimited passwords, logged in on 1 device at a time.
 
-**Why it wins:** NordPass uses the XChaCha20 encryption algorithm — newer than the AES-256-GCM standard used by most competitors, and considered cryptographically equivalent with marginally better performance on devices without hardware AES acceleration. The UX is cleaner and more minimal than Bitwarden or 1Password. The NordPass + NordVPN bundle significantly lowers the effective cost for users who want both services. The data breach scanner needs Premium or Family. For a first-time password manager user who finds 1Password complex or Bitwarden too spartan, NordPass offers the gentlest learning curve.
+**Why it wins:** NordPass uses the XChaCha20 encryption algorithm — newer than the AES-256-GCM standard used by most competitors, and considered cryptographically equivalent with marginally better performance on devices without hardware AES acceleration. The NordPass + NordVPN bundle significantly lowers the effective cost for users who want both services. The data breach scanner needs Premium or Family.
 
-**Pros:** Simplest UX in category; XChaCha20 encryption; breach scanner and Emergency Access on Premium and Family; included in NordVPN's Complete and Prime plans; tested by Cure53 in 2026 (the result isn't in its article). **Cons:** Free tier limited to 1 device at a time (annoying if you use phone + laptop); sharing and breach alerts need a paid plan; advertised prices are for the first term; the code isn't open source; Nord Security parent company also owns Surfshark (consolidation concern for some).
+**Pros:** Free plan with unlimited passwords; XChaCha20 encryption; breach scanner and Emergency Access on Premium and Family; included in NordVPN's Complete and Prime plans; tested by Cure53 in 2026 (the result isn't in its article). **Cons:** Free tier limited to 1 device at a time (annoying if you use phone + laptop); sharing and breach alerts need a paid plan; advertised prices are for the first term; the code isn't open source; Nord Security parent company also owns Surfshark (consolidation concern for some).
 
 **Pricing:** Free (1 device at a time). Premium $23.88 and Family (6 people) $44.28 for the first year, then $35.88 and $71.88 a year.
 
@@ -767,15 +767,15 @@ We scored each password manager on: **security architecture** (encryption standa
 
 ## Decision guide: which password manager should you choose? {#decision-guide}
 
-**Best for most individuals:** **1Password** if budget isn't a concern — the UX is genuinely best-in-class. **Bitwarden** if you want an audited, open-source manager free or nearly free. Both are correct answers depending on what you value more: polish or transparency.
+**Best for most individuals:** **Bitwarden** if you want an open-source manager that is free or nearly free. **1Password** if you will use its Secret Key, Watchtower and Travel Mode.
 
-**Best for families:** **Bitwarden Families** costs the least of the plans we have current prices for: $47.88 a year for up to 6 people. LastPass Families is $48 for 6, 1Password Families $71.88 for 5, and Dashlane Friends & Family $97.90 for up to 10 in the US App Store.
+**Best for families:** **Bitwarden Families** costs the least after the first year of the plans we have current prices for: $47.88 a year for up to 6 people. NordPass Family is $44.28 for the first year, then $71.88, for 6. LastPass Families is $48 for 6, 1Password Families $71.88 for 5, and Dashlane Friends & Family $97.90 for up to 10 in the US App Store.
 
 **Best free option:** **Bitwarden** — unlimited passwords, unlimited devices, open source, audited, and no meaningful restrictions on the free tier. ProtonPass (not in this guide) is a credible runner-up if you already use Proton services.
 
 **Best for enterprise or compliance requirements:** **Keeper** — the compliance documentation depth (FedRAMP, HIPAA, SOC2 Type 2) is unmatched by individual-focused products.
 
-**Best for beginners:** **NordPass** — the simplest onboarding, the cleanest UI, and the lowest learning curve of any option in this guide.
+**Best for beginners:** **Bitwarden** or **NordPass**. Both have a free plan with no end date, so you can learn without paying.
 
 ## Frequently asked questions {#faq}
 
@@ -797,7 +797,7 @@ Bitwarden's free plan has no limit on passwords or devices. NordPass's free plan
 
 **Should I use the built-in browser password manager?**
 
-Browser built-ins (Chrome, Safari, Firefox, Edge password managers) are fine for casual use and better than nothing. They lack: cross-browser sync, passkey portability, vault sharing, emergency access, breach monitoring, and encrypted file storage. If you use one browser on one device and don't need sharing or advanced features, a browser manager is acceptable. For anyone who uses multiple browsers, devices, or wants sharing and monitoring, a dedicated manager is worth the switch.
+Browser built-ins (Chrome, Safari, Firefox, Edge password managers) are fine for casual use and better than nothing. A separate manager suits you better if you use several browsers, or want an emergency contact or file storage.
 
 ---
 
@@ -1604,7 +1604,7 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
     slug: "password-managers-2026",
     title: "Best Password Managers 2026: 6 Top Picks for Security & Ease | aversusb.net",
     description:
-      "Compare the 6 best password managers of 2026 — 1Password, Bitwarden, Dashlane, Keeper, NordPass compared on security, UX, and price. Updated December 2026.",
+      "Compare the 6 best password managers of 2026 — 1Password, Bitwarden, Dashlane, Keeper, NordPass, LastPass compared on security, plans and price. Updated December 2026.",
     h1: "Best Password Managers 2026: 6 Top Picks",
     authorName: "Daniel Rozin",
     authorUrl: "/authors/daniel-rozin",
@@ -1639,7 +1639,7 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
       },
       {
         q: "Should I use the built-in browser password manager?",
-        a: "Browser built-ins are fine for casual use and better than nothing. They lack: cross-browser sync, passkey portability, vault sharing, emergency access, breach monitoring, and encrypted file storage. For anyone who uses multiple browsers, devices, or wants sharing and monitoring, a dedicated manager is worth the switch.",
+        a: "Browser built-ins are fine for casual use and better than nothing. A separate manager suits you better if you use several browsers, or want an emergency contact or file storage.",
       },
     ],
   },

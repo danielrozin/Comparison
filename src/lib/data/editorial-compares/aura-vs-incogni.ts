@@ -118,7 +118,7 @@ const FAQS = [
   {
     question: "Is Aura or Incogni cheaper?",
     answer:
-      "Incogni, on list price. Incogni Standard is $7.99 a month billed annually, or $95.88 a year. Aura Individual is $12 a month billed annually or $15 billed monthly, and it includes identity theft insurance, credit monitoring and device security as well as data removal. Prices are for the United States as of December 2026.",
+      "Incogni, if you pay for a year. Incogni Standard is $7.99 a month billed annually, or $95.88 a year. Aura Individual is $12 a month billed annually or $15 billed monthly, and it includes identity theft insurance, credit monitoring and device security as well as data removal. Paid month by month, Aura Individual is slightly cheaper, at $15 against $15.98. Prices are for the United States as of December 2026.",
   },
   {
     question: "Does Aura remove data from data brokers like Incogni does?",
@@ -177,7 +177,7 @@ const BUILT = buildEditorialComparison({
       ],
       cons: [
         "Individual is $12 a month billed annually, against $7.99 for Incogni Standard",
-        "Individual is $15 a month on monthly billing",
+        "Paying monthly costs more: $15 a month instead of $12",
         "Money-back guarantee covers annual plans only",
       ],
       bestFor: null,

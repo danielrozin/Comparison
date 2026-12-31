@@ -78,7 +78,7 @@ export const DASHLANE_VS_NORDVPN: Record<string, CompareContentOverride> = {
         label: "Login Codes (2FA)",
         entityAValue: "Can store the codes for your other accounts",
         entityBValue: "Not part of the VPN app",
-        winner: "a",
+        winner: "tie",
       },
       "Security Audit Frequency": {
         label: "Outside Checks",

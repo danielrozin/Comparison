@@ -5,7 +5,7 @@
 // with older prices. LifeLock Select with 5 devices is now Select Plus with 10, and its
 // identity cover was overstated. McAfee's top cover is $2M (McAfee+ Ultimate), not $1M.
 // McAfee's site fills in its prices by script: the plan prices below were read on
-// December 9, 2026 (see best-antivirus-blog.ts). Its free trial terms, read Dec 27-31, name
+// December 31, 2026 (see best-antivirus-blog.ts). Its free trial terms, read Dec 27-31, name
 // a renewal price of $109.99. Check the live price before publishing.
 // Norton, read in a browser on Dec 31: the AntiVirus Plus and LifeLock Advantage pages show the
 // first-year prices used here; the checkout matched for Ultimate Plus, the one tried. The overview (/products) and the
@@ -36,7 +36,7 @@ export const MCAFEE_VS_NORTON: Record<string, CompareContentOverride> = {
     metaDescription:
       "Norton 360 or McAfee Total Protection? Lab tests from fall 2026, first-year and renewal prices, VPN, devices and identity cover compared.",
     shortAnswer:
-      "Norton 360 and McAfee Total Protection both scored 18 out of 18 in AV-TEST's September and October 2026 test, so go by price and extras. Norton has the cheaper way in, at $59.99 a year for one device after a $29.99 first year, and the higher identity cover. McAfee costs less if you have many devices: McAfee+ Premium covers an unlimited number for $149.99 a year, after a $49.99 first year.",
+      "Norton 360 and McAfee Total Protection both scored 18 out of 18 in AV-TEST's September and October 2026 test, so go by price and extras. For one device, both cost $29.99 in the first year. After that Norton is cheaper, at $59.99 a year against $89.99. Norton also has the higher identity cover. McAfee costs less if you have many devices: McAfee+ Premium covers an unlimited number for $149.99 a year, after a $49.99 first year.",
     verdict:
       "Choose Norton 360 if you want a VPN without a data limit, cloud backup for Windows and parental control in one plan, or identity cover of up to $3 million with LifeLock Ultimate Plus. Choose McAfee if you have a house full of devices, or if speed matters most: it had the lowest impact of 20 products in AV-Comparatives' September 2026 test. With both, look at the renewal price, because the first year is an offer.",
     quickAnswerWinnerName: null,
@@ -51,7 +51,7 @@ export const MCAFEE_VS_NORTON: Record<string, CompareContentOverride> = {
       "Annual Price (Single Device)": {
         label: "Lowest Yearly Price",
         entityAValue: "AntiVirus Plus, 1 device: $59.99 a year, first year $29.99",
-        entityBValue: "Total Protection Essential, 5 devices: $119.99 a year, first year $39.99",
+        entityBValue: "Total Protection Basic, 1 device: $89.99 a year, first year $29.99",
         winner: "a",
       },
       "System Performance Impact": {
@@ -148,8 +148,8 @@ export const MCAFEE_VS_NORTON: Record<string, CompareContentOverride> = {
           "Unlimited devices on McAfee+ Premium, at $149.99 a year after a $49.99 first year",
         "100% malware detection in AV-TEST's March–April 2026 test":
           "18 out of 18 points at AV-TEST (September and October 2026)",
-        "Comprehensive identity recovery assistance program": "McAfee+ plans help you remove your details from sites that sell them",
-        "Unlimited VPN (requires auto-renewal on Plus and Premium)": "VPN and password manager in the basic plan",
+        "Comprehensive identity recovery assistance program": "McAfee+ Advanced removes your details from sites that sell them",
+        "Unlimited VPN (requires auto-renewal on Plus and Premium)": "VPN and password manager in Total Protection",
         "Simple, intuitive dashboard interface for beginners": "Guided tour and a score that tells you what to do next",
         "Basic plan renews at $84.99/year after a $29.99 first year":
           "Prices rise steeply: Total Protection Essential goes from $39.99 in the first year to $119.99",
@@ -164,7 +164,7 @@ export const MCAFEE_VS_NORTON: Record<string, CompareContentOverride> = {
       "Which antivirus is better, Norton or McAfee?":
         "Neither is clearly better at stopping malware. Both scored 18 out of 18 at AV-TEST in September and October 2026. In AV-Comparatives' July to October test, Norton blocked 100% of 400 attacks and McAfee 99.0%, with 5 and 2 false alarms. Norton's higher plans offer more identity cover, and McAfee costs less for many devices.",
       "How do Norton and McAfee compare on price?":
-        "Norton AntiVirus Plus costs $59.99 a year for one device, after a first year at $29.99. McAfee Total Protection Essential costs $119.99 a year for five devices, after a first year at $39.99. For five devices at Norton, 360 Deluxe costs $124.99 a year, after a first year at $49.99.",
+        "Norton AntiVirus Plus costs $59.99 a year for one device, after a first year at $29.99. McAfee Total Protection Basic costs $89.99 a year for one device, also after a first year at $29.99, and Total Protection Essential $119.99 a year for five devices, after a first year at $39.99. For five devices at Norton, 360 Deluxe costs $124.99 a year, after a first year at $49.99.",
       "Is McAfee or Norton better for antivirus protection?":
         "They are close. AV-TEST gave both the full 18 points in September and October 2026, and both earned AV-Comparatives' ADVANCED+ award for July to October. Norton blocked all 400 attacks in that test and McAfee blocked 396. McAfee raised 2 false alarms and Norton 5. Choose by price, number of devices and extras.",
       "Do I need McAfee or Norton if I have Windows Defender?":
@@ -172,7 +172,7 @@ export const MCAFEE_VS_NORTON: Record<string, CompareContentOverride> = {
       "What is LifeLock and is it included with Norton?":
         "LifeLock is the identity theft protection service of Gen, Norton's owner. It isn't in AntiVirus Plus, 360 Standard or 360 Deluxe. It comes with the plans named Norton 360 with LifeLock. Select Plus costs $199.99 a year after a $99.99 first year, covers 10 devices, watches one credit bureau and pays back up to $25,000 in stolen funds. Advantage costs $269.99 a year and pays back up to $100,000. Ultimate Plus costs $369.99 a year, watches three bureaus and covers up to $3 million in total.",
       "How much does Norton or McAfee cost per year?":
-        "Norton, after the first year: AntiVirus Plus $59.99 (1 device), 360 Standard $99.99 (3 devices), 360 Deluxe $124.99 (5 devices) and 360 with LifeLock Select Plus $199.99 (10 devices). The first year costs $29.99, $39.99, $49.99 and $99.99. Norton's own pages disagree on the first year: on December 31, 2026, its product overview listed the same four plans at $59.99, $94.99, $119.99 and $189.99, so look for the lower price at the checkout. McAfee, after the first year: Total Protection Essential $119.99 (5 devices), McAfee+ Premium $149.99 and McAfee+ Advanced $199.99 (both unlimited devices, for one person). The first year costs $39.99, $49.99 and $89.99. We read McAfee's plan prices on December 9, 2026. Its free trial terms name $109.99 a year after the first term, so check the renewal price at the checkout.",
+        "Norton, after the first year: AntiVirus Plus $59.99 (1 device), 360 Standard $99.99 (3 devices), 360 Deluxe $124.99 (5 devices) and 360 with LifeLock Select Plus $199.99 (10 devices). The first year costs $29.99, $39.99, $49.99 and $99.99. Norton's own pages disagree on the first year: on December 31, 2026, its product overview listed the same four plans at $59.99, $94.99, $119.99 and $189.99, so look for the lower price at the checkout. McAfee, after the first year: Total Protection Basic $89.99 (1 device), Total Protection Essential $119.99 (5 devices), McAfee+ Premium $149.99 and McAfee+ Advanced $199.99 (both unlimited devices, for one person). The first year costs $29.99, $39.99, $49.99 and $89.99. We read McAfee's plan prices on December 31, 2026. Its free trial terms name $109.99 a year after the first term, so check the renewal price at the checkout.",
       "Does McAfee or Norton slow down my computer?":
         "A little, and McAfee less. In AV-Comparatives' September 2026 test, McAfee had an impact score of 3.1, the lowest of 20 products, and Norton 4.9. Lower is better, and both earned the ADVANCED+ award. AV-TEST gave both 6 out of 6 for performance in September and October 2026.",
     },
@@ -181,7 +181,7 @@ export const MCAFEE_VS_NORTON: Record<string, CompareContentOverride> = {
       "McAfee and Norton are two of the oldest and most recognized names in consumer cybersecurity software, both with roots in the early antivirus era of the 1990s. In 2026, both have reinvented themselves as comprehensive digital security platforms extending well beyond antivirus protection.":
         "McAfee and Norton are two of the best-known names in home security software. Both now sell much more than antivirus: a VPN, a password manager, alerts when your details leak and, on the higher plans, identity theft cover.",
       "McAfee, sold by Intel Security to a private equity consortium in 2017 and relaunched as an independent company, went through significant restructuring including separating its enterprise business (now Trellix) from its consumer business. McAfee's 2026 consumer product suite centers on McAfee Total Protection ($39.99/year for 1 device, $49.99 for 5 devices, $69.99 for unlimited devices), which bundles: real-time antivirus and malware protection, web protection (phishing/dangerous site blocking), VPN (unlimited data on premium tiers), identity monitoring (dark web email/SSN monitoring), a password manager, and McAfee's Identity Theft Protection plan with $1M identity restoration coverage. McAfee consistently earns 99%+ detection rates in AV-TEST and AV-Comparatives independent lab tests. Its AI-powered threat detection, introduced in 2024, improves zero-day detection accuracy. McAfee's cross-platform support includes Windows, Mac, Android, and iOS.":
-        "McAfee: The basic plan is Total Protection. It scans for viruses, and adds a VPN, a password manager, a scam detector and alerts about leaked details. The Essential version covers five devices for $119.99 a year, after a first year at $39.99. McAfee+ is the bigger version. For one person and unlimited devices, Premium costs $149.99 a year and Advanced $199.99, after first years at $49.99 and $89.99. Advanced adds credit monitoring at one bureau, removal of your details from sites that sell them, and identity theft cover of up to $1 million. Ultimate raises that cover to $2 million. McAfee doesn't offer the cover in New York.",
+        "McAfee: The smaller plans are called Total Protection. It scans for viruses, and adds a VPN, a password manager, a scam detector and alerts about leaked details. Basic covers one device for $89.99 a year, after a first year at $29.99. The Essential version covers five devices for $119.99 a year, after a first year at $39.99. McAfee+ is the bigger version. For one person and unlimited devices, Premium costs $149.99 a year and Advanced $199.99, after first years at $49.99 and $89.99. Advanced adds credit monitoring at one bureau, removal of your details from sites that sell them, and identity theft cover of up to $1 million. Ultimate raises that cover to $2 million. McAfee doesn't offer the cover in New York.",
       "Norton (now part of Gen Digital, which also owns Avast, AVG, CCleaner, and Avira) offers Norton 360, its flagship product line. Norton 360 Standard ($29.99/year for 1 device), Deluxe ($49.99/year for 5 devices), and Select + LifeLock ($99.99/year for 5 devices, includes credit monitoring) each add layers of protection. Norton's differentiation includes: SONAR behavioral detection engine for identifying new threats by behavior rather than signature, Norton Password Manager, SafeCam (PC webcam protection against unauthorized access), Norton Secure VPN (unlimited data on 360 Deluxe+), and Dark Web Monitoring. Norton's LifeLock integration in its Select tier provides credit monitoring, SSN alerts, and identity theft insurance with $1M stolen funds reimbursement — making it one of the more comprehensive identity protection bundles in consumer security.":
         "Norton: It belongs to Gen, which also owns Avast, AVG and LifeLock. AntiVirus Plus covers one device for $59.99 a year. Norton 360 Standard covers three for $99.99, and Deluxe five for $124.99. The first year costs $29.99, $39.99 and $49.99. Every plan has a password manager and a firewall. The 360 plans add a VPN without a data limit and dark web monitoring, and Deluxe adds 50 GB of backup for Windows and parental control. The plans with LifeLock add identity protection: Select Plus covers 10 devices, watches one credit bureau and pays back up to $25,000 in stolen funds, for $199.99 a year after a $99.99 first year.",
       "Performance impact is a practical consideration for both: AV-TEST's 2025 performance benchmarks show both McAfee and Norton have reduced system impact substantially from earlier versions, though both still carry measurable overhead during scans — lighter than legacy versions but heavier than Microsoft Defender (Windows' built-in option). Both run acceptably on modern hardware.":
@@ -196,7 +196,7 @@ export const MCAFEE_VS_NORTON: Record<string, CompareContentOverride> = {
       { claim: "Norton: devices, backup, refunds within 60 days, what LifeLock Select Plus includes, and the higher first-year prices", url: NORTON_PRODUCTS },
       { claim: "Norton: 360 with LifeLock Ultimate Plus, its cover of up to $3 million, and the Advantage plan", url: NORTON_ULTIMATE },
       { claim: "Norton: no VPN data limit on 360 plans, password manager on all plans, support by chat and phone", url: NORTON_360 },
-      { claim: "McAfee: what Total Protection includes, support, refunds, no identity cover in New York; plan prices as read on December 9, 2026", url: MCAFEE_PLAN },
+      { claim: "McAfee: what Total Protection includes, support, refunds, no identity cover in New York; plan prices as read on December 31, 2026", url: MCAFEE_PLAN },
       { claim: "McAfee: McAfee+ Premium, Advanced and Ultimate, unlimited devices, identity cover of $1 million and $2 million, trial terms", url: MCAFEE_DEALS },
       { claim: "McAfee: VPN on phones, and what the free phone app does", url: "https://www.mcafee.com/en-us/antivirus/mobile.html" },
       { claim: "AV-TEST: 18 of 18 points for Norton, McAfee and Microsoft Defender, September and October 2026", url: AVTEST },

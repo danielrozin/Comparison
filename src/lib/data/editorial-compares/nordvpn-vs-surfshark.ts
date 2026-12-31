@@ -119,7 +119,7 @@ const BUILT = buildEditorialComparison({
       ],
       cons: [
         "Smaller network: 4,500+ servers in 100 countries",
-        "Trial needs payment details and covers 3 devices",
+        "Trial covers only 3 devices",
         "No clear figure for the renewal price",
       ],
       bestFor: "Households with many devices on a budget",
@@ -135,12 +135,12 @@ const BUILT = buildEditorialComparison({
       pros: [
         "Larger network: 6,700+ servers in 150 countries",
         "SmartPlay for streaming while you travel",
-        "1-year and monthly plans listed",
+        "Cheaper month to month: $14.99, against $18.95",
       ],
       cons: [
         "10-device limit",
-        "Costs more: $2.99 a month on 2 years",
-        "Basic renews at $139.08 a year",
+        "Costs more: $2.99 a month on 2 years, and Basic renews at $139.08 a year",
+        "Free trial only on Prime plans, in some countries",
       ],
       bestFor: "The widest choice of servers and countries",
     },
@@ -164,7 +164,7 @@ const BUILT = buildEditorialComparison({
     {
       question: "Is Surfshark cheaper than NordVPN?",
       answer:
-        "Yes. In December 2026, Surfshark Starter costs $2.09 a month on the 2-year plan ($56.43 for the first 27 months), and NordVPN Basic costs $2.99 a month ($80.73 for the first 27 months). NordVPN Basic then renews at $139.08 a year.",
+        "Yes on 1- and 2-year plans. In December 2026, Surfshark Starter costs $2.09 a month on the 2-year plan ($56.43 for the first 27 months), and NordVPN Basic costs $2.99 a month ($80.73 for the first 27 months). NordVPN Basic then renews at $139.08 a year. Month to month, NordVPN is cheaper: $14.99 against $18.95.",
     },
     {
       question: "How many devices can I use with Surfshark and NordVPN?",

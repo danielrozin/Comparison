@@ -125,7 +125,7 @@ const BUILT = buildEditorialComparison({
       pros: [
         "Free plan for 1 device",
         "20,000+ servers in 149 countries",
-        "10 devices on VPN Plus",
+        "No-logs policy reviewed every year, with full reports published",
       ],
       cons: [
         "VPN Plus costs more: $3.49 a month on 2 years",

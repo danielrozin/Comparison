@@ -147,6 +147,7 @@ If you install Norton, McAfee or Bitdefender, Microsoft says Defender Antivirus 
 | Norton 360 Standard | 3 | $39.99 | $99.99/yr renewal |
 | Norton 360 Deluxe | 5 | $49.99 | $124.99/yr renewal |
 | Norton 360 with LifeLock Select Plus | 10 | $99.99 | $199.99/yr renewal |
+| McAfee Total Protection Basic | 1 | $29.99 | renews at $89.99/yr |
 | McAfee Total Protection Essential | 5 | $39.99 | renews at $119.99/yr |
 | McAfee+ Premium (Individual) | Unlimited | $49.99 | renews at $149.99/yr |
 | McAfee+ Advanced (Individual) | Unlimited | $89.99 | renews at $199.99/yr |
@@ -155,7 +156,7 @@ If you install Norton, McAfee or Bitdefender, Microsoft says Defender Antivirus 
 | Bitdefender Premium Security | 5 | $79.99 | $129.99 list |
 | Bitdefender Ultimate Security | 5 | $89.99 | $159.99 list |
 
-*Table: US prices shown on norton.com, mcafee.com and bitdefender.com as of December 9, 2026 (Norton and Bitdefender: December 31, 2026). Bitdefender shows a crossed-out list price and says its prices are for the first year; check the renewal price at checkout. Prices exclude sales tax and change often.*
+*Table: US prices shown on norton.com, mcafee.com and bitdefender.com as of December 31, 2026. Bitdefender shows a crossed-out list price and says its prices are for the first year; check the renewal price at checkout. Prices exclude sales tax and change often.*
 
 Norton's own pages disagree on the first year. On December 31, 2026, its [AntiVirus Plus page](${NORTON_AV}) showed the prices above, while its [product overview](${NORTON_PRODUCTS}) listed the same four plans at $59.99, $94.99, $119.99 and $189.99, so look for the lower price at the checkout.
 

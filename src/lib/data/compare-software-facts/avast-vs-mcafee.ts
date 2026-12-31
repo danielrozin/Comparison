@@ -5,7 +5,7 @@
 // tiers. The page also said Avast offers no phone help without Premium and McAfee gives it to free
 // users, and that McAfee puts identity theft cover on every plan: it starts with McAfee+ Advanced.
 // Added: the FTC's 2024 order over the sale of Avast users' browsing data.
-// McAfee's site fills in its prices by script: the plan prices were read on December 9, 2026
+// McAfee's site fills in its prices by script: the plan prices were read in a browser on December 31, 2026
 // (see best-antivirus-blog.ts). Check the live price before publishing.
 
 import type { CompareContentOverride } from "@/lib/data/compare-content-overrides";
@@ -57,7 +57,7 @@ export const AVAST_VS_MCAFEE: Record<string, CompareContentOverride> = {
       "Annual Price (US, Basic)": {
         label: "Yearly Price of the Basic Paid Plan",
         entityAValue: "Premium Security, 1 computer and 1 phone: $79.99 a year, first year $49.08",
-        entityBValue: "Total Protection Essential, 5 devices: $119.99 a year, first year $39.99",
+        entityBValue: "Total Protection Basic, 1 device: $89.99 a year, first year $29.99",
         winner: "tie",
       },
       "System Performance Impact": {
@@ -164,7 +164,7 @@ export const AVAST_VS_MCAFEE: Record<string, CompareContentOverride> = {
       "Does Avast or McAfee include identity theft protection?":
         "McAfee's plans include alerts when your details turn up in a leak. Cover for your losses starts with McAfee+ Advanced, at up to $1 million, and McAfee+ Ultimate raises it to $2 million. It isn't available in New York. Avast sells identity protection as a separate product, Secure Identity, for $109.99 a year after a first year at $89.88.",
       "How much cheaper is Avast than McAfee?":
-        "For one computer, Avast is $40 a year cheaper after the first year. Avast Premium Security costs $79.99 a year for one computer and one phone, and McAfee Total Protection Essential $119.99 for five devices. In the first year McAfee is cheaper, at $39.99 against $49.08. Avast also has free antivirus. We read McAfee's plan prices on December 9, 2026. Its free trial terms name $109.99 a year after the first term, so check the renewal price at the checkout.",
+        "For one computer, Avast is $10 a year cheaper after the first year. Avast Premium Security costs $79.99 a year for one computer and one phone, and McAfee Total Protection Basic $89.99 for one device. In the first year McAfee is cheaper, at $29.99 against $49.08. For five devices, McAfee Total Protection Essential costs $119.99 a year, after $39.99. Avast also has free antivirus. We read McAfee's plan prices on December 31, 2026. Its free trial terms name $109.99 a year after the first term, so check the renewal price at the checkout.",
       "Can I call customer support on a free plan?":
         "Not with Avast's free version: its standard support is for paying customers. Free users can buy Avast Expert Care, a yearly plan with help in English by phone or chat, day and night. McAfee says its customer support is free by phone, chat or online, but on a computer its full antivirus is only free for a 30-day trial.",
       "Which has better malware detection accuracy?":
@@ -188,7 +188,7 @@ export const AVAST_VS_MCAFEE: Record<string, CompareContentOverride> = {
       { claim: "Avast: free antivirus; prices of Premium Security, Ultimate and Secure Identity for the first year and after; refunds", url: AVAST_STORE },
       { claim: "Avast: support for paying customers, and Expert Care for free users", url: AVAST_CARE },
       { claim: "FTC: final order against Avast, $16.5 million, June 27, 2024", url: FTC },
-      { claim: "McAfee: what Total Protection includes, support, refunds, no identity cover in New York; plan prices as read on December 9, 2026", url: MCAFEE_PLAN },
+      { claim: "McAfee: what Total Protection includes, support, refunds, no identity cover in New York; plan prices as read on December 31, 2026", url: MCAFEE_PLAN },
       { claim: "McAfee: McAfee+ plans, unlimited devices, identity cover of $1 million and $2 million, trial terms", url: MCAFEE_DEALS },
       { claim: "McAfee: what the free phone app does", url: MCAFEE_MOBILE },
       { claim: "McAfee: free one-off scanner for computers", url: "https://www.mcafee.com/learn/how-to-run-a-virus-scan/" },
@@ -200,6 +200,6 @@ export const AVAST_VS_MCAFEE: Record<string, CompareContentOverride> = {
       { claim: "Norton, Avast and AVG are brands of Gen", url: GEN_BRANDS },
       { claim: "McAfee's owners since March 1, 2022", url: PERMIRA },
     ],
-    retiredClaims: ["98.3%", "96.8%", "$59.99", "$89.99", "$179.99", "200 MB", "250 MB", "3–5%", "4–5%", "7–10%", "33%", "3.4×"],
+    retiredClaims: ["98.3%", "96.8%", "$59.99", "$179.99", "200 MB", "250 MB", "3–5%", "4–5%", "7–10%", "33%", "3.4×"],
   },
 };

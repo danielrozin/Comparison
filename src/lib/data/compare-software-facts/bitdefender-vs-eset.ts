@@ -58,7 +58,7 @@ export const BITDEFENDER_VS_ESET: Record<string, CompareContentOverride> = {
       "Annual Premium Price (Single Device)": {
         label: "Yearly Price",
         entityAValue: "$109.99 a year for 5 devices, first year $59.99",
-        entityBValue: "Depends on the plan and on 1 to 10 devices. The price shown is for the first term only",
+        entityBValue: "Essential: $49.99 for 1 device, $69.99 for 5, for the first year. No renewal price given",
         winner: "tie",
       },
       "24/7 Live Chat Support": {
@@ -101,7 +101,7 @@ export const BITDEFENDER_VS_ESET: Record<string, CompareContentOverride> = {
           winner: false,
         },
         "ESET Internet Security": {
-          valueText: "On the Premium plan, for 3 devices at a time if you cover up to 10",
+          valueText: "On the Premium plan: first year $49.59 for 1 device or $61.99 for 5, on offer. Works on 3 devices at a time if you cover up to 10",
           valueNumber: null,
           winner: false,
         },
@@ -154,7 +154,7 @@ export const BITDEFENDER_VS_ESET: Record<string, CompareContentOverride> = {
         "98.2% malware detection rate (1.5 percentage points lower than Bitdefender)":
           "No VPN in the Essential plan, and no password manager for new customers",
         "7-9% system performance impact during full scans (higher than Bitdefender)":
-          "The price is for the first term only, and US phone support is closed at weekends",
+          "ESET's US plan page gives no renewal price, and US phone support is closed at weekends",
       },
     },
 
@@ -162,7 +162,7 @@ export const BITDEFENDER_VS_ESET: Record<string, CompareContentOverride> = {
       "Which antivirus is better for gaming?":
         "Neither has a clear lead. In AV-Comparatives' September 2026 speed test, Bitdefender had an impact score of 8.7 and ESET 9.5. Lower is better, and both earned the top award, ADVANCED+. AV-TEST gave both 6 out of 6 for performance in September and October 2026. These scores don't show frame rates in games.",
       "Is ESET cheaper than Bitdefender?":
-        "It can be if you have only one or two devices, because ESET lets you pay for 1 to 10. Its US shop shows the price once you pick a plan and the number of devices, and says it is valid for the first term only. Bitdefender Total Security costs $109.99 a year for five devices, after a first year at $59.99. Its smaller Antivirus Plus costs $69.99 for up to three devices, after $39.99. Compare the renewal prices for the number of devices you have.",
+        "It depends on the plan. For the first year, ESET Essential costs $49.99 for one device and $69.99 for five. Bitdefender Total Security costs $59.99 for five devices, then $109.99 a year. Its smaller Antivirus Plus covers up to three devices for $39.99, then $69.99. If you want a VPN without a data limit, ESET is cheaper for now: Premium is on offer at $61.99 for five devices (regular price $99.99), against $79.99 for Bitdefender Premium Security, which then costs $129.99. ESET gives no renewal figure. We read ESET's prices on December 31, 2026.",
       "Which has better customer support?":
         "Bitdefender's hours are longer. It says it's there to help day and night. ESET's US support answers by phone and chat on weekdays, from 6am to 5pm Pacific time, and by email.",
       "Does either include a VPN?":
@@ -176,7 +176,7 @@ export const BITDEFENDER_VS_ESET: Record<string, CompareContentOverride> = {
       { claim: "Bitdefender: the crossed-out price is the renewal price; Premium Security at $79.99, then $129.99, with unlimited VPN", url: BITDEFENDER_PLANS },
       { claim: "Bitdefender: firewall and what else is in the Windows app", url: BITDEFENDER_FEATURES },
       { claim: "Bitdefender: support day and night", url: BITDEFENDER_SUPPORT },
-      { claim: "ESET: plans, 1 to 10 devices, VPN and its connections, 30-day trial without a card", url: ESET_PLANS },
+      { claim: "ESET: plans and US prices for one year on December 31, 2026, 1 to 10 devices, VPN and its connections, 30-day trial without a card", url: ESET_PLANS },
       { claim: "ESET: the price is valid for the first term only, and what each plan adds", url: ESET_PRICE_NOTE },
       { claim: "ESET: ESET Internet Security is the Windows app of ESET HOME Security Essential; VPN from Premium", url: ESET_PORTAL },
       { claim: "ESET: sale of its password manager ended on October 21, 2025, with no replacement", url: ESET_PASSWORDS },

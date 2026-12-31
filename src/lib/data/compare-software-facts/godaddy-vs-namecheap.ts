@@ -61,7 +61,7 @@ export const GODADDY_VS_NAMECHEAP: Record<string, CompareContentOverride> = {
       "Market Share - Domains Under Management (2025)": {
         label: ".com for Three Years, Bought at Once",
         entityAValue: "$45.99",
-        entityBValue: "$44.04",
+        entityBValue: "$44.04 ($12.08, then $15.98 for each of the other two years)",
         winner: "b",
       },
       "WHOIS Privacy Protection": { entityAValue: PRIVACY_TEXT, entityBValue: PRIVACY_TEXT, winner: "tie" },

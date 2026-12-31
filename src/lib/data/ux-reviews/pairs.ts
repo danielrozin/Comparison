@@ -986,7 +986,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "cloudways-vs-hostinger": {
     profileFor: { hostinger: "hostinger-hosting" },
     summary:
-      "Hostinger asks less of you at the start: pick a domain, add WordPress and go. Cloudways first has you choose a cloud company, a server size and a location, and shows servers and sites as separate things, which makes more sense once you run several. On a phone, you use both in the browser.",
+      "Hostinger asks less of you at the start: pick a domain, add WordPress and go. Cloudways first has you choose a cloud company, a server size and a location, and shows servers and sites as separate things, which makes more sense once you run several. On a phone, Cloudways runs in the browser; Hostinger also has an app for customers in the United States.",
     reviewers: {
       text: "Reviewers on G2 rate Cloudways slightly higher than Hostinger for ease of use, setup and administration (December 2026).",
       source: { name: "G2: Cloudways vs Hostinger", url: "https://www.g2.com/compare/cloudways-vs-hostinger" },

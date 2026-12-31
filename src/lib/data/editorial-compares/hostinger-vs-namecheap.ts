@@ -16,14 +16,14 @@ export const HOSTINGER_VS_NAMECHEAP = buildHostingerPage({
   title: "Hostinger vs Namecheap",
   updatedAt: "2026-12-31T00:00:00Z",
   shortAnswer:
-    "For a .com alone, they renew within a cent of each other: $19.99 a year at Hostinger and $19.98 at Namecheap. Pick Hostinger if you want its AI Builder, or the slightly lower price for three years bought at once, $39.99 against $44.04. Pick Namecheap if you want to pay one year at a time, or want cheap hosting that stays cheap: Stellar renews at $55.88 a year against $131.88 for Hostinger Premium. Prices as of December 2026.",
+    "For a .com alone, they renew within a cent of each other: $19.99 a year at Hostinger and $19.98 at Namecheap. Pick Hostinger if you want weekly backups with the entry plan, or the slightly lower price for three years bought at once, $39.99 against $44.04. Pick Namecheap if you want to pay one year at a time, or want cheap hosting that stays cheap: Stellar renews at $55.88 a year against $131.88 for Hostinger Premium. Prices as of December 2026.",
   verdict:
     "Domain renewals are a draw. Hostinger is $4 cheaper if you commit to three years of a .com, and gives you weekly backups with your hosting. Namecheap's basic hosting costs less than half as much to renew.\n\nPrices as of December 2026, before tax.",
   a: {
     id: "hostinger",
     name: "Hostinger",
     shortDesc: "Web host and registrar; .com $39.99 for the first three years, Premium hosting $1.99 a month on 48 months.",
-    pros: ["Three years of .com for $39.99", "Free WHOIS privacy", "AI Builder included with hosting"],
+    pros: ["Three years of .com for $39.99", "Free WHOIS privacy", "Weekly backups with the entry plan"],
     cons: ["The $0.01 first year needs a 3-year term", "Premium hosting renews at $131.88 a year", "2 mailboxes per site on Premium, free for one year"],
     bestFor: "Building a site and buying its domain together",
   },
@@ -80,7 +80,7 @@ In February 2018 Namecheap closed a gap in the DNS servers of its shared hosting
     "**Pick Hostinger if** you're starting a site now and will buy the domain for three years.",
     "**Pick Namecheap if** you want one-year domains or hosting that renews at $55.88 a year.",
     "**Pick Namecheap Stellar Plus if** you host many small sites and want backups included.",
-    "**Pick Hostinger Unlimited if** you want daily backups and the AI Builder.",
+    "**Pick Hostinger Unlimited if** you want daily backups.",
   ],
   closing: "For more registrars, see the [domain registrar hub](/hub/domain-registrars).",
   faqs: [

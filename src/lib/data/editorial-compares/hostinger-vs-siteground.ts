@@ -17,7 +17,7 @@ export const HOSTINGER_VS_SITEGROUND = buildHostingerPage({
   shortAnswer:
     "Pick Hostinger if the renewal price matters: Premium renews at $10.99 a month, against $17.99 for SiteGround StartUp. Pick SiteGround if you want daily backups kept for 30 days and phone support on every plan, and are fine with one website. For one year they cost the same: $35.88 for StartUp or for Hostinger Unlimited. Hostinger's lowest rate means paying $95.52 for 48 months. Prices as of December 2026.",
   verdict:
-    "SiteGround includes daily backups and phone support on every plan. Hostinger costs the same for one year and far less after that: over four years, Premium costs $95.52 and StartUp $683.52.\n\nPrices as of December 2026, before tax. Hostinger's are sale prices for the first term.",
+    "SiteGround includes daily backups and phone support on every plan. For one year the two cost the same. If you pay for four years at once, Hostinger Premium costs $95.52, against $683.52 for four years of StartUp.\n\nPrices as of December 2026, before tax. Hostinger's are sale prices for the first term.",
   a: {
     id: "hostinger",
     name: "Hostinger",

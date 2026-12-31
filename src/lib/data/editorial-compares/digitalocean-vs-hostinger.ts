@@ -15,7 +15,7 @@ export const DIGITALOCEAN_VS_HOSTINGER = buildHostingerPage({
   title: "DigitalOcean vs Hostinger VPS",
   updatedAt: "2026-12-31T00:00:00Z",
   shortAnswer:
-    "Pick Hostinger if you want one server for the long run at a low price: KVM 2 with 2 vCPU and 8 GB of memory costs $210.96 for two years, while a 4 GB DigitalOcean Droplet costs $576. Pick DigitalOcean if you build and delete servers often, since it bills by the second and starts at $6 a month for 1 GB, or if you want managed databases and other cloud services beside it. Prices as of December 2026.",
+    "Pick Hostinger if you want one server for the long run at a low price: KVM 2 with 2 vCPU and 8 GB of memory costs $210.96 for two years, while a 4 GB DigitalOcean Droplet costs $576. Pick DigitalOcean if you build and delete servers often, since it bills by the second and starts at $4 a month for 512 MB, or if you want managed databases and other cloud services beside it. Prices as of December 2026.",
   verdict:
     "Hostinger gives you far more memory for the money if you pay for two years. DigitalOcean is a cloud platform with no term, which matters more to developers than the price of one server.\n\nPrices as of December 2026, before tax. Hostinger's are sale prices for the first term, and they rise at renewal.",
   a: {
@@ -23,7 +23,7 @@ export const DIGITALOCEAN_VS_HOSTINGER = buildHostingerPage({
     name: "DigitalOcean",
     shortDesc: "Cloud platform; basic Droplets from $4 a month for 512 MB, billed per second up to a monthly cap.",
     pros: ["Pay per second, with no term", "From $4 a month for a small server", "Managed databases, Kubernetes and storage beside your server"],
-    cons: ["2 vCPU and 4 GB cost $24 a month", "Backups add 20% to 30% to the price", "You run the server yourself"],
+    cons: ["2 vCPU and 4 GB cost $24 a month", "Backups add 20% to 30% to the price", "8 GB costs $48 a month"],
     bestFor: "Developers who scale up and down",
   },
   b: {
@@ -73,7 +73,7 @@ DigitalOcean is the easier place to grow. You can add load balancers, managed da
 
 ## Location
 
-Hostinger runs 10 data centers on four continents, including the US, UK, Germany, France, India, Brazil and Indonesia. Pick the one closest to your visitors when you order.
+Hostinger runs 10 data centers on four continents, including the US, UK, Germany, France, India, Brazil and Indonesia. DigitalOcean has them in 13 cities: six in the US, and Toronto, London, Amsterdam, Frankfurt, Bangalore, Singapore and Sydney, but none in South America. Pick the one closest to your visitors when you order.
 
 ## Past security incidents
 
@@ -96,7 +96,7 @@ In August 2019 someone got into a Hostinger server and, through it, a client dat
     {
       question: "Can I pay monthly for a Hostinger VPS?",
       answer:
-        "The low prices need 24 months up front: $155.76 for KVM 1 and $210.96 for KVM 2. If you want to pay month by month with no term, DigitalOcean is the simpler choice.",
+        "Not at these prices. They need 24 months up front: $155.76 for KVM 1 and $210.96 for KVM 2. If you want to pay month by month with no term, DigitalOcean is the simpler choice.",
     },
     {
       question: "Are backups included?",

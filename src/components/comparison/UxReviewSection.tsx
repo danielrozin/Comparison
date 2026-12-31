@@ -114,7 +114,7 @@ export function UxReviewSection({ review, slug }: { review: UxReview; slug: stri
           ourselves.
         </p>
         <details className="mt-2">
-          <summary className="cursor-pointer py-1 font-medium text-text">Sources ({sources.length})</summary>
+          <summary className="cursor-pointer py-1 font-medium text-text">Sources for this section ({sources.length})</summary>
           <ol className="mt-1 list-decimal space-y-1 pl-6">
             {sources.map((source) => (
               <li key={source.url}>
