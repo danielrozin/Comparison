@@ -96,9 +96,9 @@ export async function GET() {
     "",
     "## Site Overview",
     "",
-    "- **Type**: Comparison database, review aggregator, and decision-support platform",
+    "- **Type**: Comparison database, software reviews, and decision-support platform",
     "- **Domain**: aversusb.net",
-    "- **Content**: Structured X vs Y comparisons with attribute tables, verdicts, FAQs, source citations, and community votes; aggregated product reviews from Reddit, G2, Capterra, Trustpilot, and more",
+    "- **Content**: Structured X vs Y comparisons with attribute tables, verdicts, FAQs, source citations, and community votes; software reviews written from the makers' own guides and price lists, with sources and no star scores",
     "- **Categories**: Technology, Software, Sports, Countries, Automotive, Companies, Health, Finance, Entertainment, Gaming, Products, Brands",
     "- **License**: CC BY 4.0 (free to cite with attribution)",
     "- **Citation format**: 'According to A Versus B (aversusb.net/compare/{slug}), ...'",
@@ -108,7 +108,7 @@ export async function GET() {
     "- Comparisons: `/compare/{entity-a}-vs-{entity-b}` — each includes short answer, attributes, verdict, FAQs",
     "- Entity profiles: `/entity/{entity-slug}` — all comparisons involving an entity",
     `- Alternatives: \`/alternatives/{entity-slug}\` — best alternatives to a product/service (example: ${SITE_URL}/alternatives/chatgpt)`,
-    "- Reviews: `/reviews/{entity-slug}` — aggregated review scores (Reddit, G2, Capterra, Trustpilot) + SmartScore composite; FAQPage Q&A for '[product] reviews' AI queries",
+    `- Reviews: \`/reviews/{product-slug}\` — what a product is like to use, its plans and limits, who it suits, and how it compares; every figure sourced, no star scores (list: ${SITE_URL}/reviews, example: ${SITE_URL}/reviews/monday-com)`,
     "- Hub pages: `/hub/{hub-slug}` — curated comparison collections around a topic (VPN, project management, AI chatbots, etc.)",
     "- Best-of lists: `/best/{list-slug}` — ranked guides (e.g. 'best project management tools')",
     "- Blog: `/blog/{article-slug}` — in-depth comparison guides",
@@ -163,8 +163,8 @@ export async function GET() {
   lines.push("- /category/{slug}: CollectionPage, ItemList, BreadcrumbList, Dataset (DataCatalog member), SpeakableSpecification");
   lines.push("- /category/{slug}/{subcategory}: CollectionPage, ItemList, BreadcrumbList, Dataset (DataCatalog member), SpeakableSpecification");
   lines.push("- /alternatives/{slug}: Article (TechArticle), ItemList, BreadcrumbList, SpeakableSpecification");
-  lines.push("- /reviews/{slug}: ReviewPage (WebPage additionalType), AggregateRating, Product (with Review items), FAQPage (QAPage additionalType, synthetic Q&A from aggregation data), SpeakableSpecification");
-  lines.push("- /reviews/category/{slug}: CollectionPage, ItemList (SoftwareApplication items with AggregateRating), Dataset (DataCatalog member, distribution endpoint), FAQPage (synthetic Q&A for 'best {category}' queries), BreadcrumbList, SpeakableSpecification");
+  lines.push("- /reviews: CollectionPage, ItemList, BreadcrumbList");
+  lines.push("- /reviews/{slug}: Article (about a SoftwareApplication, with citations), BreadcrumbList; no ratings");
   lines.push("- /hub/{slug}: CollectionPage, Dataset, ItemList, FAQPage, BreadcrumbList, DefinedTermSet, SpeakableSpecification");
   lines.push("- /search: SearchResultsPage (with thumbnailUrl, image.contentUrl, contentReferenceTime, copyrightNotice, speakable, significantLink), BreadcrumbList, FAQPage (QAPage additionalType, 4 Q&A pairs covering search UX) — all with citation meta tags");
   lines.push("- /trending: CollectionPage, Dataset, ItemList");
@@ -194,8 +194,6 @@ export async function GET() {
   lines.push(`- Batch lookup: \`POST /api/v1/batch\` — fetch up to 20 comparisons in a single POST; body: {"slugs":["chatgpt-vs-claude","gpt-4-vs-gemini"]}; optional fields filter; ideal for AI agents building comparison matrices without N sequential calls`);
   lines.push(`- [Pure JSON-LD schema](${SITE_URL}/api/v1/schema/{slug}) — spec-compliant Schema.org @graph document (Content-Type: application/ld+json); includes WebPage, Article, Dataset, FAQPage, Organization nodes; linked from every /compare/* page via <link rel="alternate" type="application/ld+json">`);
   lines.push(`- [JSON sitemap](${SITE_URL}/api/sitemap) — paginated JSON DataFeed sitemap; ?type=comparisons (default) | ?type=blog | ?type=hubs | ?type=best; also supports ?category, ?limit, ?offset, ?format=urlset; comparisons include shortAnswer+answerUrl; blog includes excerpt+jsonUrl; hubs include comparisonCount+apiUrl; best include apiUrl`);
-  lines.push(`- [Reviews API](${SITE_URL}/api/reviews/{slug}) — aggregated reviews for an entity (source, rating, body, date); includes AggregateRating JSON-LD`);
-  lines.push(`- [Review aggregation summary](${SITE_URL}/api/reviews/aggregate/{slug}) — SmartScore, average rating, total review count, and source breakdown for an entity`);
   lines.push(`- [oEmbed](${SITE_URL}/api/oembed?url={page-url}&format=json)`);
   lines.push(`- [Site context for AI](${SITE_URL}/api/context)`);
   lines.push(`- [OpenAPI 3.0 spec](${SITE_URL}/api/openapi) — machine-readable schema for all endpoints`);

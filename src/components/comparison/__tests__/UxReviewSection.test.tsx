@@ -71,6 +71,12 @@ describe("UxReviewSection", () => {
     }
   });
 
+  it("links a product to its review only when it has one", () => {
+    show();
+    expect(screen.getByRole("link", { name: "Monday.com review" })).toHaveAttribute("href", "/reviews/monday-com");
+    expect(screen.queryByRole("link", { name: "Jira review" })).toBeNull();
+  });
+
   it("says so when the picture doesn't load", () => {
     show();
     fireEvent.error(screen.getByRole("img", { name: /Monday\.com board/ }));
