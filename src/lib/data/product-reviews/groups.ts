@@ -67,6 +67,24 @@ const GROUPS: readonly { name: string; slugs: readonly string[] }[] = [
       "microsoft-power-bi", "sigma", "semrush", "ahrefs",
     ],
   },
+  {
+    name: "Passwords and VPN",
+    slugs: ["1password", "bitwarden", "dashlane", "keepass", "lastpass", "nordpass", "nordvpn", "surfshark", "expressvpn", "protonvpn"],
+  },
+  {
+    name: "Antivirus and identity",
+    slugs: [
+      "norton-360", "mcafee-total-protection", "avast-one", "malwarebytes", "bitdefender-total-security",
+      "eset-internet-security", "kaspersky-internet-security", "aura", "lifelock", "incogni", "deleteme",
+    ],
+  },
+  {
+    name: "Web hosting",
+    slugs: [
+      "hostinger-hosting", "hostinger-vps", "bluehost", "siteground", "godaddy", "namecheap", "cloudflare", "cloudways",
+      "digitalocean", "hetzner", "n8n-cloud",
+    ],
+  },
   { name: "Phones and computers", slugs: ["windows-11", "linux", "android", "grapheneos", "lineageos"] },
 ];
 

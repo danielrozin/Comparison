@@ -247,11 +247,11 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     faqs: [
       {
         q: "Which web host is cheapest?",
-        a: "For the first term, Hostinger Premium: $143.52 covers 48 months and 3 websites. For the lowest renewal, Namecheap Stellar at $55.88 a year, also with 3 websites. For a single year only, SiteGround StartUp costs $35.88, then renews at $17.99 a month.",
+        a: "For the first term, Hostinger Premium: $95.52 covers 48 months and 3 websites, a sale price. For the lowest renewal, Namecheap Stellar at $55.88 a year, also with 3 websites. For a single year, SiteGround StartUp and Hostinger Unlimited both cost $35.88, then renew at $17.99 and $16.99 a month.",
       },
       {
         q: "Why does web hosting cost more when it renews?",
-        a: "The advertised price is a discount on your first term. Bluehost Starter goes from $4.99 to $13.79 a month on a 12-month plan, and Hostinger Premium from $2.99 to $10.99. Compare the renewal price and the length of the first term, not only the headline.",
+        a: "The advertised price is a discount on your first term. Bluehost Starter goes from $4.99 to $13.79 a month on a 12-month plan, and Hostinger Premium from $1.99 to $10.99. Compare the renewal price and the length of the first term, not only the headline.",
       },
       {
         q: "Which hosts include daily backups?",
@@ -259,7 +259,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       },
       {
         q: "Which hosts have phone support?",
-        a: "SiteGround and GoDaddy on every shared plan, and Bluehost from its Business plan. Hostinger offers 24/7 support by chat.",
+        a: "SiteGround and GoDaddy on every shared plan, and Bluehost from its Business plan. Hostinger and Namecheap have no phone support.",
       },
       {
         q: "When do I need managed cloud hosting instead?",
@@ -429,7 +429,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "Compare website builders on yearly cost, store plans and sales fees: Hostinger AI Builder, Wix, Squarespace, Shopify and WooCommerce, with December 2026 prices.",
     h1: "Website Builder Comparison Hub (2026)",
     intro:
-      "Two numbers decide most website builder choices: what a year costs, and what the builder takes from each sale. A simple site is $204 a year on Wix Light and $228 on Squarespace Basic, while Hostinger Premium is $143.52 for four years and then renews at $10.99 a month. For a store, plan on $348 a year for Wix Core, Squarespace Core or Shopify Basic, or $59.88 for the first year on Hostinger Unlimited. These are US list prices from December 2026, before tax.",
+      "Two numbers decide most website builder choices: what a year costs, and what the builder takes from each sale. A simple site is $204 a year on Wix Light and $228 on Squarespace Basic, while Hostinger Premium is $95.52 for four years, a sale price, and then renews at $10.99 a month. For a store, plan on $348 a year for Wix Core, Squarespace Core or Shopify Basic, or $35.88 for the first year on Hostinger Unlimited. These are US list prices from December 2026, before tax.",
     comparisonSlugs: [
       "squarespace-vs-wix",
       "hostinger-vs-wix",
@@ -441,7 +441,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     faqs: [
       {
         q: "Which website builder is cheapest?",
-        a: "Wix has a free plan with Wix branding. Without branding, Hostinger Premium costs least: $143.52 for four years with hosting and a first-year domain. You pay it all up front, and it renews at $10.99 a month.",
+        a: "Wix has a free plan with Wix branding. Without branding, Hostinger Premium costs least: $95.52 for four years with hosting and a first-year domain. You pay it all up front, and it renews at $10.99 a month.",
       },
       {
         q: "Which website builders charge a fee on sales?",
@@ -805,12 +805,12 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "Compare VPS hosting on two-year cost, memory, renewals and backups: Hostinger, DigitalOcean and Hetzner, plus hosting n8n yourself, December 2026 prices.",
     h1: "VPS Hosting Comparison Hub (2026)",
     intro:
-      "A VPS gives you your own virtual server with root access, and the work of looking after it. For 8 GB of memory, Hostinger charges $8.99 a month if you pay two years up front, then $14.99. DigitalOcean charges $48 a month with twice the vCPU and bills by the second. Hetzner charges €8.99 in Europe, though that server was sold out on 24 December 2026, and €62.99 in the US. Prices are before tax.",
+      "A VPS gives you your own virtual server with root access, and the work of looking after it. For 8 GB of memory, Hostinger charges $8.79 a month if you pay two years up front, then $14.99. DigitalOcean charges $48 a month with twice the vCPU and bills by the second. Hetzner lists €8.99 ($10.59) in Europe, but marked those servers as not available on December 31, 2026, and charges €62.99 in the US. Prices are before tax.",
     comparisonSlugs: ["digitalocean-vs-hostinger", "hetzner-vs-hostinger", "hostinger-vs-n8n-cloud"],
     faqs: [
       {
         q: "Which VPS is cheapest?",
-        a: "In the US, Hostinger: 4 GB of memory from $6.49 a month on a two-year plan. In Europe, Hetzner's CX23 is €5.99 with no long term when it's in stock. For 1 GB, DigitalOcean starts at $6 a month.",
+        a: "In the US, Hostinger: 4 GB of memory from $6.49 a month on a two-year plan. In Europe, Hetzner's CX23 is €5.99 ($7.09) with no long term, but it was not available on December 31, 2026. For a very small server, DigitalOcean starts at $4 a month for 512 MB.",
       },
       {
         q: "Do I need a VPS or web hosting?",

@@ -21,6 +21,12 @@ const SOURCES = [
   "https://www.aura.com/pricing",
   "https://incogni.com/pricing",
   "https://support.incogni.com/hc/en-us/articles/26753632381970-Plans-and-prices-of-Incogni-service",
+  "https://www.aura.com/faq",
+  "https://www.aura.com/legal/service-terms",
+  "https://www.aura.com/press/release/statement-on-exposure-of-customer-information",
+  "https://incogni.com/about-us",
+  "https://support.incogni.com/hc/en-us/articles/32595216826898-What-does-Protect-plan-offer-and-how-to-get-it",
+  "https://surfshark.com/blog/security-update-september-2026-incident-report",
 ];
 
 // Live database pages that are not in-repo editorial files.
@@ -101,13 +107,13 @@ describe(QUESTION, () => {
     expect(description.length).toBeLessThanOrEqual(160);
   });
 
-  it("dates the page 19 December 2026 with no future dates", () => {
+  it("dates the page 19 December 2026, updated 31 December, with no future dates", () => {
     expect(page.metadata.publishedAt).toBe("2026-12-19T00:00:00Z");
-    expect(page.metadata.updatedAt).toBe("2026-12-19T00:00:00Z");
-    expect(page.citationStats?.lastResearched).toBe("2026-12-19");
+    expect(page.metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
+    expect(page.citationStats?.lastResearched).toBe("2026-12-31");
     const dates = allDates(page);
     expect(dates.length).toBeGreaterThan(0);
-    expect(dates[dates.length - 1] <= "2026-12-19").toBe(true);
+    expect(dates[dates.length - 1] <= "2026-12-31").toBe(true);
   });
 
   it("lists only the vendors' own sources and matches resources to sources", () => {
@@ -116,7 +122,7 @@ describe(QUESTION, () => {
     expect(page.citationStats?.sources.map((source) => source.url)).toEqual(SOURCES);
     expect(page.resources?.map((resource) => resource.url)).toEqual(SOURCES);
     for (const url of SOURCES) {
-      expect(url).toMatch(/^https:\/\/(www\.aura\.com|incogni\.com|support\.incogni\.com)\//);
+      expect(url).toMatch(/^https:\/\/(www\.aura\.com|incogni\.com|support\.incogni\.com|surfshark\.com)\//);
     }
   });
 

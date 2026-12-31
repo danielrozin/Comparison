@@ -31,6 +31,8 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["petsmart", null],
 
   // Another subject has the title
+  ["aura", null], // a list of meanings; ours is the identity protection service
+  ["norton", null], // a list of meanings; ours is the security software
   ["amplitude", null], // the height of a wave; ours is the analytics company
   ["clover", null], // the plant; ours is the till
   ["drip", null], // a list of meanings; ours is the email tool

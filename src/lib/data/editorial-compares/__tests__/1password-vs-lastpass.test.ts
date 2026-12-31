@@ -16,6 +16,8 @@ const SOURCES = [
   "https://www.lastpass.com/pricing",
   "https://blog.lastpass.com/posts/notice-of-recent-security-incident",
   "https://therecord.media/uk-fines-lastpass-over-1-million-data-breach",
+  "https://1password.com/blog/update-on-nov-2026-security-incident",
+  "https://blog.lastpass.com/posts/klue-supply-chain-incident-and-lastpass-response",
 ];
 
 // Reader copy credits the vendors. It must not narrate the research, name a
@@ -89,13 +91,13 @@ describe("1Password vs LastPass", () => {
     expect(description.length).toBeLessThanOrEqual(160);
   });
 
-  it("dates the page 9 December 2026 with no future dates", () => {
+  it("dates the page 9 December 2026, updated 31 December, with no future dates", () => {
     expect(page.metadata.publishedAt).toBe("2026-12-09T00:00:00Z");
-    expect(page.metadata.updatedAt).toBe("2026-12-09T00:00:00Z");
-    expect(page.citationStats?.lastResearched).toBe("2026-12-09");
+    expect(page.metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
+    expect(page.citationStats?.lastResearched).toBe("2026-12-31");
     const dates = allDates(page);
     expect(dates.length).toBeGreaterThan(0);
-    expect(dates[dates.length - 1] <= "2026-12-09").toBe(true);
+    expect(dates[dates.length - 1] <= "2026-12-31").toBe(true);
     expect(readerText(page)).not.toMatch(/\b2027\b/);
   });
 

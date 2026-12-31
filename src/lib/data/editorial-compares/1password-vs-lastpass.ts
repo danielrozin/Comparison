@@ -14,12 +14,15 @@ import type { EditorialComparison } from "./types";
  *   billed annually." Plus VPN is Windows only. 1 GB file storage.
  * - LastPass incident notice (via WebFetch; curl got 403) for the 2022 breach facts.
  * - The Record (11 Dec 2025) for the UK ICO fine; ico.org.uk returned 403 in earlier research.
+ * - 31 December 2026: 1Password's and LastPass's own posts on their 2026 incidents added. 1Password's yearly
+ *   prices re-read; LastPass's pricing page gave no figures that day, so its prices rest on 9 December.
  * Time-limited promotional prices on both vendors are deliberately left out.
  * winnerName null; every row is a tie. dataPointCount 0. No shop link on the entities.
  */
 
 const PUBLISHED = "2026-12-09T00:00:00Z";
-const SOURCE_DATE = "2026-12-09";
+const UPDATED = "2026-12-31T00:00:00Z";
+const SOURCE_DATE = "2026-12-31";
 
 const ONEPASSWORD = "1password";
 const LASTPASS = "lastpass";
@@ -29,6 +32,8 @@ const OP_SECRET_KEY = "https://support.1password.com/secret-key/";
 const LP_PRICING = "https://www.lastpass.com/pricing";
 const LP_INCIDENT = "https://blog.lastpass.com/posts/notice-of-recent-security-incident";
 const RECORD_ICO = "https://therecord.media/uk-fines-lastpass-over-1-million-data-breach";
+const OP_INCIDENT = "https://1password.com/blog/update-on-nov-2026-security-incident";
+const LP_KLUE = "https://blog.lastpass.com/posts/klue-supply-chain-incident-and-lastpass-response";
 
 const SHORT_ANSWER = `Choose LastPass if you want a free plan or the lower list price: Premium is $36 a year against $47.88 a year for 1Password Individual, but the free plan works on only one device type, computer or mobile. Choose 1Password if you will pay for a Secret Key that works alongside your account password, Travel mode, and monthly billing, or if LastPass's 2022 breach, in which an attacker copied encrypted vault backups, rules it out for you.`;
 
@@ -55,6 +60,7 @@ Key takeaways.
 - 1Password also sells month-to-month: $4.99 for Individual and $7.99 for Families. LastPass bills its plans annually.
 - LastPass Families covers 6 Premium accounts for $48 a year. 1Password Families covers 5 users for $5.99 a month billed yearly.
 - In 2022 an attacker copied LastPass vault backups. Passwords in those vaults were encrypted with 256-bit AES, and LastPass says it never stores master passwords.
+- Both had a security incident in 2026 in which customer contact details were taken. Both say vaults were not affected.
 - Prices are regular US list prices as of December 2026; check both pricing pages before you buy.
 
 ## Which one to choose
@@ -85,7 +91,13 @@ LastPass disclosed two linked incidents in 2022. On August 25 it said an attacke
 
 LastPass says the master password is never known to LastPass and is not stored by LastPass. It advised customers whose master password did not meet its default settings to consider changing the passwords of websites stored in their vault.
 
-In December 2025 the UK Information Commissioner's Office fined LastPass's UK subsidiary GBP 1.2 million over the 2022 breach, which affected up to 1.6 million UK users, as reported by The Record.
+In December 2025 the UK Information Commissioner's Office fined LastPass's UK subsidiary GBP 1.2 million over the 2022 breach, which affected up to 1.6 million UK users, as reported by The Record. The office said it had no evidence that the hackers decrypted customer passwords.
+
+## Security incidents in 2026
+
+Both companies had one. In June 2026, LastPass said an attacker who had broken into its supplier Klue took customers' contact details and support case data from its customer system. It says vaults were not affected.
+
+In November 2026, 1Password said an attacker who got into an employee's GitHub account ran code on its live service, and copied source code and account records of some customers, such as names and email addresses. It says vault contents were not accessed.
 
 ## Families and sharing
 
@@ -113,6 +125,11 @@ const FAQS = [
     question: "Is LastPass safe to use after the 2022 breach?",
     answer:
       "LastPass says the attacker copied a backup of customer vault data in which website URLs were unencrypted and usernames, passwords, secure notes and form-filled data were encrypted with 256-bit AES. It says it never stores master passwords. It advised customers whose master password did not meet its defaults to consider changing stored website passwords. In December 2025 the UK ICO fined LastPass's UK subsidiary GBP 1.2 million over the breach. Whether that history is acceptable is your decision.",
+  },
+  {
+    question: "Did 1Password or LastPass have a security incident in 2026?",
+    answer:
+      "Both did. In June 2026, LastPass said an attacker who had broken into its supplier Klue took customers' contact details and support case data from its customer system. It says vaults were not affected. In November 2026, 1Password said an attacker who got into an employee's GitHub account ran code on its live service, and copied source code and account records of some customers, such as names and email addresses. It says vault contents were not accessed.",
   },
   {
     question: "Does 1Password have a free plan?",
@@ -147,7 +164,7 @@ const BUILT = buildEditorialComparison({
   verdict: VERDICT,
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: UPDATED,
   entities: [
     {
       id: ONEPASSWORD,
@@ -168,6 +185,7 @@ const BUILT = buildEditorialComparison({
         "No free plan, only a 14-day trial",
         "Individual costs $47.88 a year on yearly billing, against $36 for LastPass Premium",
         "Families covers 5 users, against 6 on LastPass Families",
+        "November 2026 incident: names, email addresses and other account records of some customers copied",
       ],
       bestFor: null,
     },
@@ -187,7 +205,8 @@ const BUILT = buildEditorialComparison({
         "30-day trial of Premium or Families",
       ],
       cons: [
-        "2022 breach: an attacker copied encrypted vault backups",
+        "2022 breach: an attacker copied vault backups. Passwords in them were encrypted, website addresses were not",
+        "June 2026 incident at a supplier: customer contact details and support case data taken",
         "Free plan works on computer or mobile, not both",
         "Plans are billed annually, with no month-to-month option",
       ],
@@ -215,8 +234,8 @@ const BUILT = buildEditorialComparison({
     },
     {
       label: "Security history",
-      entityAValue: "Account password plus Secret Key",
-      entityBValue: "2022 breach: encrypted vault backups copied. Master passwords are not stored by LastPass",
+      entityAValue: "November 2026: account records of some customers copied. No vault contents, it says",
+      entityBValue: "2022: encrypted vault backups copied. June 2026: contact details and support case data taken through a supplier",
       winner: "tie",
     },
   ],
@@ -298,7 +317,7 @@ const BUILT = buildEditorialComparison({
       "As of December 2026, LastPass Premium lists at $36 a year and 1Password Individual at $3.99 a month billed yearly ($47.88 a year). LastPass has a free plan limited to one device type; 1Password has a 14-day trial.",
   },
   citationStats: {
-    sourceCount: 5,
+    sourceCount: 7,
     dataPointCount: 0,
     reviewsAnalyzed: null,
     preferencePercent: null,
@@ -310,6 +329,8 @@ const BUILT = buildEditorialComparison({
       { name: "LastPass: Pricing", url: LP_PRICING },
       { name: "LastPass: Notice of recent security incident (updated December 22, 2022)", url: LP_INCIDENT },
       { name: "The Record: UK fines LastPass over 2022 data breach (December 11, 2025)", url: RECORD_ICO },
+      { name: "1Password: Update on the November 2026 security incident", url: OP_INCIDENT },
+      { name: "LastPass: Klue supply chain incident (June 22, 2026)", url: LP_KLUE },
     ],
   },
   resources: [
@@ -347,6 +368,20 @@ const BUILT = buildEditorialComparison({
       url: RECORD_ICO,
       description:
         "December 11, 2025. GBP 1.2 million fine on LastPass's UK subsidiary over the 2022 breach, affecting up to 1.6 million UK users.",
+    },
+    {
+      type: "external",
+      label: "1Password: November 2026 incident",
+      url: OP_INCIDENT,
+      description:
+        "Source code and account records of some customers copied. 1Password says vault contents were not accessed.",
+    },
+    {
+      type: "external",
+      label: "LastPass: Klue incident, June 2026",
+      url: LP_KLUE,
+      description:
+        "Customer contact details and support case data taken through a supplier. LastPass says vaults were not affected.",
     },
   ],
   metaTitle: "1Password vs LastPass",

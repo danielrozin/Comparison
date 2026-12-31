@@ -44,7 +44,7 @@ export const BEST_ANTIVIRUS_BLOG_SLUG = "best-antivirus-software-2026-norton-vs-
 
 /** Original DB publish date is preserved; only updatedAt moves. */
 const PUBLISHED_AT = "2026-03-29T14:08:51.936Z";
-const UPDATED_AT = "2026-12-09T00:00:00Z";
+const UPDATED_AT = "2026-12-31T00:00:00Z";
 
 const AVTEST_OVERVIEW = "https://www.av-test.org/en/antivirus/home-windows/";
 const AVTEST_BD =
@@ -59,6 +59,7 @@ const AVC_RWP = "https://av-comparatives.org/tests/real-world-protection-test-ju
 const AVC_MPT = "https://av-comparatives.org/tests/malware-protection-test-september-2026/";
 const AVC_PERF = "https://av-comparatives.org/tests/performance-test-september-2026/";
 const NORTON_PRODUCTS = "https://us.norton.com/products";
+const NORTON_AV = "https://us.norton.com/products/norton-360-antivirus-plus";
 const MCAFEE_TP = "https://www.mcafee.com/en-us/antivirus/mcafee-total-protection.html";
 const BITDEFENDER_CONSUMER = "https://www.bitdefender.com/en-us/consumer/";
 const BITDEFENDER_TS = "https://www.bitdefender.com/en-us/consumer/total-security";
@@ -150,11 +151,13 @@ If you install Norton, McAfee or Bitdefender, Microsoft says Defender Antivirus 
 | McAfee+ Premium (Individual) | Unlimited | $49.99 | renews at $149.99/yr |
 | McAfee+ Advanced (Individual) | Unlimited | $89.99 | renews at $199.99/yr |
 | Bitdefender Antivirus Plus | Up to 3 | $39.99 | $69.99 list |
-| Bitdefender Total Security | 5 | $49.99 | $109.99 list |
-| Bitdefender Premium Security | 5 | $59.99 | $129.99 list |
-| Bitdefender Ultimate Security | 5 | $69.99 | $159.99 list |
+| Bitdefender Total Security | 5 | $59.99 | $109.99 list |
+| Bitdefender Premium Security | 5 | $79.99 | $129.99 list |
+| Bitdefender Ultimate Security | 5 | $89.99 | $159.99 list |
 
-*Table: US prices shown on norton.com, mcafee.com and bitdefender.com as of December 9, 2026. Bitdefender shows a crossed-out list price and says its prices are for the first year; check the renewal price at checkout. Prices exclude sales tax and change often.*
+*Table: US prices shown on norton.com, mcafee.com and bitdefender.com as of December 9, 2026 (Norton and Bitdefender: December 31, 2026). Bitdefender shows a crossed-out list price and says its prices are for the first year; check the renewal price at checkout. Prices exclude sales tax and change often.*
+
+Norton's own pages disagree on the first year. On December 31, 2026, its [AntiVirus Plus page](${NORTON_AV}) showed the prices above, while its [product overview](${NORTON_PRODUCTS}) listed the same four plans at $59.99, $94.99, $119.99 and $189.99, so look for the lower price at the checkout.
 
 All three use a low first-year price and a higher price after that, and all three subscriptions renew automatically. The renewal price is the better guide to what you will actually pay each year.
 

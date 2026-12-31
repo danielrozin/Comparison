@@ -86,7 +86,7 @@ const itemListSchema = {
         name: "Proton VPN",
         applicationCategory: "VPN / Privacy",
         operatingSystem: "Web, Windows, macOS, iOS, Android, Linux",
-        offers: { "@type": "Offer", price: "4.99", priceCurrency: "USD" },
+        offers: { "@type": "Offer", price: "3.49", priceCurrency: "USD" },
         url: "https://protonvpn.com",
       },
     },
@@ -110,7 +110,7 @@ const itemListSchema = {
         name: "ExpressVPN",
         applicationCategory: "VPN / Streaming",
         operatingSystem: "Web, Windows, macOS, iOS, Android, Linux",
-        offers: { "@type": "Offer", price: "6.67", priceCurrency: "USD" },
+        offers: { "@type": "Offer", price: "2.99", priceCurrency: "USD" },
         url: "https://www.expressvpn.com",
       },
     },
@@ -625,7 +625,7 @@ export default async function NordVPNAlternativesPage() {
           <h3 className="font-semibold text-text mt-4 mb-2">When to stick with NordVPN:</h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
             <li>Streaming unblocking is a primary use case (Mullvad doesn&rsquo;t optimize for it)</li>
-            <li>You want a large country count (Mullvad covers ~40 countries vs Nord&rsquo;s ~110)</li>
+            <li>You want a large country count (Mullvad covers ~40 countries vs Nord&rsquo;s 150)</li>
             <li>You want polished hand-holding apps with a wider feature surface</li>
           </ul>
           <p className="text-text leading-relaxed mb-3">
@@ -651,7 +651,7 @@ export default async function NordVPNAlternativesPage() {
           <p className="text-text leading-relaxed mb-4">
             <strong>Why it beats NordVPN:</strong> ExpressVPN runs the Lightway protocol
             (open-sourced and Cure53-audited) which is competitive with NordVPN&rsquo;s
-            NordLynx on real-world throughput, and the network footprint covers 105+ countries
+            NordLynx on real-world throughput, and the network footprint covers 145 countries
             with TrustedServer RAM-only infrastructure that wipes on every reboot. For
             streaming specifically — Netflix in regions Nord struggles with, BBC iPlayer,
             Hulu, regional Disney+ catalogs — ExpressVPN has historically held a slight edge
@@ -671,7 +671,7 @@ export default async function NordVPNAlternativesPage() {
           </ul>
           <h3 className="font-semibold text-text mt-4 mb-2">When to stick with NordVPN:</h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You want NordVPN&rsquo;s larger network: 6,823 servers in 150 countries</li>
+            <li>You want a few more countries: NordVPN lists 150, ExpressVPN 145</li>
             <li>You want Threat Protection / NordPass / NordLocker bundled</li>
             <li>You need P2P-optimized servers (Nord&rsquo;s P2P infrastructure is broader)</li>
           </ul>
@@ -770,7 +770,7 @@ export default async function NordVPNAlternativesPage() {
           </ul>
           <h3 className="font-semibold text-text mt-4 mb-2">When to stick with NordVPN:</h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You need a large country count (IVPN covers ~30 countries vs Nord&rsquo;s ~110)</li>
+            <li>You need a large country count (IVPN covers ~30 countries vs Nord&rsquo;s 150)</li>
             <li>Streaming unblocking is in scope (IVPN doesn&rsquo;t optimize for it)</li>
             <li>You want a feature-rich consumer app with bundled extras</li>
           </ul>

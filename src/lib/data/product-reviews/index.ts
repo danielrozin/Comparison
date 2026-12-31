@@ -1,5 +1,5 @@
 import { getEditorialComparison } from "@/lib/data/editorial-compares";
-import { UX_PROFILES } from "@/lib/data/ux-reviews";
+import { getUxReview, UX_PROFILES } from "@/lib/data/ux-reviews";
 import { UX_PAIRS } from "@/lib/data/ux-reviews/pairs";
 import type { UxProfile } from "@/lib/data/ux-reviews/types";
 import { CURSOR_REVIEW } from "./ai";
@@ -46,12 +46,11 @@ export interface ProductReviewPage {
 
 /** Products whose profile exists and appears in at least one comparison, with those comparisons. */
 const COVERED: readonly { slug: string; profile: UxProfile; comparisons: ProductComparison[] }[] = (() => {
-  const profileOf = new Map(UX_PROFILES.flatMap((p) => [p.slug, ...(p.aliases ?? [])].map((slug) => [slug, p] as const)));
   const found = new Map<string, ProductComparison[]>();
   for (const [slug, pair] of Object.entries(UX_PAIRS)) {
     const entities: string[] = pair.databaseProducts ?? getEditorialComparison(slug)?.entities.map((e) => e.slug) ?? [];
-    const products = entities.map((e) => profileOf.get(e)).filter((p): p is UxProfile => p !== undefined);
-    if (products.length !== 2) continue;
+    const products = getUxReview(slug, entities)?.products;
+    if (!products) continue;
     const comparison = { slug, title: `${products[0].name} vs ${products[1].name}`, summary: pair.summary };
     for (const product of products) found.set(product.slug, [...(found.get(product.slug) ?? []), comparison]);
   }

@@ -20,6 +20,9 @@ import type { EditorialComparison } from "./types";
  *   sub-tasks, notes descriptions, due dates, future reminders and repeats, Important p1, categories
  *   labels, files comments, completed tasks with dates; shared lists arrive as personal projects;
  *   flagged email stays in Outlook; web only; every plan, within its limits.
+ * - Todoist Help, security incident in November 2026 (updated Dec 21, 2026, read Dec 31): an attacker
+ *   reached production systems on Nov 23; e-mail addresses, password hashes and account creation dates
+ *   for about 6% of users, more for far fewer; those affected were e-mailed.
  * winnerName null. No affiliate links.
  */
 
@@ -33,6 +36,8 @@ const MS_TODO = "https://www.microsoft.com/en-us/microsoft-365/microsoft-to-do-l
 const TODOIST_PRICE = "https://www.todoist.com/pricing";
 const TODOIST_IMPORT =
   "https://www.todoist.com/help/todoist/get-started/import-your-tasks-from-microsoft-to-do-to-todoist-X3sj3sRcO";
+const TODOIST_INCIDENT =
+  "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU";
 const TODOIST_CSV = "https://www.todoist.com/help/articles/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN";
 
 const SHORT_ANSWER =
@@ -84,6 +89,12 @@ Todoist's importer runs in a web browser. Each To Do list becomes a Todoist proj
 ## What you'd miss from To Do
 
 To Do's **My Day** list maps to Todoist's Today view, Todoist says. Flagged Outlook emails are the bigger loss: they stay in Outlook.
+
+## Todoist's security incident in November 2026
+
+Todoist says an attacker got into its systems in late November 2026 and took some customer information. For about 6% of users, that was their email address, a scrambled form of their password and the date they made the account. For a far smaller group, some task data, connection keys or email previews were taken too. Todoist emailed everyone affected and says there is nothing to do if you didn't get an email.
+
+If you open an account now, use a password you don't use anywhere else.
 
 ## Who should do what
 
@@ -166,14 +177,14 @@ const BUILT = buildEditorialComparison({
         "Yes. The Beginner plan is free with 5 personal projects. Pro costs $5 a month billed yearly ($60) or $7 billed monthly, with a 7-day free trial.",
     },
     {
+      question: "Was Todoist hacked?",
+      answer:
+        "Yes, in November 2026. Todoist says an attacker took some customer information, which for about 6% of users was an email address, a scrambled form of the password and the date the account was made. Todoist emailed those affected and says there is nothing to do if you didn't get an email.",
+    },
+    {
       question: "What doesn't come over from Microsoft To Do to Todoist?",
       answer:
         "The flagged email list, past reminders and files on completed tasks. Todoist also skips reminders and files over your plan's limits. Shared lists arrive as your own projects, so you need to share them again.",
-    },
-    {
-      question: "Should I switch from Microsoft To Do now?",
-      answer:
-        "You don't have to: To Do works until June 30, 2027. Moving early gives you time to check that everything came over while To Do is still there as a backup.",
     },
   ],
   relatedComparisons: [
@@ -188,7 +199,7 @@ const BUILT = buildEditorialComparison({
     keyFact: "Microsoft To Do apps retire June 30, 2027. Todoist imports To Do lists free; Pro is $60 a year.",
   },
   citationStats: {
-    sourceCount: 5,
+    sourceCount: 6,
     dataPointCount: 26,
     reviewsAnalyzed: null,
     preferencePercent: null,
@@ -200,6 +211,7 @@ const BUILT = buildEditorialComparison({
       { name: "Todoist: pricing", url: TODOIST_PRICE },
       { name: "Todoist Help: import from Microsoft To Do", url: TODOIST_IMPORT },
       { name: "Todoist Help: export a project as CSV", url: TODOIST_CSV },
+      { name: "Todoist Help: security incident in November 2026", url: TODOIST_INCIDENT },
     ],
   },
   resources: [
@@ -208,6 +220,7 @@ const BUILT = buildEditorialComparison({
     { type: "external", label: "Todoist: pricing", url: TODOIST_PRICE, description: "Beginner free, Pro $5 a month yearly or $7 monthly, Business $8 or $10 per user." },
     { type: "external", label: "Todoist Help: import from Microsoft To Do", url: TODOIST_IMPORT, description: "What the importer brings over and what stays behind, updated December 18, 2026." },
     { type: "external", label: "Todoist Help: export a project as CSV", url: TODOIST_CSV, description: "Export or import a Todoist project as a CSV file." },
+    { type: "external", label: "Todoist Help: security incident in November 2026", url: TODOIST_INCIDENT, description: "What was taken, who was affected and what to do, updated December 21, 2026." },
   ],
   metaTitle: "Microsoft To Do vs Todoist: Switch Before 2027?",
 });

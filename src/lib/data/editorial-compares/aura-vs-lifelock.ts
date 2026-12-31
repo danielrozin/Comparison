@@ -35,7 +35,8 @@ import type { EditorialComparison } from "./types";
  */
 
 const PUBLISHED = "2026-12-19T00:00:00Z";
-const SOURCE_DATE = "2026-12-19";
+const SOURCE_DATE = "2026-12-31";
+const UPDATED = "2026-12-31T00:00:00Z";
 
 const AURA = "aura";
 const LIFELOCK = "lifelock";
@@ -43,20 +44,25 @@ const LIFELOCK = "lifelock";
 const AURA_PRICING = "https://www.aura.com/pricing";
 const LL_PRODUCTS = "https://lifelock.norton.com/products";
 const NORTON_PRICING = "https://us.norton.com/pricing";
+const AURA_FAQ = "https://www.aura.com/faq";
+const AURA_TERMS = "https://www.aura.com/legal/service-terms";
+const AURA_STATEMENT = "https://www.aura.com/press/release/statement-on-exposure-of-customer-information";
+const FTC_LIFELOCK = "https://www.ftc.gov/news-events/news/press-releases/2015/12/lifelock-pay-100-million-consumers-settle-ftc-charges-it-violated-2010-order";
 
 const SHORT_ANSWER = `Choose LifeLock if you want the lower entry price or a higher per-adult reimbursement limit: Core is $124.99 a year, and Total covers up to $3 million in identity theft reimbursement, including up to $1 million for stolen funds. Choose Aura if you want antivirus, a VPN, a password manager and data removal from 525+ sites in the same plan as 3-bureau credit monitoring and $1 million of insurance, at $12 a month billed annually for one adult.`;
 
 const PRICE_TABLE = [
-  "Regular US list prices as of December 2026, before tax.",
+  "US prices as of December 2026, before tax.",
   "| Plan | Aura | LifeLock |",
   "| --- | --- | --- |",
   "| One adult, billed yearly | Individual: $12 a month | Core $124.99, Advanced $199.99, Total $349.99 a year |",
   "| One adult, billed monthly | Individual: $15 a month | Core $12.49, Advanced $19.99, Total $34.99 a month |",
+  "| Price at renewal | Shown in your Aura account | Same yearly prices |",
   "| Two adults, billed yearly | Couple: $22 a month | Core $224.99, Advanced $359.99, Total $629.99 a year |",
   "| Family, billed yearly | Family: $32 a month, 5 adults and unlimited kids | 2 adults and up to 10 kids: Core $344.99, Advanced $479.99, Total $749.99 a year |",
-  "| Insurance or reimbursement | $1 million per adult ($2 million Couple, $5 million Family) | Up to $1.05 million, $1.2 million or $3 million per adult |",
+  "| Insurance or reimbursement | $1 million per adult ($2 million Couple, $5 million Family) | Up to $1.05 million (Core), $1.2 million (Advanced) or $3 million (Total) |",
   "| Credit monitoring | 3 bureaus on every plan | 2 bureaus on Core, 3 on Advanced and Total |",
-  "| Antivirus, VPN, password manager | Included | Not included. Sold in Norton 360 with LifeLock |",
+  "| Antivirus, VPN, password manager | Included. Antivirus is for Windows, Mac and Android | Not included. Sold in Norton 360 with LifeLock |",
   "| Free trial | 14 days | 30 days, payment method required |",
   "| Money-back guarantee | 60 days on annual plans | 60 days on annual plans |",
 ].join("\n");
@@ -70,7 +76,7 @@ Key takeaways.
 - Every Aura plan includes antivirus, a VPN and a password manager. LifeLock Core, Advanced and Total do not; Norton sells those in its Norton 360 with LifeLock bundles.
 - Aura monitors all 3 credit bureaus on every plan. LifeLock Core monitors 2; Advanced and Total monitor 3.
 - Both remove your details from data brokers. Aura covers 525+ sites; LifeLock scans and requests removals every 90 days.
-- Prices are regular US list prices as of December 2026; check both pricing pages before you buy.
+- Prices are for the United States as of December 2026; check both pricing pages before you buy.
 
 ## Which one to choose
 
@@ -80,7 +86,9 @@ ${PRICE_TABLE}
 
 ## Price and billing
 
-As of December 2026, Aura Individual is $12 a month billed annually or $15 billed monthly, for 1 adult and 10 devices. Couple is $22 a month billed annually or $29 billed monthly, for 2 adults and 20 devices. Family is $32 a month billed annually or $50 billed monthly, for 5 adults with unlimited kids and devices.
+As of December 2026, Aura Individual is $12 a month billed annually or $15 billed monthly, for 1 adult and 10 devices. Couple is $22 a month billed annually or $29 billed monthly, for 2 adults and 20 devices. Family is $32 a month billed annually or $50 billed monthly, for 5 adults with unlimited kids and devices. Aura's terms say the renewal price is shown in your account dashboard, and that it gives at least 30 days' notice before a price change.
+
+Aura also sells a Kids plan with parental controls, at $10 a month billed annually or $13 billed monthly. What follows is about its three plans for adults.
 
 LifeLock now sells three plans: Core, Advanced and Total. For one adult they list at $124.99, $199.99 and $349.99 a year, or $12.49, $19.99 and $34.99 a month. For 2 adults they are $224.99, $359.99 and $629.99 a year, and for 2 adults with up to 10 kids $344.99, $479.99 and $749.99 a year. The same yearly prices apply at renewal. LifeLock Standard, Advantage and Ultimate Plus are no longer sold to new customers.
 
@@ -92,7 +100,7 @@ LifeLock reimbursement is up to $1.05 million on Core, $1.2 million on Advanced 
 
 ## Credit monitoring and alerts
 
-Aura monitors Equifax, TransUnion and Experian on every plan and includes Instant Credit Lock, financial transaction alerts, and home and auto title monitoring. LifeLock Core monitors 2 bureaus and Advanced and Total monitor 3. All three include a Credit and Payday Loan Lock and bank account takeover alerts. Credit, checking and savings activity alerts cover 2 accounts on Core, 5 on Advanced and unlimited accounts on Total.
+Aura monitors Equifax, TransUnion and Experian on every plan. It also includes Instant Credit Lock, which locks your Experian credit file, financial transaction alerts, and home and auto title monitoring. LifeLock Core monitors 2 bureaus and Advanced and Total monitor 3. All three include a Credit and Payday Loan Lock and bank account takeover alerts. Credit, checking and savings activity alerts cover 2 accounts on Core, 5 on Advanced and unlimited accounts on Total.
 
 ## Data broker removal
 
@@ -100,11 +108,17 @@ Aura removes your details from 525+ data brokers, people-search sites and junk-m
 
 ## Device security
 
-Aura plans include antivirus, a VPN and a password manager. LifeLock Core, Advanced and Total are identity plans only. Norton, which belongs to Gen Digital along with LifeLock, sells Norton 360 with LifeLock bundles that add device security.
+Aura plans include antivirus, a VPN and a password manager. The antivirus is for Windows, Mac and Android; Aura does not list it for iPhone or iPad. LifeLock Core, Advanced and Total are identity plans only. Norton, which belongs to Gen Digital along with LifeLock, sells Norton 360 with LifeLock bundles that add device security.
 
 ## Support, trials and refunds
 
 Aura offers a 14-day free trial, once per customer, and a 60-day money-back guarantee on annual plans bought on its websites. It includes 24/7 support and U.S.-based fraud remediation experts. LifeLock offers a 30-day free trial that needs a payment method and bills when the trial ends unless canceled, plus a 60-day money-back guarantee on annual plans. LifeLock includes 24/7 phone support, with priority support on Advanced and Total, and identity restoration specialists.
+
+## What happened in the past
+
+Aura said in March 2026 that someone used a phone phishing attack to get into an employee's account and reached about 900,000 records, mostly names and email addresses from a marketing tool of a company it bought in 2021. Names, emails, home addresses and phone numbers of fewer than 20,000 active and fewer than 15,000 former customers were among them. Aura later said that no database behind its app was reached. Aura says no Social Security numbers, passwords or financial information were compromised.
+
+In December 2015, LifeLock agreed to pay $100 million to settle Federal Trade Commission charges that it broke a 2010 court order. The charges were about weak data security from 2012 to 2014 and misleading claims about its protection and alerts.
 
 ## More on privacy tools
 
@@ -114,7 +128,7 @@ const FAQS = [
   {
     question: "Is Aura or LifeLock cheaper?",
     answer:
-      "LifeLock Core is the lower entry price at $124.99 a year for one adult, or $12.49 a month. Aura Individual is $12 a month billed annually or $15 a month billed monthly, and it adds antivirus, a VPN and a password manager. Prices are regular US list prices as of December 2026.",
+      "LifeLock Core is the lower entry price at $124.99 a year for one adult, or $12.49 a month. Aura Individual is $12 a month billed annually or $15 a month billed monthly, and it adds antivirus, a VPN and a password manager. Prices are for the United States as of December 2026.",
   },
   {
     question: "Which has more identity theft coverage?",
@@ -124,7 +138,7 @@ const FAQS = [
   {
     question: "Does LifeLock include a VPN and antivirus?",
     answer:
-      "Not in LifeLock Core, Advanced or Total. Norton sells Norton 360 with LifeLock bundles that add device security. Every Aura plan includes antivirus, a VPN and a password manager.",
+      "Not in LifeLock Core, Advanced or Total. Norton sells Norton 360 with LifeLock bundles that add device security. Every Aura plan for adults includes antivirus, a VPN and a password manager. The antivirus is for Windows, Mac and Android; Aura does not list it for iPhone or iPad.",
   },
   {
     question: "Do Aura and LifeLock monitor all three credit bureaus?",
@@ -150,7 +164,7 @@ const FAQS = [
 
 const VERDICT = `Choose LifeLock if price or reimbursement limits matter most: Core is $124.99 a year, and Total covers up to $3 million, including up to $1 million for stolen funds. Choose Aura if you want antivirus, a VPN, a password manager, 3-bureau credit monitoring and data removal from 525+ sites in one plan.
 
-Prices are regular US list prices as of December 2026; check both pricing pages before you buy.`;
+Prices are for the United States as of December 2026; check both pricing pages before you buy.`;
 
 const BUILT = buildEditorialComparison({
   slug: "aura-vs-lifelock",
@@ -159,7 +173,7 @@ const BUILT = buildEditorialComparison({
   verdict: VERDICT,
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: UPDATED,
   entities: [
     {
       id: AURA,
@@ -258,7 +272,7 @@ const BUILT = buildEditorialComparison({
       AURA,
       LIFELOCK,
       "$1 million per adult",
-      "Up to $1.05 million, $1.2 million or $3 million",
+      "Up to $1.05 million on Core, $1.2 million on Advanced, $3 million on Total",
     ),
     textAttr(
       "credit",
@@ -266,7 +280,7 @@ const BUILT = buildEditorialComparison({
       "Protection",
       AURA,
       LIFELOCK,
-      "3 bureaus on every plan, Instant Credit Lock",
+      "3 bureaus on every plan, Instant Credit Lock at Experian",
       "2 bureaus on Core, 3 on Advanced and Total, Credit and Payday Loan Lock",
     ),
     textAttr(
@@ -284,7 +298,7 @@ const BUILT = buildEditorialComparison({
       "Features",
       AURA,
       LIFELOCK,
-      "Included on every plan",
+      "Included on every plan for adults; antivirus for Windows, Mac and Android",
       "Not included in Core, Advanced or Total",
     ),
   ],
@@ -315,7 +329,7 @@ const BUILT = buildEditorialComparison({
       "As of December 2026, LifeLock Core lists at $124.99 a year and Aura Individual at $12 a month billed annually. Aura includes antivirus, a VPN and $1 million of insurance; LifeLock Total covers up to $3 million.",
   },
   citationStats: {
-    sourceCount: 3,
+    sourceCount: 7,
     dataPointCount: 0,
     reviewsAnalyzed: null,
     preferencePercent: null,
@@ -325,6 +339,10 @@ const BUILT = buildEditorialComparison({
       { name: "Aura: Choose your plan", url: AURA_PRICING },
       { name: "LifeLock by Norton: Identity theft protection plans", url: LL_PRODUCTS },
       { name: "Norton: Renewal price list", url: NORTON_PRICING },
+      { name: "Aura: Frequently asked questions", url: AURA_FAQ },
+      { name: "Aura: Service terms", url: AURA_TERMS },
+      { name: "Aura: Statement on exposure of customer information", url: AURA_STATEMENT },
+      { name: "Federal Trade Commission: LifeLock to pay $100 million", url: FTC_LIFELOCK },
     ],
   },
   resources: [
@@ -348,6 +366,34 @@ const BUILT = buildEditorialComparison({
       url: NORTON_PRICING,
       description:
         "Standard yearly prices for LifeLock Core, Advanced and Total for 1 adult, 2 adults, and 2 adults with up to 10 kids.",
+    },
+    {
+      type: "external",
+      label: "Aura FAQ",
+      url: AURA_FAQ,
+      description:
+        "Antivirus for Windows, Mac and Android. VPN for Windows, Mac, Android and iPhone.",
+    },
+    {
+      type: "external",
+      label: "Aura service terms",
+      url: AURA_TERMS,
+      description:
+        "Renewal at the price shown in your account dashboard, with 30 days' notice of a price change.",
+    },
+    {
+      type: "external",
+      label: "Aura statement, March 2026",
+      url: AURA_STATEMENT,
+      description:
+        "What was reached in the March 2026 incident and what was not.",
+    },
+    {
+      type: "external",
+      label: "FTC press release, December 2015",
+      url: FTC_LIFELOCK,
+      description:
+        "LifeLock pays $100 million to settle charges that it violated a 2010 court order.",
     },
   ],
   metaTitle: "Aura vs LifeLock",
