@@ -87,7 +87,7 @@ describe.each(each)("review of %s", (slug, review) => {
       // The plan's own name has to stand near the price, so a rival's $29 doesn't count.
       const price = `${amount.replace(/[$.]/g, "\\$&")}(?!\\d|[.,]\\d)`;
       const name = `\\b${plan.name.split(" ").at(-1)!.replace(/\W/g, "\\$&")}`;
-      const found = new RegExp(`${name}[^\\n$]{0,60}${price}|${price}[^\\n$]{0,40}${name}`).test(facts);
+      const found = new RegExp(`${name}[^\\n$]{0,60}${price}|${price}[^\\n$"]{0,40}${name}`).test(facts);
       expect(found, `${plan.name} ${plan.price}`).toBe(true);
     }
   });
