@@ -18,6 +18,7 @@ import type { EditorialComparison } from "./types";
  * from the live page. Sources: see arc-shared.ts.
  */
 
+const BRAVE_VERTICAL_TABS = "https://brave.com/blog/vertical-tabs/";
 const SHORT_ANSWER = `Use Brave. ${ARC_GONE} Brave is free, blocks third-party ads and trackers by default, runs on Windows, Mac, Linux, Android and iPhone, and has its own AI assistant, Leo, built in. If you mainly miss Arc's sidebar and Spaces, Dia from Arc's own team is the closer match.`;
 
 const ANALYSIS = `${SHORT_ANSWER}
@@ -40,6 +41,7 @@ ${ARC_MOBILE}
 
 - **Privacy by default**: Shields block third-party ads on every site and block tracking before you change a setting.
 - **Every platform**: Brave runs on Windows, macOS and Linux, and on Android and iOS.
+- **Vertical tabs**: right-click a tab and choose vertical tabs to list your tabs down the side on Windows, Mac and Linux.
 - **AI built in**: Leo is free inside Brave, with an optional Premium upgrade.
 - **Chromium underneath**: Brave says it is built on the open-source Chromium core.
 
@@ -52,7 +54,7 @@ export const BRAVE_VS_ARC: EditorialComparison = buildArcRivalPage({
   title: "Brave vs Arc Browser",
   arcFirst: false,
   publishedAt: "2026-05-07T15:28:35.471Z",
-  updatedAt: "2026-12-27T00:00:00Z",
+  updatedAt: "2026-12-31T00:00:00Z",
   rival: {
     slug: "brave",
     name: "Brave",
@@ -63,14 +65,14 @@ export const BRAVE_VS_ARC: EditorialComparison = buildArcRivalPage({
       "Leo AI assistant built in and free to use",
     ],
     cons: [
-      "No sidebar with Spaces like Arc's",
+      "Tabs can go down the side, but there are no Spaces like Arc's",
       "Leo Premium is a paid upgrade",
     ],
     bestFor: "Arc users who want a free, private browser on every device",
     platforms: "Windows, macOS, Linux, Android, iOS",
     price: "Free",
     ai: "Leo, built in and free",
-    tabs: "Tab bar with tab groups",
+    tabs: "Tab bar or vertical tabs, with tab groups",
     blocking: "Shields, on by default",
   },
   shortAnswer: SHORT_ANSWER,
@@ -104,6 +106,7 @@ export const BRAVE_VS_ARC: EditorialComparison = buildArcRivalPage({
   sources: [
     { name: "Brave", url: BRAVE_HOME },
     { name: "Brave: Leo AI", url: BRAVE_LEO },
+    { name: "Brave: Vertical tabs", url: BRAVE_VERTICAL_TABS },
   ],
   resources: [
     {
@@ -118,6 +121,7 @@ export const BRAVE_VS_ARC: EditorialComparison = buildArcRivalPage({
       url: BRAVE_LEO,
       description: "Leo is built into Brave and free to use, with an optional Premium upgrade.",
     },
+    { type: "external", label: "Brave: Vertical tabs", url: BRAVE_VERTICAL_TABS, description: "Tabs down the side on Windows, macOS and Linux, with tab groups." },
   ],
   keyFact: "Arc shut down on December 22, 2026; Brave is free on Windows, macOS, Linux, Android and iOS with Leo built in.",
   winnerReason: "Arc no longer works. Brave for privacy on every device; Dia to keep Arc's layout.",

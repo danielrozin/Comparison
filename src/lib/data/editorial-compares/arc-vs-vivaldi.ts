@@ -54,7 +54,7 @@ export const ARC_VS_VIVALDI: EditorialComparison = buildArcRivalPage({
   title: "Arc vs Vivaldi",
   arcFirst: true,
   publishedAt: "2026-06-24T05:42:06.137Z",
-  updatedAt: "2026-12-27T00:00:00Z",
+  updatedAt: "2026-12-31T00:00:00Z",
   rival: {
     slug: "vivaldi",
     name: "Vivaldi",

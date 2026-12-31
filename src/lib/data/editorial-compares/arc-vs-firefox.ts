@@ -19,6 +19,7 @@ import type { EditorialComparison } from "./types";
  * live page. Sources: see arc-shared.ts.
  */
 
+const FIREFOX_SIDEBAR = "https://www.firefox.com/en-US/features/sidebar-browser/";
 const SHORT_ANSWER = `Use Firefox. ${ARC_GONE} Firefox is free, backed by the non-profit Mozilla, runs on Windows, Mac, Linux, Android and iPhone, and blocks ad trackers and fingerprinting. If you want Arc's Workspaces feel on Firefox's engine, Zen is a free, open-source browser with Workspaces and Split View.`;
 
 const ANALYSIS = `${SHORT_ANSWER}
@@ -41,6 +42,7 @@ ${ARC_MOBILE}
 
 - **Free, with a non-profit behind it**: Firefox is backed by Mozilla.
 - **Every platform**: Windows, macOS, Linux, Android and iOS.
+- **Vertical tabs**: right-click the toolbar and turn on vertical tabs to list your tabs down the side, as Arc did.
 - **Tracking protection**: ad tracker blocking, fingerprint blocking, private browsing and a free password manager.
 
 ## If you miss Arc's layout
@@ -52,7 +54,7 @@ export const ARC_VS_FIREFOX: EditorialComparison = buildArcRivalPage({
   title: "Arc vs Firefox",
   arcFirst: true,
   publishedAt: "2026-06-23T04:04:20.029Z",
-  updatedAt: "2026-12-27T00:00:00Z",
+  updatedAt: "2026-12-31T00:00:00Z",
   rival: {
     slug: "firefox",
     name: "Firefox",
@@ -63,14 +65,14 @@ export const ARC_VS_FIREFOX: EditorialComparison = buildArcRivalPage({
       "Ad tracker blocking and fingerprint blocking",
     ],
     cons: [
-      "No Spaces sidebar like Arc's",
+      "Tabs can go down the side, but there are no Spaces like Arc's",
       "Dropped support for Windows 8.1 and macOS 10.14 and older",
     ],
     bestFor: "Arc users who want a free, private browser on every device",
     platforms: "Windows, macOS, Linux, Android, iOS",
     price: "Free",
-    ai: "None listed by Mozilla",
-    tabs: "Tab bar",
+    ai: "Optional: a sidebar panel for a chatbot such as ChatGPT or Gemini",
+    tabs: "Tab bar, or vertical tabs in the sidebar",
     blocking: "Ad tracker and fingerprint blocking",
   },
   shortAnswer: SHORT_ANSWER,
@@ -105,6 +107,7 @@ export const ARC_VS_FIREFOX: EditorialComparison = buildArcRivalPage({
     { name: "Firefox", url: FIREFOX_HOME },
     { name: "Firefox features", url: FIREFOX_FEATURES },
     { name: "Zen Browser", url: ZEN_HOME },
+    { name: "Firefox: Sidebar browser", url: FIREFOX_SIDEBAR },
   ],
   resources: [
     {
@@ -125,6 +128,7 @@ export const ARC_VS_FIREFOX: EditorialComparison = buildArcRivalPage({
       url: ZEN_HOME,
       description: "Free and open source, with Workspaces and Split View; macOS, Windows and Linux.",
     },
+    { type: "external", label: "Firefox: Sidebar browser", url: FIREFOX_SIDEBAR, description: "Vertical tabs and an AI chatbot panel in the sidebar." },
   ],
   keyFact: "Arc shut down on December 22, 2026; Firefox is free on Windows, macOS, Linux, Android and iOS.",
   winnerReason: "Arc no longer works. Firefox for a free, private browser; Zen for Arc-style Workspaces.",

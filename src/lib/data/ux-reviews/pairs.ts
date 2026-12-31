@@ -467,4 +467,155 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
       source: { name: "G2: Zoho Projects vs Monday.com", url: "https://www.g2.com/compare/zoho-projects-vs-monday-com" },
     },
   },
+  "brave-vs-duckduckgo": {
+    databaseProducts: ["brave-browser", "duckduckgo-search-engine"],
+    summary:
+      "DuckDuckGo asks less of you: its search works in the browser you have, and its own browser has few settings and one button that clears your tracks. Brave feels like Chrome with the ad blocker already on. There is more to explore, and more that you can simply ignore.",
+  },
+  "chrome-vs-firefox": {
+    databaseProducts: ["google-chrome", "mozilla-firefox"],
+    summary:
+      "Both work much the same way, with tabs on top or down the side. Chrome is easier to carry between devices if you already have a Google Account. Firefox gives you a sidebar to arrange and blocks trackers from the start, but on an iPhone it takes no extensions.",
+    reviewers: {
+      text: "G2 lists Chrome as Chrome Enterprise. Its reviewers rate it higher than Firefox for ease of use, and slightly higher for setup and administration (December 2026).",
+      source: { name: "G2: Chrome Enterprise vs Mozilla Firefox", url: "https://www.g2.com/compare/chrome-vs-mozilla-firefox" },
+    },
+  },
+  "firefox-vs-safari": {
+    databaseProducts: ["firefox", "safari"],
+    summary:
+      "Safari is ready on every Apple device, and your tabs follow you through iCloud. Firefox has to be installed and needs its own account to sync, but works the same way on Windows, Linux and Android. On an iPhone, only Safari takes extensions.",
+    reviewers: {
+      text: "Reviewers on G2 rate Firefox higher than Safari for ease of use and administration, and slightly higher for setup (December 2026).",
+      source: { name: "G2: Safari vs Firefox", url: "https://www.g2.com/compare/apple-safari-vs-mozilla-firefox" },
+    },
+  },
+  "edge-vs-safari": {
+    summary:
+      "On Apple devices Safari needs no setup, and iCloud keeps your tabs and bookmarks the same on iPhone and Mac. Edge has to be installed there, but feels the same on Windows and Android, and Copilot gives you more to learn. Both can show tabs down the side on a Mac.",
+    reviewers: {
+      text: "Reviewers on G2 rate Microsoft Edge higher than Safari for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Safari vs Microsoft Edge", url: "https://www.g2.com/compare/apple-safari-vs-microsoft-edge" },
+    },
+  },
+  "outlook-vs-gmail": {
+    summary:
+      "Outlook shows folders, messages and the open email side by side, close to a classic mail program. Gmail opens as one list that is sorted into tabs for you, and asks you to get used to labels in place of folders.",
+    reviewers: {
+      text: "G2 has no page for the free versions. It compares Outlook with Google Workspace, the paid suite with Gmail in it: reviewers rate Google Workspace higher for ease of use and administration, and the two about level for setup (December 2026).",
+      source: { name: "G2: Google Workspace vs Microsoft Outlook", url: "https://www.g2.com/compare/google-workspace-vs-microsoft-outlook" },
+    },
+  },
+  "proton-mail-vs-gmail": {
+    summary:
+      "Gmail sorts new mail into tabs by itself, so there is little to set up. Proton Mail works like an ordinary mailbox with folders and labels, but its free plan allows three of each, and its phone apps don't support screen readers yet.",
+    reviewers: {
+      text: "G2 compares the business versions only. Reviewers rate Google Workspace slightly higher than Proton Mail for Business for ease of use and setup, and Proton slightly higher for administration, going by far fewer answers (August 2026).",
+      source: { name: "G2: Google Workspace vs Proton Mail for Business", url: "https://www.g2.com/compare/google-workspace-vs-proton-mail-for-business" },
+    },
+  },
+  "fastmail-vs-proton-mail": {
+    summary:
+      "Both read like ordinary mail programs and work without a connection on a phone. Fastmail has calendar, contacts, files and notes one menu away and larger text sizes to choose from. Proton Mail has one more thing to learn: when a message is end-to-end encrypted and when you have to add a password.",
+  },
+  "google-workspace-vs-hostinger-email": {
+    summary:
+      "Hostinger Email is the simpler of the two: one mailbox and a calendar, connected with one button if your domain uses Hostinger's nameservers. Google Workspace asks for more at the start and gives you a set of apps to find your way around.",
+  },
+  "zoho-mail-vs-google-workspace": {
+    summary:
+      "Both ask you to prove that you own your domain and change its mail settings first. Google Workspace will feel familiar if you have used Gmail. Zoho Mail puts more on one screen, with app icons, folders, tags, Streams and tabs to get used to.",
+    reviewers: {
+      text: "Reviewers on G2 rate Google Workspace higher than Zoho Mail for ease of use, setup and administration (August 2026).",
+      source: { name: "G2: Google Workspace vs Zoho Mail", url: "https://www.g2.com/compare/google-workspace-vs-zoho-mail" },
+    },
+  },
+  "google-workspace-vs-microsoft-365": {
+    summary:
+      "Both are sets of separate apps, so the one your team already knows is the easier one. Google Workspace runs in the browser. Microsoft 365 also has programs to install from Business Standard up, which gives you more to set up and more ways to open a file.",
+    reviewers: {
+      text: "Reviewers on G2 rate Google Workspace higher than Microsoft 365 for ease of use, setup and administration (August 2026).",
+      source: { name: "G2: Google Workspace vs Microsoft 365", url: "https://www.g2.com/compare/google-workspace-vs-microsoft365" },
+    },
+  },
+  "dropbox-vs-onedrive": {
+    databaseProducts: ["dropbox", "microsoft-onedrive"],
+    summary:
+      "On Windows 11, OneDrive asks for less at the start: it is already installed, and you only sign in. Dropbox is an app you add, and then works much the same way on Windows, on a Mac and on some versions of Linux. In both, the thing to learn is which files are on your computer and which are only online.",
+    reviewers: {
+      text: "Reviewers on G2 rate Dropbox higher than OneDrive for Business for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Dropbox vs OneDrive for Business", url: "https://www.g2.com/compare/dropbox-vs-microsoft-onedrive-for-business" },
+    },
+  },
+  "dropbox-vs-pcloud": {
+    databaseProducts: ["dropbox", "pcloud"],
+    summary:
+      "Dropbox has one idea to learn: a folder that stays in sync. pCloud has three: a virtual drive for files that stay online, Sync for folders you also want on the computer, and a paid Crypto folder for private files. That gives more choice, and takes a little longer to understand.",
+  },
+  "nextcloud-vs-opencloud": {
+    summary:
+      "Both need someone to run a server. For the people who use it, OpenCloud keeps to files and shared Spaces, so there is less to find your way around. Nextcloud opens on a Dashboard and can hold more apps, such as a calendar, contacts and mail.",
+  },
+  "microsoft-word-vs-libreoffice": {
+    summary:
+      "If you know one word processor, you will find your way in the other. Word groups its buttons in tabs, runs in a browser and on phones, and lets several people write at once. Writer has menus and rows of buttons, and is made for a computer, with no full phone version.",
+    reviewers: {
+      text: "Reviewers on G2 rate Microsoft Word higher than LibreOffice Writer for ease of use and setup. G2 has too few answers to compare them on administration (December 2026).",
+      source: { name: "G2: LibreOffice Writer vs Microsoft Word", url: "https://www.g2.com/compare/libreoffice-writer-vs-microsoft-word" },
+    },
+  },
+  "linux-vs-windows": {
+    databaseProducts: ["linux", "windows-ecosystem"],
+    summary:
+      "Windows 11 guides you through its setup and puts apps, files and settings in one Start menu. Ubuntu, the Linux version described here, lets you try it from a USB stick first, but asks you to install it yourself and get used to new names.",
+    reviewers: {
+      text: "Reviewers on G2 rate Windows 11 higher than Ubuntu for ease of use and administration, and slightly higher for setup (December 2026).",
+      source: { name: "G2: Ubuntu vs Windows 11", url: "https://www.g2.com/compare/ubuntu-vs-windows-11" },
+    },
+  },
+  "android-vs-grapheneos": {
+    databaseProducts: ["android-worldwide", "grapheneos"],
+    summary:
+      "Android is ready when you turn the phone on. GrapheneOS has to be installed first, which wipes the phone, and then leaves more choices to you: whether to add Google Play, and which apps may use the network. Getting around the screen is the same on both.",
+  },
+  "android-vs-lineageos": {
+    summary:
+      "Android comes with the phone, so you sign in and copy your data. With LineageOS you follow a guide for your exact model, reset the phone and decide about Google's apps before the first start. After that it is Android again, with fewer extras.",
+  },
+  "apple-maps-vs-waze": {
+    databaseProducts: ["apple-maps-watch", "waze-hazards"],
+    summary:
+      "Both start the same way: search for a place and follow the directions. Waze is for driving only, and asks you to sign up or continue as a guest and to learn its Report button. Apple Maps needs no sign-in, but has more to choose from, with walking, cycling and transit as well as driving.",
+  },
+  "chrome-vs-edge": {
+    summary:
+      "The two will feel alike, because they are built on the same base and both let you move your tabs to the side. The difference is what sits around the page: Google's account and Gemini in Chrome, Copilot and Workspaces in Edge. Whichever account you already use will be the easier start.",
+    reviewers: {
+      text: "Reviewers on G2 rate Chrome, listed there as Chrome Enterprise, higher than Edge for ease of use. They rate Edge higher for administration and slightly higher for setup (December 2026).",
+      source: { name: "G2: Chrome Enterprise vs Microsoft Edge", url: "https://www.g2.com/compare/chrome-vs-microsoft-edge" },
+    },
+  },
+  "adobe-xd-vs-figma": {
+    databaseProducts: ["adobe-xd", "figma"],
+    summary:
+      "Adobe XD splits the work into three tabs, for drawing screens, linking them and sharing them, and has to be installed. Figma keeps the work on one canvas and opens in a web browser. Learning Figma pays off for longer, because XD gets no new features.",
+    reviewers: {
+      text: "Reviewers on G2 rate Figma slightly higher than Adobe XD for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Adobe XD vs Figma", url: "https://www.g2.com/compare/adobe-xd-vs-figma" },
+    },
+  },
+  "adobe-xd-vs-framer": {
+    databaseProducts: ["adobe-xd", "framer"],
+    summary:
+      "In Adobe XD you draw screens, link them and share a prototype. In Framer you also need to learn stacks and breakpoints, because what you design is a real website that has to fit every screen size.",
+    reviewers: {
+      text: "Reviewers on G2 rate Adobe XD slightly higher for ease of use, and Framer slightly higher for setup and higher for administration (December 2026).",
+      source: { name: "G2: Adobe XD vs Framer", url: "https://www.g2.com/compare/adobe-xd-vs-framer" },
+    },
+  },
+  "dall-e-vs-midjourney": {
+    databaseProducts: ["dall-e-3", "midjourney"],
+    summary:
+      "ChatGPT Images is the easier start: you describe a picture and ask for changes in the same chat, also on the free plan. Midjourney shows four pictures at a time and has a menu of settings, so there is more to learn and more to control.",
+  },
 };

@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "docs.kdenlive.org", pathname: "/en/_images/**" },
       // Pictures in WordPress.org's documentation, CC0 (src/lib/data/ux-reviews/wordpress.ts).
       { protocol: "https", hostname: "wordpress.org", pathname: "/documentation/files/**" },
+      // Pictures in Nextcloud's manual, CC BY 3.0, and LibreOffice's guide, CC BY 4.0.
+      { protocol: "https", hostname: "docs.nextcloud.com", pathname: "/server/stable/user_manual/_images/**" },
+      { protocol: "https", hostname: "books.libreoffice.org", pathname: "/en/GS262/**" },
     ],
   },
   async redirects() {

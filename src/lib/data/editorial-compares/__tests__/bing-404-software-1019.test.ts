@@ -9,7 +9,7 @@ const BARE_PRICE = /\bfrom \$\d|\$\d[\d,.]* at launch/i;
 function expectBingPage(slug: string, category: string) {
   const page = expectRoo224Page(slug, {
     category,
-    updatedAt: "2026-10-19T00:00:00Z",
+    updatedAt: slug === "chrome-vs-edge" ? "2026-12-31T00:00:00Z" : "2026-10-19T00:00:00Z",
     related: RELATED[slug],
     sourceHosts: HOSTS[slug],
     facts: FACTS[slug],
@@ -30,14 +30,14 @@ const RELATED: Record<string, string[]> = {
 
 const HOSTS: Record<string, RegExp> = {
   "chrome-vs-edge":
-    /^https:\/\/(www\.google\.com|support\.google\.com|www\.microsoft\.com|support\.microsoft\.com|learn\.microsoft\.com)\//,
+    /^https:\/\/(www\.google\.com|support\.google\.com|developer\.chrome\.com|www\.microsoft\.com|support\.microsoft\.com|learn\.microsoft\.com)\//,
   "epic-games-vs-steam":
     /^https:\/\/(www\.epicgames\.com|legal\.epicgames\.com|store\.steampowered\.com|partner\.steamgames\.com)\//,
   "cronometer-vs-myfitnesspal": /^https:\/\/(cronometer\.com|www\.myfitnesspal\.com|blog\.myfitnesspal\.com)\//,
 };
 
 const FACTS: Record<string, string[]> = {
-  "chrome-vs-edge": ["Chromium", "Chrome Web Store", "Gemini", "Copilot", "every four weeks", "version 152"],
+  "chrome-vs-edge": ["Chromium", "Chrome Web Store", "Gemini", "Copilot", "every two weeks", "version 153", "version 152"],
   "epic-games-vs-steam": ["free game each week", "5% back", "SteamOS", "nearly 1,000 games", "two hours", "14 days"],
   "cronometer-vs-myfitnesspal": [
     "95 nutrients",

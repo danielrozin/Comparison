@@ -84,7 +84,7 @@ describe("Nextcloud vs OpenCloud", () => {
     const description = clampDescription(page().metadata.metaDescription);
     expect(description.length).toBeGreaterThanOrEqual(70);
     expect(description.length).toBeLessThanOrEqual(160);
-    expect(page().metadata.updatedAt).toBe("2026-11-05T00:00:00Z");
+    expect(page().metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
     expect(page().category).toBe("software");
     for (const diff of page().keyDifferences) expect(diff.winner).toBe("tie");
     for (const attr of page().attributes) {

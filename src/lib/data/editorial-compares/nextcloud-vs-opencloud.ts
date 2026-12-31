@@ -33,8 +33,9 @@ const NC_PRICING = "https://nextcloud.com/pricing/";
 const NC_ENTERPRISE = "https://nextcloud.com/enterprise/";
 const OC_PRICING = "https://opencloud.eu/en/subscription-support";
 
-const SOURCE_DATE = "2026-11-05";
+const SOURCE_DATE = "2026-12-31";
 const PUBLISHED = "2026-11-05T00:00:00Z";
+const UPDATED = "2026-12-31T00:00:00Z";
 const SPEC = "Spec";
 
 const SHORT_ANSWER =
@@ -101,9 +102,9 @@ Feature scope
 
 Both products document files, sync, and sharing.
 
-Nextcloud's README is the groupware list: files, contacts, calendars, Mail, Video Chat, and the app store. Nextcloud Office is described as private collaboration on documents, spreadsheets, presentations, and PDFs inside Nextcloud. The Office site names Collabora Online.
+Nextcloud's README is the groupware list: files, contacts, calendars, Mail, Video Chat, and the app store. Nextcloud Office is described as private collaboration on documents, spreadsheets, presentations, and PDFs inside Nextcloud. It is based on Euro-Office, and Nextcloud offers Collabora Online as the other choice.
 
-OpenCloud's features documentation covers sync across devices, sharing with roles, expiration, and password protection, Spaces as team folders, and clients for Windows, Mac, Linux, Android, iOS, and the web. Files On-Demand is described for Windows desktop and for mobile clients. It says there is no system-side limit on the number or size of stored files, and that capacity depends on the server or storage you deploy. Administrators can set quotas. External sharing is described with password-protected links. Guest accounts are marked soon.
+OpenCloud's features documentation covers sync across devices, sharing with roles, expiration, and password protection, Spaces as team folders, and clients for Windows, Mac, Linux, Android, iOS, and the web. Files On-Demand is described for Windows desktop and for mobile clients. It says there is no system-side limit on the number or size of stored files, and that capacity depends on the server or storage you deploy. Administrators can set quotas. External sharing is described with password-protected links. Guests can sign in without an account or a password, with a single-use link sent by email that works for 30 minutes.
 
 OpenCloud's web office section says Collabora Online opens office documents in the browser, with comments, real-time co-editing, and compatibility with Microsoft Office and OpenDocument formats. Its calendar and contacts section says CalDAV and CardDAV integration is for shared calendars and contacts, names Apple Calendar, Outlook, Thunderbird, and Evolution, and says this feature is not supported in the professional or premium subscription. The Radicale guide says OpenCloud can proxy authenticated CalDAV and CardDAV to Radicale, that OpenCloud does not currently provide a UI for calendar and contacts, that this needs OpenCloud 2.3.0 or later, and that the feature is best effort, without warranty, and not covered by the professional or premium license.
 
@@ -127,7 +128,7 @@ OpenCloud's Docker guide is for a local instance. It lists Linux, Mac, or Window
 
 A NAS can run either server when that NAS runs Docker and a Linux-style container. OpenCloud's requirements describe production as Linux, from a Raspberry Pi to a data center. Neither guide adds steps for one NAS brand.
 
-Desktop and phone clients are documented for both. Nextcloud's admin manual recommends Windows 10 or later, macOS Monterey (12.0) or later, and 64-bit Linux for the desktop client, and iOS 17.0 or later and Android 9.0 or later for the Files app. OpenCloud's features documentation names Windows, Mac, Linux, Android, iOS, and the web, and does not give those minimum OS numbers.
+Desktop and phone clients are documented for both. Nextcloud's admin manual recommends Windows 10 or later, macOS Monterey (12.0) or later, and 64-bit Linux for the desktop client, and iOS 17.0 or later and Android 9.0 or later for the Files app. OpenCloud's requirements name Windows 10 (version 1809) or later, macOS 13 or later, and a list of Linux versions for the desktop client, and iOS 15.4 or later and Android 8.0 or later for the phone apps.
 
 Family use
 
@@ -150,7 +151,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
   verdict: VERDICT,
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: UPDATED,
   entities: [
     {
       id: NEXTCLOUD,
@@ -232,7 +233,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
     },
     {
       label: "Web office",
-      entityAValue: "Nextcloud Office, Collabora Online named",
+      entityAValue: "Nextcloud Office, based on Euro-Office, or Collabora Online",
       entityBValue: "Collabora Online in the browser",
       winner: "tie",
     },
@@ -328,7 +329,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       SPEC,
       NEXTCLOUD,
       OPENCLOUD,
-      "Documents, spreadsheets, presentations, and PDFs in Nextcloud. Collabora Online is named",
+      "Documents, spreadsheets, presentations, and PDFs in Nextcloud Office, based on Euro-Office. Collabora Online is the other choice",
       "Collabora Online in the browser, including Microsoft Office and OpenDocument formats"
     ),
     textAttr(
@@ -347,7 +348,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       NEXTCLOUD,
       OPENCLOUD,
       "Desktop: Windows 10+, macOS Monterey 12+, 64-bit Linux. Files app: iOS 17+, Android 9+",
-      "Windows, Mac, Linux, Android, iOS, and web. Minimum OS versions are not in the features documentation"
+      "Desktop: Windows 10 (version 1809)+, macOS 13+, Linux. Phone apps: iOS 15.4+, Android 8+. Also in the browser"
     ),
     textAttr(
       "memory",
@@ -502,7 +503,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       label: "Nextcloud Office",
       url: NC_OFFICE,
       description:
-        "Collaboration on documents, spreadsheets, presentations, and PDFs in Nextcloud. Names Collabora Online.",
+        "Collaboration on documents, spreadsheets, presentations, and PDFs in Nextcloud. Based on Euro-Office, with Collabora Online as the other choice.",
     },
     {
       type: "external",

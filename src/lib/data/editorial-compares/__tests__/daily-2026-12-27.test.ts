@@ -56,7 +56,8 @@ describe("Daily build (Dec 27 2026)", () => {
   it.each(ARC_PAGES)("$slug says Arc has shut down and recommends something that works", ({ slug, published, related, facts }) => {
     const page = expectRoo224Page(slug, {
       category: "software",
-      updatedAt: UPDATED,
+      // The browser facts on four of the five pages were read again on December 31.
+      updatedAt: slug === "arc-vs-dia" ? UPDATED : "2026-12-31T00:00:00Z",
       related,
       sourceHosts: BROWSER_HOSTS,
       facts: ["December 22, 2026", "30 days", ...facts],

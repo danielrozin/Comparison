@@ -13,20 +13,21 @@ const GW_PRICING = "https://workspace.google.com/pricing";
 export const GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL = buildHostingerPage({
   slug: "google-workspace-vs-hostinger-email",
   title: "Google Workspace vs Hostinger Email",
+  updatedAt: "2026-12-31T00:00:00Z",
   shortAnswer:
-    "Pick Hostinger if you only need email on your own domain: Starter costs $18.72 per mailbox for four years, and Standard $47.52 with 20 GB. Pick Google Workspace if your team works in Docs, Drive and Meet, or if you already like Gmail: Business Starter is $84 per user a year with 30 GB each. For five people over four years, that is $237.60 for Hostinger Standard or $1,680 for Workspace. Prices as of December 2026.",
+    "Pick Hostinger if you only need email on your own domain: Starter costs $18.72 per mailbox for four years, and Standard $47.52 with 20 GB. Pick Google Workspace if your team works in Docs, Drive and Meet, or if you already like Gmail: Business Starter is $84 per user a year, with a one-year commitment and 30 GB each. For five people over four years, that is $237.60 for Hostinger Standard or $1,680 for Workspace. Prices as of December 2026.",
   verdict:
     "They solve different problems. Hostinger is a mailbox with a calendar. Google Workspace is an office suite that includes a mailbox, and is worth the price only if you use the rest.\n\nPrices as of December 2026, before tax.",
   a: {
     id: "google-workspace",
     name: "Google Workspace",
-    shortDesc: "Gmail on your domain with Docs, Drive, Meet and Calendar; Business Starter $7 per user a month on a yearly plan.",
+    shortDesc: "Gmail on your domain with Docs, Drive, Meet and Calendar; Business Starter $7 per user a month with a one-year commitment.",
     pros: ["Docs, Sheets, Drive and Meet included", "30 GB per user on Starter, 2 TB on Standard", "14-day free trial"],
     cons: ["$84 per user a year at the least", "$8.40 a month if you don't commit to a year", "More than you need for email alone"],
     bestFor: "Teams that share files and meet online",
   },
   b: {
-    id: "hostinger",
+    id: "hostinger-email",
     name: "Hostinger Email",
     shortDesc: "Business mailboxes on your domain, from $0.39 a month on 48 months, with a calendar.",
     pros: ["$18.72 per mailbox for four years on Starter", "Calendar on every plan", "30-day money-back guarantee"],
@@ -34,7 +35,7 @@ export const GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL = buildHostingerPage({
     bestFor: "Small businesses that only need email",
   },
   rows: [
-    ["price", "Cheapest plan", "Pricing", "$7 per user a month, yearly plan", "$0.39 per mailbox a month, 48 months up front"],
+    ["price", "Cheapest plan", "Pricing", "$7 per user a month, one-year commitment", "$0.39 per mailbox a month, 48 months up front"],
     ["storage", "Storage on it", "Features", "30 GB per user, shared by the team", "5 GB per mailbox"],
     ["suite", "Documents, files and video calls", "Features", "Included", "No"],
     ["renewal", "Renewal", "Pricing", "Same price", "Starter $1.59, Standard $2.79 a month"],
@@ -58,7 +59,7 @@ export const GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL = buildHostingerPage({
     "| Each year after | $420 | $167.40 |",
     "| Storage in total | 150 GB | 100 GB |",
     "",
-    "*Table: list prices, December 2026, before tax. Workspace is on the yearly plan.*",
+    "*Table: list prices, December 2026, before tax. Workspace is with a one-year commitment, paid monthly.*",
   ],
   body: `## Do you need more than email?
 
@@ -66,7 +67,7 @@ This decides it. If people in your business share files, write together or hold 
 
 ## Mail apps
 
-Hostinger mailboxes work in ordinary mail apps such as Outlook and Apple Mail, so you don't have to use its webmail. What you don't get is Google's admin controls and shared drives.
+Hostinger now mostly calls its product Hostinger Mail. Its mailboxes work in ordinary mail apps such as Outlook and Apple Mail, so you don't have to use its webmail. There is a Hostinger app for iPhone, and the company says one for Android is coming. What you don't get is Google's admin controls and shared drives.
 
 ## Moving later
 
@@ -107,7 +108,7 @@ Email moves more easily than files. Both offer tools to bring old mail across, a
   related: [{ slug: "hostinger-reach-vs-mailchimp", title: "Hostinger Reach vs Mailchimp" }],
   sources: [
     { name: "Hostinger: Business email", url: HOSTINGER_URLS.email, description: "Starter, Standard and Premium prices for 48 months, renewals, storage and calendar." },
-    { name: "Google Workspace: Payment plans", url: GW_PLANS, description: "Starter $7, Standard $14 and Plus $22 per user a month on the annual plan; flexible prices." },
+    { name: "Google Workspace: Payment plans", url: GW_PLANS, description: "Starter $7, Standard $14 and Plus $22 per user a month with a one-year commitment; higher prices without one." },
     { name: "Google Workspace: Pricing", url: GW_PRICING, description: "What each Workspace plan includes, storage and the 14-day trial." },
   ],
   keyFact: "Hostinger Standard is $47.52 per mailbox for four years; Workspace Starter is $84 per user for one.",

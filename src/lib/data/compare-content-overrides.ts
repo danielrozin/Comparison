@@ -440,7 +440,8 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
   const keptSlugs = o.keepAttributeSlugs && new Set(o.keepAttributeSlugs);
 
   const keyDifferences = (comparison.keyDifferences ?? [])
-    .filter((d) => !droppedDiffs.has(normalizeMetricLabel(d.label)))
+    // Two old three-product pages keep the name under "attribute" instead of "label".
+    .filter((d) => !droppedDiffs.has(normalizeMetricLabel(d.label ?? (d as { attribute?: string }).attribute ?? "")))
     .map((d) => (o.keyDifferences?.[d.label] ? { ...d, ...o.keyDifferences[d.label] } : d));
 
   const attributes = (comparison.attributes ?? [])
