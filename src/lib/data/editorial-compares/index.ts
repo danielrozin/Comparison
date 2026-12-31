@@ -222,6 +222,9 @@ import { ARC_VS_DIA } from "./arc-vs-dia";
 import { PLAYSTATION_PLUS_VS_XBOX_GAME_PASS } from "./playstation-plus-vs-xbox-game-pass";
 import { SQUARESPACE_VS_WIX } from "./squarespace-vs-wix";
 import { FLAT_WHITE_VS_LATTE } from "./flat-white-vs-latte";
+import { HBO_MAX_VS_PARAMOUNT_PLUS } from "./hbo-max-vs-paramount-plus";
+import { CERTIFICATE_VS_DEGREE } from "./certificate-vs-degree";
+import { NECTAR_VS_PURPLE } from "./nectar-vs-purple";
 import { PS5_VS_PS5_PRO } from "./ps5-vs-ps5-pro";
 import { XBOX_SERIES_X_VS_XBOX_SERIES_S } from "./xbox-series-x-vs-xbox-series-s";
 import { IPAD_VS_IPAD_AIR } from "./ipad-vs-ipad-air";
@@ -489,6 +492,9 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [PLAYSTATION_PLUS_VS_XBOX_GAME_PASS.slug]: PLAYSTATION_PLUS_VS_XBOX_GAME_PASS,
   [SQUARESPACE_VS_WIX.slug]: SQUARESPACE_VS_WIX,
   [FLAT_WHITE_VS_LATTE.slug]: FLAT_WHITE_VS_LATTE,
+  [HBO_MAX_VS_PARAMOUNT_PLUS.slug]: HBO_MAX_VS_PARAMOUNT_PLUS,
+  [CERTIFICATE_VS_DEGREE.slug]: CERTIFICATE_VS_DEGREE,
+  [NECTAR_VS_PURPLE.slug]: NECTAR_VS_PURPLE,
   [PS5_VS_PS5_PRO.slug]: PS5_VS_PS5_PRO,
   [XBOX_SERIES_X_VS_XBOX_SERIES_S.slug]: XBOX_SERIES_X_VS_XBOX_SERIES_S,
   [IPAD_VS_IPAD_AIR.slug]: IPAD_VS_IPAD_AIR,

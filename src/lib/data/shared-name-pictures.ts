@@ -81,6 +81,13 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["toyota tacoma", null],
   ["tank water heater", null],
   ["tankless water heater", null],
+
+  // Daily build 31 Dec 2026: letter tiles. No reliable picture of these exact mattresses or of a
+  // certificate or degree; a lookup could bring another product or a diploma stock photo.
+  ["nectar classic memory foam mattress", null],
+  ["purple mattress", null],
+  ["certificate (professional/technical)", null],
+  ["degree (associate's or bachelor's)", null],
 ]);
 
 /**

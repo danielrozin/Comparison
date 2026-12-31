@@ -74,6 +74,10 @@ export const SRC = {
   peacockSports: { name: "NBCUniversal: fall 2026 sports", url: "https://www.nbcuniversal.com/article/how-watch-everything-2026-fall-sports-lineup-across-nbcuniversal", description: "NFL, NBA, college football and Premier League on Peacock." },
   peacockNba: { name: "Peacock: NBA games", url: "https://www.peacocktv.com/sports/nba", description: "About 100 NBA games in the 2026-27 season." },
   peacockShows: { name: "NBCUniversal: new NBC and Peacock shows", url: "https://www.nbcuniversal.com/article/nbc-and-peacock-kick-fall-three-new-series", description: "New NBC series stream on Peacock the next day, September 2026." },
+  hboStudent: { name: "HBO Max: student plan", url: "https://www.hbomax.com/student", description: "Basic with Ads at $5.49 a month for verified U.S. college students, renewing for up to 12 months." },
+  hboTrial: { name: "HBO Max Help Center: free trials", url: "https://help.hbomax.com/us/Answer/Detail/000002501", description: "Most HBO Max providers don't offer a free trial to new subscribers." },
+  paramountMerger: { name: "Paramount+: what's happening to Paramount+", url: "https://www.paramountplus.com/sneak-peak/whats-happening-to-paramount-plus/", description: "Plan prices, the October 6, 2026 merger with Warner Bros. Discovery, and the bundle with HBO Max, November 2026." },
+  skydanceLetter: { name: "Skydance: Q3 2026 shareholder letter", url: "https://ir.paramount.com/static-files/af510edc-00d2-44ca-8e8c-b73466e99694", description: "Plans for an HBO Max and Paramount+ bundle in early 2027, November 9, 2026." },
   paramountHome: { name: "Paramount+: plans", url: "https://www.paramountplus.com/", description: "Essential and Premium prices, three devices, Showtime and sports." },
   paramountCbs: { name: "Paramount+: how to watch CBS shows", url: "https://www.paramountplus.com/sneak-peak/how-to-watch-cbs-shows-on-paramount-plus/", description: "CBS episodes the next day, NFL on CBS, and the live CBS station on Premium." },
   // Yearly prices only: Paramount+'s own plan list gives monthly prices.
@@ -125,6 +129,8 @@ interface StreamingCompare {
   related: { slug: string; title: string }[];
   sources: (keyof typeof SRC)[];
   dataPoints: number;
+  /** Defaults to STREAMING_UPDATED; a page first published later passes its own date. */
+  updatedAt?: string;
 }
 
 /** One streaming service against another: no winner, sources listed once and reused. */
@@ -149,7 +155,7 @@ export function streamingCompare(o: StreamingCompare): EditorialComparison {
     verdict: `${o.verdict}\n\nU.S. prices as of December 2026.`,
     category: "entertainment",
     publishedAt: o.publishedAt,
-    updatedAt: STREAMING_UPDATED,
+    updatedAt: o.updatedAt ?? STREAMING_UPDATED,
     entities: [side(o.a, 0), side(o.b, 1)],
     keyDifferences: o.differences.map(([label, entityAValue, entityBValue]) => ({
       label,
@@ -168,7 +174,7 @@ export function streamingCompare(o: StreamingCompare): EditorialComparison {
       reviewsAnalyzed: null,
       preferencePercent: null,
       preferenceEntity: null,
-      lastResearched: STREAMING_UPDATED.slice(0, 10),
+      lastResearched: (o.updatedAt ?? STREAMING_UPDATED).slice(0, 10),
       sources: sources.map(({ name, url }) => ({ name, url })),
     },
     resources: sources.map(({ name, url, description }) => ({ type: "external" as const, label: name, url, description })),

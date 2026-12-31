@@ -9,6 +9,7 @@
 
 import { IMAX_DOLBY_FAQS } from "@/lib/data/imax-dolby-blog";
 import { VERIZON_PRICE_BLOG_SLUG, VERIZON_PRICE_FAQS } from "@/lib/data/verizon-price-increase-blog";
+import { HBO_PARAMOUNT_BUNDLE_BLOG_SLUG, HBO_PARAMOUNT_BUNDLE_FAQS } from "@/lib/data/hbo-max-paramount-plus-bundle-blog";
 import { IPHONE_DUO_FAQS } from "@/lib/data/iphone-duo-blog";
 import { CASHIERS_CHECK_FAQS } from "@/lib/data/cashiers-check-blog";
 import { TEMU_SHEIN_AMAZON_FAQS } from "@/lib/data/temu-shein-amazon-blog";
@@ -91,6 +92,7 @@ export interface BlogSchemaExtras {
 export const BLOG_SCHEMA_EXTRAS: Record<string, BlogSchemaExtras> = {
   // Dec 2026 repo rewrites: FAQs mirror each post's visible FAQ section.
   [VERIZON_PRICE_BLOG_SLUG]: { faqs: VERIZON_PRICE_FAQS },
+  [HBO_PARAMOUNT_BUNDLE_BLOG_SLUG]: { faqs: HBO_PARAMOUNT_BUNDLE_FAQS },
   [PRICE_CHECK_DEC_2026_BLOG_SLUG]: { faqs: PRICE_CHECK_DEC_2026_FAQS },
   [COURSE_PLATFORM_COST_BLOG_SLUG]: { faqs: COURSE_PLATFORM_COST_FAQS },
   [NEWSLETTER_PLATFORM_COSTS_BLOG_SLUG]: { faqs: NEWSLETTER_PLATFORM_COSTS_FAQS },
