@@ -188,8 +188,8 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       "How much does Max cost vs Hulu?": "HBO Max starts at $10.99 a month with ads, while Hulu starts at $12.49 a month with ads. Without ads, HBO Max Standard costs $18.49 a month and Hulu costs $21.49. HBO Max Premium at $22.99 adds 4K video and 4 streams at once. Hulu + Live TV costs $99.99 a month. For bundles, Disney+ and Hulu with ads costs $12.99 a month, and the Disney+, Hulu, HBO Max bundle starts at $21.99 a month."
     },
     expertAnalysisReplacements: {
-      "Max (the rebrand of HBO Max, launched May 2023 under Warner Bros. Discovery) and Hulu": "HBO Max (called Max for a time, and HBO Max again since summer 2025, under Warner Bros. Discovery) and Hulu",
-      "Max, owned by Warner Bros. Discovery": "HBO Max, owned by Warner Bros. Discovery",
+      "Max (the rebrand of HBO Max, launched May 2023 under Warner Bros. Discovery) and Hulu": "HBO Max (called Max for a time, and HBO Max again since summer 2025; owned by Skydance since its merger with Warner Bros. Discovery on October 6, 2026) and Hulu",
+      "Max, owned by Warner Bros. Discovery": "HBO Max, owned by Skydance since its merger with Warner Bros. Discovery on October 6, 2026",
       "The core of Max's value proposition": "The core of HBO Max's value proposition",
       "Max also includes": "HBO Max also includes",
       "and Max Originals.": "and HBO Max originals.",
@@ -215,6 +215,7 @@ export const VERDICTS_2026_12: Record<string, CompareContentOverride> = {
       { claim: "Hulu streams on 2 screens at once; Hulu content can be streamed in the Disney+ app; Unlimited Screens is a Hulu + Live TV add-on", url: "https://help.disneyplus.com/article/disneyplus-en-us-price?lv=true" },
       { claim: "Hulu: watch on 2 different screens at the same time", url: "https://www.hulu.com/welcome" },
       { claim: "Warner Bros. Discovery announced on May 14, 2025 that Max would be rebranded HBO Max that summer", url: "https://press.wbd.com/us/media-release/warner-bros-discovery-announces-max-become-hbo-max-summer" },
+      { claim: "Skydance completed its merger of Paramount and Warner Bros. Discovery on October 6, 2026", url: "https://www.paramountplus.com/sneak-peak/whats-happening-to-paramount-plus/" },
     ],
     retiredClaims: [
       "25,000+ TV shows",

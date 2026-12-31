@@ -9,6 +9,7 @@
 
 import type { BlogArticle } from "@/lib/services/blog-generator";
 import { VERIZON_PRICE_ARTICLE } from "@/lib/data/verizon-price-increase-blog";
+import { HBO_PARAMOUNT_BUNDLE_ARTICLE } from "@/lib/data/hbo-max-paramount-plus-bundle-blog";
 import { IMAX_DOLBY_ARTICLE, IMAX_DOLBY_BLOG_SLUG } from "@/lib/data/imax-dolby-blog";
 import { IPHONE_DUO_ARTICLE } from "@/lib/data/iphone-duo-blog";
 import { CASHIERS_CHECK_ARTICLE, CASHIERS_CHECK_BLOG_SLUG } from "@/lib/data/cashiers-check-blog";
@@ -191,6 +192,7 @@ export const NBA_SEASON_PREVIEW_ARTICLE: BlogArticle = {
 
 const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   NBA_SEASON_PREVIEW_ARTICLE,
+  HBO_PARAMOUNT_BUNDLE_ARTICLE,
   VERIZON_PRICE_ARTICLE,
   IPHONE_DUO_ARTICLE,
   GOOGLE_MAPS_ALTERNATIVES_ARTICLE,

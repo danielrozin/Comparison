@@ -691,6 +691,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "The comparisons below put the big streaming services side by side on price, what each library holds, ads, screens and live TV. Prices change often, so each page gives the month it was read. New this month: HBO's Harry Potter series, which streams on every HBO Max plan.",
     comparisonSlugs: [
       "hbo-max-vs-netflix",
+      "hbo-max-vs-paramount-plus",
       "disney-plus-vs-hulu",
       "disney-vs-netflix",
       "hulu-vs-peacock",
@@ -700,6 +701,31 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "youtube-tv-vs-fubo",
     ],
     lineupBlocks: [
+      {
+        id: "hbo-max-paramount-plus-bundle",
+        heading: "HBO Max and Paramount+: one owner, a bundle coming",
+        intro:
+          "Skydance completed its merger of Paramount and Warner Bros. Discovery on October 6, 2026, and plans to sell HBO Max and Paramount+ together in early 2027. No price or date yet.",
+        updated: "2026-12-31",
+        links: [
+          {
+            slug: "hbo-max-vs-paramount-plus",
+            label: "HBO Max vs Paramount+",
+            note: "$10.99 against $8.99 with ads, HBO series against NFL on CBS.",
+          },
+        ],
+        articles: [
+          {
+            href: "/blog/hbo-max-paramount-plus-bundle",
+            label: "HBO Max and Paramount+ bundle: what we know so far",
+            note: "What Skydance has said, what both cost today and what to do until the bundle is out.",
+          },
+        ],
+        sources: [
+          { label: "Skydance: Q3 2026 shareholder letter", url: "https://ir.paramount.com/static-files/af510edc-00d2-44ca-8e8c-b73466e99694" },
+          { label: "Paramount+: what's happening to Paramount+", url: "https://www.paramountplus.com/sneak-peak/whats-happening-to-paramount-plus/" },
+        ],
+      },
       {
         id: "youtube-tv-price-2027",
         heading: "YouTube TV's price rise: what else to consider",

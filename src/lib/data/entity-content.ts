@@ -5018,21 +5018,21 @@ export const ENTITY_CONTENT: Record<string, EntityContent> = {
   },
 
   "hbo-max": {
-    description: "HBO Max is a premium streaming service operated by Warner Bros. Discovery, home to HBO's critically acclaimed originals alongside Warner Bros. theatrical releases, DC superhero content, and CNN documentaries. Launched as HBO Max in 2020 and called Max from 2023 until July 2025, when it took the HBO Max name back, the platform houses iconic series like The Sopranos, Game of Thrones, Succession, The White Lotus, and Euphoria. HBO Max has three US plans: Basic with Ads ($10.99/month), Standard without ads ($18.49/month), and Premium with 4K ($22.99/month), as of December 2026. With roughly 97 million global subscribers, HBO Max differentiates itself through prestige television quality — HBO shows consistently dominate Emmy nominations and wins. The platform includes same-day theatrical releases for major Warner Bros. films under certain plans, making it uniquely valuable for cinema lovers. Discovery+ content like reality TV, nature documentaries, and food programming rounds out the catalog. HBO Max is available across smart TVs, mobile devices, and gaming consoles, with two streams at once, or four on Premium. Its focus on premium, award-winning content rather than volume is a key strategic differentiator in the crowded streaming landscape.",
-    highlights: ["97M+ global subscribers", "4 Emmy wins per year avg (HBO)", "$10.99 to $22.99/month plans", "Same-day Warner Bros. theatrical releases"],
+    description: "HBO Max is a premium streaming service home to HBO's originals alongside Warner Bros. films, DC and Discovery shows. Launched as HBO Max in 2020 and called Max from 2023 until July 2025, when it took the HBO Max name back, it carries series like The Sopranos, Game of Thrones, Succession, The White Lotus and Euphoria, and HBO's new Harry Potter series. Its owner changed in 2026: Skydance completed its merger of Paramount and Warner Bros. Discovery on October 6, 2026, so HBO Max and Paramount+ now belong to the same company, which plans to offer the two as a bundle in early 2027, with no price or date announced yet. HBO Max has three US plans: Basic with Ads ($10.99/month), Standard without ads ($18.49/month), and Premium with 4K ($22.99/month), as of December 2026, with yearly plans that save about 16%. Standard and Premium include live sports, more than 1,700 games and matches a year. Basic and Standard allow two devices at once, and Premium four (two for sports). Standard allows 30 downloads and Premium 100. Most HBO Max providers don't offer a free trial.",
+    highlights: ["$10.99 to $22.99/month plans", "Live sports on Standard and Premium", "4K and 4 devices on Premium", "Same owner as Paramount+ since October 2026"],
     category: "entertainment",
     alternatives: [
       { name: "Netflix", slug: "netflix", reason: "Larger content library with global originals across all genres" },
+      { name: "Paramount+", slug: "paramount-plus", reason: "Same owner; CBS shows, Showtime and NFL on CBS for less" },
       { name: "Disney+", slug: "disney-plus", reason: "Family-friendly content, Marvel, Star Wars, and Pixar" },
       { name: "Hulu", slug: "hulu", reason: "Next-day TV episodes plus live TV option" },
       { name: "Apple TV+", slug: "apple-tv-plus", reason: "Smaller but high-quality original programming" },
       { name: "Peacock", slug: "peacock", reason: "NBC and Bravo shows plus NFL, NBA and Premier League games" },
-      { name: "Amazon Prime Video", slug: "amazon-prime-video", reason: "Bundled with Prime shipping, large original and licensed catalog" },
     ],
     faqs: [
       { question: "What is the difference between Max and HBO Max?", answer: "They are the same service. It was renamed Max in May 2023, after Warner Bros. Discovery's merger, and went back to the name HBO Max in July 2025." },
       { question: "Does HBO Max include 4K streaming?", answer: "Yes, on the Premium plan ($22.99/month), which also allows four devices at once. Basic with Ads and Standard stream in HD up to 1080p." },
-      { question: "Can I watch new movies on Max?", answer: "Under certain promotional windows, Max has offered same-day theatrical releases for Warner Bros. films. Currently most films arrive on Max 30–45 days after their theatrical debut." },
+      { question: "Will HBO Max be bundled with Paramount+?", answer: "Yes. Skydance, which owns both since October 6, 2026, plans to offer HBO Max and Paramount+ as a bundle in early 2027. It hasn't announced a price or date." },
     ],
   },
   "apple-tv-plus": {
@@ -7684,16 +7684,17 @@ export const ENTITY_CONTENT: Record<string, EntityContent> = {
   },
 
   "paramount-plus": {
-    description: "Paramount+ (formerly CBS All Access) is a streaming service owned by Paramount Global, launched under its current name in March 2021. Paramount+ offers content from CBS, MTV, Nickelodeon, Comedy Central, BET, the Paramount Network, and Paramount Pictures — one of Hollywood's oldest studios. The Essential plan costs $8.99/month with ads; Premium costs $13.99/month with all Showtime originals and no ads on most content (US, December 2026). Paramount+ has approximately 67 million global subscribers (as of early 2024). Key content includes live CBS broadcasts (news, sports, NFL), Star Trek franchise, Yellowstone, Tulsa King, NFL on CBS, UEFA Champions League, and Nickelodeon originals. Despite strong sports content (NFL, Champions League, Masters golf), Paramount+ trails Netflix, Disney+, and Max in original programming prestige.",
-    highlights: ["Live CBS — NFL, news, March Madness", "Star Trek franchise — 10+ Trek series", "UEFA Champions League + NFL on CBS", "67M global subscribers; from $8.99/month"],
+    description: "Paramount+ (formerly CBS All Access) is a streaming service launched under its current name in March 2021, with shows and films from CBS, MTV, Nickelodeon, Comedy Central, BET, the Paramount Network and Paramount Pictures. It belongs to Skydance, which completed its merger of Paramount and Warner Bros. Discovery on October 6, 2026, so Paramount+ and HBO Max now share an owner; Skydance plans to offer the two as a bundle in early 2027, with no price or date announced yet. The Essential plan costs $8.99/month with ads; Premium costs $13.99/month with all Showtime originals, downloads, your live local CBS station and no ads on most content (US, December 2026). Both plans stream the NFL games on CBS in your area, and Paramount+ also carries UEFA Champions League soccer, the Star Trek series, Yellowstone and Tulsa King. Up to three devices can stream at once.",
+    highlights: ["NFL on CBS on both plans", "Star Trek and Showtime originals", "UEFA Champions League", "From $8.99/month; same owner as HBO Max"],
     category: "entertainment",
     alternatives: [
+      { name: "HBO Max", slug: "hbo-max", reason: "Same owner; HBO series, Warner Bros. films and live sports" },
       { name: "Peacock", slug: "peacock", reason: "NBC and Bravo shows, NFL, NBA and Premier League" },
       { name: "Hulu", slug: "hulu", reason: "Next-day TV episodes, larger content library, live TV option" },
       { name: "Disney+", slug: "disney-plus", reason: "Marvel, Star Wars, Pixar — premium family and blockbuster content" },
     ],
     faqs: [
-      { question: "Is Paramount+ worth it?", answer: "Paramount+ is worth it for: NFL fans (live CBS games), Star Trek fans (10+ series), UEFA Champions League fans, and households with young kids (Nickelodeon content). At $8.99/month, Essential is one of the cheaper major streamers. Premium at $13.99/month adds all Showtime originals, downloads and your live CBS station. If you watch a lot of CBS and love Trek or sports, it's excellent value. For general entertainment, Netflix or Disney+ likely have more to offer." },
+      { question: "Is Paramount+ worth it?", answer: "Paramount+ is worth it for: NFL fans (live CBS games), Star Trek fans, UEFA Champions League fans, and households with young kids (Nickelodeon content). At $8.99/month, Essential is one of the cheaper major streamers. Premium at $13.99/month adds all Showtime originals, downloads and your live CBS station. If you watch a lot of CBS and love Trek or sports, it's excellent value. For general entertainment, Netflix or Disney+ likely have more to offer." },
       { question: "What's the difference between Paramount+ Essential and Premium?", answer: "Essential is $8.99/month with ads. Premium is $13.99/month and has no ads on most content, all Showtime originals, downloads and your live local CBS station. Both include NFL on CBS and UEFA Champions League games (US, December 2026)." },
     ],
   },
