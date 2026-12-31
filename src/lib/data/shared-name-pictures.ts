@@ -25,6 +25,7 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   // bring app screenshots; GEICO and USAA head-office photos; Petco and PetSmart storefronts.
   // Security group 31 Dec 2026: "1Password" and "Kaspersky Internet Security" bring app screenshots.
   ["1password", null],
+  ["kaspersky", null],
   ["kaspersky internet security", null],
   ["microsoft to do", null],
   ["todoist", null],
