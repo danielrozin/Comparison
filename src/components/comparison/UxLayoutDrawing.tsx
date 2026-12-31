@@ -21,6 +21,16 @@ const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   "timeline-pages": timelinePages,
   "diagram-canvas": diagramCanvas,
   whiteboard: whiteboard,
+  "site-top-bar": siteTopBar,
+  "site-block-grid": siteBlockGrid,
+  "site-style-panel": siteStylePanel,
+  "site-canvas-toolbar": siteCanvasToolbar,
+  "store-admin": storeAdmin,
+  "product-form": productForm,
+  "store-three-menus": storeThreeMenus,
+  "seller-workspaces": sellerWorkspaces,
+  "chat-and-preview": chatAndPreview,
+  "chat-and-dashboard": chatAndDashboard,
 };
 
 /** Our own plain layouts for the user experience section. Generic on purpose: they copy no product's screen. */
@@ -681,6 +691,361 @@ function whiteboard() {
       <text x="279" y="26" fontSize="10" fontWeight="600" textAnchor="middle" className="fill-white">
         Share
       </text>
+    </>
+  );
+}
+
+/** A word in a menu, a heading or a tab. */
+function label(x: number, y: number, text: string, shade = "fill-slate-700", size = 11) {
+  return (
+    <text key={`${x}-${y}`} x={x} y={y} fontSize={size} fontWeight="600" className={shade}>
+      {text}
+    </text>
+  );
+}
+
+/** A dark button with a word on it. */
+function button(x: number, y: number, width: number, text: string) {
+  return (
+    <g key={`${x}-${y}`}>
+      <rect x={x} y={y} width={width} height="15" rx="4" className="fill-slate-700" />
+      <text x={x + width / 2} y={y + 10.8} fontSize="9" fontWeight="600" textAnchor="middle" className="fill-white">
+        {text}
+      </text>
+    </g>
+  );
+}
+
+/** The strip along the top of a window. */
+function topStrip(shade = "fill-slate-200") {
+  return <path d="M20 8 H300 A6 6 0 0 1 306 14 V30 H14 V14 A6 6 0 0 1 20 8 Z" className={shade} />;
+}
+
+/** A small web page: a picture, a heading, two lines and a button. */
+function webPage(x: number, y: number, width: number, height: number) {
+  return (
+    <>
+      <rect x={x} y={y} width={width} height={height} rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />
+      <rect x={x} y={y} width={width} height={height * 0.5} className="fill-slate-300" />
+      {bar(x + 10, y + height * 0.5 + 10, width * 0.5, "fill-slate-500")}
+      {bar(x + 10, y + height * 0.5 + 21, width * 0.7)}
+      <rect x={x + 10} y={y + height * 0.5 + 33} width="32" height="10" rx="5" className="fill-slate-400" />
+    </>
+  );
+}
+
+/** A chart line over a pale box. */
+function chart(x: number, y: number, width: number, height: number) {
+  const points = [0.75, 0.55, 0.65, 0.35, 0.45, 0.18].map((v, i) => `${x + 6 + (i * (width - 12)) / 5} ${y + height * v + 2}`);
+  return (
+    <g key={`${x}-${y}`}>
+      <rect x={x} y={y} width={width} height={height} rx="3" strokeWidth="1" className="fill-white stroke-slate-300" />
+      <path d={`M${points.join(" L")}`} fill="none" strokeWidth="2" className="stroke-slate-500" />
+    </g>
+  );
+}
+
+/** One wide web page with no side panels: a bar on top, a small bar by the selected text and a round chat button. */
+function siteTopBar() {
+  return (
+    <>
+      {frame()}
+      {topStrip()}
+      {label(24, 23, "Add")}
+      {label(142, 23, "Home", "fill-slate-600", 10)}
+      {button(254, 11.5, 44, "Publish")}
+      <rect x="14" y="30" width="292" height="78" className="fill-slate-300" />
+      <rect x="40" y="62" width="122" height="30" strokeWidth="1.5" className="fill-white stroke-slate-600" />
+      {bar(48, 69, 88, "fill-slate-500")}
+      {bar(48, 80, 64)}
+      <rect x="40" y="42" width="66" height="15" rx="4" className="fill-white" />
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={46 + i * 15} y="46" width="8" height="7" rx="1.5" className="fill-slate-500" />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <rect x={40 + i * 82} y="118" width="72" height="26" rx="2" className="fill-slate-200" />
+          {bar(40 + i * 82, 151, 48)}
+        </g>
+      ))}
+      <circle cx="289" cy="155" r="11" className="fill-slate-700" />
+      <path d="M283.5 150.5 h11 v7 h-6 l-3 3 v-3 h-2 Z" className="fill-white" />
+    </>
+  );
+}
+
+/** One section of a page with a faint grid, and blocks lined up on it. */
+function siteBlockGrid() {
+  return (
+    <>
+      {frame()}
+      {topStrip()}
+      {label(24, 23, "Save")}
+      {label(62, 23, "Exit", "fill-slate-500")}
+      <rect x="14" y="40" width="292" height="104" className="fill-slate-100" />
+      {Array.from({ length: 13 }, (_, i) => (
+        <line key={`v${i}`} x1={26 + i * 22.3} x2={26 + i * 22.3} y1="40" y2="144" className="stroke-slate-300" />
+      ))}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <line key={`h${i}`} x1="14" x2="306" y1={48 + i * 22} y2={48 + i * 22} className="stroke-slate-300" />
+      ))}
+      <rect x="26" y="70" width="111.5" height="66" className="fill-slate-400" />
+      <path d="M26 136 V116 L56 90 L78 114 L104 100 L137.5 124 V136 Z" className="fill-slate-500" />
+      <rect x="182" y="70" width="111.5" height="44" strokeWidth="1.5" className="fill-white stroke-slate-600" />
+      {bar(190, 78, 78, "fill-slate-500")}
+      {bar(190, 90, 92)}
+      {bar(190, 101, 70)}
+      <rect x="182" y="120" width="44.6" height="16" className="fill-slate-600" />
+      {button(20, 44, 58, "Add block")}
+      {bar(26, 154, 90)}
+      {bar(182, 154, 70)}
+    </>
+  );
+}
+
+/** A page between a nested list of its parts and a panel of spacing and styles. */
+function siteStylePanel() {
+  return (
+    <>
+      {frame(92)}
+      <path d="M20 8 H32 V172 H20 A6 6 0 0 1 14 166 V14 A6 6 0 0 1 20 8 Z" className="fill-slate-300" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x="19" y={20 + i * 20} width="8" height="8" rx="2" className={i === 1 ? "fill-slate-700" : "fill-slate-400"} />
+      ))}
+      {label(38, 27, "Body")}
+      {layerRows(40, 38, [[0, 30], [8, 24], [16, 18], [16, 22], [8, 26], [16, 16], [0, 28], [8, 20]])}
+      <rect x="106" y="8" width="118" height="164" className="fill-slate-100" />
+      {webPage(116, 22, 98, 136)}
+      {label(234, 27, "Style")}
+      <rect x="234" y="36" width="64" height="48" rx="2" className="fill-slate-300" />
+      <rect x="243" y="44" width="46" height="32" rx="2" className="fill-slate-100" />
+      <rect x="253" y="53" width="26" height="14" rx="1" className="fill-slate-500" />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          {bar(234, 98 + i * 23, 20, "fill-slate-400")}
+          <rect x="262" y={94 + i * 23} width="36" height="13" rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** A narrow column of tools beside a page, with a bar on top. */
+function siteCanvasToolbar() {
+  return (
+    <>
+      {frame()}
+      {topStrip()}
+      {[0, 1].map((i) => (
+        <circle key={i} cx={128 + i * 16} cy="19" r="4.5" className="fill-slate-400" />
+      ))}
+      {label(204, 23, "Preview", "fill-slate-600", 10)}
+      {button(254, 11.5, 44, "Publish")}
+      <rect x="14" y="30" width="54" height="142" className="fill-white" />
+      <line x1="68" x2="68" y1="30" y2="172" className="stroke-slate-300" />
+      {["Add", "Pages", "Styles", "Store"].map((text, i) => (
+        <g key={text}>
+          <rect x="34" y={39 + i * 33} width="14" height="12" rx="3" className={i === 0 ? "fill-slate-700" : "fill-slate-400"} />
+          <text x="41" y={61 + i * 33} fontSize="9" textAnchor="middle" className="fill-slate-600">
+            {text}
+          </text>
+        </g>
+      ))}
+      <rect x="69" y="30" width="237" height="142" className="fill-slate-100" />
+      {webPage(98, 42, 178, 122)}
+    </>
+  );
+}
+
+/** A shop's back office: a long menu, sales figures on top and a list of reminders. */
+function storeAdmin() {
+  return (
+    <>
+      {frame(82)}
+      {["Home", "Orders", "Products", "Customers"].map((text, i) => (
+        <g key={text}>
+          <rect x="20" y={19 + i * 19} width="8" height="8" rx="2" className={i === 0 ? "fill-slate-700" : "fill-slate-400"} />
+          {label(32, 27 + i * 19, text, i === 0 ? "fill-slate-800" : "fill-slate-600", 10)}
+        </g>
+      ))}
+      {label(22, 118, "Online store", "fill-slate-600", 10)}
+      {bar(22, 128, 40)}
+      <rect x="110" y="16" width="182" height="12" rx="6" className="fill-slate-200" />
+      {["Sales", "Visits"].map((text, i) => (
+        <g key={text}>
+          {label(110 + i * 94, 45, text, "fill-slate-600", 10)}
+          {chart(110 + i * 94, 51, 88, 40)}
+        </g>
+      ))}
+      {[104, 86, 96].map((width, i) => (
+        <g key={i}>
+          <rect x="110" y={102 + i * 22} width="182" height="17" rx="3" className="fill-slate-100" />
+          <circle cx="121" cy={110.5 + i * 22} r="3.5" className="fill-slate-400" />
+          {bar(131, 108 + i * 22, width)}
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** One product being edited: a long menu, its name, a box with tabs and a publish box. */
+function productForm() {
+  return (
+    <>
+      <rect x="14" y="8" width="292" height="164" rx="6" className="fill-slate-100" />
+      <path d="M20 8 H76 V172 H20 A6 6 0 0 1 14 166 V14 A6 6 0 0 1 20 8 Z" className="fill-slate-700" />
+      {[38, 30, 42, 34, 28, 40, 32, 36, 26, 38].map((width, i) => (
+        <rect key={i} x="22" y={18 + i * 15} width={width} height="5" rx="2.5" className={i === 5 ? "fill-white" : "fill-slate-400"} />
+      ))}
+      <rect x="86" y="16" width="140" height="19" rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />
+      {label(92, 29, "Product name", "fill-slate-600", 10)}
+      <rect x="86" y="42" width="140" height="122" rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />
+      {label(92, 55, "Product data", "fill-slate-700", 10)}
+      <line x1="86" x2="226" y1="61" y2="61" className="stroke-slate-300" />
+      <rect x="86.5" y="61.5" width="49" height="102" className="fill-slate-200" />
+      <rect x="86.5" y="61.5" width="49" height="20" className="fill-white" />
+      {["General", "Stock", "Shipping"].map((text, i) => label(90, 75 + i * 20, text, i === 0 ? "fill-slate-800" : "fill-slate-500", 9))}
+      {["Price", "Sale"].map((text, i) => (
+        <g key={text}>
+          <text x="142" y={126 + i * 22} fontSize="9" className="fill-slate-600">
+            {text}
+          </text>
+          <rect x="168" y={116 + i * 22} width="50" height="14" rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />
+        </g>
+      ))}
+      <rect x="234" y="16" width="64" height="62" rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />
+      {bar(241, 25, 40)}
+      {bar(241, 36, 30)}
+      {button(248, 54, 44, "Publish")}
+      <rect x="234" y="86" width="64" height="50" rx="2" className="fill-slate-300" />
+    </>
+  );
+}
+
+/** A shop's dashboard: three named menus, a bar of dates, activity figures and a graph. */
+function storeThreeMenus() {
+  return (
+    <>
+      {frame(82)}
+      {["Sell", "Improve", "Configure"].map((text, l) => (
+        <g key={text}>
+          {label(22, 27 + l * 50, text)}
+          {[44, 36].map((width, i) => bar(30, 35 + l * 50 + i * 11, width))}
+        </g>
+      ))}
+      <rect x="104" y="16" width="194" height="16" rx="3" className="fill-slate-100" />
+      {["Day", "Month", "Year"].map((text, i) => label(112 + i * 44, 28, text, i === 1 ? "fill-slate-800" : "fill-slate-500", 10))}
+      <rect x="104" y="40" width="62" height="124" rx="3" strokeWidth="1" className="fill-white stroke-slate-300" />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i}>
+          {bar(111, 50 + i * 29, 28)}
+          <rect x="146" y={48 + i * 29} width="13" height="9" rx="2" className="fill-slate-400" />
+          <line x1="104" x2="166" y1={67 + i * 29} y2={67 + i * 29} className="stroke-slate-200" />
+        </g>
+      ))}
+      {chart(174, 40, 124, 72)}
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          {bar(176, 124 + i * 14, 58 - i * 9)}
+          {bar(270, 124 + i * 14, 22, "fill-slate-400")}
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** A seller's home page: a search bar, a row of tabs, alerts on the left and small charts. */
+function sellerWorkspaces() {
+  return (
+    <>
+      {frame()}
+      {topStrip("fill-slate-700")}
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x="22" y={14 + i * 4} width="11" height="2" className="fill-white" />
+      ))}
+      <rect x="92" y="13" width="136" height="12" rx="6" className="fill-white" />
+      {["Home", "Products", "Orders", "Payments", "Ads"].map((text, i) => label([24, 66, 123, 170, 230][i], 45, text, i === 0 ? "fill-slate-800" : "fill-slate-500", 10))}
+      <line x1="14" x2="306" y1="52" y2="52" className="stroke-slate-300" />
+      <line x1="24" x2="52" y1="52" y2="52" strokeWidth="2" className="stroke-slate-700" />
+      <rect x="22" y="60" width="82" height="104" rx="3" className="fill-slate-100" />
+      {label(29, 74, "Alerts", "fill-slate-700", 10)}
+      {[52, 40, 48, 36].map((width, i) => (
+        <g key={i}>
+          <circle cx="33" cy={87 + i * 20} r="3.5" className={i === 0 ? "fill-red-500" : "fill-slate-400"} />
+          {bar(42, 84.5 + i * 20, width)}
+        </g>
+      ))}
+      {[0, 1, 2, 3].map((i) => chart(112 + (i % 2) * 95, 60 + Math.floor(i / 2) * 54, 89, 48))}
+    </>
+  );
+}
+
+/** What you asked for and what came back, with a box to type in below. */
+function chatPanel(width: number) {
+  return (
+    <>
+      <rect x="44" y="20" width={width - 40} height="20" rx="5" className="fill-slate-300" />
+      {bar(51, 27.5, width - 62, "fill-slate-500")}
+      {[width - 22, width - 34, width - 28].map((w, i) => bar(24, 50 + i * 11, w))}
+      <rect x="56" y="88" width={width - 52} height="18" rx="5" className="fill-slate-300" />
+      {bar(63, 94.5, width - 72, "fill-slate-500")}
+      {[width - 30, width - 22].map((w, i) => bar(24, 116 + i * 11, w))}
+      <rect x="22" y="142" width={width - 18} height="22" rx="5" strokeWidth="1" className="fill-white stroke-slate-400" />
+    </>
+  );
+}
+
+/** A chat on the left and the app being built, running, on the right. */
+function chatAndPreview() {
+  return (
+    <>
+      {frame(104)}
+      {chatPanel(104)}
+      {["Preview", "Files", "Code"].map((text, i) => label([128, 180, 216][i], 24, text, i === 0 ? "fill-slate-800" : "fill-slate-500", 10))}
+      {button(256, 11, 44, "Publish")}
+      <rect x="118" y="31" width="188" height="135" className="fill-slate-100" />
+      <rect x="130" y="40" width="164" height="118" rx="3" strokeWidth="1" className="fill-white stroke-slate-300" />
+      {label(140, 57, "Book a table", "fill-slate-700", 10)}
+      {Array.from({ length: 15 }, (_, i) => (
+        <rect key={i} x={140 + (i % 5) * 17} y={65 + Math.floor(i / 5) * 17} width="13" height="13" rx="2" className={i === 7 ? "fill-slate-700" : "fill-slate-200"} />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x="238" y={65 + i * 17} width="46" height="13" rx="2" strokeWidth="1" className="fill-white stroke-slate-300" />
+      ))}
+      <rect x="140" y="128" width="144" height="18" rx="4" className="fill-slate-500" />
+    </>
+  );
+}
+
+/** A chat on the left and, on the right, the app's dashboard with a list of its own. */
+function chatAndDashboard() {
+  return (
+    <>
+      {frame(104)}
+      {chatPanel(104)}
+      <rect x="26" y="146.5" width="30" height="13" rx="3" className="fill-slate-700" />
+      <text x="41" y="156" fontSize="9" fontWeight="600" textAnchor="middle" className="fill-white">
+        Build
+      </text>
+      {label(62, 156, "Discuss", "fill-slate-500", 9)}
+      {label(128, 26, "Dashboard")}
+      <line x1="118" x2="306" y1="34" y2="34" className="stroke-slate-300" />
+      {["Overview", "Users", "Data", "Domains", "Settings"].map((text, i) => label(128, 51 + i * 22, text, i === 0 ? "fill-slate-800" : "fill-slate-500", 9.5))}
+      <line x1="180" x2="180" y1="34" y2="172" className="stroke-slate-200" />
+      {[0, 1].map((i) => (
+        <g key={i}>
+          <rect x={190 + i * 56} y="44" width="50" height="34" rx="3" className="fill-slate-100" />
+          {bar(197 + i * 56, 51, 24)}
+          <rect x={197 + i * 56} y="62" width="18" height="9" rx="2" className="fill-slate-500" />
+        </g>
+      ))}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          {bar(192, 92 + i * 16, 44 - (i % 3) * 7)}
+          {bar(262, 92 + i * 16, 32, "fill-slate-400")}
+          <line x1="190" x2="298" y1={102.5 + i * 16} y2={102.5 + i * 16} className="stroke-slate-200" />
+        </g>
+      ))}
     </>
   );
 }

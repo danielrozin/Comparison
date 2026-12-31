@@ -64,7 +64,17 @@ export type UxDrawing =
   | "timeline-editor"
   | "timeline-pages"
   | "diagram-canvas"
-  | "whiteboard";
+  | "whiteboard"
+  | "site-top-bar"
+  | "site-block-grid"
+  | "site-style-panel"
+  | "site-canvas-toolbar"
+  | "store-admin"
+  | "product-form"
+  | "store-three-menus"
+  | "seller-workspaces"
+  | "chat-and-preview"
+  | "chat-and-dashboard";
 
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the
@@ -77,7 +87,13 @@ export interface UxDrawingWithVideo extends UxMediaBase {
   videoTitle: string;
 }
 
-export type UxMedia = UxImage | UxDrawingWithVideo;
+/** Our drawing alone, for a maker with no fitting video: the credit links to its own page that shows the real screen. */
+export interface UxDrawingOnly extends UxMediaBase {
+  kind: "drawing";
+  drawing: UxDrawing;
+}
+
+export type UxMedia = UxImage | UxDrawingWithVideo | UxDrawingOnly;
 
 export interface UxProfile {
   /** Entity slug, as on the comparison page. */

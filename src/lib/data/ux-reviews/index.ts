@@ -1,14 +1,19 @@
 import { ADOBE_EXPRESS_UX } from "./adobe-express";
+import { AMAZON_UX } from "./amazon";
 import { ASANA_UX } from "./asana";
+import { BASE44_UX } from "./base44";
 import { CANVA_UX } from "./canva";
 import { CLICKUP_UX } from "./clickup";
 import { DAVINCI_RESOLVE_UX } from "./davinci-resolve";
 import { DISCORD_UX } from "./discord";
 import { FIGMA_UX } from "./figma";
+import { FRAMER_UX } from "./framer";
 import { GOOGLE_MEET_UX } from "./google-meet";
+import { HOSTINGER_UX } from "./hostinger";
 import { JIRA_UX } from "./jira";
 import { KDENLIVE_UX } from "./kdenlive";
 import { LINEAR_UX } from "./linear";
+import { LOVABLE_UX } from "./lovable";
 import { LUCIDCHART_UX } from "./lucidchart";
 import { MATTERMOST_UX } from "./mattermost";
 import { MICROSOFT_TEAMS_UX } from "./microsoft-teams";
@@ -18,27 +23,39 @@ import { NOTION_UX } from "./notion";
 import { UX_PAIRS } from "./pairs";
 import { PENPOT_UX } from "./penpot";
 import { PHOTOSHOP_UX } from "./photoshop";
+import { PRESTASHOP_UX } from "./prestashop";
+import { SHOPIFY_UX } from "./shopify";
 import { SHOTCUT_UX } from "./shotcut";
 import { SKETCH_UX } from "./sketch";
 import { SLACK_UX } from "./slack";
 import { SMARTSHEET_UX } from "./smartsheet";
+import { SQUARESPACE_UX } from "./squarespace";
 import { TELEGRAM_UX } from "./telegram";
 import { TRELLO_UX } from "./trello";
 import type { UxProfile, UxReview } from "./types";
+import { WEBFLOW_UX } from "./webflow";
+import { WIX_UX } from "./wix";
+import { WOOCOMMERCE_UX } from "./woocommerce";
+import { WORDPRESS_UX } from "./wordpress";
 import { ZOOM_UX } from "./zoom";
 
 export const UX_PROFILES: readonly UxProfile[] = [
   ADOBE_EXPRESS_UX,
+  AMAZON_UX,
   ASANA_UX,
+  BASE44_UX,
   CANVA_UX,
   CLICKUP_UX,
   DAVINCI_RESOLVE_UX,
   DISCORD_UX,
   FIGMA_UX,
+  FRAMER_UX,
   GOOGLE_MEET_UX,
+  HOSTINGER_UX,
   JIRA_UX,
   KDENLIVE_UX,
   LINEAR_UX,
+  LOVABLE_UX,
   LUCIDCHART_UX,
   MATTERMOST_UX,
   MICROSOFT_TEAMS_UX,
@@ -47,12 +64,19 @@ export const UX_PROFILES: readonly UxProfile[] = [
   NOTION_UX,
   PENPOT_UX,
   PHOTOSHOP_UX,
+  PRESTASHOP_UX,
+  SHOPIFY_UX,
   SHOTCUT_UX,
   SKETCH_UX,
   SLACK_UX,
   SMARTSHEET_UX,
+  SQUARESPACE_UX,
   TELEGRAM_UX,
   TRELLO_UX,
+  WEBFLOW_UX,
+  WIX_UX,
+  WOOCOMMERCE_UX,
+  WORDPRESS_UX,
   ZOOM_UX,
 ];
 

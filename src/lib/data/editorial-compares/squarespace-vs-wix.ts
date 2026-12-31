@@ -20,10 +20,13 @@ import type { EditorialComparison } from "./types";
  *   2.9% + $0.30; no per-product fees.
  * - wix.com/plans: free domain voucher for a year with the first Premium plan; 14-day
  *   money-back guarantee.
+ * Read again 31 December 2026: prices and fees hold. Squarespace has "no caps on your bandwidth or
+ * storage usage" (squarespace.com/pricing), so Wix no longer gets credit for storage. Wix's own words
+ * are "no per-product fees", so the table says that and not "no Wix fee".
  */
 
 const PUBLISHED = "2026-03-29T10:36:19.701Z";
-const UPDATED = "2026-12-27T00:00:00Z";
+const UPDATED = "2026-12-31T00:00:00Z";
 
 const SQ_PRICING = "https://www.squarespace.com/pricing";
 const SQ_FEES = "https://support.squarespace.com/hc/en-us/articles/27853679334157-Transaction-fees-and-payment-processing-rates";
@@ -64,7 +67,7 @@ Key takeaways
 
 ## Who should pick which
 
-- **Pick Wix if** you want a free site to start with, more storage for the money (50 GB on Core) or the lowest paid price.
+- **Pick Wix if** you want a free site to start with or the lowest paid price.
 - **Pick Squarespace if** you want to sell from the cheapest plan, or sell courses and memberships on Plus or Advanced where its fee on digital sales is lowest.
 
 See also [Hostinger vs Squarespace](/compare/hostinger-vs-squarespace), [Hostinger vs Wix](/compare/hostinger-vs-wix) and [WordPress vs Wix](/compare/wordpress-vs-wix).`;
@@ -121,7 +124,7 @@ const BUILT = buildEditorialComparison({
   keyDifferences: [
     { label: "Cheapest paid plan (yearly)", entityAValue: "Basic $19 a month", entityBValue: "Light $17 a month", winner: "tie" },
     { label: "Free plan", entityAValue: "No, 14-day trial", entityBValue: "Yes, with Wix ads", winner: "tie" },
-    { label: "Cheapest plan that sells", entityAValue: "Basic $19 (2% fee)", entityBValue: "Core $29 (no Wix fee)", winner: "tie" },
+    { label: "Cheapest plan that sells", entityAValue: "Basic $19 (2% fee)", entityBValue: "Core $29 (no per-product fee)", winner: "tie" },
     { label: "Card processing", entityAValue: "2.9% + $0.30 (lower on Plus and Advanced)", entityBValue: "2.9% + $0.30", winner: "tie" },
   ],
   attributes: [
@@ -177,7 +180,7 @@ const BUILT = buildEditorialComparison({
     reviewsAnalyzed: null,
     preferencePercent: null,
     preferenceEntity: null,
-    lastResearched: "2026-12-27",
+    lastResearched: "2026-12-31",
     sources: [
       { name: "Squarespace: Pricing", url: SQ_PRICING },
       { name: "Squarespace Help: Transaction fees and payment processing rates", url: SQ_FEES },

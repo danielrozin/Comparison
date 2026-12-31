@@ -1,7 +1,7 @@
 import { buildHostingerPage, HOSTINGER_URLS } from "./hostinger-facts";
 
 /**
- * Hostinger vs Wix, 24 December 2026.
+ * Hostinger vs Wix, 24 December 2026; prices read again 31 December 2026.
  * - wix.com/blog/how-much-is-a-wix-website (16 December 2026): Light $17, Core $29, Business $39, Business Elite $159
  *   a month billed yearly; Light 2 GB, Core 50 GB, Business 100 GB; 14-day refund. Selling starts at Core.
  * - wix.com/blog/is-wix-free and /can-i-sell-products-with-wix (same date): free plan 500 MB with ads; 2.9% + $0.30.
@@ -15,14 +15,14 @@ export const HOSTINGER_VS_WIX = buildHostingerPage({
   slug: "hostinger-vs-wix",
   title: "Hostinger vs Wix",
   shortAnswer:
-    "Pick Hostinger if price decides it: its AI Builder costs $143.52 for four years on Premium, while the cheapest ad-free Wix plan, Light, is $204 for one year. Pick Wix if you want to start free and stay free, pay one year at a time, or collaborate with a team in the editor. To sell online, compare Hostinger Unlimited at $59.88 for the first year with Wix Core at $348. Prices as of December 2026.",
+    "Pick Hostinger if price decides it: its AI Builder costs $95.52 for four years on Premium, while the cheapest ad-free Wix plan, Light, is $204 for one year. Pick Wix if you want to start free and stay free, pay one year at a time, or collaborate with a team in the editor. To sell online, compare Hostinger Unlimited at $35.88 for the first year with Wix Core at $348. Prices as of December 2026.",
   verdict:
     "Hostinger is much cheaper and lets you download your site's code. Wix has a permanent free plan, needs no long commitment and is the easier choice if several people will edit the site.\n\nPrices as of December 2026, before tax.",
   a: {
     id: "hostinger",
     name: "Hostinger",
-    shortDesc: "AI Builder and hosting in one plan; Premium $2.99 a month on 48 months, selling from Unlimited.",
-    pros: ["$143.52 for the first four years on Premium", "3 websites on the cheapest plan", "You can download the code"],
+    shortDesc: "AI Builder and hosting in one plan; Premium $1.99 a month on 48 months, selling from Unlimited.",
+    pros: ["$95.52 for the first four years on Premium", "3 websites on the cheapest plan", "You can download the code"],
     cons: ["No permanent free plan", "AI credits are a one-time allowance", "Prices rise at renewal"],
     bestFor: "Small sites and stores on a small budget",
   },
@@ -35,8 +35,8 @@ export const HOSTINGER_VS_WIX = buildHostingerPage({
     bestFor: "Starting free and editing as a team",
   },
   rows: [
-    ["entry", "Cheapest plan without ads", "Pricing", "Premium $2.99 a month, 48 months up front", "Light $17 a month, billed yearly"],
-    ["sell", "Cheapest plan with a full online store", "Pricing", "Unlimited $59.88 for the first year", "Core $348 a year"],
+    ["entry", "Cheapest plan without ads", "Pricing", "Premium $1.99 a month, 48 months up front", "Light $17 a month, billed yearly"],
+    ["sell", "Cheapest plan with a full online store", "Pricing", "Unlimited $35.88 for the first year", "Core $348 a year"],
     ["free", "Free plan", "Pricing", "Free trial with 500 credits", "Yes, with Wix branding and 500 MB"],
     ["renewal", "Renewal", "Pricing", "Premium $10.99, Unlimited $16.99 a month", "Same yearly price"],
     ["sites", "Websites per plan", "Features", "3 on Premium, no set limit on Unlimited", "Priced per site"],
@@ -45,8 +45,8 @@ export const HOSTINGER_VS_WIX = buildHostingerPage({
     ["refund", "Refund period", "Terms", "30 days", "14 days"],
   ],
   takeaways: [
-    "Wix Light costs $204 a year. Hostinger Premium costs $143.52 for four years, then $131.88 a year.",
-    "To take payments, Wix needs Core ($348 a year). Hostinger needs Unlimited ($59.88 for the first year, then $203.88).",
+    "Wix Light costs $204 a year. Hostinger Premium costs $95.52 for four years, then $131.88 a year.",
+    "To take payments, Wix needs Core ($348 a year). Hostinger needs Unlimited ($35.88 for the first year, then $203.88).",
     "Hostinger includes its store tools free for the first year on Unlimited and Pro.",
     "Wix has a free plan that lasts, with Wix branding and 500 MB of storage. Hostinger has a trial.",
     "Neither takes a platform fee from sales, but your payment provider charges its own rate.",
@@ -54,12 +54,12 @@ export const HOSTINGER_VS_WIX = buildHostingerPage({
   costTable: [
     "| What you need | Hostinger | Wix |",
     "| --- | --- | --- |",
-    "| A simple site, first year | $143.52 (covers four years) | $204 (Light) |",
-    "| A simple site, four years | $143.52 | $816 |",
-    "| An online store, first year | $59.88 (Unlimited, 12 months) | $348 (Core) |",
+    "| A simple site, first year | $95.52 (covers four years) | $204 (Light) |",
+    "| A simple site, four years | $95.52 | $816 |",
+    "| An online store, first year | $35.88 (Unlimited, 12 months) | $348 (Core) |",
     "| An online store, each year after | $203.88 plus any store fee | $348 |",
     "",
-    "*Table: list prices, December 2026, before tax. Wix totals assume its prices don't change.*",
+    "*Table: list prices, December 2026, before tax. Hostinger's are sale prices, as of December 31. Wix totals assume its prices don't change.*",
   ],
   body: `One cost to ask about: Hostinger includes ecommerce free for one year on Unlimited and Pro, and doesn't give the price for continuing it on those plans. Its standalone store plan, Ecommerce Growth, costs $1.99 a month.
 
@@ -81,7 +81,7 @@ Wix Core includes basic ecommerce, and its card rate in the US is 2.9% plus $0.3
     {
       question: "Is Hostinger cheaper than Wix?",
       answer:
-        "Yes. Hostinger Premium is $143.52 for 48 months, and Wix Light is $204 for 12. For a store, Hostinger Unlimited is $59.88 for the first year and $203.88 after, against $348 a year for Wix Core. Prices as of December 2026.",
+        "Yes. Hostinger Premium is $95.52 for 48 months, and Wix Light is $204 for 12. For a store, Hostinger Unlimited is $35.88 for the first year and $203.88 after, against $348 a year for Wix Core. Prices as of December 2026.",
     },
     {
       question: "Does Hostinger have a free plan like Wix?",
@@ -111,15 +111,16 @@ Wix Core includes basic ecommerce, and its card rate in the US is 2.9% plus $0.3
   ],
   sources: [
     { name: "Hostinger: AI Builder pricing", url: HOSTINGER_URLS.aiBuilder, description: "Premium, Unlimited and Pro prices, credits, storage and code ownership." },
-    { name: "Hostinger: Ecommerce plans", url: HOSTINGER_URLS.ecommerce, description: "Unlimited $59.88 for the first 12 months; 0% transaction fee." },
+    { name: "Hostinger: Ecommerce plans", url: HOSTINGER_URLS.ecommerce, description: "Unlimited $35.88 for the first 12 months; 0% transaction fee." },
     { name: "Wix: How much is a Wix website?", url: WIX_COST, description: "Light $17, Core $29, Business $39 a month billed yearly (16 December 2026)." },
     { name: "Wix: Is Wix free?", url: WIX_FREE, description: "Free plan limits: 500 MB of storage and Wix branding." },
     { name: "Wix: Selling products", url: WIX_SELL, description: "Selling starts at Core; 2.9% + $0.30 card rate in the US." },
   ],
-  keyFact: "Hostinger Premium costs $143.52 for four years; Wix Light costs $204 for one.",
+  keyFact: "Hostinger Premium costs $95.52 for four years; Wix Light costs $204 for one.",
   winnerReason: "Hostinger for price and code access; Wix for its free plan and team editing.",
   dataPoints: 30,
+  updatedAt: "2026-12-31T00:00:00Z",
   metaTitle: "Hostinger vs Wix: Cost and Selling",
   metaDescription:
-    "Hostinger vs Wix in December 2026: $143.52 for four years against $204 for one, what a store costs on each, free plans and AI credits.",
+    "Hostinger vs Wix in December 2026: $95.52 for four years against $204 for one, what a store costs on each, free plans and AI credits.",
 });
