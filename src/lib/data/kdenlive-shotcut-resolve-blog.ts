@@ -3,6 +3,8 @@
  * Facts opened 5 November 2026 from kdenlive.org, shotcut.org, and
  * blackmagicdesign.com/products/davinciresolve plus the Resolve download.
  * Licenses from the KDE and mltframework GitHub mirrors.
+ * Reread 31 December 2026: new versions, Kdenlive's macOS line, and the CPU, RAM
+ * and GPU figures in its manual (docs.kdenlive.org, installation).
  * No render benchmarks. No RAM or GPU minimum Blackmagic's download does not list.
  * Reddit returned HTTP 403, so there is no community block.
  */
@@ -12,28 +14,28 @@ import type { BlogArticle } from "@/lib/services/blog-generator";
 export const KDENLIVE_SHOTCUT_RESOLVE_BLOG_SLUG = "kdenlive-vs-shotcut-vs-davinci-resolve";
 
 const PUBLISHED_AT = "2026-11-05T00:00:00.000Z";
-const UPDATED_AT = "2026-11-05T00:00:00.000Z";
+const UPDATED_AT = "2026-12-31T00:00:00.000Z";
 
-const CONTENT = `*Analysis. Drafted with AI from web research. Updated November 5, 2026.*
+const CONTENT = `*Analysis. Drafted with AI from web research. Updated December 31, 2026.*
 
-**Updated Nov 2026.** Kdenlive 26.08.2 and Shotcut 26.9.27 are the free GPL editors to start with on a modest laptop. Kdenlive uses proxies for smooth playback on low-end systems. Shotcut lists 4 GB of RAM for SD, 8 GB for HD, and 16 GB for 4K, and says to use Preview Scaling and Proxy at the lower end. DaVinci Resolve 21 has a free download. Blackmagic lists macOS 12 Monterey, Windows 10 Creators Update, and Rocky Linux 8.6 or CentOS 7.3, and does not list a RAM or GPU minimum. None of the three is ahead for every laptop.
+**Updated Dec 2026.** Kdenlive 26.12.0 and Shotcut 26.11.15 are the free GPL editors to start with on a modest laptop. Both list 4 GB of RAM for SD, 8 GB for HD, and 16 GB for 4K. Kdenlive uses proxies for smooth playback on low-end systems, and Shotcut says to use Preview Scaling and Proxy at the lower end. DaVinci Resolve 21 has a free download. Blackmagic lists macOS 12 Monterey, Windows 10 Creators Update, and Rocky Linux 8.6 or CentOS 7.3, and does not list a RAM or GPU minimum. None of the three is ahead for every laptop.
 
 | | Kdenlive | Shotcut | DaVinci Resolve |
 | --- | --- | --- | --- |
-| Current name | 26.08.2 | 26.9.27 | Resolve 21, free download and Studio |
+| Current name | 26.12.0 | 26.11.15 | Resolve 21, free download and Studio |
 | Price | No license fee | Free, including commercial use | Free download. Studio is a purchase |
 | License | GPL version 3 | GPLv3 | Blackmagic free download and paid Studio |
 | Engine | MLT, FFmpeg | MLT, FFmpeg | Blackmagic's own editor |
-| Modest-laptop note | Proxies for low-end playback | 8 GB RAM for HD. Preview Scaling and Proxy | Download lists operating systems only |
+| Modest-laptop note | 8 GB RAM for HD. Proxies for low-end playback | 8 GB RAM for HD. Preview Scaling and Proxy | Download lists operating systems only |
 | Free format note | Almost any audio or video format on ingest | 4K and 8K are on the feature list | Free: 8-bit, up to 60fps, Ultra HD 3840 x 2160 |
 
-*Table: Kdenlive, Shotcut, and DaVinci Resolve from each vendor's site, 5 November 2026.*
+*Table: Kdenlive, Shotcut, and DaVinci Resolve from each vendor's site, 31 December 2026.*
 
 ## Which one fits a laptop without a dedicated GPU?
 
 Shotcut's FAQ lists OpenGL 2.0 on Linux and Direct3D 11 on Windows. In the default CPU processing modes, Shotcut does not use the GPU for filters you add. At the lower end of its CPU and RAM figures, use Preview Scaling and Proxy. An HD project on that list is 4 cores and 8 GB of RAM.
 
-Kdenlive's download does not list a RAM or GPU figure. Kdenlive says to use proxies for smooth playback even on low-end systems. The installer is 26.08.2 for Windows 10 or newer, Linux, and macOS 13 Ventura or newer.
+Kdenlive's manual lists the same 4 cores and 8 GB of RAM for HD, and OpenGL 2.0. Kdenlive says to use proxies for smooth playback even on low-end systems. The installer is 26.12.0 for Windows 10 or newer, Linux, and macOS 14.4 Sonoma or newer.
 
 Blackmagic's download does not list a dedicated GPU, a VRAM size, or a RAM size. Studio's Resolve FX are described as GPU and CPU accelerated, and the Neural Engine is described as using GPU innovations. Those sentences are not a minimum on the download. The two-way writeup is [Kdenlive vs DaVinci Resolve](/compare/kdenlive-vs-davinci-resolve).
 
@@ -45,7 +47,7 @@ DaVinci Resolve 21 puts cut, edit, Fusion, color, Fairlight, media, deliver, and
 
 ## Which operating systems are listed?
 
-Kdenlive: Linux, Windows, macOS, and BSD. Shotcut 26.9.27: Windows 10/11 from build 1809, Apple macOS 12 - 27, and 64-bit Linux with glibc 2.35 or newer. Resolve's download: macOS 12 Monterey, Windows 10 Creators Update, Rocky Linux 8.6 or CentOS 7.3, and iPadOS 16.0 or later on an iPad with an A12 Bionic chip or later.
+Kdenlive: Linux, Windows, macOS, and BSD. Shotcut 26.11.15: Windows 10/11 from build 1809, Apple macOS 12 - 27, and 64-bit Linux with glibc 2.35 or newer. Resolve's download: macOS 12 Monterey, Windows 10 Creators Update, Rocky Linux 8.6 or CentOS 7.3, and iPadOS 16.0 or later on an iPad with an A12 Bionic chip or later. Blackmagic's App Store listing says iPadOS 18.0 or later.
 
 ## When does Resolve replace Kdenlive or Shotcut?
 
@@ -55,7 +57,7 @@ Move when you want Fusion, Fairlight, and the color workspace, and the footage f
 
 ### Which free editor fits a laptop without a dedicated GPU?
 
-Kdenlive or Shotcut. Shotcut lists 8 GB of RAM for HD and a GPU line of OpenGL 2.0 or Direct3D 11. Kdenlive uses proxies and does not list a RAM figure. Blackmagic's Resolve download does not list a RAM or GPU minimum.
+Kdenlive or Shotcut. Both list 8 GB of RAM for HD. Shotcut's GPU line is OpenGL 2.0 or Direct3D 11, and Kdenlive's is OpenGL 2.0. Blackmagic's Resolve download does not list a RAM or GPU minimum.
 
 ### Do Kdenlive and Shotcut cost money?
 
@@ -74,7 +76,7 @@ export const KDENLIVE_SHOTCUT_RESOLVE_FAQS = [
   {
     question: "Which free editor fits a laptop without a dedicated GPU?",
     answer:
-      "Kdenlive or Shotcut. Shotcut lists 8 GB of RAM for HD and a GPU line of OpenGL 2.0 or Direct3D 11. Kdenlive uses proxies and does not list a RAM figure. Blackmagic's Resolve download does not list a RAM or GPU minimum.",
+      "Kdenlive or Shotcut. Both list 8 GB of RAM for HD. Shotcut's GPU line is OpenGL 2.0 or Direct3D 11, and Kdenlive's is OpenGL 2.0. Blackmagic's Resolve download does not list a RAM or GPU minimum.",
   },
   {
     question: "Do Kdenlive and Shotcut cost money?",
@@ -104,7 +106,7 @@ export const KDENLIVE_SHOTCUT_RESOLVE_ARTICLE: BlogArticle = {
   tags: ["kdenlive", "shotcut", "davinci-resolve", "video-editor", "free-software"],
   metaTitle: "Kdenlive vs Shotcut vs DaVinci Resolve",
   metaDescription:
-    "Kdenlive 26.08.2 and Shotcut 26.9.27 are free GPL editors with proxy tools. Resolve 21's free download lists OS lines and no RAM or GPU minimum.",
+    "Kdenlive 26.12.0 and Shotcut 26.11.15 are free GPL editors with proxy tools. Resolve 21's free download lists OS lines and no RAM or GPU minimum.",
   relatedComparisonSlugs: ["kdenlive-vs-shotcut", "kdenlive-vs-davinci-resolve"],
   status: "published",
   publishedAt: PUBLISHED_AT,

@@ -63,6 +63,33 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
       source: { name: "G2: Linear vs monday", url: "https://www.g2.com/compare/linear-vs-monday-com" },
     },
   },
+  "asana-vs-clickup": {
+    databaseProducts: ["asana", "clickup"],
+    summary:
+      "In Asana you start with a project, its sections and its tasks. ClickUp puts tasks, docs and chat in one place and offers more kinds of view, but suggests arranging your Spaces and Lists before you bring work in.",
+    reviewers: {
+      text: "Reviewers on G2 rate Asana higher than ClickUp for setup, and the two nearly level for ease of use and administration (December 2026).",
+      source: { name: "G2: Asana vs ClickUp", url: "https://www.g2.com/compare/asana-vs-clickup" },
+    },
+  },
+  "clickup-vs-notion": {
+    databaseProducts: ["notion", "clickup"],
+    summary:
+      "ClickUp starts with tasks: Lists come with a list and a board view from the first day. Notion starts from a page, and you add a database when you want to track work. Choose by what your team uses most, task lists or documents.",
+    reviewers: {
+      text: "Reviewers on G2 rate the two nearly level. ClickUp is slightly ahead for ease of use and administration, and Notion for setup (December 2026).",
+      source: { name: "G2: ClickUp vs Notion", url: "https://www.g2.com/compare/clickup-vs-notion" },
+    },
+  },
+  "clickup-vs-trello": {
+    databaseProducts: ["clickup", "trello"],
+    summary:
+      "Trello keeps to a board, lists and cards. ClickUp has a board too, inside a larger set of Spaces, Lists, docs and chat, so there is more to arrange and learn at the start.",
+    reviewers: {
+      text: "Reviewers on G2 rate Trello higher than ClickUp for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: ClickUp vs Trello", url: "https://www.g2.com/compare/clickup-vs-trello" },
+    },
+  },
   "notion-vs-smartsheet": {
     databaseProducts: ["notion", "smartsheet"],
     summary:
@@ -71,5 +98,266 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
       text: "Reviewers on G2 rate the two nearly level for ease of use, setup and administration (December 2026).",
       source: { name: "G2: Notion vs Smartsheet", url: "https://www.g2.com/compare/notion-vs-smartsheet" },
     },
+  },
+  "slack-vs-microsoft-teams": {
+    databaseProducts: ["slack", "microsoft-teams"],
+    summary:
+      "Slack is mostly about messages: channels, direct messages and threads, with calls you start from a conversation. Microsoft Teams adds scheduled meetings and a calendar to the same app, so there is more to find your way around, and more of the work happens in one place.",
+    reviewers: {
+      text: "Reviewers on G2 rate Slack higher than Microsoft Teams for ease of use and administration, and slightly higher for setup (December 2026).",
+      source: { name: "G2: Microsoft Teams vs Slack", url: "https://www.g2.com/compare/microsoft-teams-vs-slack" },
+    },
+  },
+  "zoom-vs-microsoft-teams": {
+    databaseProducts: ["zoom", "microsoft-teams"],
+    summary:
+      "Both can call and chat, so the difference is what comes first. Zoom is built around the meeting, with chat and calendar in tabs outside it. Microsoft Teams is built around your chats and channels, and meetings are one part of it. Go by what fills your team's day, calls or messages.",
+    reviewers: {
+      text: "Reviewers on G2 rate Zoom Workplace higher than Microsoft Teams for ease of use and administration, and rate the two the same for setup (December 2026).",
+      source: { name: "G2: Microsoft Teams vs Zoom Workplace", url: "https://www.g2.com/compare/microsoft-teams-vs-zoom-workplace" },
+    },
+  },
+  "mattermost-vs-slack": {
+    databaseProducts: ["mattermost-licensing", "slack"],
+    summary:
+      "Day to day the two work alike: channels, direct messages and threads. The difference comes earlier. With Slack you sign up and start, while Mattermost is usually installed on your organization's own server first.",
+    reviewers: {
+      text: "Reviewers on G2 rate Slack easier to use, set up and administer, and say Mattermost can take more effort when you host it yourself (November 2026).",
+      source: { name: "G2: Mattermost vs Slack", url: "https://www.g2.com/compare/mattermost-vs-slack" },
+    },
+  },
+  "google-meet-vs-microsoft-teams": {
+    databaseProducts: ["google-meet", "microsoft-teams"],
+    summary:
+      "Google Meet does one thing, meetings, and on a computer they open in the browser. Microsoft Teams puts meetings beside chats, channels and a calendar. If you only need calls, Meet has less to learn; if you want your team's messages in the same app, that is what Teams is for.",
+  },
+  "discord-vs-microsoft-teams": {
+    databaseProducts: ["discord", "microsoft-teams"],
+    summary:
+      "On Discord you click a voice channel and you are talking, with no meeting to set up. Microsoft Teams is arranged around work: teams, scheduled meetings and a calendar. Discord suits communities and informal groups; Teams suits a company that plans its calls.",
+  },
+  "mattermost-vs-microsoft-teams": {
+    databaseProducts: ["mattermost-focus", "microsoft-teams"],
+    summary:
+      "Mattermost centers on channels and threads, and usually runs on your organization's own server, so someone has to install it first. Microsoft Teams has no server to run, and adds scheduled meetings and a calendar.",
+    reviewers: {
+      text: "Reviewers on G2 rate the two almost level for ease of use, and Microsoft Teams easier to set up and administer (December 2026).",
+      source: { name: "G2: Mattermost vs Microsoft Teams", url: "https://www.g2.com/compare/mattermost-vs-microsoft-teams" },
+    },
+  },
+  "discord-vs-telegram": {
+    databaseProducts: ["discord", "telegram"],
+    summary:
+      "Telegram is one list of chats: open the app, pick a chat, write. Discord is built from servers, each with its own text and voice channels, so there is more to learn and more room to keep a big community's topics apart.",
+  },
+  "canva-vs-photoshop": {
+    databaseProducts: ["canva", "photoshop"],
+    summary:
+      "Canva hands you a finished template and you change it. Photoshop opens on an empty canvas or your own photo, and expects you to learn layers and tools first. If you want a post or flyer today, Canva is the easier start; if you need close control over one picture, the time spent on Photoshop pays back.",
+    reviewers: {
+      text: "Reviewers on G2 rate Canva higher than Photoshop for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Adobe Photoshop vs Canva", url: "https://www.g2.com/compare/adobe-photoshop-vs-canva" },
+    },
+  },
+  "figma-vs-sketch": {
+    databaseProducts: ["figma", "sketch"],
+    summary:
+      "The two work much alike: a large canvas, layers on the left, settings on the right. The difference is where. Figma opens in a web browser on any computer, while designing in Sketch needs its Mac app.",
+    reviewers: {
+      text: "Reviewers on G2 rate Figma slightly higher than Sketch for ease of use, the two about level for setup, and Sketch higher for administration (December 2026).",
+      source: { name: "G2: Figma vs Sketch", url: "https://www.g2.com/compare/figma-vs-sketch" },
+    },
+  },
+  "canva-vs-figma": {
+    databaseProducts: ["canva", "figma"],
+    summary:
+      "Canva is quicker for a one-off design, because you start from a template. Figma asks you to learn frames and components first, and that work helps you later, when many screens have to stay alike.",
+    reviewers: {
+      text: "Reviewers on G2 rate Canva higher than Figma for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Figma vs Canva", url: "https://www.g2.com/compare/figma-vs-canva" },
+    },
+  },
+  "figma-vs-photoshop": {
+    databaseProducts: ["figma", "adobe-photoshop-2026"],
+    summary:
+      "Figma is laid out for designing many screens on one canvas, in a browser if you like. Photoshop is laid out for working on one picture, layer by layer. Go by what you make, screens or pictures.",
+  },
+  "adobe-express-vs-sketch": {
+    databaseProducts: ["adobe-express", "sketch"],
+    summary:
+      "In Adobe Express you pick a template and change it, on the web or on a phone. Sketch starts from an empty canvas and needs a Mac, and gives you frames and reusable components for app and website screens.",
+  },
+  "penpot-vs-sketch": {
+    databaseProducts: ["penpot", "sketch"],
+    summary:
+      "Penpot is the easier one to try: it opens in a browser and is free for a team of up to eight. Sketch has to be installed on a Mac, and designing in it is paid after 30 days.",
+  },
+  "kdenlive-vs-shotcut": {
+    summary:
+      "The two start much alike: each asks for a folder, and each can work out the video settings from your first clip. Kdenlive shows the original clip and your edit in two previews side by side, while Shotcut is built from panels that you switch on as you need them.",
+  },
+  "kdenlive-vs-davinci-resolve": {
+    summary:
+      "Kdenlive keeps the whole job in one window. DaVinci Resolve spreads it over eight pages, one for each kind of work, so there is more to find your way around and more room for color, effects and sound.",
+  },
+  "lucidchart-vs-miro": {
+    databaseProducts: ["lucidchart-documentation", "miro"],
+    summary:
+      "Miro is easier to start with for notes and workshops, because you add things to an open board. Lucidchart is easier for flowcharts and other diagrams, because its shapes and connecting lines are made for that.",
+    reviewers: {
+      text: "Reviewers on G2 compare the whole Lucid suite with Miro. They rate the two level for ease of use, about level for setup, and Lucid higher for administration (December 2026).",
+      source: { name: "G2: Lucid vs Miro", url: "https://www.g2.com/compare/lucidchart-vs-miro" },
+    },
+  },
+  "webflow-vs-squarespace": {
+    databaseProducts: ["webflow", "squarespace"],
+    summary:
+      "Squarespace is the easier start: you pick a design, add sections and drag blocks around a grid. Webflow asks you to learn ideas from web code, such as classes, flexbox and grid, and gives a designer more control in return.",
+    reviewers: {
+      text: "Reviewers on G2 rate Squarespace higher than Webflow for ease of use and setup, and the two nearly level for administration (October 2026).",
+      source: { name: "G2: Squarespace vs Webflow", url: "https://www.g2.com/compare/squarespace-vs-webflow" },
+    },
+  },
+  "squarespace-vs-wix": {
+    summary:
+      "Both build a page from sections that you fill by dragging things in. Wix can start you off with an AI assistant that asks questions and has a free plan, while Squarespace has one set of features for every design and a 14-day trial.",
+    reviewers: {
+      text: "Reviewers on G2 rate Wix slightly higher for ease of use, the same for setup, and Squarespace slightly higher for administration (December 2026).",
+      source: { name: "G2: Squarespace vs Wix", url: "https://www.g2.com/compare/squarespace-vs-wix" },
+    },
+  },
+  "framer-vs-wix": {
+    databaseProducts: ["framer", "wix"],
+    summary:
+      "Wix will feel easier if you have never designed a page: its assistant can build a first version, and you change it by clicking and dragging. Framer will feel familiar if you know design tools, with an open canvas, layers on the left and settings on the right.",
+    reviewers: {
+      text: "Reviewers on G2 rate Wix slightly higher for ease of use, the same for setup, and Framer slightly higher for administration (November 2026).",
+      source: { name: "G2: Framer vs Wix", url: "https://www.g2.com/compare/framer-vs-wix" },
+    },
+  },
+  "webflow-vs-wix": {
+    databaseProducts: ["webflow", "wix"],
+    summary:
+      "Wix is the easier start for someone who has never built a site, because its assistant can make a first version to change. Webflow suits people who know, or want to learn, how web pages are built, and it needs a computer with a mouse and a wide screen.",
+    reviewers: {
+      text: "Reviewers on G2 rate Wix higher than Webflow for ease of use, slightly higher for setup, and the two level for administration (November 2026).",
+      source: { name: "G2: Webflow vs Wix", url: "https://www.g2.com/compare/webflow-vs-wix" },
+    },
+  },
+  "wordpress-vs-wix": {
+    databaseProducts: ["wordpress", "wix"],
+    summary:
+      "Wix is the quicker start: an AI assistant can build a first version, and there is no host to choose. WordPress asks you to pick a host, a theme and plugins, and lets you change more in return.",
+    reviewers: {
+      text: "Reviewers on G2 rate Wix higher than WordPress.org for ease of use, setup and administration (November 2026).",
+      source: { name: "G2: Wix vs WordPress.org", url: "https://www.g2.com/compare/wix-vs-wordpress-org" },
+    },
+  },
+  "shopify-vs-wordpress": {
+    databaseProducts: ["shopify", "wordpress"],
+    summary:
+      "Shopify starts with the shop: add a product, choose a theme and connect a domain. WordPress starts with a website, and the shop comes from a plugin that you add and look after.",
+    reviewers: {
+      text: "Reviewers on G2 rate Shopify slightly higher than WordPress.org for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Shopify vs WordPress.org", url: "https://www.g2.com/compare/shopify-vs-wordpress-org" },
+    },
+  },
+  "shopify-vs-woocommerce": {
+    summary:
+      "Shopify keeps orders, products and customers in one sidebar, with no server to set up. WooCommerce puts the shop inside WordPress, which feels familiar if you already use it and is more to learn if you don't.",
+    reviewers: {
+      text: "Reviewers on G2 rate Shopify slightly higher than WooCommerce for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Shopify vs WooCommerce", url: "https://www.g2.com/compare/shopify-vs-woocommerce" },
+    },
+  },
+  "prestashop-vs-woocommerce": {
+    databaseProducts: ["prestashop", "woocommerce"],
+    summary:
+      "WooCommerce is a plugin you add to a WordPress site, with a wizard to guide you. PrestaShop is separate software, and its free version needs a database, a file upload and an installer before you see the shop.",
+    reviewers: {
+      text: "Reviewers on G2 rate WooCommerce higher than PrestaShop for ease of use and administration, and slightly higher for setup (December 2026).",
+      source: { name: "G2: PrestaShop vs WooCommerce", url: "https://www.g2.com/compare/prestashop-vs-woocommerce" },
+    },
+  },
+  "amazon-vs-shopify": {
+    databaseProducts: ["amazon", "shopify"],
+    summary:
+      "On Amazon you add offers to Amazon's own product pages, and run your sales from Seller Central. On Shopify you build your own store, and you decide how it looks.",
+  },
+  "hostinger-vs-wix": {
+    summary:
+      "Both can build a first version with AI. Hostinger asks you to choose between chatting and dragging, while Wix's assistant builds the site and you then edit it on the page.",
+  },
+  "hostinger-vs-squarespace": {
+    summary:
+      "Hostinger lets you build by chatting or by dragging things around a page. In Squarespace you start from a ready-made design, or one its AI makes, then add sections and drag blocks around a grid.",
+  },
+  "hostinger-vs-shopify": {
+    summary:
+      "Hostinger's builder starts from the website, and the store is one of its tools. Shopify starts from products and orders, so it suits people whose main job is selling.",
+  },
+  "hostinger-vs-lovable": {
+    summary:
+      "In Lovable you build by chatting and watching the app change. Hostinger offers that too, plus a mode where you drag things around a page yourself.",
+  },
+  "base44-vs-lovable": {
+    summary:
+      "Both put a chat on the left and your app on the right. Base44 adds a mode that only plans and lets you click text and colors to change them. Lovable gives you tabs for the code and files.",
+  },
+  "chatgpt-vs-gemini": {
+    databaseProducts: ["chatgpt-gpt-5-2", "gemini-3-0-pro"],
+    summary:
+      "Both start with a question in a text box, and both let you pick a stronger model or setting when you need it. ChatGPT groups related chats and files into projects, while Gemini opens its source links in a panel beside the answer.",
+    reviewers: {
+      text: "Reviewers on G2 rate ChatGPT slightly higher than Gemini for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: ChatGPT vs Google Gemini", url: "https://www.g2.com/compare/chatgpt-vs-google-gemini" },
+    },
+  },
+  "chatgpt-vs-copilot": {
+    databaseProducts: ["chatgpt", "microsoft-copilot"],
+    summary:
+      "ChatGPT is one place to chat, with projects that keep related chats and files together. It has an add-in for Word, Excel and PowerPoint that you install. Copilot has Chat, and on some plans Cowork for longer jobs. With a Microsoft 365 plan for individuals, or a paid Copilot plan at work, it is built into Word, Excel, PowerPoint and Outlook, so it will feel closer if you already work there.",
+  },
+  "claude-vs-perplexity": {
+    databaseProducts: ["claude-by-anthropic", "perplexity-ai"],
+    summary:
+      "Perplexity works like a search page: you ask, and each answer comes with numbered links to its sources. Claude is a chat that opens longer results in a window beside it, so there is a little more to learn if you mainly want to look things up.",
+    reviewers: {
+      text: "Reviewers on G2 rate Claude slightly higher than Perplexity for ease of use and higher for administration, and rate the two the same for setup (December 2026).",
+      source: { name: "G2: Claude vs Perplexity", url: "https://www.g2.com/compare/claude-vs-perplexity" },
+    },
+  },
+  "elevenlabs-vs-murf": {
+    databaseProducts: ["elevenlabs-cloning", "murf"],
+    summary:
+      "ElevenLabs starts from one text box and a voice, with a separate Studio for longer projects. Murf opens as an editor with the script in paragraphs and a timeline below, which is closer to how a video voiceover is put together.",
+    reviewers: {
+      text: "Reviewers on G2 rate Murf higher than ElevenLabs for ease of use, setup and administration (November 2026).",
+      source: { name: "G2: ElevenLabs vs Murf AI", url: "https://www.g2.com/compare/elevenlabsio-vs-murf-ai" },
+    },
+  },
+  "cursor-vs-copilot": {
+    databaseProducts: ["cursor", "github-copilot"],
+    summary:
+      "GitHub Copilot is added to the editor you already use, so there is less to change at the start. Cursor, now Grok Build, is mainly an editor of its own, which will feel familiar if you know VS Code, and adds a separate window for running AI agents.",
+    reviewers: {
+      text: "Reviewers on G2 rate GitHub Copilot slightly higher than Cursor (listed there as Grok Build) for ease of use and higher for administration, and rate the two the same for setup (December 2026).",
+      source: { name: "G2: GitHub Copilot vs Grok Build, formerly Cursor", url: "https://www.g2.com/compare/github-copilot-vs-grok-build-formerly-cursor" },
+    },
+  },
+  "cursor-vs-claude-code": {
+    databaseProducts: ["cursor", "claude-code"],
+    summary:
+      "Cursor, now Grok Build, will feel familiar if you know VS Code, and you can write code yourself or hand tasks to agents. Claude Code is a conversation in the terminal, so it is easier if you are used to one, though there is also a desktop app and an extension for VS Code.",
+  },
+  "claude-vs-cursor": {
+    databaseProducts: ["claude", "cursor"],
+    summary:
+      "Claude is a chat where you ask in plain words, so it needs no technical background. Cursor, now Grok Build, is a code editor, and suits people who already work with code.",
+  },
+  "cursor-vs-jetbrains": {
+    databaseProducts: ["cursor", "jetbrains-ides"],
+    summary:
+      "Cursor, now Grok Build, is one editor for many languages, and familiar if you know VS Code. A JetBrains IDE is made for one main language and has more panels and commands to learn, with refactoring built in.",
   },
 };

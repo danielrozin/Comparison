@@ -21,7 +21,7 @@ describe("kdenlive vs shotcut vs davinci resolve blog", () => {
   it("keeps the AI label, the answer-first table, and clean copy", () => {
     const text = KDENLIVE_SHOTCUT_RESOLVE_ARTICLE.content;
     expect(text.startsWith("*Analysis. Drafted with AI from web research.")).toBe(true);
-    expect(text).toContain("Updated Nov 2026");
+    expect(text).toContain("Updated Dec 2026");
     expect(text.indexOf("| | Kdenlive |")).toBeLessThan(text.indexOf("## "));
     expect(text).toContain("/compare/kdenlive-vs-shotcut");
     expect(text).toContain("/compare/kdenlive-vs-davinci-resolve");

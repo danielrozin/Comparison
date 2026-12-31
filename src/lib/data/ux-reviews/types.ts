@@ -40,10 +40,53 @@ export interface UxImage extends UxMediaBase {
   kind: "image";
   /** Full size: the page shows a smaller copy and links to this one. */
   src: string;
+  /** Show the whole picture, with bars beside it, instead of filling the frame. */
+  whole?: boolean;
 }
 
 /** Plain layouts we draw ourselves. Generic on purpose: they copy no product's screen. */
-export type UxDrawing = "columns-board" | "task-list" | "sidebar-list" | "sheet" | "page-and-table";
+export type UxDrawing =
+  | "columns-board"
+  | "task-list"
+  | "sidebar-list"
+  | "sheet"
+  | "page-and-table"
+  | "chat-channels"
+  | "chat-apps"
+  | "chat-threads"
+  | "chat-voice"
+  | "video-call"
+  | "design-side-panel"
+  | "design-two-panels"
+  | "photo-editor"
+  | "canvas-panels"
+  | "canvas-minimap"
+  | "timeline-editor"
+  | "timeline-pages"
+  | "diagram-canvas"
+  | "whiteboard"
+  | "site-top-bar"
+  | "site-block-grid"
+  | "site-style-panel"
+  | "site-canvas-toolbar"
+  | "store-admin"
+  | "product-form"
+  | "store-three-menus"
+  | "seller-workspaces"
+  | "chat-and-preview"
+  | "chat-and-dashboard"
+  | "assistant-chat-list"
+  | "assistant-sources-panel"
+  | "assistant-home-modes"
+  | "assistant-chat-and-document"
+  | "answer-with-citations"
+  | "prompt-and-image-feed"
+  | "voice-text-box"
+  | "voice-script-timeline"
+  | "agents-window"
+  | "editor-and-chat"
+  | "terminal-agent"
+  | "ide-tool-windows";
 
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the
@@ -56,11 +99,19 @@ export interface UxDrawingWithVideo extends UxMediaBase {
   videoTitle: string;
 }
 
-export type UxMedia = UxImage | UxDrawingWithVideo;
+/** Our drawing alone, for a maker with no fitting video: the credit links to its own page that shows the real screen. */
+export interface UxDrawingOnly extends UxMediaBase {
+  kind: "drawing";
+  drawing: UxDrawing;
+}
+
+export type UxMedia = UxImage | UxDrawingWithVideo | UxDrawingOnly;
 
 export interface UxProfile {
   /** Entity slug, as on the comparison page. */
   slug: string;
+  /** Other entity slugs that older pages use for the same product. */
+  aliases?: string[];
   name: string;
   /** How it feels to use, in one sentence. */
   feel: string;

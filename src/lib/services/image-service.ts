@@ -19,9 +19,11 @@ const NEG_CACHE_VALUE = "__none__";
  * - trump-account: a news photo of the president at the launch event, on a
  *   neutral savings-account page.
  * - peacock: bird feathers, not the streaming service.
+ * - elevenlabs: a skyline of Manhattan, where the company has an office. Older pages
+ *   use the slug elevenlabs-cloning.
  * They show the letter tile, unless a page sets its own picture.
  */
-const NO_AUTO_IMAGE_SLUGS: ReadonlySet<string> = new Set(["trump-account", "peacock"]);
+const NO_AUTO_IMAGE_SLUGS: ReadonlySet<string> = new Set(["trump-account", "peacock", "elevenlabs", "elevenlabs-cloning"]);
 
 /** Hosts the automatic lookup returns; a stored URL there wasn't chosen by hand. */
 const AUTO_IMAGE_HOST = /^https?:\/\/([a-z0-9-]+\.)*(wikimedia\.org|wikipedia\.org|clearbit\.com)\//i;

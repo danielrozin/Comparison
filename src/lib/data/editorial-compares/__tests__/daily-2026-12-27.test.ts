@@ -94,7 +94,7 @@ describe("Daily build (Dec 27 2026)", () => {
   it("rebuilds Squarespace vs Wix with one price per plan and unhides it", () => {
     const page = expectRoo224Page("squarespace-vs-wix", {
       category: "software",
-      updatedAt: UPDATED,
+      updatedAt: "2026-12-31T00:00:00Z",
       related: ["hostinger-vs-squarespace", "hostinger-vs-wix", "wordpress-vs-wix"],
       sourceHosts: BUILDER_HOSTS,
       facts: ["$17", "$19", "$29", "$99", "$159", "2.9% + $0.30", "2%", "7%", "500 MB"],
