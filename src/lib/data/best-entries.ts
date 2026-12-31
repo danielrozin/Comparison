@@ -737,7 +737,7 @@ We compared each maker's own pages on security, passkeys, sharing, plans and pri
 
 **Why it wins:** Keeper's business is selling to enterprises that need compliance documentation — SOC2 Type 2, ISO 27001, FedRAMP Authorized, HIPAA Business Associate Agreement. The individual tier inherits the same underlying architecture. BreachWatch (dark web monitoring) is Keeper's consumer differentiator. Keeper says it can't read your vault. For individual users who work in finance, healthcare, or legal and want their personal password manager to match their employer's compliance standards, Keeper is the clearest fit.
 
-**Pros:** Best compliance coverage (FedRAMP, HIPAA, SOC2 Type 2); zero-knowledge architecture; BreachWatch dark web monitoring; strong biometric support; secure file storage included. **Cons:** Most expensive family plan in the guide ($10.99/mo); free tier is almost non-functional for daily use; less polished browser extension autofill compared to 1Password; less intuitive UX for non-technical users.
+**Pros:** Best compliance coverage (FedRAMP, HIPAA, SOC2 Type 2); zero-knowledge architecture; BreachWatch dark web monitoring; strong biometric support; secure file storage included. **Cons:** Most expensive family plan in the guide ($10.99/mo); free tier is extremely limited.
 
 **Pricing:** $4.87/mo individual (annual), $10.99/mo families (annual).
 
@@ -769,7 +769,7 @@ We compared each maker's own pages on security, passkeys, sharing, plans and pri
 
 **Best for most individuals:** **Bitwarden** if you want an open-source manager that is free or nearly free. **1Password** if you will use its Secret Key, Watchtower and Travel Mode.
 
-**Best for families:** **Bitwarden Families** costs the least after the first year of the plans we have current prices for: $47.88 a year for up to 6 people. NordPass Family is $44.28 for the first year, then $71.88, for 6. LastPass Families is $48 for 6, 1Password Families $71.88 for 5, and Dashlane Friends & Family $97.90 for up to 10 in the US App Store.
+**Best for families:** Of the plans we have current prices for, **Bitwarden Families** costs the least after the first year: $47.88 a year for up to 6 people. NordPass Family is $44.28 for the first year, then $71.88, for 6. LastPass Families is $48 for 6, 1Password Families $71.88 for 5, and Dashlane Friends & Family $97.90 for up to 10 in the US App Store.
 
 **Best free option:** **Bitwarden** — unlimited passwords, unlimited devices, open source, audited, and no meaningful restrictions on the free tier. ProtonPass (not in this guide) is a credible runner-up if you already use Proton services.
 

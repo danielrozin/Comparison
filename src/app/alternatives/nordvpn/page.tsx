@@ -192,7 +192,7 @@ const faqPageSchema = {
       name: "What is the best free NordVPN alternative?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Proton VPN's free tier is the strongest free VPN on the market — unlimited bandwidth, ten countries, picked for you, no ads, no time limit, and the same open-source app stack as the paid plans. Windscribe Free (10 GB/mo across 10 countries) is the second-best long-term free option.",
+        text: "Proton VPN's free tier is the strongest free VPN on the market — unlimited bandwidth, ten countries picked for you, no ads, no time limit, and the same open-source app stack as the paid plans. Windscribe Free (10 GB/mo across 10 countries) is the second-best long-term free option.",
       },
     },
     {
@@ -555,7 +555,7 @@ export default async function NordVPNAlternativesPage() {
           <p className="text-text leading-relaxed mb-4">
             <strong>Why it beats NordVPN:</strong> Proton VPN is run by the same Swiss team
             behind Proton Mail and is the rare consumer VPN that pairs a credible free tier
-            (unlimited bandwidth, ten countries, picked for you, no ads) with an open-source
+            (unlimited bandwidth, ten countries picked for you, no ads) with an open-source
             codebase across Android, iOS, macOS, Windows, and Linux. Apps are independently
             audited annually by Securitum, and the no-logs policy has been verified in Swiss
             courts more than once. The Secure Core multi-hop architecture routes your traffic
@@ -755,7 +755,7 @@ export default async function NordVPNAlternativesPage() {
             routing, and open-source apps on every platform. Annual
             independent audits (Cure53), public canaries, and named ownership (the company is
             publicly registered to its founders) make IVPN the second-best choice for buyers whose threat model rules out
-            Mullvad on country coverage but still rules out NordVPN on jurisdiction or app-stack
+            NordVPN on jurisdiction or app-stack
             opacity. Gibraltar jurisdiction puts IVPN outside Five Eyes and EU bulk data
             retention.
           </p>
@@ -844,7 +844,7 @@ export default async function NordVPNAlternativesPage() {
           </h2>
           <p className="text-text leading-relaxed mb-4">
             <strong>Why it beats NordVPN:</strong> Windscribe&rsquo;s free plan gives you 10
-            GB/month of bandwidth across 11 server locations with no time limit and no upsell
+            GB/month of bandwidth across 10 server locations with no time limit and no upsell
             prompts, which is by far the most usable free VPN tier of any provider on this list
             except Proton VPN&rsquo;s unlimited-data free tier. For users whose VPN need is
             occasional (public Wi-Fi at airports, a few hours of region-shifted streaming a
@@ -1010,7 +1010,7 @@ export default async function NordVPNAlternativesPage() {
               </h3>
               <p className="text-text leading-relaxed">
                 Proton VPN&rsquo;s free tier is the strongest free VPN on the market —
-                unlimited bandwidth, ten countries, picked for you, no ads, no time limit, and the
+                unlimited bandwidth, ten countries picked for you, no ads, no time limit, and the
                 same open-source app stack as the paid plans. Windscribe Free (10 GB/mo across
                 10 countries) is the second-best long-term free option.
               </p>
