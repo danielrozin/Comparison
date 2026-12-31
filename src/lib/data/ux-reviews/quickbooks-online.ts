@@ -36,7 +36,7 @@ export const QUICKBOOKS_ONLINE_UX: UxProfile = {
       sources: ["pricing"],
     },
     phone: {
-      text: "iPhone and Android, for invoices, payments, receipt photos, mileage and the main reports. Reconciling a bank account and paying bills have to be done on the web.",
+      text: "iPhone and Android, for invoices, receipt photos, mileage, matching bank transactions and the main reports. Taking payments in person works on iPhone only. Reconciling a bank account and paying bills have to be done on the web.",
       sources: ["mobile", "mobileApp"],
     },
     accessibility: {

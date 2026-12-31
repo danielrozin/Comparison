@@ -13,7 +13,7 @@ export const GUSTO_UX: UxProfile = {
     kind: "drawing",
     drawing: "payroll-home",
     alt: "Simple drawing of a payroll program's home page, with a list of tasks, a panel for payments in progress and a row of buttons for common actions",
-    caption: "Our drawing of the layout, based on Gusto's own description of its Home page.",
+    caption: "Our drawing of the layout, based on Gusto's own description of the Home page in its phone app.",
     credit: {
       name: "Gusto Help Center: Mobile app for employers",
       url: "https://support.gusto.com/article/250325122224097/gusto-mobile-app-employer-experience",

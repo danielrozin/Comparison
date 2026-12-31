@@ -21,7 +21,7 @@ export const DRIP_UX: UxProfile = {
   },
   notes: {
     setup: {
-      text: "You set your time zone and sender details, and confirm the address your emails come from. Then you add a short piece of code to your website, so that the figures on your dashboard are right. The trial is 14 days, without a credit card.",
+      text: "You set your time zone and sender details, and confirm the address your emails come from. Then you add a short piece of code to your website, so that the figures on your dashboard are right. The trial is 14 days, without a credit card, and doesn't include unlimited emails.",
       sources: ["account", "start", "pricing"],
     },
     learning: {

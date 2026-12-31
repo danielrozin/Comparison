@@ -4,9 +4,8 @@ import type { UxProfile } from "./types";
  * We found no page where Clover clears pictures of its product for publication, and we
  * could not confirm a video as Clover's own. So this uses our own drawing, with a link to
  * Clover's own page about the Station Duo, which shows the real device.
- * Most of clover.com, its help center and its accessibility statement included, could not
- * be read without a real browser. The notes rest on Clover pages that could: its sign-up
- * pages for partners, its guides, its blog and its developer documentation.
+ * Prices were read on clover.com in a real browser on December 31, 2026. The other notes
+ * rest on Clover's guides, blog, developer documentation and sign-up pages for partners.
  */
 export const CLOVER_UX: UxProfile = {
   slug: "clover",
@@ -21,7 +20,7 @@ export const CLOVER_UX: UxProfile = {
   },
   notes: {
     setup: {
-      text: "You pick a plan and a device, and need a payment processing agreement with First Data Merchant Services. You set up your business in the web dashboard. A Clover Mini switches on by itself once you plug it in and is then loaded with receipt paper.",
+      text: "You pick a plan, add a device if you want one, and need a payment processing agreement with First Data Merchant Services. You set up your business in the web dashboard. A Clover Mini switches on by itself once you plug it in and is then loaded with receipt paper.",
       sources: ["plans", "duo", "miniGuide"],
     },
     learning: {
@@ -33,12 +32,12 @@ export const CLOVER_UX: UxProfile = {
       sources: ["duo", "plans"],
     },
     phone: {
-      text: "The Clover Go app for iPhone and Android can charge a card that isn't there, from typed-in details. It also shows your sales and stock and lets you change items. The Clover Dashboard also opens in a phone's browser.",
-      sources: ["goApp", "plans"],
+      text: "The Clover Go app for iPhone and Android takes payments from typed-in card details and, on an iPhone, contactless cards. It also shows your sales and stock and lets you change items. The Clover Dashboard also opens in a phone's browser.",
+      sources: ["goApp", "tapToPay", "plans"],
     },
     accessibility: {
-      text: "The Clover Mini has a PIN entry aid for customers with disabilities, and the larger text and magnification that come with Android. Magnification is off while a PIN is typed.",
-      sources: ["miniGuide"],
+      text: "The Clover Mini has a PIN entry aid for customers with disabilities, and the larger text and magnification that come with Android. Magnification is off while a PIN is typed. Clover says it is working towards WCAG 2.2 AA.",
+      sources: ["miniGuide", "accessibility"],
     },
   },
   sources: {
@@ -59,6 +58,11 @@ export const CLOVER_UX: UxProfile = {
       name: "Clover Blog: The Clover Go app (June 2022)",
       url: "https://blog.clover.com/ca/run-your-business-from-virtually-anywhere-with-the-clover-go-app",
     },
+    tapToPay: {
+      name: "Clover Blog: Tap to Pay on iPhone (April 2023)",
+      url: "https://blog.clover.com/clover-adds-tap-to-pay-on-iphone",
+    },
+    accessibility: { name: "Clover: Accessibility", url: "https://www.clover.com/accessibility" },
   },
-  checkedOn: "2026-12-30",
+  checkedOn: "2026-12-31",
 };

@@ -59,19 +59,19 @@ export const AMPLITUDE_VS_PENDO: Record<string, CompareContentOverride> = {
         winner: "tie",
       },
       "Data Warehouse Integration": {
-        entityAValue: "Brings data in from Snowflake and BigQuery, and sends data to Snowflake",
+        entityAValue: "Brings data in from Snowflake, BigQuery and Databricks, and sends data to Snowflake and Redshift",
         entityBValue: "Data Sync, part of the Ultimate plan, sends data to Snowflake, Databricks or BigQuery every night",
         winner: "a",
       },
       "In-App Experience Personalization": {
         label: "In-App Guides",
-        entityAValue: "A limited number: 1 on Plus, 2 on Growth and Enterprise, more as an add-on",
+        entityAValue: "A limited number: 1 on Free and Plus, 2 on Growth and Enterprise; more as an add-on from Plus up",
         entityBValue: "On every plan: message boxes, banners and tooltips, built on top of your own app",
         winner: "b",
       },
       "User Feedback Collection": {
         label: "Surveys",
-        entityAValue: "A limited number on every plan, more as an add-on",
+        entityAValue: "A limited number on every plan, more as an add-on from Plus up",
         entityBValue: "NPS with Pendo's name on it on Free; all survey types on Ultimate, or as an add-on on Base and Core",
         winner: "tie",
       },
@@ -119,14 +119,14 @@ export const AMPLITUDE_VS_PENDO: Record<string, CompareContentOverride> = {
       Amplitude: {
         "Unlimited event tracking across all plans": "The free plan covers 2 million events a month and has no time limit",
         "Native integration with Snowflake, Redshift, BigQuery for advanced analytics":
-          "Brings data in from Snowflake and BigQuery, and can send data back to Snowflake",
+          "Brings data in from Snowflake, BigQuery and Databricks, and can send data to Snowflake and Redshift",
         "Cohort analysis and funnel visualization with retention modeling":
           "Plus adds custom formulas, heatmaps, alerts and 20 behavioral cohorts",
         "Strong API for custom event implementation":
           "Collects page views, clicks and form use without code, with kits for phone apps and servers",
         "Competitive pricing starting at $995/month": "Unlimited seats and feature flags on every plan",
         "In-app guidance and personalization features are basic compared to competitors":
-          "Guides are limited in number: 1 on Plus and 2 on Growth and Enterprise, unless you buy the add-on",
+          "Guides are limited in number: 1 on Free and Plus, 2 on Growth and Enterprise. The add-on for more starts at Plus",
         "User feedback/surveys require paid add-on ($500+/month additional cost)":
           "Surveys are limited in number too, and more of them means an add-on",
         "Steeper learning curve for non-technical users; requires analytics literacy":
@@ -154,11 +154,11 @@ export const AMPLITUDE_VS_PENDO: Record<string, CompareContentOverride> = {
       "Which platform is better for tracking user behavior and creating data-driven insights?":
         "Amplitude is the closer fit if analysis is most of the work. You build charts by choosing events, how to measure them and which users to look at, and its free plan covers 2 million events a month. Pendo has paths, funnels, retention and segments too, next to its guides, so it can be enough if you want both in one tool.",
       "Which platform is better for user onboarding and digital adoption?":
-        "Pendo is the closer fit. In-app guides are part of every plan, and you build message boxes, banners and tooltips on top of your own app. Amplitude has guides too, but only 1 on Plus and 2 on Growth and Enterprise before you need an add-on.",
+        "Pendo is the closer fit. In-app guides are part of every plan, and you build message boxes, banners and tooltips on top of your own app. Amplitude has guides too, but only 1 on Free and Plus, and 2 on Growth and Enterprise, before you need an add-on.",
       "How do pricing and costs compare between the two platforms?":
         "Amplitude has a free plan with 2 million events a month. Plus starts at $0, asks for a card, and charges by event volume above that amount. Growth and Enterprise are priced on request. Pendo has a free plan for up to 500 monthly active users, and publishes no prices for Base, Core and Ultimate. It charges by monthly active users and by the features you choose.",
       "Can either platform integrate with my data warehouse?":
-        "Yes, both can. Amplitude can bring data in from Snowflake and BigQuery, as often as every five minutes, and send events to Snowflake. Pendo's Data Sync sends data one way, every night, to Snowflake, Databricks or BigQuery, or to cloud storage. It is part of the Ultimate plan.",
+        "Yes, both can. Amplitude can bring data in from Snowflake, BigQuery and Databricks, and send events to Snowflake and Redshift. Pendo's Data Sync sends data one way, every night, to Snowflake, Databricks or BigQuery, or to cloud storage. It is part of the Ultimate plan, and Databricks and BigQuery are only for US and EU subscriptions.",
       "Which platform is easier to implement for non-technical teams?":
         "Both need some technical help at the start. With Amplitude, someone adds one tag to your website, and page views, clicks and forms are collected without more code. With Pendo, someone adds an install script to your product, and it can take up to two hours for data to appear. After that you mark Pages and Features yourself, and build guides on top of your app.",
     },
@@ -175,6 +175,6 @@ export const AMPLITUDE_VS_PENDO: Record<string, CompareContentOverride> = {
       { claim: "Pendo guides: message boxes, banners and tooltips, built on top of your app", url: PENDO_GUIDES },
       { claim: "Pendo Data Sync: nightly, one way, to Snowflake, Databricks, BigQuery or cloud storage", url: PENDO_DATA_SYNC },
     ],
-    retiredClaims: ["$995", "$1,500", "$505", "$500+", "Redshift", "100M events", "100 million", "15+", "Segment or mParticle", "2-3 weeks", "30%", "14 days", "Unlimited events"],
+    retiredClaims: ["$995", "$1,500", "$505", "$500+", "100M events", "100 million", "15+", "Segment or mParticle", "2-3 weeks", "30%", "14 days", "Unlimited events"],
   },
 };

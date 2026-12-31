@@ -155,7 +155,7 @@ export const ACTIVECAMPAIGN_VS_CONSTANT_CONTACT: Record<string, CompareContentOv
         "AI-powered email content creation and subject line optimization save time":
           "AI writing on every plan, and subject line tests from Standard",
         "Integrated social media scheduling for Facebook, Instagram, and Twitter posts":
-          "Posts to Facebook, Instagram and LinkedIn from the same account",
+          "Posts to Facebook, Instagram, LinkedIn and, on a computer, TikTok",
         "Affordable starting price at $20/month with no setup fees or long-term contracts":
           "Lite is $12 a month for 500 contacts billed monthly, with phone and chat support",
         "Limited CRM—basic contact management only, no pipeline or deal tracking":
@@ -180,7 +180,7 @@ export const ACTIVECAMPAIGN_VS_CONSTANT_CONTACT: Record<string, CompareContentOv
       {
         question: "What do ActiveCampaign and Constant Contact cost for 5,000 contacts?",
         answer:
-          "Close to the same on the cheapest plans: ActiveCampaign Starter is $79 a month and Constant Contact Lite is $80 a month. ActiveCampaign's figure is for yearly billing, from its own table of February 2026. Constant Contact's is billed monthly, and paying for 12 months up front takes 15% off.",
+          "Constant Contact is cheaper if you pay for a year: $68 a month for Lite, against $79 for ActiveCampaign Starter. Billed monthly, Lite is $80. ActiveCampaign's figure is for yearly billing, from its own table of February 2026.",
       },
     ],
 

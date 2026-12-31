@@ -90,7 +90,7 @@ export const FATHOM_VS_PLAUSIBLE: Record<string, CompareContentOverride> = {
         "Plausible Analytics": { valueText: "At 10,000 pageviews a month: Starter $9, Growth $14, Business $19", valueNumber: null, winner: false },
       },
       "api-rate-limit": {
-        "Fathom Analytics": { valueText: "On every plan; the included limit is 600 requests an hour", valueNumber: null, winner: true },
+        "Fathom Analytics": { valueText: "On every plan, up to 600 requests an hour; requests count toward your pageviews", valueNumber: null, winner: true },
         "Plausible Analytics": { valueText: "Stats API from the Business plan; other plans only connect AI tools", valueNumber: null, winner: false },
       },
       "custom-event-limit": {

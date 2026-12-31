@@ -38,7 +38,7 @@ export const TEACHABLE_UX: UxProfile = {
     },
   },
   sources: {
-    pricing: { name: "Teachable: Plans and pricing comparison", url: "https://teachable.com/pricing/comparison/" },
+    pricing: { name: "Teachable: Plans and pricing comparison", url: "https://teachable.com/pricing" },
     create: {
       name: "Teachable Help: Create and set up your course",
       url: "https://support.teachable.com/en/articles/11682451-create-and-set-up-your-course",

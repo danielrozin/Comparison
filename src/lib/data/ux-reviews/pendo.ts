@@ -37,7 +37,7 @@ export const PENDO_UX: UxProfile = {
       sources: ["start", "pricing", "guides"],
     },
     accessibility: {
-      text: "Pendo says that its guides and Resource Center, the parts your own users see, follow WCAG 2.2 AA, and it publishes a report for guides from 2024. We found no report for the screens your team works in.",
+      text: "Pendo says that its guides and Resource Center, the parts your own users see, follow WCAG 2.2 AA, and it publishes a report for guides from 2024. A report from April 2026 covers the web app in the version that Pendo's partners offer to their customers. We found none for the standard version.",
       sources: ["accessibility"],
     },
   },

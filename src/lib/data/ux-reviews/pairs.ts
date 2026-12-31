@@ -639,7 +639,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "freshbooks-vs-wave": {
     databaseProducts: ["freshbooks", "wave"],
     summary:
-      "Both put everything in a menu on the left, so neither takes long to learn. The difference is in the typing: FreshBooks brings in bank transactions on every plan, while Wave's free plan has you enter them or upload statements. Wave's Pro plan does it for you.",
+      "Both put everything in a menu on the left. The difference is in the typing: FreshBooks brings in bank transactions on every plan, while Wave's free plan has you enter them or upload statements. Wave's Pro plan does it for you.",
     reviewers: {
       text: "Reviewers on G2 rate FreshBooks slightly higher than Wave for ease of use, and higher for setup and administration (October 2026).",
       source: { name: "G2: FreshBooks vs Wave", url: "https://www.g2.com/compare/freshbooks-vs-wave" },
@@ -648,7 +648,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "quickbooks-vs-xero": {
     databaseProducts: ["quickbooks-online", "xero"],
     summary:
-      "Both start with connecting your bank, and both have a homepage you can rearrange. Xero keeps more of the daily work on the phone, because you can match bank transactions there. QuickBooks Online leaves bank reconciliation to the web, and what you see depends more on the plan you pay for.",
+      "Both start with connecting your bank, and both have a homepage you can rearrange. Xero keeps more of the daily work on the phone, because you can reconcile your bank account there. QuickBooks Online lets you match bank transactions on the phone but leaves reconciliation to the web, and what you see depends more on the plan you pay for.",
     reviewers: {
       text: "Reviewers on G2 rate Xero higher than QuickBooks Online for ease of use, setup and administration (December 2026).",
       source: { name: "G2: QuickBooks Online vs Xero", url: "https://www.g2.com/compare/quickbooks-online-vs-xero" },
@@ -666,7 +666,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "clover-vs-square": {
     databaseProducts: ["square", "clover"],
     summary:
-      "Square is quicker to try, as its app runs on a phone or tablet you already have and the free plan tracks stock. Clover starts with choosing a plan and a device, and then gives you a counter setup made for the job, with a second screen for the customer on the Station Duo.",
+      "Square is quicker to try, as its app runs on a phone or tablet you already have and the free plan tracks stock. Clover is built around its own devices, and gives you a counter setup made for the job, with a second screen for the customer on the Station Duo.",
     reviewers: {
       text: "Reviewers on G2 rate Square Point of Sale higher than Clover for ease of use, setup and administration (October 2026).",
       source: { name: "G2: Clover vs Square Point of Sale", url: "https://www.g2.com/compare/clover-vs-square-point-of-sale" },
@@ -835,7 +835,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "Teachable leads you through a new course step by step, so the first one is easier to start. Thinkific puts more tools in its left menu and helps with a checklist and a longer trial. With both, students get an app and you do the building in a web browser.",
     reviewers: {
-      text: "Reviewers on G2 rate the two about level for setup, and Thinkific higher than Teachable for administration (December 2026).",
+      text: "Reviewers on G2 rate Thinkific higher than Teachable for ease of use, setup and administration (December 2026).",
       source: { name: "G2: Teachable vs Thinkific", url: "https://www.g2.com/compare/teachable-vs-thinkific" },
     },
   },

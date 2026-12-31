@@ -2,12 +2,12 @@
 //
 // The page gave both a wrong in-person fee (Square is 2.6% + 15¢ on its free plan; Clover's
 // own pages list 2.6% + 10¢ or 2.3% + 10¢), said Clover has no subscription fees (its plans
-// run from $0 to $89.95 a month) and only office-hours support (it lists 24/7), and that
+// start at $0 and go past $89.95 a month) and only office-hours support (it lists 24/7), and that
 // Square's stock has to be synced by hand. Seller counts, yearly volumes, market share and
 // app counts had no source on the makers' pages we read: they are gone.
 //
-// Clover's prices come from Clover's own pages for customers of two partner banks, which
-// agree. Its general price page can't be read without a real browser.
+// Clover's prices are the ones on clover.com, read in a real browser. Its pages for customers
+// of two partner banks list the same plans, with 2.6% + 10¢ on the restaurant plan.
 
 import type { CompareContentOverride } from "@/lib/data/compare-content-overrides";
 
@@ -15,13 +15,14 @@ const SQUARE_PRICING = "https://squareup.com/us/en/pricing";
 const SQUARE_RETAIL = "https://squareup.com/us/en/point-of-sale/retail/pricing";
 const SQUARE_OFFLINE = "https://squareup.com/help/us/en/article/7777-process-card-payments-with-offline-mode";
 const SQUARE_MODES = "https://squareup.com/help/gb/en/article/8458-use-modes-with-square-point-of-sale";
+const CLOVER_PRICING = "https://www.clover.com/pricing";
 const CLOVER_NCB = "https://merchantservices.clover.com/partner/ncb/";
 const CLOVER_ASSOCIATED = "https://merchantservices.clover.com/partner/associated/";
 const CLOVER_DUO = "https://merchantservices.clover.com/restaurant-depot/station-duo/";
 const CLOVER_OFFLINE = "https://docs.clover.com/dev/docs/handling-offline-payments";
 
 const SQUARE_FEE = "2.6% + 15¢ on Free, 2.5% + 15¢ on Plus, 2.4% + 15¢ on Premium";
-const CLOVER_FEE = "2.6% + 10¢ on Starter, Essentials and Restaurant Growth; 2.3% + 10¢ on Retail and Services Growth";
+const CLOVER_FEE = "On clover.com, 2.6% + 10¢ on the Starter plan and 2.3% + 10¢ on Restaurant and Retail Growth; banks and partners can charge other fees";
 const SQUARE_STOCK = "Item library with stock tracking on Free; stock intake, suppliers and purchase orders on Plus; transfers between locations on Premium";
 const CLOVER_STOCK = "Item and stock tracking from Essentials, listed at $29.95 a month; none on the $0 Starter plan";
 
@@ -34,7 +35,7 @@ export const CLOVER_VS_SQUARE: Record<string, CompareContentOverride> = {
     shortAnswer:
       "Square suits a small shop that wants to start free, on a phone or tablet it already owns: its $0 plan includes stock tracking and an online store. Clover suits a business that wants a till built as a device, with support around the clock on every plan. Square Free charges 2.6% + 15¢ for a card in person. Clover lists 2.6% + 10¢ on its $0 Starter plan, which doesn't track stock. Clover is owned by Fiserv and is also sold through banks and other partners, and its terms differ between them.",
     verdict:
-      "Choose Square if you want to begin without a monthly fee and see every price on one public page. Plus, at $49 a month per location, adds staff scheduling and a loyalty program. Choose Clover if you want its own counter devices, and make many small sales: its fixed fee per card payment is 10¢, against 15¢ at Square. Clover's restaurant plan is listed at $89.95 a month. Before you sign with Clover, ask the seller for the card fees, the price of the device and the length of the contract in writing.",
+      "Choose Square if you want to begin without a monthly fee and see every price on one public page. Plus, at $49 a month per location, adds staff scheduling and a loyalty program. Choose Clover if you want its own counter devices, and make many small sales: its fixed fee per card payment is 10¢, against 15¢ at Square. Clover's restaurant plan is listed from $89.95 a month, plus the device. Before you sign, get the card fees, the price of the device and the length of the contract in writing: Clover says its subscriptions can't be canceled or refunded.",
     quickAnswerTldr:
       "Square is the easier one to start with for free, stock tracking included. Clover is built around its own devices and lists support around the clock on every plan.",
     quickAnswerKeyFact:
@@ -53,7 +54,7 @@ export const CLOVER_VS_SQUARE: Record<string, CompareContentOverride> = {
       "Global Merchant Base": {
         label: "Monthly Price",
         entityAValue: "$0 on Free, $49 on Plus and $149 on Premium, per location",
-        entityBValue: "On its pages for two partner banks: $0 (Starter), $29.95 (Essentials), $84.95 (Retail or Services Growth) and $89.95 (Restaurant Growth)",
+        entityBValue: "$0 (Starter), $29.95 (Essentials), from $84.95 (Retail or Services Growth) and from $89.95 (Restaurant Growth), plus the device, or 36 monthly payments that include it",
         winner: "tie",
       },
       "Payment Processing Fee (Card Present)": {
@@ -77,12 +78,12 @@ export const CLOVER_VS_SQUARE: Record<string, CompareContentOverride> = {
       "Hardware Ecosystem": {
         label: "Devices",
         entityAValue: "Your own phone or tablet, or Square's readers, Stand, Terminal, Handheld and Register, from $59",
-        entityBValue: "Clover's own Go, Pocket, Flex, Mini, Compact, Solo, Duo, Kiosk and kitchen screen",
+        entityBValue: "Your own iPhone, or Clover's own Go, Pocket, Flex, Mini, Compact, Solo, Duo, Kiosk and kitchen screen",
         winner: "tie",
       },
       "Industry Specialization": {
         label: "Tools for Each Trade",
-        entityAValue: "One app with modes for full service, quick service, bars, retail, bookings and services",
+        entityAValue: "One app with modes for full service, quick service, bars, retail, bookings and services; the restaurant and bar modes don't run on iPhones or Android devices",
         entityBValue: "Separate plans for restaurants, retail and services",
         winner: "tie",
       },
@@ -111,7 +112,7 @@ export const CLOVER_VS_SQUARE: Record<string, CompareContentOverride> = {
       "employee-management-features": {
         Square: { valueText: "Shift scheduling and attendance from Plus", valueNumber: null, winner: false },
         Clover: {
-          valueText: "Schedules, hours, permissions and sales per employee; the pages we read don't say from which plan",
+          valueText: "Schedules, hours, permissions and sales per employee; Clover names employee management only in its Services Growth plan",
           valueNumber: null,
           winner: false,
         },
@@ -157,7 +158,7 @@ export const CLOVER_VS_SQUARE: Record<string, CompareContentOverride> = {
         "Transparent pricing with no hidden setup or subscription fees compared to Square's à la carte model":
           "A fixed fee of 10¢ per card payment, and support at any hour on every plan",
         "Smaller app ecosystem with fewer third-party integrations limiting extensibility compared to Square":
-          "Also sold through banks and partners, and the card fees differ between them",
+          "Subscriptions can't be canceled or refunded, and card fees differ between the banks and partners that sell it",
         "Limited omnichannel capabilities—primarily focused on in-store operations with weak e-commerce integration":
           "The $0 Starter plan doesn't track items or stock",
       },
@@ -165,9 +166,9 @@ export const CLOVER_VS_SQUARE: Record<string, CompareContentOverride> = {
 
     faqAnswers: {
       "Which is cheaper: Square or Clover?":
-        "It depends on your average sale and the plan. On the $0 plans, a card in person costs 2.6% + 15¢ at Square and 2.6% + 10¢ at Clover, so Clover takes 5¢ less per sale. But Clover's Starter plan has no stock tracking. For that you need Essentials, listed at $29.95 a month, while Square includes it for free. A card typed in by hand costs 3.5% + 15¢ at Square and 3.5% + 10¢ at Clover. The Clover figures come from its own sign-up pages for customers of two partner banks, so ask what applies to you, and add the price of the device.",
+        "It depends on your average sale and the plan. On the $0 plans, a card in person costs 2.6% + 15¢ at Square and 2.6% + 10¢ at Clover, so Clover takes 5¢ less per sale. But Clover's Starter plan has no stock tracking. For that you need Essentials, listed at $29.95 a month, while Square includes it for free. A card typed in by hand costs 3.5% + 15¢ at Square and 3.5% + 10¢ at Clover. Clover's banks and partners can charge other fees, so ask what applies to you, and add the price of the device, from $349 on clover.com.",
       "Is Square or Clover better for restaurants?":
-        "Both have restaurant tools. Clover's Restaurant Growth plan, listed at $89.95 a month, has open tabs, tables, bill splitting, ordering by QR code, and orders sent to a kitchen screen or printer. Square has modes for full service, quick service and bars in its till app. Its kitchen screens cost $30 a month per device on Plus, and $20 on Premium, and aren't available on Free.",
+        "Both have restaurant tools. Clover's Restaurant Growth plan, listed from $89.95 a month, has open tabs, tables, bill splitting, ordering by QR code, and orders sent to a kitchen screen or printer. Square has modes for full service, quick service and bars in its till app. Those modes don't run on iPhones or on Android phones and tablets. Its kitchen screens cost $30 a month per device on Plus, and $20 on Premium, and aren't available on Free.",
       "Can I use Square and Clover together (omnichannel)?":
         "You could hold an account with each, but it rarely makes sense: both want to be your one till, item list and sales report. Both can sell online as well as at the counter. Square includes an online store in every plan, and Clover has one in its Retail Growth plan and online ordering in its Restaurant Growth plan.",
       "Which has better customer support?":
@@ -181,6 +182,7 @@ export const CLOVER_VS_SQUARE: Record<string, CompareContentOverride> = {
       { claim: "Square: stock intake, suppliers and purchase orders on Plus, transfer orders on Premium", url: SQUARE_RETAIL },
       { claim: "Square: runs on phones, tablets and its own devices", url: SQUARE_OFFLINE },
       { claim: "Square: modes for restaurants, retail, bookings and services", url: SQUARE_MODES },
+      { claim: "Clover: plans, card fees, device prices, 36-month prices and its words on canceling", url: CLOVER_PRICING },
       { claim: "Clover: plans from $0 to $89.95, card fees, what each plan includes, 24/7/365 support (its page for National Cooperative Bank customers)", url: CLOVER_NCB },
       { claim: "Clover: the same plans and fees on its page for Associated Bank customers", url: CLOVER_ASSOCIATED },
       { claim: "Clover: Station Duo screens, staff and stock tools, and a different card fee for another partner", url: CLOVER_DUO },

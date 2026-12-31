@@ -65,7 +65,7 @@ export const BREVO_VS_OMNISEND: Record<string, CompareContentOverride> = {
       "Shopify Integration Depth": {
         label: "Shopify Connection",
         entityAValue: "Brevo PushOwl app: customers, products, orders and what visitors view",
-        entityBValue: "Omnisend app: customers, products and carts, with orders in about 3 minutes",
+        entityBValue: "Omnisend app: customers, products and carts, with orders in minutes when tracked, otherwise hourly",
         winner: "tie",
       },
       "Marketing Automation Workflows": {
@@ -154,7 +154,7 @@ export const BREVO_VS_OMNISEND: Record<string, CompareContentOverride> = {
         "Native landing page builder included": "Texts on every plan, the free one included, with credits sold apart",
         "White-label options for agencies": "150+ integrations, including Shopify, WooCommerce and WordPress",
         "SMS features less advanced than SMS-specialized platforms":
-          "Picture messages work only for users in the US and need a registered toll-free number",
+          "Picture messages are only for users in the US with a registered toll-free number, and only recipients in the US get the picture",
         "E-commerce features less optimized than Shopify-native tools":
           "Landing pages start with Standard, which includes one",
         "Abandoned cart flows require manual setup vs. automated detection":
@@ -170,7 +170,7 @@ export const BREVO_VS_OMNISEND: Record<string, CompareContentOverride> = {
           "Ready-made welcome, cart, browsing and after-purchase messages",
         "Superior SMS analytics and deliverability tracking": "24/7 support by chat and email on every plan",
         "No free plan; all tiers require payment starting at $20/month":
-          "The free plan is small: 500 emails a month to at most 250 contacts",
+          "The free plan is small, 500 emails a month to at most 250 contacts, and puts Omnisend's mark on emails and forms",
         "Limited to e-commerce use cases; not ideal for B2B or content marketing":
           "Made for online stores, so it offers less to businesses without one",
         "SMS pricing can accumulate quickly for high-volume stores":
@@ -179,15 +179,15 @@ export const BREVO_VS_OMNISEND: Record<string, CompareContentOverride> = {
     },
     faqAnswers: {
       "Can I use Brevo or Omnisend without paying anything?":
-        "Yes, both. Brevo's free plan sends up to 300 emails a day, stores up to 100,000 contacts and is for one user. Omnisend's sends 500 emails a month to at most 250 contacts, with landing pages, ready-made store automations and 24/7 support. Brevo's is larger, and Omnisend's has more in it for a store.",
+        "Yes, both. Brevo's free plan sends up to 300 emails a day, stores up to 100,000 contacts and is for one user. Omnisend's sends 500 emails a month to at most 250 contacts, with landing pages, ready-made store automations and 24/7 support. Building your own takes a paid plan. Brevo's is larger, and Omnisend's has more in it for a store.",
       "Which platform is better for Shopify stores?":
-        "Omnisend is the more direct fit, because the whole tool is made for stores: cart, browsing and after-purchase messages come ready-made, and orders arrive in about 3 minutes. Brevo covers the same ground with its Brevo PushOwl app, which brings in customers, products and orders, and it costs less for the same list.",
+        "Omnisend is the more direct fit, because the whole tool is made for stores: cart, browsing and after-purchase messages come ready-made, and orders arrive within minutes when tracked, otherwise hourly. Brevo covers the same ground with its Brevo PushOwl app, which brings in customers, products and orders, and it costs less for the same list.",
       "What's the difference in SMS capabilities?":
         "Brevo lets you send text campaigns on every plan, with credits sold apart, and picture messages if you are in the US and register a toll-free number. Omnisend sells texts to new customers only with Pro, from $59 a month, plus credits. US texts there cost $0.009 each or less. Its picture messages reach the US and Canada.",
       "Which platform has better automation features?":
         "It depends on what you automate. Omnisend has the usual store messages ready on every plan, such as a welcome series and cart reminders, and Pro adds texts to them. Brevo works for any business, but on Free and Starter only 2,000 contacts can enter automations. The Standard plan lifts that limit.",
       "How do pricing and scaling compare?":
-        "Brevo charges by emails sent, and Omnisend by contacts. For 500 contacts, Brevo Starter is $9 a month with 5,000 emails and Omnisend Standard is $16 with 6,000. For 5,000 contacts, Brevo Starter is $32 a month with 20,000 emails or $65 with 60,000, and Omnisend Standard is $81 with 60,000. All are billed monthly. Omnisend takes 30% off your first three months if you pay for them up front, and then returns to the normal price.",
+        "Brevo charges by emails sent, which also sets how many contacts you can keep, and Omnisend by contacts. For 500 contacts, Brevo Starter is $9 a month with 5,000 emails and Omnisend Standard is $16 with 6,000. For 5,000 contacts, Brevo Starter is $32 a month with 20,000 emails or $65 with 60,000, and Omnisend Standard is $81 with 60,000. All are billed monthly. Omnisend takes 30% off your first three months if you pay for them up front, and then returns to the normal price.",
     },
 
     sources: [

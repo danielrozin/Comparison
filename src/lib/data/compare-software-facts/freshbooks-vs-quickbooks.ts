@@ -142,13 +142,13 @@ export const FRESHBOOKS_VS_QUICKBOOKS: Record<string, CompareContentOverride> = 
         "Built-in time tracking with mobile app and billable hours management":
           "Time tracking on every plan, with a timer in the browser and in the phone app",
         "Superior client portal allowing file uploads, project tracking, and payment visibility":
-          "Proposals, e-signatures and a client portal from the Plus plan",
+          "Proposals and e-signatures from the Plus plan, and a client portal on every plan",
         "Fastest invoicing workflow with templates and automated payment reminders":
           "Recurring invoices, late fees and payment reminders on every plan",
         "Lowest starting price at $17/month for basic plan":
           "Extra team members cost $11 a month each, on any plan",
         "Expense categorization with receipt scanning via mobile app":
-          "The phone app reads the merchant, total and tax from a photo of a receipt",
+          "The phone app reads the merchant, total and tax from a photo of a receipt, from the Plus plan",
         "Limited integrations (50+) compared to QuickBooks":
           "Lite stops at five billable clients, and archived clients count",
         "No native payroll or tax filing features": "Bank reconciliation and accountant access need Plus, $43 a month",

@@ -54,7 +54,7 @@ export const SQUARE_VS_STRIPE: Record<string, CompareContentOverride> = {
       },
       "Hardware Integration": {
         label: "Card Readers and Tills",
-        entityAValue: "Readers at $59 (M2) and $299 (S700 and S710); a till app comes from your developer or another company",
+        entityAValue: "Readers at $59 (M2) and $299 (S700 and S710); the S700 and S710 can take a typed amount without code (public preview), but a full till comes from your developer or another company",
         entityBValue: "Readers, Stand, Terminal, Handheld and Register, from $59, all run by Square's own till app",
         winner: "b",
       },
@@ -82,13 +82,11 @@ export const SQUARE_VS_STRIPE: Record<string, CompareContentOverride> = {
       "online-transaction-fee",
       "in-person-card-payment-fee",
       "global-currency-support",
-      "pos-hardware-included",
       "ach-transfer-fee",
       "supported-countries",
     ],
     attributeNames: {
       "global-currency-support": "Currencies You Can Charge In",
-      "pos-hardware-included": "Card Readers",
       "ach-transfer-fee": "US Bank Transfer (ACH) Fee",
       "supported-countries": "Countries Where You Can Sign Up",
     },
@@ -96,7 +94,6 @@ export const SQUARE_VS_STRIPE: Record<string, CompareContentOverride> = {
       "online-transaction-fee": null,
       "in-person-card-payment-fee": null,
       "global-currency-support": null,
-      "pos-hardware-included": null,
       "ach-transfer-fee": null,
       "supported-countries": null,
     },
@@ -112,10 +109,6 @@ export const SQUARE_VS_STRIPE: Record<string, CompareContentOverride> = {
       "global-currency-support": {
         Stripe: { valueText: "More than 135", valueNumber: null, winner: true },
         Square: { valueText: "Only the currency of the country your account is in", valueNumber: null, winner: false },
-      },
-      "pos-hardware-included": {
-        Stripe: { valueText: "Sold separately: $59 (M2), $299 (S700 and S710)", valueNumber: null, winner: false },
-        Square: { valueText: "Sold separately, from $59", valueNumber: null, winner: false },
       },
       "ach-transfer-fee": {
         Stripe: { valueText: "0.8%, at most $5", valueNumber: null, winner: true },

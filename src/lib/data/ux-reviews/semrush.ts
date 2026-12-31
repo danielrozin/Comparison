@@ -25,11 +25,11 @@ export const SEMRUSH_UX: UxProfile = {
       sources: ["guide", "rankings"],
     },
     learning: {
-      text: "Semrush is a set of toolkits, such as SEO, AI Visibility, Social, Advertising and Local, and your plan decides which you have. On the dashboard, a blue number opens the detailed report behind it.",
+      text: "Semrush is a set of toolkits. Its main plans cover SEO, most with AI search too, and others, such as Social, Advertising and Local, are bought separately. On the dashboard, a blue number opens the detailed report behind it.",
       sources: ["guide", "plans"],
     },
     daily: {
-      text: "Rankings update every day, and a summary can come by email each week. If you follow one keyword in two places, it counts twice toward your limit. A free account gives 10 reports a day and one demo project.",
+      text: "Rankings update every day, and a summary can come by email each week. If you track one keyword for two targets, such as two cities, it counts twice toward your limit. A free account gives 10 reports a day and one demo project.",
       sources: ["tracking", "plans"],
     },
     phone: {

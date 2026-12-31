@@ -67,7 +67,7 @@ beehiiv charges a monthly plan fee instead. Its Free plan covers up to 2,500 sub
 | Fee on paid subscriptions | 10% + Stripe fees | 0% + Stripe fees |
 | Cheapest plan with paid subscriptions | Free (10% fee) | Lite: $49 a month yearly, $59 monthly |
 | Publications and seats | Not priced by plan | Free 1 / 1, Lite 3 / 2, Pro 10 / 10 |
-| Ads | Not part of Substack's paid plan | Ad monetization from Lite |
+| Ads | Sponsorships, still being tested with small groups of bestsellers | Ad monetization from Lite |
 
 *Table: plan terms from each company, December 2026.*
 
@@ -132,14 +132,14 @@ const BUILT = buildEditorialComparison({
   ],
   keyDifferences: [
     { label: "Fee on paid subscriptions", entityAValue: "0% + Stripe fees", entityBValue: "10% + Stripe fees", winner: "tie" },
-    { label: "Monthly cost", entityAValue: "Free up to 2,500; Lite $49 yearly at 1,000 subscribers", entityBValue: "$0", winner: "tie" },
+    { label: "Monthly cost", entityAValue: "Free up to 2,500; Lite $49 a month billed yearly at 1,000 subscribers", entityBValue: "$0", winner: "tie" },
     { label: "Break-even paid revenue", entityAValue: "About $490 a month at Lite's 1,000-subscriber price", entityBValue: "About $490 a month", winner: "tie" },
   ],
   attributes: [
     textAttr("platform-fee", "Fee on paid revenue", "Fees", "beehiiv", "substack", "0%", "10%"),
     textAttr("card-fee", "Card processing", "Fees", "beehiiv", "substack", "Stripe 2.9% + $0.30", "Stripe 2.9% + $0.30, plus 0.7% on recurring payments"),
     textAttr("free", "Free option", "Pricing", "beehiiv", "substack", "Free plan up to 2,500 subscribers", "Free to publish at any size"),
-    textAttr("paid-plan", "Plan needed for paid subscriptions", "Pricing", "beehiiv", "substack", "Lite: $49 yearly, $59 monthly at 1,000 subscribers", "None; 10% fee applies"),
+    textAttr("paid-plan", "Plan needed for paid subscriptions", "Pricing", "beehiiv", "substack", "Lite: $49 a month billed yearly, $59 billed monthly, at 1,000 subscribers", "None; 10% fee applies"),
     textAttr("publications", "Publications and seats", "Limits", "beehiiv", "substack", "Free 1 / 1, Lite 3 / 2, Pro 10 / 10", "Not priced by plan"),
   ],
   faqs: [

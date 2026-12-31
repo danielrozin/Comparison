@@ -39,7 +39,7 @@ export const GUSTO_VS_HIBOB: Record<string, CompareContentOverride> = {
     shortAnswer:
       "Gusto starts from payroll: every plan pays people in the United States and files federal, state and local payroll taxes, from $49 a month plus $6 per person. HiBob starts from people: employee records, time off, reviews and company news, with payroll for the US and UK as separate modules and a price by quote. HiBob says its US payroll is supported by Gusto's own payroll engine, so the real choice is what you want around it.",
     verdict:
-      "Choose Gusto if you are a US business that mainly needs to pay people correctly, wants to see the price first and would like to set it up without a sales call. Choose HiBob if you want one place for employee records, onboarding, reviews and company news, perhaps in more than one country, and are ready to ask for a quote and pick modules. A small US team will usually need less than HiBob offers.",
+      "Choose Gusto if you are a US business that mainly needs to run payroll, wants to see the price first and would like to set it up without a sales call. Choose HiBob if you want one place for employee records, onboarding, reviews and company news, perhaps in more than one country, and are ready to ask for a quote and pick modules.",
     quickAnswerTldr:
       "Gusto suits US businesses that mainly need payroll at a known price. HiBob suits growing companies that want employee records, reviews and engagement in one place, priced by quote.",
     quickAnswerKeyFact:
@@ -151,7 +151,7 @@ export const GUSTO_VS_HIBOB: Record<string, CompareContentOverride> = {
         "Time and attendance requires third-party integrations; not natively built-in":
           "Time tracking, payroll and reviews are modules on top of the core",
         "Steeper learning curve for small businesses without dedicated HR teams":
-          "Takes longer to start: HiBob says most setups take 6 to 8 weeks",
+          "Setup takes time: HiBob says most take 6 to 8 weeks",
       },
     },
     faqAnswers: {

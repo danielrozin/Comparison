@@ -59,9 +59,9 @@ export const FRESHBOOKS_VS_HONEYBOOK: Record<string, CompareContentOverride> = {
         winner: "b",
       },
       "Client Portal": {
-        entityAValue: "Client account portal, from the Plus plan",
+        entityAValue: "Client account portal, on every plan",
         entityBValue: "A page with each client's files and project details, on every plan",
-        winner: "b",
+        winner: "tie",
       },
       "Financial Reporting Capabilities": {
         entityAValue: "Reports for tax time on Lite; double-entry accounting reports from Plus",
@@ -81,7 +81,6 @@ export const FRESHBOOKS_VS_HONEYBOOK: Record<string, CompareContentOverride> = {
       "mid-tier-plan-price",
       "client-portal-features",
       "direct-accounting-integrations",
-      "free-trial-available",
       "mobile-app-for-client-interaction",
     ],
     attributeNames: {
@@ -94,7 +93,6 @@ export const FRESHBOOKS_VS_HONEYBOOK: Record<string, CompareContentOverride> = {
       "mid-tier-plan-price": null,
       "client-portal-features": null,
       "direct-accounting-integrations": null,
-      "free-trial-available": null,
     },
     attributes: {
       "starting-monthly-price": {
@@ -112,10 +110,6 @@ export const FRESHBOOKS_VS_HONEYBOOK: Record<string, CompareContentOverride> = {
       "direct-accounting-integrations": {
         FreshBooks: { valueText: "$11 a month each, on any plan", valueNumber: null, winner: false },
         HoneyBook: { valueText: "Up to 2 on Essentials, unlimited on Premium", valueNumber: null, winner: false },
-      },
-      "free-trial-available": {
-        FreshBooks: { valueText: "30 days, no card needed", valueNumber: 30, winner: false },
-        HoneyBook: { valueText: "30 days, no card needed", valueNumber: 30, winner: false },
       },
       "mobile-app-for-client-interaction": {
         FreshBooks: { valueText: "Reports", winner: false },
@@ -142,11 +136,11 @@ export const FRESHBOOKS_VS_HONEYBOOK: Record<string, CompareContentOverride> = {
         "Multi-currency invoicing and automatic currency conversion for international clients":
           "You can set a different currency for each client you invoice",
         "Automated expense tracking with receipt capture via mobile app":
-          "The phone app reads the merchant, total and tax from a photo of a receipt",
+          "The phone app reads the merchant, total and tax from a photo of a receipt, from the Plus plan",
         "Starting price of $15/month makes it accessible to solo freelancers":
           "Lower regular price: Lite is $23 a month and Plus $43",
         "Weak client portal and proposal features compared to dedicated CRM platforms":
-          "Proposals, e-signatures and the client portal need Plus or higher",
+          "Proposals and e-signatures need Plus or higher",
         "Steeper learning curve for users unfamiliar with accounting terminology":
           "Lite stops at five billable clients, and archived clients count",
       },

@@ -26,7 +26,7 @@ export const SQUARE_UX: UxProfile = {
       sources: ["getStarted"],
     },
     learning: {
-      text: "The till app has three ways to ring something up: a keypad, your item library, and a page of favorites you arrange. It comes with modes, such as retail, bookings and full service, and you switch the mode to get another set of tools.",
+      text: "The till app has three ways to ring something up: a keypad, your item library, and a page of favorites you arrange. It comes with modes, such as retail, bookings and full service, and you switch the mode to get another set of tools. The restaurant and bar modes don't run on iPhones or on Android phones and tablets.",
       sources: ["redesign", "modes"],
     },
     daily: {

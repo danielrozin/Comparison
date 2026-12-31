@@ -39,7 +39,7 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
     quickAnswerTldr:
       "Klaviyo suits stores that want email and texts together. Postscript suits Shopify stores that focus on texts and want a tool made for that.",
     quickAnswerKeyFact:
-      "10,000 US texts cost about $110 at Klaviyo's starting rate, carrier fees included, and about $134 on Postscript Starter with average carrier fees.",
+      "10,000 short US texts cost about $110 at Klaviyo's starting rate, carrier fees included, and about $134 on Postscript Starter with average carrier fees.",
     quickAnswerWinnerName: null,
     quickAnswerWinnerReason: "Klaviyo for email and texts together; Postscript for Shopify stores that focus on texts.",
 
@@ -98,7 +98,7 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
     attributeUnits: { "starting-monthly-price": null, "per-sms-cost-standard-rate-": null },
     attributeNames: {
       "starting-monthly-price": "Starting price",
-      "per-sms-cost-standard-rate-": "Cost of 10,000 US texts",
+      "per-sms-cost-standard-rate-": "Cost of 10,000 short US texts",
       "segmentation-features": "Segments",
       "ai-capabilities": "AI features",
       "native-shopify-support": "Shopify",
@@ -195,7 +195,7 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
       "Which is better for SMS-only campaigns?":
         "Postscript is made for it, and G2 reviewers rate it easier to set up and use than Klaviyo. It works with Shopify stores. The price per text is not the reason to pick it: a US text costs about $0.013 on Starter with average carrier fees, and from $0.011 on Klaviyo with a toll-free number, carrier fees included.",
       "How much does Postscript vs Klaviyo cost for a typical e-commerce store?":
-        "For 10,000 US texts a month, Klaviyo costs about $110 at its starting rate of $0.011, carrier fees included. Postscript Starter costs about $134: $90 for the messages and about $44 in average carrier fees. Email on Klaviyo is extra, from $20 a month at 500 active profiles. Postscript's higher plans charge less per text but add $100 or $500 a month.",
+        "For 10,000 short US texts a month, Klaviyo costs about $110 at its starting rate of $0.011, carrier fees included. Postscript Starter costs about $134: $90 for the messages and about $44 in average carrier fees. Email on Klaviyo is extra, from $20 a month at 500 active profiles. Postscript's higher plans charge less per text but add $100 or $500 a month.",
       "Which integrates better with WooCommerce and Magento?":
         "Klaviyo. It names WooCommerce, Magento and BigCommerce among its integrations, next to Shopify. Postscript is made for Shopify: both ways to install it start from a Shopify store.",
       "Can I use both Klaviyo and Postscript together?":

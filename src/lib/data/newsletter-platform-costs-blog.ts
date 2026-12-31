@@ -93,7 +93,7 @@ For the head-to-head detail, see [beehiiv vs Substack](/compare/beehiiv-vs-subst
 
 - **Substack:** zero setup cost and zero monthly fee. You pay only when readers pay. Best for a free newsletter or a writer testing paid posts. ([Substack's fee terms](${SUBSTACK_STRIPE}))
 - **beehiiv:** a free plan up to 2,500 subscribers, then Lite at $49 a month billed yearly with paid subscriptions, ad monetization and automations, and 3 publications. Best for a newsletter that will earn from both subscriptions and ads. ([beehiiv pricing](${BEEHIIV_PRICING}))
-- **Ghost(Pro):** a branded site on your own domain, free on every plan. Publisher at $29 a month billed yearly adds paid subscriptions at a 0% fee, 3 staff users and 3 newsletters. Best for a publication that wants a full website. ([Ghost pricing](${GHOST_PRICING}))
+- **Ghost(Pro):** a branded site that works with your own domain on every plan, plus a .link domain free for the first year. Publisher at $29 a month billed yearly adds paid subscriptions at a 0% fee, 3 staff users and 3 newsletters. Best for a publication that wants a full website. ([Ghost pricing](${GHOST_PRICING}))
 - **Kit:** an email-first platform. Free covers up to 10,000 subscribers with no sending limit, paid newsletters and digital product sales. Creator, at $39 a month or $390 a year at 1,000 subscribers, adds unlimited automations, sequences and branding removal. Best for creators who also sell products. ([Kit plans](${KIT_PLANS}))
 
 ## How to choose
@@ -101,7 +101,7 @@ For the head-to-head detail, see [beehiiv vs Substack](/compare/beehiiv-vs-subst
 1. **Will readers pay?** If not, start on Substack or Kit Free and pay nothing.
 2. **How much will paid subscriptions earn?** Under about $290 a month, Substack's 10% is the cheapest of the paid options. Above that, Ghost and beehiiv win, and the gap grows with revenue.
 3. **Do you want ad revenue?** beehiiv includes ad monetization from Lite.
-4. **Do you need a full website or several writers?** Ghost Publisher gives 3 staff users and a free custom domain; beehiiv Pro gives 10 seats and 10 publications.
+4. **Do you need a full website or several writers?** Ghost Publisher gives 3 staff users and a full website on your own domain; beehiiv Pro gives 10 seats and 10 publications.
 5. **Do you sell products too?** Kit sells digital products on every plan.
 
 Prices change often and most plans rise with list size, so check each pricing page at your subscriber count before you move.`;

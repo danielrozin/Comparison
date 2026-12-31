@@ -29,11 +29,11 @@ export const ACTIVECAMPAIGN_UX: UxProfile = {
       sources: ["navigate", "plans"],
     },
     daily: {
-      text: "New accounts open on a home page built around the AI, called Active Intelligence, and you can chat with it from the bar at the top. On the Starter plan, an automation stops at five actions. The plans that lift that limit start with Plus.",
+      text: "New accounts open on a home page built around the AI, called Active Intelligence, and an icon in the top bar opens a panel where you can chat with it. On the Starter plan, an automation stops at five actions. The plans that lift that limit start with Plus.",
       sources: ["navigate", "pricing"],
     },
     phone: {
-      text: "iPhone and Android, for contacts, deals, tasks, campaign reports, texts and WhatsApp chats. The app needs an internet connection and a second sign-in step. On Android you can't filter your email campaigns.",
+      text: "iPhone and Android, for contacts, deals, tasks, campaign reports, texts and WhatsApp chats. The app needs an internet connection and a second sign-in step. On Android you can't filter email campaigns in the Recent Activities tab.",
       sources: ["phone"],
     },
     accessibility: {

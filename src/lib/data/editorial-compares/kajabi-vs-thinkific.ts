@@ -60,15 +60,15 @@ ${PRICE_TABLE}
 
 This is the real difference. Kajabi includes unlimited marketing emails, landing pages and funnels on every plan, with no per-email charge, so it can replace a separate email tool. Its price rises with your list: 2,500 contacts on Basic, 25,000 on Growth, 100,000 on Pro, or 25,000 more for $125 a month.
 
-Thinkific includes a site builder, landing pages and email automation with ready-made sequences on every plan. Bulk email to students starts on Grow, and Start keeps Thinkific branding on your school.
+Thinkific includes a site builder, landing pages and email automation with ready-made sequences on every plan. Bulk email to students starts on Grow, and Start keeps Thinkific branding on your school. Kajabi Basic also shows its own mark in the footer.
 
 ## Fees on each sale
 
-Kajabi Payments charges 2.9% + 30 cents for a US card on Basic, 2.8% on Growth and 2.7% on Pro. Thinkific Payments charges 2.9% + $0.30, plus 1.5% for international cards. Using an outside processor such as Stripe on Thinkific adds 2.0% on Start, 1.0% on Grow and 0.5% on Expand, on the first $1M of sales a year. PayPal is available from Grow. Kajabi adds the same 2%, 1% or 0.5% for an outside processor, except PayPal.
+Kajabi Payments charges 2.9% + 30 cents for a US card on Basic, 2.8% on Growth and 2.7% on Pro. Thinkific Payments charges 2.9% + $0.30. Both add 1.5% for international cards, 1% for currency conversion and 0.7% for subscriptions and payment plans. Using an outside processor such as Stripe on Thinkific adds 2.0% on Start, 1.0% on Grow and 0.5% on Expand, on the first $1M of sales a year. PayPal is available from Grow. Kajabi adds the same 2%, 1% or 0.5% for an outside processor, except PayPal.
 
 ## Who should pick which
 
-- **Pick Thinkific if** you plan a large catalog, want 6 or more admins at a lower price, or want a month to build before paying.
+- **Pick Thinkific if** you plan a large catalog, need up to 6 admins at a lower price, or want a month to build before paying.
 - **Pick Kajabi if** you sell through email sequences and funnels and want your email list, website and courses in one subscription.
 - **Pick Kajabi Growth over Basic if** you need more than 5 products, an affiliate program or more than 2,500 contacts.
 
@@ -132,9 +132,9 @@ const BUILT = buildEditorialComparison({
     { label: "Free trial", entityAValue: "14 days", entityBValue: "30 days", winner: "tie" },
   ],
   attributes: [
-    textAttr("price-entry", "Entry plan", "Pricing", "kajabi", "thinkific", "Basic: $143 annual, $179 monthly", "Start: $82 annual, $109 monthly"),
-    textAttr("price-mid", "Middle plan", "Pricing", "kajabi", "thinkific", "Growth: $199 annual, $249 monthly", "Grow: $164 annual, $219 monthly"),
-    textAttr("price-upper", "Upper plan", "Pricing", "kajabi", "thinkific", "Pro: $399 annual, $499 monthly", "Expand: $374 annual, $499 monthly"),
+    textAttr("price-entry", "Entry plan", "Pricing", "kajabi", "thinkific", "Basic: $143 a month billed annually, $179 billed monthly", "Start: $82 a month billed annually, $109 billed monthly"),
+    textAttr("price-mid", "Middle plan", "Pricing", "kajabi", "thinkific", "Growth: $199 a month billed annually, $249 billed monthly", "Grow: $164 a month billed annually, $219 billed monthly"),
+    textAttr("price-upper", "Upper plan", "Pricing", "kajabi", "thinkific", "Pro: $399 a month billed annually, $499 billed monthly", "Expand: $374 a month billed annually, $499 billed monthly"),
     textAttr("outside-fee", "Fee with an outside processor", "Fees", "kajabi", "thinkific", "2% / 1% / 0.5% (not PayPal)", "2.0% / 1.0% / 0.5%; PayPal from Grow"),
     textAttr("card-fee", "US card processing on own checkout", "Fees", "kajabi", "thinkific", "2.9% / 2.8% / 2.7% + 30 cents", "2.9% + $0.30"),
     textAttr("products", "Courses or products", "Limits", "kajabi", "thinkific", "5 / 50 / unlimited", "Unlimited"),

@@ -35,13 +35,13 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
     metaDescription:
       "Klaviyo is built around online stores. Mailchimp suits small businesses of any kind. Compare free plans, prices at 500 contacts, texts and segments.",
     shortAnswer:
-      "Klaviyo is built around online stores: it shows which sales came from which message, and it predicts what customers will spend. Mailchimp is a general email tool for small businesses. Both have a free plan for up to 250 contacts and 500 emails a month. At 500 contacts, Klaviyo starts at $20 a month. Mailchimp starts at $13 a month for Essentials or $20 for Standard, for the first 12 months.",
+      "Klaviyo is built around online stores: it shows which sales came from which message, and it predicts what customers will spend. Mailchimp is a general email tool for small businesses. Both have a free plan for up to 250 contacts and 500 emails a month. At 500 contacts, Klaviyo starts at $20 a month. Mailchimp starts at $13 a month for Essentials or $20 for Standard.",
     verdict:
-      "Choose Klaviyo if you run an online store and want your messages driven by what customers buy, with sales credited to each channel. Choose Mailchimp if you don't sell online, or want a lower price in the first year and a general tool for emails, landing pages and social posts. Text messages cost extra on both.",
+      "Choose Klaviyo if you run an online store and want your messages driven by what customers buy, with sales credited to each channel. Choose Mailchimp if you don't sell online, or want a lower price and a general tool for emails, landing pages and social posts. Text messages cost extra on both.",
     quickAnswerTldr:
-      "Klaviyo suits online stores that want messages tied to sales. Mailchimp suits small businesses of any kind, and costs less in the first year on its Essentials plan.",
+      "Klaviyo suits online stores that want messages tied to sales. Mailchimp suits small businesses of any kind, and costs less on its Essentials plan.",
     quickAnswerKeyFact:
-      "At 500 contacts, Klaviyo starts at $20 a month and Mailchimp Essentials at $13 a month for the first 12 months. Both free plans stop at 250 contacts and 500 emails a month.",
+      "At 500 contacts, Klaviyo starts at $20 a month and Mailchimp Essentials at $13 a month. Both free plans stop at 250 contacts and 500 emails a month.",
     quickAnswerWinnerName: null,
     quickAnswerWinnerReason:
       "Klaviyo for online stores that want sales tracking and predictions; Mailchimp for small businesses that want a general email tool.",
@@ -52,7 +52,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
       "Starting Price (USD/month)": {
         label: "Price at 500 contacts",
         entityAValue: "From $20 a month (Email plan, 5,000 emails)",
-        entityBValue: "From $13 a month for the first 12 months (Essentials, 5,000 emails)",
+        entityBValue: "From $13 a month (Essentials, 5,000 emails)",
         winner: "b",
       },
       "Free Tier Contact Limit": {
@@ -102,7 +102,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
       "starting-price": {
         Klaviyo: { valueText: "From $20 a month (Email plan)", valueNumber: 20, winner: false },
         Mailchimp: {
-          valueText: "From $13 a month (Essentials) or $20 (Standard), for the first 12 months",
+          valueText: "From $13 a month (Essentials) or $20 (Standard)",
           valueNumber: 13,
           winner: true,
         },
@@ -126,8 +126,8 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
         Mailchimp: { valueText: "Built from filters; predictive segments on Standard and Premium", winner: false },
       },
       "learning-curve": {
-        Klaviyo: { valueText: "Rated slightly lower by G2 reviewers", winner: false },
-        Mailchimp: { valueText: "Rated slightly higher by G2 reviewers", winner: true },
+        Klaviyo: { valueText: "Reviewers rate it slightly lower", winner: false },
+        Mailchimp: { valueText: "Reviewers rate it slightly higher", winner: true },
       },
       "primary-integration-focus": {
         Klaviyo: { valueText: "More than 350, including Shopify, WooCommerce, Magento and BigCommerce" },
@@ -160,7 +160,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
         "No free tier—minimum $20/month required, making it expensive for micro-businesses":
           "The free plan stops at 250 active profiles and 500 emails a month, and its email support ends after 60 days",
         "Steeper learning curve due to advanced segmentation and conditional logic options":
-          "Costs more than Mailchimp Essentials at 500 contacts in the first year",
+          "Costs more than Mailchimp Essentials at 500 contacts",
       },
       Mailchimp: {
         "Free tier supports up to 500 contacts with unlimited emails, ideal for startups and nonprofits":
@@ -202,7 +202,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
       { claim: "Klaviyo has more than 350 integrations, including four store platforms", url: KLAVIYO_INTEGRATIONS },
       { claim: "Klaviyo's setup connects the store and syncs profiles with Shopify", url: KLAVIYO_WIZARD },
       { claim: "Klaviyo's pre-built welcome series", url: KLAVIYO_START },
-      { claim: "Mailchimp: Essentials $13 and Standard $20 a month for 12 months, free plan limits, 4-step flows on Essentials, predictive segments on Standard and Premium, 15% nonprofit discount", url: MAILCHIMP_COMPARE },
+      { claim: "Mailchimp: Essentials $13 and Standard $20 a month, free plan limits, 4-step flows on Essentials, predictive segments on Standard and Premium, 15% nonprofit discount", url: MAILCHIMP_COMPARE },
       { claim: "Mailchimp's base price covers 500 contacts; sends are 10 or 12 times the contact limit", url: MAILCHIMP_PLANS },
       { claim: "Mailchimp's text message add-on: from $20 a month, paid plans only, unused credits expire", url: MAILCHIMP_SMS },
       { claim: "What Mailchimp's Shopify integration does, and more than 300 integrations", url: MAILCHIMP_SHOPIFY },

@@ -109,7 +109,7 @@ export const HUBSPOT_VS_INTERCOM: Record<string, CompareContentOverride> = {
       },
       "live-chat-availability": {
         HubSpot: { valueText: "On every plan; HubSpot's branding on the free one", winner: false },
-        Intercom: { valueText: "On every plan", winner: false },
+        Intercom: { valueText: "In the same inbox as email and WhatsApp, on every plan", winner: false },
       },
       "email-marketing-automation": {
         HubSpot: { valueText: "Yes; 2,000 emails a month on the free plan, with HubSpot's branding", winner: true },
@@ -126,7 +126,7 @@ export const HUBSPOT_VS_INTERCOM: Record<string, CompareContentOverride> = {
       "mobile-app-quality": {
         HubSpot: { valueText: "Contacts, deals, tasks, calls, meetings and reports", winner: true },
         Intercom: {
-          valueText: "Replies, notes and handing over; no new tickets, files or reports, and no new features planned",
+          valueText: "Replies, notes and handing over; pictures but no other files, no new tickets or reports, and no new features planned",
           winner: false,
         },
       },
@@ -160,7 +160,7 @@ export const HUBSPOT_VS_INTERCOM: Record<string, CompareContentOverride> = {
       Intercom: {
         "Industry-leading real-time messaging and chat experience": "Chat, email and tickets in one shared inbox, on every plan",
         "AI-powered routing and automated resolution (Intercom Copilot)":
-          "Fin, its AI agent, is on every plan and costs nothing when it can't answer",
+          "Fin, its AI agent, is on every plan, and you don't pay when it can't answer, though a handoff you set up as part of a procedure is charged",
         "Strong customer engagement features with targeted in-app messaging":
           "Public help center on every plan",
         "Lower starting price point ($39/month vs $45)": "No minimum number of seats, and a 14-day trial without a card",
@@ -180,7 +180,7 @@ export const HUBSPOT_VS_INTERCOM: Record<string, CompareContentOverride> = {
       "Does HubSpot have better email marketing than Intercom?":
         "For most teams, yes. Email campaigns are a core part of HubSpot, and the free plan includes 2,000 emails a month with HubSpot's branding. Intercom can send campaigns too, but charges by the number of emails, and they are a side feature of a support tool.",
       "Is there a free option for either platform?":
-        "HubSpot has one: up to 2 users, 1,000 contacts and 2,000 emails a month, with live chat and support tickets, and no time limit. Intercom has no free plan, only a 14-day trial that needs no card. Young companies can apply for a discount under its Early Stage program.",
+        "HubSpot has one: up to 2 users, 1,000 contacts and 2,000 emails a month, with live chat and support tickets, and no time limit. Deals, tickets and other records share a separate limit of 1,000. Intercom has no free plan, only a 14-day trial that needs no card. Young companies can apply for a discount under its Early Stage program.",
       "Which platform scales better for enterprise teams?":
         "It depends on who will use it. HubSpot's Enterprise plans start at $150 per seat a month for Service Hub or Sales Hub, plus a one-time $3,500 onboarding fee. Intercom Expert costs $139 per seat a month, or $132 billed yearly, and adds response-time targets, HIPAA support and several brands. With Intercom, also count the AI agent, from $0.99 per outcome.",
     },

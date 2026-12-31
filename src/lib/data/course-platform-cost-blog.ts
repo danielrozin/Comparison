@@ -3,7 +3,7 @@
  * New repo post, 20 December 2026 (course platforms category, daily build 1).
  *
  * Every price and fee was read on 20 December 2026 on the vendor's own page:
- * - teachable.com/pricing/comparison (Starter $29/$39 with 7.5% fee, 5 products, 1 admin;
+ * - teachable.com/pricing (Starter $29/$39 with 7.5% fee, 5 products, 1 admin;
  *   Builder $69/$89, 0%, 10 products, 1 admin; Growth $139/$189, 0%, 50 products, 5 admins;
  *   7-day trial; Teachable Payments US 2.9% + 30 cents)
  * - thinkific.com/pricing and /pricing/comparison (Start $82/$109, Grow $164/$219,
@@ -24,7 +24,7 @@ export const COURSE_PLATFORM_COST_BLOG_SLUG = "teachable-vs-thinkific-vs-kajabi-
 
 const PUBLISHED_AT = "2026-12-20T00:00:00Z";
 
-const TEACHABLE_PRICING = "https://teachable.com/pricing/comparison/";
+const TEACHABLE_PRICING = "https://teachable.com/pricing";
 const THINKIFIC_PRICING = "https://www.thinkific.com/pricing/";
 const THINKIFIC_GATEWAY = "https://support.thinkific.com/hc/en-us/articles/360030721393";
 const KAJABI_PRICING = "https://kajabi.com/pricing";
@@ -98,7 +98,7 @@ For the head-to-head detail, see [Teachable vs Thinkific](/compare/teachable-vs-
 
 All three run their own checkout at **2.9% + 30 cents per US card sale** on the entry plan, so processing barely changes the ranking. Kajabi lowers its rate to 2.8% on Growth and 2.7% on Pro; on $10,000 a month in sales that saves $120 a year on Growth.
 
-The fees to avoid are the ones for using an outside processor. Thinkific adds 2.0% on Start, 1.0% on Grow and 0.5% on Expand if you connect Stripe or PayPal instead of Thinkific Payments, on your first $1M of sales a year ([Thinkific's fee table](${THINKIFIC_GATEWAY})). Kajabi adds 2%, 1% or 0.5% by plan for an outside processor other than PayPal. Teachable Starter's 7.5% applies however you are paid.
+The fees to avoid are the ones for using an outside processor. Thinkific adds 2.0% on Start, 1.0% on Grow and 0.5% on Expand if you connect Stripe instead of Thinkific Payments, on your first $1M of sales a calendar year ([Thinkific's fee table](${THINKIFIC_GATEWAY})). PayPal is available from Grow, not on Start. Kajabi adds 2%, 1% or 0.5% by plan for an outside processor other than PayPal. Teachable Starter's 7.5% applies however you are paid, and US schools using their own Stripe account pay a 2% integration fee.
 
 ## Which plan fits which creator
 

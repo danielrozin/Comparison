@@ -68,7 +68,7 @@ export const FRESHBOOKS_VS_WAVE: Record<string, CompareContentOverride> = {
       },
       "Mobile App Functionality": {
         label: "Phone App",
-        entityAValue: "Invoices, receipts, time and mileage; reports need a computer",
+        entityAValue: "Invoices, time and mileage; reading receipts needs Plus, and reports need a computer",
         entityBValue: "Invoices, payments and transactions; receipt scanning costs extra",
         winner: "a",
       },
@@ -180,7 +180,7 @@ export const FRESHBOOKS_VS_WAVE: Record<string, CompareContentOverride> = {
       "Which has better international support?":
         "Both let you invoice in another currency. FreshBooks sets the currency for each client, and Wave sets it on each invoice or bill. The bigger difference is where you are based: Wave serves businesses in the United States and Canada only, and doesn't support US territories.",
       "How does the mobile experience differ?":
-        "FreshBooks' app covers invoices, receipt photos, time tracking and mileage, and leaves reports to the computer. Wave's app covers invoices, payments, transactions and a dashboard. Scanning receipts in it needs Pro or the separate receipts plan.",
+        "FreshBooks' app covers invoices, receipt photos, time tracking and mileage, and leaves reports to the computer. Reading the details from a receipt photo needs Plus. Wave's app covers invoices, payments, transactions and a dashboard. Scanning receipts in it needs Pro or the separate receipts plan.",
     },
 
     sources: [

@@ -34,8 +34,8 @@ export const PLAUSIBLE_ANALYTICS_UX: UxProfile = {
       sources: ["tour", "start", "plans"],
     },
     phone: {
-      text: "Plausible has no phone app of its own that we could find. It lists iPhone apps made by others, such as Arbory and Applausible, and says it doesn't support them. It lists none for Android.",
-      sources: ["elsewhere"],
+      text: "Plausible has no phone app of its own that we could find. It lists iPhone apps made by others, such as Arbory and Applausible, and says it doesn't support them. Its list names none for Android, but Applausible is on Google Play too.",
+      sources: ["elsewhere", "applausible"],
     },
     accessibility: {
       text: "Plausible has an accessibility report (VPAT 2.5) that it sends when you ask by email. It says it tried to make the dashboard as usable as possible with only a keyboard, and lists its shortcuts.",
@@ -54,6 +54,10 @@ export const PLAUSIBLE_ANALYTICS_UX: UxProfile = {
     tour: {
       name: "Plausible Docs: Dashboard overview",
       url: "https://plausible.io/docs/guided-tour",
+    },
+    applausible: {
+      name: "Google Play: Applausible for Plausible",
+      url: "https://play.google.com/store/apps/details?id=com.bigvaria.applausible",
     },
     elsewhere: {
       name: "Plausible Docs: Viewing Plausible stats elsewhere",

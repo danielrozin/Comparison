@@ -5,7 +5,7 @@ import { buildHostingerPage, HOSTINGER_URLS } from "./hostinger-facts";
  * - hostinger.com/email-marketing: Starter free for one year, then $1.49 a month (100 recipients, 200 emails a month);
  *   Grow $20.92 for the first 12 months ($1.74 a month; 500 recipients, 3,500 emails), renews at $2.49 a month; Pro $33.52
  *   ($2.79 a month; 7,000 emails), renews at $3.99. Automations, scheduling and branding removal from Grow.
- * - mailchimp.com/pricing/marketing: Free 250 contacts, 500 sends a month; Essentials from $13 for 12 months (500 contacts, 5,000
+ * - mailchimp.com/pricing/marketing: Free 250 contacts, 500 sends a month; Essentials from $13 (500 contacts, 5,000
  *   sends); Standard from $20 (6,000 sends).
  */
 const MC_PRICING = "https://mailchimp.com/pricing/marketing/";
@@ -15,7 +15,7 @@ export const HOSTINGER_REACH_VS_MAILCHIMP = buildHostingerPage({
   slug: "hostinger-reach-vs-mailchimp",
   title: "Hostinger Reach vs Mailchimp",
   shortAnswer:
-    "Pick Hostinger Reach if you have a small list and a small budget: Grow costs $20.92 for the first year for 500 recipients and 3,500 emails a month, with automations, and renews at $2.49 a month. Pick Mailchimp if your list will grow into the thousands or you rely on its integrations and reports: at 500 contacts, Essentials starts at $13 a month and Standard at $20 for the first year. Mailchimp's free plan covers 250 contacts. Prices as of December 2026.",
+    "Pick Hostinger Reach if you have a small list and a small budget: Grow costs $20.92 for the first year for 500 recipients and 3,500 emails a month, with automations, and renews at $2.49 a month. Pick Mailchimp if your list will grow into the thousands or you rely on its integrations and reports: at 500 contacts, Essentials starts at $13 a month and Standard at $20. Mailchimp's free plan covers 250 contacts. Prices as of December 2026.",
   verdict:
     "Reach is a cheap, simple way to send newsletters to a few hundred people. Mailchimp costs more and does more, and has room for a list of any size.\n\nPrices as of December 2026, before tax.",
   a: {
@@ -29,14 +29,14 @@ export const HOSTINGER_REACH_VS_MAILCHIMP = buildHostingerPage({
   b: {
     id: "mailchimp",
     name: "Mailchimp",
-    shortDesc: "Email marketing platform; free up to 250 contacts, Essentials from $13 a month for the first 12 months.",
+    shortDesc: "Email marketing platform; free up to 250 contacts, Essentials from $13 a month.",
     pros: ["Free plan with no end date", "Plans for lists of any size", "Large choice of integrations"],
     cons: ["250 contacts and 500 sends a month on Free", "$13 a month at 500 contacts", "Price climbs with your list"],
     bestFor: "Growing lists and larger teams",
   },
   rows: [
     ["price", "500 contacts, per month", "Pricing", "$1.74 (Grow, first 12 months paid up front)", "From $13 (Essentials)"],
-    ["year", "500 contacts, first year", "Pricing", "$20.92, then $29.88 a year", "$156 (Essentials)"],
+    ["year", "500 contacts, first year", "Pricing", "$20.92, then $29.88 a year", "$156 (Essentials), the same every year"],
     ["free", "Free plan", "Pricing", "One year, 100 recipients", "No end date, 250 contacts"],
     ["sends", "Emails a month at that price", "Usage", "3,500", "5,000"],
     ["freesends", "Emails a month for free", "Usage", "200", "500"],
@@ -83,7 +83,7 @@ Look past both starting prices. Mailchimp's price climbs with every step in cont
     {
       question: "Is Hostinger Reach cheaper than Mailchimp?",
       answer:
-        "Yes, for small lists. At 500 contacts, Reach Grow is $20.92 for the first year, then $29.88 a year. Mailchimp Essentials is $156 for the first year. Prices as of December 2026.",
+        "Yes, for small lists. At 500 contacts, Reach Grow is $20.92 for the first year, then $29.88 a year. Mailchimp Essentials is $156 a year. Prices as of December 2026.",
     },
     {
       question: "Is Hostinger Reach free?",

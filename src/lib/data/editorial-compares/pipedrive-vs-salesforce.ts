@@ -116,7 +116,7 @@ const FAQS = [
   {
     question: "Is Pipedrive cheaper than Salesforce?",
     answer:
-      "On list prices, yes, at every paid tier. As of December 2026, Pipedrive runs $14 to $79 per seat per month billed annually ($24 to $99 billed monthly). Salesforce Starter Suite is $25 per user per month and Pro Suite is $100, with Core, Advanced and Max at $195, $395 and $550 billed annually. Salesforce also has a $0 Free Suite for up to 2 users; Pipedrive has no free plan.",
+      "Tier by tier, yes. But Growth, the first Pipedrive plan with email sync, costs $39 billed annually, more than Salesforce Starter Suite at $25. As of December 2026, Pipedrive runs $14 to $79 per seat per month billed annually ($24 to $99 billed monthly). Salesforce Starter Suite is $25 per user per month and Pro Suite is $100, with Core, Advanced and Max at $195, $395 and $550 billed annually. Salesforce also has a $0 Free Suite for up to 2 users; Pipedrive has no free plan.",
   },
   {
     question: "How much does Pipedrive cost per user?",
@@ -175,7 +175,7 @@ const BUILT = buildEditorialComparison({
       cons: [
         "No free plan",
         "Charged per seat whether or not the seat is assigned (Pipedrive help center)",
-        "LeadBooster, Campaigns, Projects, Web Visitors and Smart Docs are paid add-ons",
+        "Add-ons such as LeadBooster and Campaigns cost extra, though Premium and Ultimate include some",
       ],
       bestFor: null,
     },

@@ -117,7 +117,7 @@ describe("HubSpot vs Zoho CRM", () => {
     expect(main.map((item) => item.acceptedAnswer?.text)).toEqual(page.faqs.map((faq) => faq.answer));
   });
 
-  it("states the verified prices, the $150 vs $175 discrepancy, and internal links", () => {
+  it("states the verified prices and internal links, without the old $175 Enterprise figure", () => {
     const text = readerText(page);
     for (const fact of [
       "up to 2 users",
@@ -133,7 +133,6 @@ describe("HubSpot vs Zoho CRM", () => {
       "$90",
       "$100",
       "$150",
-      "$175",
       "$1,500",
       "$3,500",
       "34%",

@@ -29,7 +29,7 @@ export const OMNISEND_UX: UxProfile = {
       sources: ["start", "plans"],
     },
     daily: {
-      text: "The dashboard shows sales, new subscribers and a live view of who is on your store. The free plan sends 500 emails a month to at most 250 contacts. Text messages need the Pro plan, and you pay for them on top.",
+      text: "The dashboard shows sales, new subscribers and a live view of who is on your store. The free plan sends 500 emails a month to at most 250 contacts. New customers need the Pro plan for text messages, and you pay for them on top.",
       sources: ["dashboard", "plans"],
     },
     phone: {

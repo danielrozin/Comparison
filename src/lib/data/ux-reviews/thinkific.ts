@@ -29,7 +29,7 @@ export const THINKIFIC_UX: UxProfile = {
       sources: ["dashboard", "pricing"],
     },
     phone: {
-      text: "The iPhone and Android app is for students. They can't watch offline, buy products or open certificates in it, so those need the web. You can't run your school from the app. An app under your own name costs $199 a month extra.",
+      text: "The iPhone and Android app is for students. It has no offline mode, though some lesson files can be downloaded. Buying products and opening certificates need the web. You can't run your school from the app. An app under your own name costs $199 a month extra.",
       sources: ["app", "pricing"],
     },
     accessibility: {

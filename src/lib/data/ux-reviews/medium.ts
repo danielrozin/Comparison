@@ -25,7 +25,7 @@ export const MEDIUM_UX: UxProfile = {
       sources: ["firstStory", "images"],
     },
     daily: {
-      text: "Drafts save as you write, and you can schedule a story. Medium shows it to followers and may match it to other readers by topic. People who subscribe by email get a short preview, and you don't see their addresses.",
+      text: "Drafts save as you write, and you can schedule a story. Medium can show it to followers and may match it to other readers by topic. People who subscribe by email get a short preview, and you don't see their addresses.",
       sources: ["firstStory", "distribution", "email"],
     },
     phone: {

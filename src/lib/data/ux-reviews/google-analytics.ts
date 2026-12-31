@@ -40,11 +40,15 @@ export const GOOGLE_ANALYTICS_UX: UxProfile = {
       sources: ["app"],
     },
     accessibility: {
-      text: "We found no public accessibility report for Google Analytics, and the Analytics help pages that we read don't mention one.",
-      sources: ["around"],
+      text: "Google's list of accessibility reports doesn't include Google Analytics.",
+      sources: ["reports"],
     },
   },
   sources: {
+    reports: {
+      name: "Google: Accessibility conformance reports",
+      url: "https://accessibility.google/accessibility-conformance-reports/",
+    },
     setup: {
       name: "Analytics Help: Set up Analytics for a website or app",
       url: "https://support.google.com/analytics/answer/14183469?hl=en",

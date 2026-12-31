@@ -37,7 +37,7 @@ export const CONSTANT_CONTACT_UX: UxProfile = {
       sources: ["phone"],
     },
     accessibility: {
-      text: "We found no public accessibility report for Constant Contact. In its community, staff send questions about one to the company's legal team, and point to a guide on writing emails that work with screen readers.",
+      text: "We found no public accessibility report for Constant Contact. In an older community thread, staff sent a question about one to the company's legal team, and pointed to a guide on writing emails that work with screen readers.",
       sources: ["accessibility"],
     },
   },

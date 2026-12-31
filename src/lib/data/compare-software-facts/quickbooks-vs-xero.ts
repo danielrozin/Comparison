@@ -24,8 +24,8 @@ const QB_USERS = "1 on Simple Start, 3 on Essentials, 5 on Plus, 25 on Advanced"
 const XERO_USERS = "Unlimited on every plan";
 const QB_CURRENCIES = "Several, from Essentials ($85 a month)";
 const XERO_CURRENCIES = "Several, on Established only ($97 a month)";
-const QB_APP = "Invoices, payments, receipts and mileage; no bank reconciliation or bill payment";
-const XERO_APP = "Invoices, bills and matching bank transactions";
+const QB_APP = "Invoices, payments, receipts, mileage and matching bank transactions; no bank reconciliation or bill payment";
+const XERO_APP = "Invoices, bills, and matching and reconciling bank transactions";
 
 export const QUICKBOOKS_VS_XERO: Record<string, CompareContentOverride> = {
   "quickbooks-vs-xero": {
@@ -37,7 +37,7 @@ export const QUICKBOOKS_VS_XERO: Record<string, CompareContentOverride> = {
     shortAnswer:
       "Both are online accounting software for small businesses. At regular US prices, Xero runs from $27 to $97 a month and lets any number of people in. QuickBooks Online runs from $38 for one user to $340 for 25, and has its own payroll as a paid add-on. Watch Xero's cheapest plan: it stops at 20 invoices and five bills. If you work alone, QuickBooks also has a free plan with two invoices a month and Lite at $20.",
     verdict:
-      "Choose Xero if several people need to log in, or if you want to match bank transactions on your phone. Choose QuickBooks Online if you want payroll from the same company, or need more than one currency below the top plan: it comes with Essentials at $85 a month, against $97 for Xero Established. These are regular US prices. In late December 2026 both makers were cutting the first three months.",
+      "Choose Xero if several people need to log in, or if you want to reconcile your bank account on your phone. Choose QuickBooks Online if you want payroll from the same company, or need more than one currency below the top plan: it comes with Essentials at $85 a month, against $97 for Xero Established. These are regular US prices. In late December 2026 both makers were cutting the first three months.",
     quickAnswerTldr:
       "Xero doesn't limit users, and costs less once several people need access. QuickBooks Online has its own payroll and offers several currencies from its Essentials plan.",
     quickAnswerKeyFact:
@@ -181,7 +181,7 @@ export const QUICKBOOKS_VS_XERO: Record<string, CompareContentOverride> = {
       "Can I use QuickBooks or Xero for international invoicing?":
         "Yes, both. QuickBooks Online has multicurrency on Essentials, Plus and Advanced, from $85 a month at the regular price. Once you turn it on you can't turn it off, and QuickBooks Payments and Bill Pay don't work with it. Xero has it on Established only, at $97 a month.",
       "Which mobile app is more powerful?":
-        "Xero's app does more of the bookkeeping: you can match bank transactions, send invoices and record bills. QuickBooks' app covers invoices, payments, receipt photos, mileage and the main reports, but Intuit says you can't reconcile a bank account or pay bills in it. Xero has separate apps for projects and for employees.",
+        "Xero's app does more of the bookkeeping: you can reconcile bank transactions, send invoices and record bills. QuickBooks' app covers invoices, payments, receipt photos, mileage, matching bank transactions and the main reports, but Intuit says you can't reconcile a bank account or pay bills in it. Xero has separate apps for projects and for employees.",
       "How do the costs compare for a small business with payroll needs?":
         "Payroll costs extra with both. For three employees at regular prices, QuickBooks Workforce Payroll is $50 a month plus $7 each, or $71, on top of Simple Start at $38: $109 in total. Xero's payroll, run by Gusto, is $36 a month plus $6 each, or $54, on top of Early at $27: $81 in total. Xero's Early plan allows only 20 invoices, and Growing brings the total to $113.",
       "Which software has better bank integration?":

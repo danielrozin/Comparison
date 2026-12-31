@@ -37,7 +37,7 @@ export const XERO_UX: UxProfile = {
       sources: ["mobile"],
     },
     accessibility: {
-      text: "Xero says Xero.com substantially conforms to WCAG 2.2 AA, and that it tests with screen readers and with people who have disabilities. The statement has no date and links to no public report.",
+      text: "Xero says Xero.com substantially conforms to WCAG 2.2 AA, and that it tests with screen readers and with people who have disabilities. It doesn't say whether that covers the accounting software. The statement has no date and links to no public report.",
       sources: ["accessibility"],
     },
   },

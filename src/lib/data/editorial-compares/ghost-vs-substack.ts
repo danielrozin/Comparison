@@ -54,7 +54,7 @@ ${COST_TABLE}
 
 Substack is free to publish at any list size. When readers pay, Substack takes 10% and Stripe adds a card fee (2.9% + $0.30 per US card payment) and a 0.7% billing fee on recurring payments. Cost follows revenue.
 
-Ghost(Pro) is a hosted subscription. Starter is $18 a month billed yearly for 1,000 members with 1 staff user and 1 newsletter, but no paid subscriptions. Publisher is $29 a month billed yearly for 1,000 members, with paid subscriptions at a 0% Ghost fee, 3 staff users and 3 newsletters. Business is $199 a month billed yearly with 15 staff users and 10 newsletters. Cost follows audience size, not revenue.
+Ghost(Pro) is a hosted subscription. Starter is $18 a month billed yearly for 1,000 members with 1 staff user and 1 newsletter, but no paid subscriptions. Publisher is $29 a month billed yearly for 1,000 members, with paid subscriptions at a 0% Ghost fee, 3 staff users and 3 newsletters. Business is $199 a month billed yearly with 15 staff users and 10 newsletters. Cost follows audience size, not revenue. Stripe's card fee and 0.7% billing fee apply on Ghost too.
 
 ## Who should pick which
 
@@ -187,6 +187,6 @@ const BUILT = buildEditorialComparison({
 });
 
 BUILT.metadata.metaDescription =
-  "Ghost vs Substack in December 2026: Substack's 10% cut vs Ghost(Pro) at $29 a month with a 0% fee, and the paid revenue where each is cheaper.";
+  "Ghost vs Substack in December 2026: Substack's 10% cut vs Ghost(Pro) at $29 a month billed yearly with a 0% fee, and the paid revenue where each is cheaper.";
 
 export const GHOST_VS_SUBSTACK: EditorialComparison = BUILT;

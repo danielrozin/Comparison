@@ -4,12 +4,12 @@ import type { EditorialComparison } from "./types";
 /**
  * Teachable vs Thinkific, opened 20 December 2026 (course platforms category, daily build 1).
  * Official sources, read 20 December 2026:
- * - teachable.com/pricing/comparison: Starter $39 monthly / $29 a month billed annually, 7.5%
+ * - teachable.com/pricing: Starter $39 monthly / $29 a month billed annually, 7.5%
  *   transaction fee, 5 products, 1 admin; Builder $89 / $69, 0% fee, 10 products, 1 admin,
- *   community and affiliate program; Growth $189 / $139, 0% fee, 50 products, 5 admins;
+ *   email marketing and affiliate program; Growth $189 / $139, 0% fee, 50 products, 5 admins;
  *   Custom via sales. 7-day free trial, 30-day money-back guarantee, no free plan.
  *   Teachable Payments US card 2.9% + 30 cents, international card 3.9% + 30 cents.
- *   Built-in email marketing and quizzes on all plans; community from Builder; course
+ *   Quizzes on all plans; course
  *   certificates on the Growth plan card (read again 31 December 2026).
  * - thinkific.com/pricing and /pricing/comparison: Start $109 / $82, Grow $219 / $164,
  *   Expand $499 / $374; unlimited courses; admins 2 / 6 / 15; 10,000 current students;
@@ -25,7 +25,7 @@ import type { EditorialComparison } from "./types";
 
 const PUBLISHED = "2026-12-20T00:00:00Z";
 
-const TEACHABLE_PRICING = "https://teachable.com/pricing/comparison/";
+const TEACHABLE_PRICING = "https://teachable.com/pricing";
 const THINKIFIC_PRICING = "https://www.thinkific.com/pricing/";
 const THINKIFIC_PAYMENTS = "https://support.thinkific.com/hc/en-us/articles/1500012376321";
 const THINKIFIC_GATEWAY = "https://support.thinkific.com/hc/en-us/articles/360030721393";
@@ -77,9 +77,9 @@ Teachable Starter is cheapest only while sales stay small. Builder costs $40 a m
 
 ## Fees on each sale
 
-Both platforms run their own checkout at 2.9% + 30 cents for a US card. Teachable charges 3.9% + 30 cents for an international card; Thinkific adds 1.5% for international cards and 1% for currency conversion.
+Both platforms run their own checkout at 2.9% + 30 cents for a US card. Teachable charges 3.9% + 30 cents for an international card; Thinkific adds 1.5% for international cards and 1% for currency conversion. Both add 0.7% on recurring payments.
 
-Thinkific charges an extra gateway fee only if you connect an outside processor such as Stripe instead of Thinkific Payments: 2.0% on Start, 1.0% on Grow, 0.5% on Expand, on your first $1M of sales in a calendar year. PayPal is available from Grow, not on Start. Teachable Starter's 7.5% comes on top of card processing.
+Thinkific charges an extra gateway fee only if you connect an outside processor such as Stripe instead of Thinkific Payments: 2.0% on Start, 1.0% on Grow, 0.5% on Expand, on your first $1M of sales in a calendar year. PayPal is available from Grow, not on Start. Teachable Starter's 7.5% comes on top of card processing, and US schools that connect their own Stripe account pay Teachable a 2% integration fee.
 
 ## Products, admins and students
 
@@ -87,7 +87,7 @@ Teachable counts products: 5 on Starter, 10 on Builder, 50 on Growth. Thinkific 
 
 ## Marketing and community
 
-Teachable lists built-in email marketing and quizzes on every plan, adds a community and an affiliate program from Builder, and names course certificates as a Growth feature. Thinkific includes a site builder, landing pages, email automation, quizzes, certificates and affiliate reporting on every plan, with one community on Start; bulk email to students starts on Grow, and Start keeps Thinkific branding on your school.
+Teachable lists quizzes on every plan, adds built-in email marketing and an affiliate program from Builder, and names course certificates as a Growth feature. Thinkific includes a site builder, landing pages, email automation, quizzes, certificates and affiliate reporting on every plan, with one community on Start; bulk email to students starts on Grow, and Start keeps Thinkific branding on your school. Teachable's branding can be removed from Growth.
 
 ## Who should pick which
 
@@ -118,7 +118,7 @@ const BUILT = buildEditorialComparison({
       position: 0,
       pros: [
         "Builder at $69 a month billed annually with 0% transaction fee",
-        "Built-in email marketing and quizzes on every plan",
+        "Quizzes on every plan, and built-in email marketing from Builder",
         "30-day money-back guarantee",
       ],
       cons: [
@@ -156,9 +156,9 @@ const BUILT = buildEditorialComparison({
     { label: "Free trial", entityAValue: "7 days", entityBValue: "30 days", winner: "tie" },
   ],
   attributes: [
-    textAttr("price-entry", "Entry plan", "Pricing", "teachable", "thinkific", "Starter: $29 annual, $39 monthly", "Start: $82 annual, $109 monthly"),
-    textAttr("price-mid", "Middle plan", "Pricing", "teachable", "thinkific", "Builder: $69 annual, $89 monthly", "Grow: $164 annual, $219 monthly"),
-    textAttr("price-upper", "Upper plan", "Pricing", "teachable", "thinkific", "Growth: $139 annual, $189 monthly", "Expand: $374 annual, $499 monthly"),
+    textAttr("price-entry", "Entry plan", "Pricing", "teachable", "thinkific", "Starter: $29 a month billed annually, $39 billed monthly", "Start: $82 a month billed annually, $109 billed monthly"),
+    textAttr("price-mid", "Middle plan", "Pricing", "teachable", "thinkific", "Builder: $69 a month billed annually, $89 billed monthly", "Grow: $164 a month billed annually, $219 billed monthly"),
+    textAttr("price-upper", "Upper plan", "Pricing", "teachable", "thinkific", "Growth: $139 a month billed annually, $189 billed monthly", "Expand: $374 a month billed annually, $499 billed monthly"),
     textAttr("platform-fee", "Platform fee on sales", "Fees", "teachable", "thinkific", "7.5% on Starter, 0% on Builder and Growth with Teachable Payments", "None on Thinkific Payments; 2.0% / 1.0% / 0.5% with an outside processor"),
     textAttr("card-fee", "US card processing", "Fees", "teachable", "thinkific", "2.9% + 30 cents", "2.9% + $0.30"),
     textAttr("products", "Courses or products", "Limits", "teachable", "thinkific", "5 / 10 / 50", "Unlimited"),

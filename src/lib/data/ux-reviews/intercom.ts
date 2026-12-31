@@ -36,7 +36,7 @@ export const INTERCOM_UX: UxProfile = {
       sources: ["inbox", "plans"],
     },
     phone: {
-      text: "iPhone and Android, for replies, notes, tags and handing over a conversation. You can't create tickets, attach files or see reports there. Intercom says the app is in maintenance mode: it fixes serious faults and adds nothing new.",
+      text: "iPhone and Android, for replies, notes, tags and handing over a conversation. You can send pictures, but you can't attach other files, create tickets or see reports there. Intercom says the app is in maintenance mode: it fixes serious faults and adds nothing new.",
       sources: ["phone"],
     },
     accessibility: {

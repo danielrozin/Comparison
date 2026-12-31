@@ -26,7 +26,7 @@ export const AMPLITUDE_UX: UxProfile = {
       sources: ["start"],
     },
     learning: {
-      text: "An event is something a user does, and every chart starts from one. In the boxes on the left of the chart you choose the events, how to measure them, and which group of users to look at.",
+      text: "An event is something a user does, and most charts start from one. In the boxes on the left of the chart you choose the events, how to measure them, and which group of users to look at.",
       sources: ["charts", "start"],
     },
     daily: {
