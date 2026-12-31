@@ -35,6 +35,12 @@ function wikipediaUrls(slug: string, entities: ComparisonEntityData[]): string[]
 }
 
 describe("Wikipedia resource links (ROO-101)", () => {
+  it("links work tools named after an everyday word to their own article", () => {
+    expect(resolveEntityWikipediaUrl(entity("Confluence", "confluence"))).toBe("https://en.wikipedia.org/wiki/Confluence_(software)");
+    expect(resolveEntityWikipediaUrl(entity("Basecamp", "basecamp"))).toBe("https://en.wikipedia.org/wiki/37signals");
+    expect(resolveEntityWikipediaUrl(entity("Quip", "quip"))).toBe("https://en.wikipedia.org/wiki/Quip_(software)");
+  });
+
   it("does not guess China_Economy for the stored China Economy entity", () => {
     const urls = wikipediaUrls("us-economy-vs-china-economy", [
       entity("US Economy", "us-economy", 0),

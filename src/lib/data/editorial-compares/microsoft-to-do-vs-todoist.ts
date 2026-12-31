@@ -45,7 +45,7 @@ Key takeaways
 - Microsoft To Do apps retire on **June 30, 2027** on the web, Windows, Mac, iPhone and Android. Until then they work as normal.
 - Your lists won't move anywhere on their own. Microsoft Planner is the replacement for work and school accounts only; personal Microsoft accounts, including Microsoft 365 Personal and Family, can't use it.
 - Microsoft says it will publish an export before the apps retire, but hasn't said when.
-- Todoist's free importer copies lists, steps, notes, due dates, future reminders and repeating tasks. Flagged emails stay in Outlook, and shared lists arrive as your own projects.
+- Todoist's importer works on every plan and copies lists, steps, notes, due dates and repeating tasks, plus future reminders within your plan's limits. Flagged emails stay in Outlook, and shared lists arrive as your own projects.
 - Todoist is free for up to 5 personal projects. Pro costs $5 a month billed yearly, or $7 a month.
 
 ## What happens to Microsoft To Do
@@ -76,7 +76,7 @@ Key takeaways
 
 Todoist's importer runs in a web browser. Each To Do list becomes a Todoist project, and your Tasks list goes to the Inbox if it fits.
 
-- **Comes over:** steps (as sub-tasks), notes, due dates, future reminders, repeating tasks, Important (as top priority), categories (as labels), files (as comments) and completed tasks with their dates.
+- **Comes over:** steps (as sub-tasks), notes, due dates, repeating tasks, Important (as top priority), categories (as labels) and completed tasks with their dates. Future reminders and files (as comments) come over within your plan's limits, which is 5 MB a file on the free plan. A repeat that Todoist can't match becomes a one-time task.
 - **Stays behind:** the flagged email list, past reminders and files on completed tasks.
 - **Shared lists:** arrive as your own projects. Nobody is invited, so share them again in Todoist.
 - **More lists than the free plan holds:** Todoist tells you how many projects you need before it starts. Import fewer lists, archive some, or try Pro free for 7 days.
@@ -101,7 +101,7 @@ const BUILT = buildEditorialComparison({
     "Todoist is the better long-term choice, because Microsoft retires the To Do apps on June 30, 2027 and personal accounts have no Microsoft replacement. Todoist's importer moves lists, steps, due dates and repeats, and its free plan holds 5 personal projects. There's no rush: To Do works normally until June 2027.\n\nPrices and dates as of December 2026.",
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: "2026-12-31T00:00:00Z",
   entities: [
     {
       id: TODO,
@@ -119,7 +119,7 @@ const BUILT = buildEditorialComparison({
       id: TODOIST,
       slug: TODOIST,
       name: "Todoist",
-      shortDesc: "Cross-platform task manager with a free plan and a one-click Microsoft To Do importer.",
+      shortDesc: "To-do app for phones, computers and the web, with a free plan and an importer for Microsoft To Do lists.",
       imageUrl: null,
       entityType: "software",
       position: 1,
@@ -168,7 +168,7 @@ const BUILT = buildEditorialComparison({
     {
       question: "What doesn't come over from Microsoft To Do to Todoist?",
       answer:
-        "The flagged email list, past reminders and files on completed tasks. Shared lists arrive as your own projects, so you need to share them again.",
+        "The flagged email list, past reminders and files on completed tasks. Todoist also skips reminders and files over your plan's limits. Shared lists arrive as your own projects, so you need to share them again.",
     },
     {
       question: "Should I switch from Microsoft To Do now?",
@@ -193,7 +193,7 @@ const BUILT = buildEditorialComparison({
     reviewsAnalyzed: null,
     preferencePercent: null,
     preferenceEntity: null,
-    lastResearched: "2026-12-29",
+    lastResearched: "2026-12-31",
     sources: [
       { name: "Microsoft Support: moving from To Do to Planner", url: MS_RETIRE },
       { name: "Microsoft: To Do", url: MS_TODO },

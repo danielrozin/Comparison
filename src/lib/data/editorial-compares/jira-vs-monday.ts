@@ -14,12 +14,12 @@ export const JIRA_VS_MONDAY = buildMondayClusterPage({
     shortDesc: "Atlassian's work and sprint tracker, free for up to 10 people.",
     pros: [
       "Free for up to 10 people, with backlog, board and timeline",
-      "Standard is $8.48 a person and drops as teams grow",
+      "Standard is $9.70 a person, and the rate drops in larger teams",
       "250 GB of storage on Standard, unlimited on Premium",
     ],
     cons: [
       "Built around software teams: backlogs, sprints and releases",
-      "Planning across teams needs Premium, $15.56",
+      "Planning across teams needs Premium, $19.60 a person",
     ],
     bestFor: "Software teams, especially those of 10 or fewer",
   },
@@ -38,7 +38,7 @@ export const JIRA_VS_MONDAY = buildMondayClusterPage({
     bestFor: "Mixed teams where most people don't write code",
   },
   shortAnswer:
-    "Pick Jira if you build software: it is free for up to 10 people, with a backlog, boards and a timeline, and Standard is $8.48 per person a month. Pick Monday.com if marketing, operations or sales will share the tool: its boards suit any kind of work, from $9 a seat billed yearly. For sprints, Monday.com sells a separate product, monday dev, from $9 a seat. Prices as of December 2026.",
+    "Pick Jira if you build software: it is free for up to 10 people, with a backlog, boards and a timeline, and Standard is $9.70 per person a month billed monthly for teams of up to 100. Pick Monday.com if marketing, operations or sales will share the tool: its boards suit any kind of work, from $9 a seat billed yearly. For sprints, Monday.com sells a separate product, monday dev, from $9 a seat. Prices as of December 2026.",
   verdict:
     "Jira is the clear pick for a software team of 10 or fewer, because it costs nothing and is built for that work. Monday.com is the better home for mixed teams: people who never touch code can build and read a board without learning Jira's terms. Larger companies often keep both, with engineers in Jira.\n\nPrices as of December 2026.",
   winnerReason: "Jira for software teams, free up to 10 people; Monday.com for mixed and non-technical teams.",
@@ -46,7 +46,7 @@ export const JIRA_VS_MONDAY = buildMondayClusterPage({
   body: `Key takeaways
 
 - Jira is free for up to 10 people. Monday.com's free plan is for 2 seats.
-- Jira Standard is listed at $8.48 per person a month and Premium at $15.56. The rate moves with team size, and yearly billing saves up to 17%.
+- For teams of up to 100, Jira Standard is $9.70 per person a month and Premium $19.60, billed monthly. The rate drops in larger teams ($8.48 and $15.56 at 300 people), and yearly billing saves up to 17%.
 - Monday.com is $9 (Basic), $12 (Standard) or $19 (Pro) a seat billed yearly, from 3 seats.
 - Monday.com's sprint tools are in monday dev, a separate product at $9, $12 or $20 a seat.
 - Jira Standard includes 400 automation steps per person each month. Monday.com Standard includes 250 actions for the whole account.
@@ -57,10 +57,10 @@ export const JIRA_VS_MONDAY = buildMondayClusterPage({
 | --- | --- | --- | --- |
 | 5 people | $0 (Free) | $60 | $60 |
 | 10 people | $0 (Free) | $120 | $120 |
-| 15 people | $127.20 (Standard) | $180 | $180 |
-| 25 people | $212 (Standard) | $300 | $300 |
+| 15 people | $145.50 (Standard) | $180 | $180 |
+| 25 people | $242.50 (Standard) | $300 | $300 |
 
-*Table: our arithmetic at the prices listed in December 2026, before tax. Jira's rate per person changes with team size and billing period, so use Atlassian's calculator for an exact quote. Monday.com's prices are for yearly billing.*
+*Table: our arithmetic at the prices listed in December 2026, before tax. Jira is counted at $9.70 a person, its rate for these team sizes billed monthly. Monday.com's prices are for yearly billing.*
 
 ## Software work: built in, or a separate product
 
@@ -95,8 +95,8 @@ If Jira feels heavy, look at [Linear vs Monday.com](/compare/linear-vs-monday). 
   ],
   rows: [
     ["Pricing", "Free plan", "10 people, 2 GB", "2 seats, 3 boards, 3 docs"],
-    ["Pricing", "Standard plan", "$8.48 a person a month", "$12 a seat a month, yearly billing"],
-    ["Pricing", "Upper plan", "Premium: $15.56", "Pro: $19, yearly billing"],
+    ["Pricing", "Standard plan", "$9.70 a person a month, monthly billing, up to 100 people", "$12 a seat a month, yearly billing"],
+    ["Pricing", "Upper plan", "Premium: $19.60, monthly billing, up to 100 people", "Pro: $19, yearly billing"],
     ["Features", "Backlog and boards", "Every plan", "Boards on every plan; sprints in monday dev"],
     ["Features", "Timeline", "Every plan", "From Standard"],
     ["Limits", "Automations on Standard", "400 steps per person a month", "250 actions a month in total"],
@@ -105,7 +105,7 @@ If Jira feels heavy, look at [Linear vs Monday.com](/compare/linear-vs-monday). 
   faqs: [
     [
       "Is Jira cheaper than Monday.com?",
-      "Yes for software teams. Jira is free for up to 10 people, while 10 seats of Monday.com Standard cost $120 a month billed yearly. Past 10 people, Jira Standard is listed at $8.48 per person a month against $12 for Monday.com Standard.",
+      "Yes for software teams. Jira is free for up to 10 people, while 10 seats of Monday.com Standard cost $120 a month billed yearly. Past 10 people, Jira Standard is $9.70 per person a month billed monthly, against $12 for Monday.com Standard billed yearly.",
     ],
     [
       "Can Monday.com replace Jira for software teams?",

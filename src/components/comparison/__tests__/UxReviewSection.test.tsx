@@ -44,6 +44,16 @@ describe("UxReviewSection", () => {
     expect(new Set(cited.map((a) => a.getAttribute("href"))).size).toBe(listed.length - 1);
   });
 
+  it("lists a page once when it stands under two names", () => {
+    const [first, second] = review.products;
+    const [id] = Object.keys(first.sources);
+    const [otherId] = second.notes.setup.sources;
+    const twin = { ...second, sources: { ...second.sources, [otherId]: { ...first.sources[id], name: "The same page, other name" } } };
+    const { container } = render(<UxReviewSection review={{ ...review, products: [first, twin] }} slug="test" />);
+    const listed = [...container.querySelectorAll("ol a")].map((a) => a.getAttribute("href"));
+    expect(new Set(listed).size).toBe(listed.length);
+  });
+
   it("opens the video player only after a press, moves to it, and counts it once", () => {
     const { container } = show();
     expect(container.querySelector("iframe")).toBeNull();

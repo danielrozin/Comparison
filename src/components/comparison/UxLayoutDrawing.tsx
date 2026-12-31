@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { UxDrawing } from "@/lib/data/ux-reviews/types";
 import { AI_DRAWINGS } from "./ux-drawings/ai";
 import { bar, button, chatPanel, frame, label, layerRows, topStrip } from "./ux-drawings/parts";
+import { WORK_DRAWINGS } from "./ux-drawings/work";
 
 const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   "columns-board": columnsBoard,
@@ -34,6 +35,7 @@ const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   "chat-and-preview": chatAndPreview,
   "chat-and-dashboard": chatAndDashboard,
   ...AI_DRAWINGS,
+  ...WORK_DRAWINGS,
 };
 
 /** Our own plain layouts for the user experience section. Generic on purpose: they copy no product's screen. */

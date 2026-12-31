@@ -19,7 +19,7 @@ describe("Daily build (Dec 29 2026)", () => {
   it("Microsoft To Do vs Todoist, with the retirement date and what the importer moves", () => {
     const page = expectRoo224Page("microsoft-to-do-vs-todoist", {
       category: "software",
-      updatedAt: UPDATED,
+      updatedAt: "2026-12-31T00:00:00Z",
       related: ["notion-vs-obsidian", "monday-vs-asana"],
       sourceHosts: TODO_HOSTS,
       facts: ["June 30, 2027", "Planner", "personal", "$60", "$7", "5 personal projects", "flagged email", "7 days"],
