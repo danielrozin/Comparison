@@ -31,8 +31,8 @@ export const MICROSOFT_EDGE_UX: UxProfile = {
       sources: ["verticalTabs", "features", "workspaces", "may2026"],
     },
     phone: {
-      text: "The apps for iPhone and Android open your tabs, favorites and passwords once you sign in, and Copilot is built in. Extensions and payment details aren't on the list of what syncs to a phone, and Workspaces are for Windows and Mac only.",
-      sources: ["mobile", "sync", "workspaces"],
+      text: "The apps for iPhone and Android open your tabs, favorites and passwords once you sign in, and Copilot is built in. You can add some extensions there too, but the ones on your computer don't sync to your phone. Workspaces are for Windows and Mac only.",
+      sources: ["mobile", "appStore", "sync", "workspaces"],
     },
     accessibility: {
       text: "Edge can be used with a keyboard alone, and screen readers can read out image descriptions in five languages. Microsoft assesses its products against WCAG levels A and AA, but its reports are in a search tool that we couldn't open.",
@@ -41,6 +41,7 @@ export const MICROSOFT_EDGE_UX: UxProfile = {
   },
   sources: {
     import: { name: "Microsoft Support: What's imported to Microsoft Edge", url: "https://support.microsoft.com/en-us/microsoft-edge/what-s-imported-to-microsoft-edge-ab7d9fa1-4586-23ce-8116-e46f44987ac2" },
+    appStore: { name: "App Store: Microsoft Edge", url: "https://apps.apple.com/us/app/microsoft-edge-web-browser/id1288723196" },
     sync: { name: "Microsoft Support: Sign in to sync Microsoft Edge", url: "https://support.microsoft.com/en-us/edge/sign-in-to-sync-microsoft-edge-across-devices" },
     chromium: { name: "Microsoft Edge: What is Chromium", url: "https://www.microsoft.com/en-us/edge/learning-center/what-is-chromium-how-does-it-enhance-your-browser" },
     features: { name: "Microsoft Edge: Features", url: "https://explore.microsoft.com/en-us/edge/features?form=MT0160" },

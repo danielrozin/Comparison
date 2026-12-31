@@ -31,7 +31,7 @@ const PRICE_TABLE = [
   "| Cheapest paid mailbox | Mail Lite: $1 (5 GB) or $1.25 (10 GB), yearly only | Business Starter: $7 with a one-year commitment, $8.40 without |",
   "| Bigger mailbox | Mail Premium: $4 (50 GB + 50 GB retention), yearly only | Business Standard: $14 with a one-year commitment (2 TB pooled) |",
   "| Mail plus office apps | Workplace Standard: $3 yearly, $4 monthly (30 GB mail) | Business Starter: $7 with a one-year commitment (30 GB pooled) |",
-  "| Top business tier | Workplace Professional: $6 yearly, $7 monthly (100 GB mail) | Business Plus: $22 with a one-year commitment (5 TB pooled) |",
+  "| Highest plan with a listed price | Workplace Professional: $6 yearly, $7 monthly (100 GB mail) | Business Plus: $22 with a one-year commitment (5 TB pooled) |",
 ].join("\n");
 
 const EXPERT_ANALYSIS = `${SHORT_ANSWER}

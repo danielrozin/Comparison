@@ -32,8 +32,8 @@ export const MICROSOFT_WORD_UX: UxProfile = {
       sources: ["basics", "free"],
     },
     phone: {
-      text: "iPhone and Android, with free versions of the app. On an iPhone you can write, use existing styles and print. Checking grammar, updating a table of contents and making your own styles aren't available there.",
-      sources: ["free", "iphone"],
+      text: "iPhone and Android, with free versions of the app. Tracking changes in them needs a Microsoft 365 subscription. On an iPhone, Word can't check grammar, update a table of contents or make your own styles.",
+      sources: ["free", "subscription", "iphone"],
     },
     accessibility: {
       text: "Microsoft publishes accessibility reports, which cover WCAG, in a search tool where we couldn't open the one for Word. Its help has guides to using Word with a screen reader and with the keyboard.",
@@ -54,6 +54,10 @@ export const MICROSOFT_WORD_UX: UxProfile = {
       url: "https://support.microsoft.com/en-us/word/training/create-a-document-in-word",
     },
     basics: { name: "Microsoft Support: Basic tasks in Word", url: "https://support.microsoft.com/en-us/word/basic-tasks-in-word" },
+    subscription: {
+      name: "Microsoft Support: When do I need a Microsoft 365 subscription?",
+      url: "https://support.microsoft.com/en-us/microsoft-365-activation-licensing/when-do-i-need-a-microsoft-365-subscription",
+    },
     iphone: {
       name: "Microsoft Support: Word for iPhone features",
       url: "https://support.microsoft.com/en-us/word/word-for-iphone-features",

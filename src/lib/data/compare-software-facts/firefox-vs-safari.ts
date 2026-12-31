@@ -73,8 +73,8 @@ export const FIREFOX_VS_SAFARI: Record<string, CompareContentOverride> = {
         Safari: { valueText: "Apple" },
       },
       "built-in-ai-features": {
-        Firefox: { valueText: "Optional: a chatbot you choose in the sidebar, and Smart Window" },
-        Safari: { valueText: "Sorts tabs into topics, watches a page for changes and builds extensions you describe (macOS 27)" },
+        Firefox: { valueText: "Optional: a chatbot you choose in the sidebar, and Smart Window, a beta in some countries" },
+        Safari: { valueText: "Sorts tabs into topics, watches a page for changes and builds extensions you describe (macOS 27 with Apple Intelligence, not in every language or region)" },
       },
     },
     entityText: {

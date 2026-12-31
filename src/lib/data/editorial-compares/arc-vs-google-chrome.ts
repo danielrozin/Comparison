@@ -21,7 +21,7 @@ import type { EditorialComparison } from "./types";
  * the copy of 22 October 2026).
  */
 
-const CHROME_AI = "https://www.google.com/chrome/ai-innovations/";
+const CHROME_AI = "https://support.google.com/chrome/answer/16821166";
 const SHORT_ANSWER = `Chrome is the easy landing spot if you just want things to keep working. ${ARC_GONE} Chrome now has vertical tabs down the side, tab groups and split view, plus Gemini built in, on Windows, Mac, Chromebook, Android and iPhone. If you want Arc's Spaces and pinned tabs moved over as they were, use Dia from Arc's own team instead.`;
 
 const ANALYSIS = `${SHORT_ANSWER}
@@ -31,7 +31,7 @@ Key takeaways
 - Arc stopped working on Mac and Windows on December 22, 2026, and gets no security updates.
 - Chrome can show tabs vertically: right-click the window and pick Show Tabs Vertically.
 - Chrome has tab groups and split view for two tabs at once.
-- Gemini in Chrome works on desktop and mobile in some countries; auto browse is for Google AI Pro and Ultra subscribers in the US and India.
+- Gemini in Chrome works on desktop and mobile in some countries; auto browse is for Google AI Plus, Pro and Ultra subscribers in the US and India.
 - Dia, from The Browser Company, can import Arc's Spaces, Favorites and pinned tabs.
 
 ## What happened to Arc
@@ -92,7 +92,7 @@ export const ARC_VS_GOOGLE_CHROME: EditorialComparison = buildArcRivalPage({
     {
       question: "Does Chrome have AI built in?",
       answer:
-        "Yes. Gemini in Chrome works on desktop and mobile, in the countries where Google offers it. Auto browse, which acts on pages for you, is only for Google AI Pro and Ultra subscribers in the US and India.",
+        "Yes. Gemini in Chrome works on desktop and mobile, in the countries where Google offers it. Auto browse, which acts on pages for you, is only for Google AI Plus, Pro and Ultra subscribers in the US and India.",
     },
     {
       question: "Is Chrome or Dia closer to Arc?",
@@ -110,7 +110,7 @@ export const ARC_VS_GOOGLE_CHROME: EditorialComparison = buildArcRivalPage({
     { name: "Chrome Help: Show tabs vertically", url: CHROME_VERTICAL_TABS },
     { name: "Vivaldi: Workspaces", url: VIVALDI_WORKSPACES },
     { name: "Zen Browser", url: ZEN_HOME },
-    { name: "Google: AI in Chrome", url: CHROME_AI },
+    { name: "Chrome Help: Auto browse in Chrome", url: CHROME_AI },
   ],
   resources: [
     {
@@ -137,7 +137,7 @@ export const ARC_VS_GOOGLE_CHROME: EditorialComparison = buildArcRivalPage({
       url: ZEN_HOME,
       description: "Free and open source, with Workspaces and Split View; macOS, Windows and Linux.",
     },
-    { type: "external", label: "Google: AI in Chrome", url: CHROME_AI, description: "Gemini in Chrome; auto browse for Google AI Pro and Ultra subscribers in the US and India." },
+    { type: "external", label: "Chrome Help: Auto browse in Chrome", url: CHROME_AI, description: "Gemini in Chrome; auto browse for Google AI Plus, Pro and Ultra subscribers in the US and India." },
   ],
   keyFact: "Arc shut down on December 22, 2026; Chrome now has vertical tabs, split view and Gemini, but no Spaces.",
   winnerReason: "Arc no longer works. Chrome for the simplest switch; Dia to keep Arc's Spaces.",

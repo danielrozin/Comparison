@@ -39,7 +39,7 @@ export const LIBREOFFICE_UX: UxProfile = {
       sources: ["writer", "basics"],
     },
     daily: {
-      text: "Documents are saved as .odt, the OpenDocument format. For a Word file you choose Save As and pick the format, which makes a separate copy. LibreOffice also saves recovery copies as you work.",
+      text: "Documents are saved as .odt, the OpenDocument format. For a Word file you choose Save As and pick the format, which makes a separate copy. LibreOffice can also save recovery copies as you work; you set how often in its options.",
       sources: ["writer", "basics"],
     },
     phone: {

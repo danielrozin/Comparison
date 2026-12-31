@@ -40,7 +40,7 @@ export const GMAIL_UX: UxProfile = {
       sources: ["layout", "ads", "readingPane"],
     },
     phone: {
-      text: "iPhone, iPad and Android. The app can also hold accounts from other mail services next to your Gmail. On a computer, Gmail stops collecting mail from other services in January 2027.",
+      text: "iPhone, iPad and Android. The app can also hold accounts from other mail services next to your Gmail. On a computer, Gmail no longer accepts new accounts from other services, and stops collecting their mail in January 2027.",
       sources: ["otherAccounts"],
     },
     accessibility: {

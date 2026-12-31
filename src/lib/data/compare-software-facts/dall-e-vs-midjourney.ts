@@ -55,7 +55,7 @@ export const DALL_E_VS_MIDJOURNEY: Record<string, CompareContentOverride> = {
     quickAnswerTldr:
       "DALL-E 3 is retired, and ChatGPT Images took its place in ChatGPT. It suits people who want to describe and change pictures in a chat, also for free. Midjourney suits people who make many pictures and want more settings, from $10 a month.",
     quickAnswerKeyFact:
-      "OpenAI shut DALL-E 3 down for developers on May 12, 2026. ChatGPT's current image version is Images 2.6, from November 4, 2026, and Midjourney's is V9, the default since December 8, 2026.",
+      "OpenAI shut DALL-E 3 down for developers on May 12, 2026. ChatGPT's current image version is Images 2.6, from November 4, 2026, and Midjourney's is V9, the default since December 9, 2026.",
     quickAnswerWinnerName: null,
     quickAnswerWinnerReason:
       "It depends on how you work: ChatGPT Images for a quick picture in a chat, Midjourney for making many pictures with more settings.",
@@ -64,7 +64,7 @@ export const DALL_E_VS_MIDJOURNEY: Record<string, CompareContentOverride> = {
       "Maximum Image Resolution": {
         label: "What Is Current",
         entityAValue: "Images 2.6 of November 4, 2026; DALL-E 3 is retired",
-        entityBValue: "V9, the default since December 8, 2026",
+        entityBValue: "V9, the default since December 9, 2026",
         winner: "tie",
       },
       "Prompt Understanding Accuracy": {
@@ -129,7 +129,7 @@ export const DALL_E_VS_MIDJOURNEY: Record<string, CompareContentOverride> = {
       },
       "release-date": {
         "DALL-E 3": { valueText: "Current version: Images 2.6, November 4, 2026", valueNumber: null, winner: false },
-        Midjourney: { valueText: "Current version: V9, the default since December 8, 2026", valueNumber: null, winner: false },
+        Midjourney: { valueText: "Current version: V9, the default since December 9, 2026", valueNumber: null, winner: false },
       },
     },
 
@@ -160,7 +160,7 @@ export const DALL_E_VS_MIDJOURNEY: Record<string, CompareContentOverride> = {
         "Smaller creative community compared to Midjourney's Discord ecosystem":
           "DALL-E 3 itself is gone, so an old prompt can give a different kind of picture",
         "Less emphasis on artistic style variation and aesthetic refinement":
-          "You steer it mostly with words, without a menu of settings like Midjourney's",
+          "You steer it mostly with words and preset filters, and we found no menu of settings like Midjourney's",
       },
       Midjourney: {
         "Produces highly polished, aesthetically refined images with strong visual appeal":
@@ -176,7 +176,7 @@ export const DALL_E_VS_MIDJOURNEY: Record<string, CompareContentOverride> = {
         "Requires Discord account and operates primarily through Discord bot interface":
           "No free trial on its website or in Discord",
         "Historically weaker at rendering readable text within images":
-          "Words in pictures work best when they are short and in the Latin alphabet",
+          "Words in pictures work best in the Latin alphabet, and Midjourney's text guide still advises keeping them short",
         "Standard maximum resolution limited to 1024×1024 pixels":
           "Basic has only 3.3 hours of fast image making a month and no Relax mode",
       },
@@ -221,7 +221,7 @@ export const DALL_E_VS_MIDJOURNEY: Record<string, CompareContentOverride> = {
       { claim: "Midjourney: a set of four images for each request", url: MJ_START },
       { claim: "Midjourney: settings and variations", url: MJ_CREATE },
       { claim: "Midjourney: a community showcase, and videos", url: MJ_PAGES },
-      { claim: "Midjourney: V9 is the default since December 8, 2026, and renders text more reliably", url: MJ_VERSION },
+      { claim: "Midjourney: V9 is the default since December 9, 2026, and renders text more reliably", url: MJ_VERSION },
       { claim: "Midjourney: words in double quotes, best in the Latin alphabet", url: MJ_TEXT },
       { claim: "Midjourney: image sizes in V9", url: MJ_SIZE },
     ],

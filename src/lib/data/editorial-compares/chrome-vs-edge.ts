@@ -20,7 +20,7 @@ const EDGE_EXTENSIONS =
 const EDGE_FEATURES = "https://www.microsoft.com/en-us/edge/features";
 const EDGE_DOWNLOAD = "https://www.microsoft.com/en-us/edge/download";
 const CHROME_TWO_WEEKS = "https://developer.chrome.com/blog/chrome-two-week-start";
-const CHROME_AI = "https://www.google.com/chrome/ai-innovations/";
+const CHROME_AI = "https://support.google.com/chrome/answer/16821166";
 const EDGE_SCHEDULE = "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-release-schedule";
 
 const SOURCE_DATE = "2026-12-31";
@@ -45,7 +45,7 @@ const FAQS = [
   {
     question: "Which browser has AI built in?",
     answer:
-      "Both. Chrome includes Gemini in Chrome and AI Mode; Google says auto browse is limited to Google AI Pro and Ultra subscribers in the U.S. and India. Edge includes Copilot summaries, Compare across tabs, Copilot Vision and Journeys.",
+      "Both. Chrome includes Gemini in Chrome and AI Mode; Google says auto browse is limited to Google AI Plus, Pro and Ultra subscribers in the U.S. and India. Edge includes Copilot summaries, Compare across tabs, Copilot Vision and Journeys.",
   },
   {
     question: "Do Chrome and Edge run on Linux?",
@@ -86,7 +86,7 @@ Both browsers share the Chromium engine. Microsoft says Chromium was first creat
 
 AI features
 
-Chrome includes Gemini in Chrome and AI Mode, and Google says auto browse is available only to Google AI Pro and Ultra subscribers in the U.S. and India. Edge includes Copilot summarization, Compare across tabs, Copilot Vision, Copilot Memory and Journeys.
+Chrome includes Gemini in Chrome and AI Mode, and Google says auto browse is available only to Google AI Plus, Pro and Ultra subscribers in the U.S. and India. Edge includes Copilot summarization, Compare across tabs, Copilot Vision, Copilot Memory and Journeys.
 
 Security and passwords
 
@@ -123,7 +123,7 @@ const BUILT = buildEditorialComparison({
         "Google Password Manager, Enhanced Safe Browsing and Safety Check",
         "Tab groups, vertical tabs, split view, Memory Saver and Energy Saver",
       ],
-      cons: ["Auto browse limited to Google AI Pro and Ultra subscribers in the U.S. and India", "Sync and AI tied to a Google account"],
+      cons: ["Auto browse limited to Google AI Plus, Pro and Ultra subscribers in the U.S. and India", "Sync and AI tied to a Google account"],
       bestFor: "People who use Google services",
     },
     {
@@ -152,8 +152,8 @@ const BUILT = buildEditorialComparison({
   attributes: [
     textAttr("developer", "Developer", GROUP, A, B, "Google", "Microsoft"),
     textAttr("engine", "Engine", GROUP, A, B, "Chromium", "Chromium"),
-    textAttr("platforms", "Desktop platforms", GROUP, A, B, "Windows, Mac and Linux", "Windows, macOS and Linux (.deb); also iOS and Android"),
-    textAttr("ai", "AI assistant", GROUP, A, B, "Gemini in Chrome; auto browse for Google AI Pro and Ultra in the U.S. and India", "Copilot summarization, Compare across tabs, Copilot Vision, Journeys"),
+    textAttr("platforms", "Desktop platforms", GROUP, A, B, "Windows, Mac, Linux and ChromeOS; also iPhone and Android", "Windows, macOS and Linux (.deb); also iOS and Android"),
+    textAttr("ai", "AI assistant", GROUP, A, B, "Gemini in Chrome; auto browse for Google AI Plus, Pro and Ultra in the U.S. and India", "Copilot summarization, Compare across tabs, Copilot Vision, Journeys"),
     textAttr("passwords", "Passwords", GROUP, A, B, "Google Password Manager", "Password generator and passkeys"),
     textAttr("extensions", "Extensions", GROUP, A, B, "Chrome Web Store", "Microsoft Edge Add-ons and Chrome Web Store"),
     textAttr("updates", "Updates", GROUP, A, B, "Two-week major cycle from version 153; eight-week Extended Stable", "Two-week major Stable cycle from version 152; eight-week Extended Stable"),
@@ -183,7 +183,7 @@ const BUILT = buildEditorialComparison({
       { name: "Google: Chrome", url: CHROME },
       { name: "Chrome Help: Download and install Google Chrome", url: CHROME_INSTALL },
       { name: "Chrome for Developers: The two-week release cycle is here", url: CHROME_TWO_WEEKS },
-      { name: "Google: AI in Chrome", url: CHROME_AI },
+      { name: "Chrome Help: Auto browse in Chrome", url: CHROME_AI },
       { name: "Microsoft Edge: What is Chromium", url: EDGE_CHROMIUM },
       { name: "Microsoft Support: Add, turn off, or remove extensions in Microsoft Edge", url: EDGE_EXTENSIONS },
       { name: "Microsoft Edge: Features", url: EDGE_FEATURES },
@@ -195,7 +195,7 @@ const BUILT = buildEditorialComparison({
     { type: "external", label: "Google: Chrome", url: CHROME, description: "Gemini in Chrome, AI Mode, Google Password Manager, Enhanced Safe Browsing, tab groups and Memory Saver." },
     { type: "external", label: "Chrome Help: Download and install Google Chrome", url: CHROME_INSTALL, description: "Chrome downloads at no charge for Windows, Mac and Linux." },
     { type: "external", label: "Chrome for Developers: The two-week release cycle is here", url: CHROME_TWO_WEEKS, description: "Two-week releases from Chrome 153, September 2026; eight-week Extended Stable." },
-    { type: "external", label: "Google: AI in Chrome", url: CHROME_AI, description: "Auto browse for Google AI Pro and Ultra subscribers in the U.S. and India." },
+    { type: "external", label: "Chrome Help: Auto browse in Chrome", url: CHROME_AI, description: "Auto browse for Google AI Plus, Pro and Ultra subscribers in the U.S. and India." },
     { type: "external", label: "Microsoft Edge: What is Chromium", url: EDGE_CHROMIUM, description: "Chromium was first created by Google; Edge relaunched on Chromium in 2020." },
     { type: "external", label: "Microsoft Support: Add, turn off, or remove extensions in Microsoft Edge", url: EDGE_EXTENSIONS, description: "Extensions designed for Google Chrome can also be used in Edge." },
     { type: "external", label: "Microsoft Edge: Features", url: EDGE_FEATURES, description: "Copilot summarization, Compare across tabs, Copilot Vision, Journeys, Defender SmartScreen, Workspaces, passkeys." },

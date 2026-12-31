@@ -484,7 +484,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "firefox-vs-safari": {
     databaseProducts: ["firefox", "safari"],
     summary:
-      "Safari is ready on every Apple device, and your tabs follow you through iCloud. Firefox has to be installed and needs its own account to sync, but works the same way on Windows, Linux and Android. On an iPhone, only Safari takes extensions.",
+      "Safari is ready on every Apple device, and your tabs follow you through iCloud. Firefox has to be installed and needs its own account to sync, but works the same way on Windows, Linux and Android. On an iPhone, Safari takes extensions and Firefox doesn't.",
     reviewers: {
       text: "Reviewers on G2 rate Firefox higher than Safari for ease of use and administration, and slightly higher for setup (December 2026).",
       source: { name: "G2: Safari vs Firefox", url: "https://www.g2.com/compare/apple-safari-vs-mozilla-firefox" },
@@ -494,7 +494,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "On Apple devices Safari needs no setup, and iCloud keeps your tabs and bookmarks the same on iPhone and Mac. Edge has to be installed there, but feels the same on Windows and Android, and Copilot gives you more to learn. Both can show tabs down the side on a Mac.",
     reviewers: {
-      text: "Reviewers on G2 rate Microsoft Edge higher than Safari for ease of use, setup and administration (December 2026).",
+      text: "Reviewers on G2 rate Microsoft Edge higher than Safari for ease of use and administration, and slightly higher for setup (December 2026).",
       source: { name: "G2: Safari vs Microsoft Edge", url: "https://www.g2.com/compare/apple-safari-vs-microsoft-edge" },
     },
   },
@@ -516,7 +516,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   },
   "fastmail-vs-proton-mail": {
     summary:
-      "Both read like ordinary mail programs and work without a connection on a phone. Fastmail has calendar, contacts, files and notes one menu away and larger text sizes to choose from. Proton Mail has one more thing to learn: when a message is end-to-end encrypted and when you have to add a password.",
+      "Both read like ordinary mail programs and work without a connection on a phone. Fastmail has calendar, contacts, files and notes one menu away. Proton Mail has one more thing to learn: when a message is end-to-end encrypted and when you have to add a password.",
   },
   "google-workspace-vs-hostinger-email": {
     summary:
@@ -550,7 +550,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "dropbox-vs-pcloud": {
     databaseProducts: ["dropbox", "pcloud"],
     summary:
-      "Dropbox has one idea to learn: a folder that stays in sync. pCloud has three: a virtual drive for files that stay online, Sync for folders you also want on the computer, and a paid Crypto folder for private files. That gives more choice, and takes a little longer to understand.",
+      "Dropbox has one folder that stays in sync, where files can also be online-only. pCloud has three parts: a virtual drive for files that stay online, Sync for folders you also want on the computer, and a paid Crypto folder for private files. That gives more choice, and more to learn at the start.",
   },
   "nextcloud-vs-opencloud": {
     summary:

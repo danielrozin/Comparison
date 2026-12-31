@@ -23,7 +23,7 @@ const M365_BASIC = "https://www.microsoft.com/en-us/microsoft-365/basic";
 const GMAIL_ADS = "https://support.google.com/mail/answer/10434152?hl=en";
 const GMAIL_OTHER_ACCOUNTS = "https://support.google.com/mail/answer/17101213?hl=en";
 
-const SHORT_ANSWER = "On free accounts, Outlook.com gives you more room for email: a 15 GB mailbox, plus 5 GB of cloud storage for OneDrive files and attachments. Gmail's free 15 GB is shared with Google Drive and Google Photos. Keep an eye on both, because a full OneDrive stops Outlook.com mail and a full Google account can stop Gmail. Choose Gmail if you already use Android, Google Docs or Google Photos; choose Outlook if you live in Windows, Word and Excel, or want an ad-free inbox for $19.99 a year with Microsoft 365 Basic.";
+const SHORT_ANSWER = "On free accounts, Outlook.com gives you a 15 GB mailbox, plus a separate 5 GB of cloud storage that OneDrive files and email attachments share. Gmail's free 15 GB is shared with Google Drive and Google Photos. Keep an eye on both, because a full OneDrive stops Outlook.com mail and a full Google account can stop Gmail. Choose Gmail if you already use Android, Google Docs or Google Photos; choose Outlook if you live in Windows, Word and Excel, or want an ad-free inbox for $19.99 a year with Microsoft 365 Basic.";
 
 const STORAGE_TABLE = [
   "Free personal accounts, December 2026.",
@@ -39,7 +39,7 @@ const EXPERT_ANALYSIS = `${SHORT_ANSWER}
 
 Key takeaways
 
-- Both free accounts start at 15 GB, but Gmail shares its 15 GB with Google Drive and Google Photos, while Outlook.com keeps a 15 GB mailbox apart from 5 GB of OneDrive.
+- Both free accounts offer up to 15 GB, but Gmail shares its space with Google Drive and Google Photos, while Outlook.com keeps a 15 GB mailbox apart from 5 GB of OneDrive.
 - When a Google account runs out of space, Google says your ability to send and receive email in Gmail can be affected. In Outlook.com you can't send or receive once the mailbox or the 5 GB of cloud storage is full.
 - Microsoft 365 Basic, listed at $19.99 a year or $1.99 a month, gives an ad-free Outlook inbox with 100 GB of mailbox storage plus 100 GB of cloud storage.
 - For a business address on your own domain, compare Google Workspace vs Microsoft 365 instead: both start at $7 per user per month with a one-year commitment.
@@ -84,7 +84,7 @@ const BUILT = buildEditorialComparison({
   ],
   faqs: [
     {"question": "Is Outlook or Gmail better?", "answer": "It depends on where you work. Outlook.com gives a 15 GB mailbox kept apart from 5 GB of OneDrive, and fits Windows and Office users. Gmail's free 15 GB is shared with Google Drive and Google Photos, and it fits Android and Google Docs users."},
-    {"question": "Which gives more free storage, Outlook or Gmail?", "answer": "Both start at 15 GB, but they count it differently. Outlook.com has a 15 GB mailbox plus a separate 5 GB of OneDrive cloud storage. Gmail's up to 15 GB is shared across Gmail, Google Drive and Google Photos."},
+    {"question": "Which gives more free storage, Outlook or Gmail?", "answer": "Both offer up to 15 GB, but they count it differently. Outlook.com has a 15 GB mailbox plus a separate 5 GB of cloud storage, shared by OneDrive files and Outlook.com attachments. Gmail's up to 15 GB is shared across Gmail, Google Drive and Google Photos."},
     {"question": "What happens when my Gmail or Outlook storage is full?", "answer": "In Outlook.com you can't send or receive email once your 15 GB mailbox or your 5 GB of cloud storage is full. With a full mailbox, mail sent to you is returned to the sender. For Gmail, Google says you can still sign in, but Drive uploads and Photos backups stop, and your ability to send and receive email in Gmail can be affected. If you stay over the limit for two years or more, Google says content may be removed after at least three months' notice."},
     {"question": "How do I get Outlook without ads?", "answer": "Microsoft 365 Basic, listed at $19.99 a year or $1.99 a month, includes an ad-free Outlook inbox with 100 GB of mailbox storage and 100 GB of cloud storage."},
     {"question": "Can I use my own domain with Outlook or Gmail?", "answer": "Not on the free accounts. For an address like you@yourcompany.com, Google Workspace and Microsoft 365 business plans both start at $7 per user per month with a one-year commitment. Zoho Mail offers a free plan for up to 5 users on one domain."},

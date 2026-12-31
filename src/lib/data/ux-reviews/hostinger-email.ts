@@ -33,7 +33,7 @@ export const HOSTINGER_EMAIL_UX: UxProfile = {
       sources: ["webmail", "domain"],
     },
     learning: {
-      text: "You sign in at mail.hostinger.com with your address and password, and a setup guide opens the first time. Folders are on the left, settings and your other mailboxes at the top right, and one search covers all folders.",
+      text: "You sign in at mail.hostinger.com with your address and password, and a setup guide opens the first time. Folders are on the left, settings and your other mailboxes at the top right, and one search covers all folders except Spam and Trash.",
       sources: ["webmail"],
     },
     daily: {

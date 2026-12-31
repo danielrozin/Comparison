@@ -19,6 +19,7 @@ import type { EditorialComparison } from "./types";
  * live page. Sources: see arc-shared.ts.
  */
 
+const FIREFOX_162 = "https://www.firefox.com/en-US/firefox/162.0/releasenotes/";
 const FIREFOX_SIDEBAR = "https://www.firefox.com/en-US/features/sidebar-browser/";
 const SHORT_ANSWER = `Use Firefox. ${ARC_GONE} Firefox is free, backed by the non-profit Mozilla, runs on Windows, Mac, Linux, Android and iPhone, and blocks ad trackers and fingerprinting. If you want Arc's Workspaces feel on Firefox's engine, Zen is a free, open-source browser with Workspaces and Split View.`;
 
@@ -42,6 +43,7 @@ ${ARC_MOBILE}
 
 - **Free, with a non-profit behind it**: Firefox is backed by Mozilla.
 - **Every platform**: Windows, macOS, Linux, Android and iOS.
+- **Import from Arc**: Mozilla says that since version 162, Firefox can bring over Arc's Spaces and Favorites as bookmarks, if Arc is still installed.
 - **Vertical tabs**: right-click the toolbar and turn on vertical tabs to list your tabs down the side, as Arc did.
 - **Tracking protection**: ad tracker blocking, fingerprint blocking, private browsing and a free password manager.
 
@@ -108,6 +110,7 @@ export const ARC_VS_FIREFOX: EditorialComparison = buildArcRivalPage({
     { name: "Firefox features", url: FIREFOX_FEATURES },
     { name: "Zen Browser", url: ZEN_HOME },
     { name: "Firefox: Sidebar browser", url: FIREFOX_SIDEBAR },
+    { name: "Firefox 162 release notes", url: FIREFOX_162 },
   ],
   resources: [
     {
@@ -129,6 +132,7 @@ export const ARC_VS_FIREFOX: EditorialComparison = buildArcRivalPage({
       description: "Free and open source, with Workspaces and Split View; macOS, Windows and Linux.",
     },
     { type: "external", label: "Firefox: Sidebar browser", url: FIREFOX_SIDEBAR, description: "Vertical tabs and an AI chatbot panel in the sidebar." },
+    { type: "external", label: "Firefox 162 release notes", url: FIREFOX_162, description: "Imports Arc's Spaces and Favorites as bookmarks." },
   ],
   keyFact: "Arc shut down on December 22, 2026; Firefox is free on Windows, macOS, Linux, Android and iOS.",
   winnerReason: "Arc no longer works. Firefox for a free, private browser; Zen for Arc-style Workspaces.",

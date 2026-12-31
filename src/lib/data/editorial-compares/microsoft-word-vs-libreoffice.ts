@@ -31,7 +31,7 @@ const UPDATED = "2026-12-31T00:00:00Z";
 const SPEC = "Product";
 
 const SHORT_ANSWER =
-  "Microsoft Word is included in Microsoft 365. Personal is $9.99 a month or $99.99 a year, and Word for the web is free when the file is saved in OneDrive. LibreOffice Writer is the word processor in LibreOffice, which the project offers at no cost under the Mozilla Public License 2.0. The current download is LibreOffice 26.8.4. There is no winner.";
+  "Microsoft Word is included in Microsoft 365. Personal is $9.99 a month or $99.99 a year, and Word for the web is free with a Microsoft account. LibreOffice Writer is the word processor in LibreOffice, which the project offers at no cost under the Mozilla Public License 2.0. The current download is LibreOffice 26.8.4. There is no winner.";
 
 const FAQS = [
   {
@@ -66,7 +66,7 @@ const FAQS = [
   },
 ];
 
-const VERDICT = `Best fit for OneDrive and Microsoft 365: Word. Personal is $9.99 a month or $99.99 a year, and Word for the web is free when the file is in OneDrive.
+const VERDICT = `Best fit for OneDrive and Microsoft 365: Word. Personal is $9.99 a month or $99.99 a year, and Word for the web is free with a Microsoft account.
 
 Best fit for a no-cost desktop word processor: LibreOffice Writer. The download is offered at no cost under the Mozilla Public License 2.0. The current download is LibreOffice 26.8.4.
 
@@ -76,7 +76,7 @@ const EXPERT_ANALYSIS = `Choose Word if you want Microsoft's word processor in M
 
 Price and license
 
-Microsoft 365 Personal is $9.99 a month or $99.99 a year for one person, with Word, Excel, PowerPoint, Outlook, and OneNote desktop apps, 1 TB of cloud storage, and sign-in on five devices at once. Family is $12.99 a month or $129.99 a year for one to six people. New Family and Premium subscriptions share 2 TB between them. Those that started before October 8, 2026 keep 1 TB per person until they renew on or after May 2, 2027. Premium is $19.99 a month or $199.99 a year. Office Home 2024 is a $179.99 one-time purchase for PC or Mac and includes Word. Word for the web is free. Microsoft says features and app availability may vary by region.
+Microsoft 365 Personal is $9.99 a month or $99.99 a year for one person, with Word, Excel, PowerPoint, Outlook, and OneNote desktop apps, 1 TB of cloud storage, and sign-in on five devices at once. Family is $12.99 a month or $129.99 a year for one to six people. A new Family or Premium subscription has 2 TB, shared by everyone on it. One that started before October 8, 2026 keeps 1 TB per person until it renews on or after May 2, 2027. Premium is $19.99 a month or $199.99 a year. Office Home 2024 is a $179.99 one-time purchase for PC or Mac and includes Word. Word for the web is free. Microsoft says features and app availability may vary by region.
 
 LibreOffice offers the tools at no cost. The license is the Mozilla Public License 2.0. Website downloads for Windows, macOS, and Linux do not add a price. Microsoft Store and Mac App Store copies have a small charge. The amount is not published.
 
@@ -195,7 +195,7 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
     winnerReason:
       "Word for Microsoft 365 and OneDrive collaboration, including a free web app. LibreOffice Writer for a no-cost desktop download under the Mozilla Public License.",
     keyFact:
-      "Microsoft 365 Personal is $9.99 a month or $99.99 a year, Word for the web is free with OneDrive, and the current LibreOffice download is 26.8.4.",
+      "Microsoft 365 Personal is $9.99 a month or $99.99 a year, Word for the web is free with a Microsoft account, and the current LibreOffice download is 26.8.4.",
   },
   citationStats: {
     sourceCount: 10,
@@ -229,7 +229,7 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
       type: "external",
       label: "Microsoft storage quotas",
       url: STORAGE,
-      description: "New Family and Premium subscriptions share 2 TB since October 8, 2026.",
+      description: "A new Family or Premium subscription has 2 TB for everyone on it since October 8, 2026.",
     },
     {
       type: "external",

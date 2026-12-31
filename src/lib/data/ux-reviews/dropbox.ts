@@ -37,7 +37,7 @@ export const DROPBOX_UX: UxProfile = {
       sources: ["desktop", "plans", "history"],
     },
     phone: {
-      text: "iPhone and Android. The app opens on recent items, and can scan paper documents and upload your photos by itself. You can keep single files for offline use on any plan, but whole folders only on some paid plans.",
+      text: "iPhone and Android. Its Home screen shows recent items, and the app can scan paper documents and upload your photos by itself. You can keep single files for offline use on any plan, but whole folders only on some paid plans.",
       sources: ["mobile", "systems"],
     },
     accessibility: {

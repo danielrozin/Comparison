@@ -66,7 +66,7 @@ export const CHROME_VS_FIREFOX: Record<string, CompareContentOverride> = {
       },
       "built-in-ai-features": {
         "Google Chrome": { valueText: "Gemini in Chrome, when signed in and in supported countries", winner: false },
-        "Mozilla Firefox": { valueText: "Optional: a chatbot you choose in the sidebar, and Smart Window", winner: false },
+        "Mozilla Firefox": { valueText: "Optional: a chatbot you choose in the sidebar, and Smart Window, a beta in some countries", winner: false },
       },
       "tab-management-system": {
         "Google Chrome": { valueText: "Tabs on top or down the side, groups that sync, and Tab Search", winner: false },
@@ -109,7 +109,7 @@ export const CHROME_VS_FIREFOX: Record<string, CompareContentOverride> = {
       "Is Firefox faster than Chrome?": "There is no answer that holds for every computer, so we don't name a winner. Speed depends on your device, the sites you open and your extensions. Both are free, so the best test is to open your usual sites in each for a day. If Chrome feels heavy with many tabs, turn on Memory Saver in its performance settings, which puts tabs you aren't using to sleep.",
       "Is Firefox more private than Chrome?": "Out of the box, yes, when it comes to tracking by other companies. Firefox's Standard protection blocks tracking cookies, fingerprinters and cryptominers from the first day, and keeps every site's cookies apart. Chrome blocks third-party cookies by default only in Incognito mode, and in normal windows you decide in the settings. Google planned to remove those cookies, but said in April 2025 that it would keep the choice as it is.",
       "Can Chrome extensions work in Firefox?": "Not directly. Firefox has its own store, addons.mozilla.org, with over 30,000 extensions, and many popular ones are offered in both stores. When you import your data from Chrome, Firefox can also add the extensions that have a matching Firefox version. One difference matters for ad blocking: Firefox still runs the older Manifest V2 extensions, such as the original uBlock Origin, and Chrome stopped in July 2025.",
-      "Should I switch from Chrome to Firefox?": "Switch if you want tracker blocking without setting it up, a stronger ad blocker, or extensions on an Android phone. Firefox can import your bookmarks from Chrome, and data such as passwords and history too. Stay with Chrome if you rely on your Google Account to carry everything between devices, want Gemini in the browser, or use an extension that Firefox doesn't have. You can keep both installed while you decide.",
+      "Should I switch from Chrome to Firefox?": "Switch if you want tracker blocking without setting it up, a stronger ad blocker, or extensions on an Android phone. Firefox can import your bookmarks from Chrome, and your history too. On Windows, passwords have to be saved to a file in Chrome first. Stay with Chrome if you rely on your Google Account to carry everything between devices, want Gemini in the browser, or use an extension that Firefox doesn't have. You can keep both installed while you decide.",
     },
     sources: [
       {

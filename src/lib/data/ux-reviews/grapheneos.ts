@@ -34,7 +34,7 @@ export const GRAPHENEOS_UX: UxProfile = {
       sources: ["usage", "features"],
     },
     phone: {
-      text: "GrapheneOS is the phone's system, not an app. Today it runs on Google Pixels only: full support for the Pixel 6a to Pixel 10a, experimental for the Pixel 11 phones, and stopgap updates for the Pixel 6 and 6 Pro. The project says Motorola's Signature 27 can run it when that launches in early 2027.",
+      text: "GrapheneOS is the phone's system, not an app. Today it runs on Google Pixels only: full support for the Pixel 6a to Pixel 10a, experimental for the Pixel 11 phones, and stopgap updates for the Pixel 6 and 6 Pro. The project says Motorola's Signature 27 will be able to run it from early 2027.",
       sources: ["faq", "motorola"],
     },
     accessibility: {

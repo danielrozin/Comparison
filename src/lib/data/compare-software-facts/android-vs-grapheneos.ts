@@ -166,20 +166,20 @@ export const ANDROID_VS_GRAPHENEOS: Record<string, CompareContentOverride> = {
       {
         question: "Will GrapheneOS run on Motorola phones?",
         answer:
-          "Not yet, but one is on its way. GrapheneOS said on December 18, 2026 that every Motorola Signature 27 will be able to install it when the phone launches in early 2027. It expects seven years of updates for that phone.",
+          "Not yet, but one is on its way. GrapheneOS said on December 18, 2026 that every Motorola Signature 27 will be able to install it, starting in early 2027. It expects seven years of updates for that phone.",
       },
     ],
     faqAnswers: {
       "Can I install GrapheneOS on my Samsung, OnePlus, or other non-Pixel phone?":
-        "No. Today GrapheneOS supports Google Pixel phones and the Pixel Tablet only. It picks devices by the security features they offer, and doesn't aim to run on as many as possible. The first phone from another maker is due in early 2027: Motorola's Signature 27.",
+        "No. Today GrapheneOS supports Google Pixel phones and the Pixel Tablet only. It picks devices by the security features they offer, and doesn't aim to run on as many as possible. The first phone from another maker will be Motorola's Signature 27, with GrapheneOS due for it in early 2027.",
       "Will I lose access to essential apps if I switch to GrapheneOS?":
         "Most likely not many. You can install Google Play from GrapheneOS's own App Store and get your apps there. Banking apps are the exception: some work at once, many need Google Play added first, and some may refuse, because they ask whether Google has certified the system. GrapheneOS points to a list kept by volunteers of which banking apps work, but doesn't vouch for it.",
       "Does GrapheneOS have official updates and support?":
         "Yes, from the project itself, which is funded by donations. Updates download and install in the background, and you restart to finish. How long a phone is supported follows Google's own promise: seven years from launch for the Pixel 8 and newer, five years for the Pixel 6a to 7a, the Fold and the Tablet.",
       "How much data does Android collect by default?":
-        "Google says an Android phone can send it usage and diagnostics data, such as the battery level, how often you use your apps and the quality of your connections. You can turn that off in Settings, under Google. The apps and services you sign in to have settings of their own. GrapheneOS has no analytics or telemetry, and by default connects only to its own servers and your network's name server.",
+        "Google says an Android phone can send it usage and diagnostics data, such as the battery level, how often you use your apps and the quality of your connections. You can turn that off in Settings, under Google. The apps and services you sign in to have settings of their own. GrapheneOS has no analytics or telemetry, and by default uses its own servers for updates and checks, and your network's name servers.",
       "Is GrapheneOS harder to use than Android?":
-        "Installing it is harder: you unlock a Pixel, copy the system over from a computer and lock it again. After that it works like Android, with the same gestures or three buttons. The extra work is in the choices, such as adding Google Play and deciding which apps may use the network or the sensors.",
+        "Installing it is harder: you unlock a Pixel, copy the system over from a computer or another Android phone, and lock it again. After that it works like Android, with the same gestures or three buttons. The extra work is in the choices, such as adding Google Play and deciding which apps may use the network or the sensors.",
     },
 
     sources: [

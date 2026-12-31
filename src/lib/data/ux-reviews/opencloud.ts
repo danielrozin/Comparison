@@ -28,7 +28,7 @@ export const OPENCLOUD_UX: UxProfile = {
       sources: ["spaces", "overview"],
     },
     daily: {
-      text: "You can show the file list as a table or as tiles. Every change is saved as a version you can bring back. Office documents open in the browser through Collabora Online. Calendars and contacts have no screen of their own: you see them in another app.",
+      text: "You can show the file list as a table or as tiles. Every change is saved as a version you can bring back. Office documents open in the browser if the server also runs Collabora Online. Calendars and contacts have no screen of their own: you see them in another app.",
       sources: ["webClient", "features", "calendar"],
     },
     phone: {

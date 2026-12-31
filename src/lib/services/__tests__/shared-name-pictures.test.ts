@@ -29,7 +29,7 @@ describe("names Wikipedia uses for something else", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it.each(["Basecamp", "Coda", "Confluence", "Quip", "Shortcut"])(
+  it.each(["Basecamp", "Coda", "Confluence", "Framer", "Quip", "Shortcut", "Sketch", "Sweep"])(
     "shows letters, not the word's other meaning, for %s",
     async (name) => {
       const river = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Devprayag.jpg/330px-Devprayag.jpg";

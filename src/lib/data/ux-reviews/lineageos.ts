@@ -22,12 +22,12 @@ export const LINEAGEOS_UX: UxProfile = {
   },
   notes: {
     setup: {
-      text: "You install it yourself by following the guide for your exact phone. On a Pixel 9a, for example, you connect the phone to a computer, unlock it, which resets it completely, add the LineageOS recovery and then load the system. The guide asks you to read it all before you start.",
-      sources: ["install"],
+      text: "You install it yourself by following the guide for your exact phone. On a Pixel 9a, for example, you connect the phone to a computer, unlock it, which resets it completely, add the LineageOS recovery and then load the system. For some phones, new tools do this from a web browser, but the guide stays the main way.",
+      sources: ["install", "release"],
     },
     learning: {
-      text: "It is based on Android. Google's apps can't come with it for licensing reasons. If you want them, you add them right after LineageOS, before the phone starts for the first time.",
-      sources: ["home", "googleApps", "install"],
+      text: "The current version, LineageOS 24, is based on Android 17. Google's apps can't come with it for licensing reasons. If you want them, you add them right after LineageOS, before the phone starts for the first time.",
+      sources: ["release", "googleApps", "install"],
     },
     daily: {
       text: "LineageOS promises monthly security updates for supported devices, and its Trust feature warns you about possible threats. Some apps check whether a phone has been unlocked, and LineageOS doesn't hide that, so such an app may refuse to work.",
@@ -38,14 +38,15 @@ export const LINEAGEOS_UX: UxProfile = {
       sources: ["home", "devices", "faq"],
     },
     accessibility: {
-      text: "We found no accessibility statement or report on LineageOS's site, and its FAQ says nothing about screen readers. If you rely on one, ask the project about your phone before you replace the system it came with.",
-      sources: ["home", "faq"],
+      text: "LineageOS said in October 2026 that the a11y project had just finished an accessibility audit of its setup and apps, and that some changes were made. It hasn't published the results. If you rely on a screen reader, ask the project about your phone first.",
+      sources: ["release"],
     },
   },
   sources: {
     home: { name: "LineageOS: home page", url: "https://lineageos.org/" },
     install: { name: "LineageOS Wiki: Install on a Pixel 9a", url: "https://wiki.lineageos.org/devices/tegu/install/" },
     googleApps: { name: "LineageOS Wiki: Google apps", url: "https://wiki.lineageos.org/gapps/" },
+    release: { name: "LineageOS: Changelog 32, October 2026", url: "https://lineageos.org/Changelog-32/" },
     faq: { name: "LineageOS Wiki: FAQ", url: "https://wiki.lineageos.org/faq" },
     devices: { name: "LineageOS Wiki: Devices", url: "https://wiki.lineageos.org/devices/" },
   },

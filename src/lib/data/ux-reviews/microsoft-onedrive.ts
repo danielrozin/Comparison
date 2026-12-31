@@ -28,7 +28,7 @@ export const MICROSOFT_ONEDRIVE_UX: UxProfile = {
       sources: ["sync"],
     },
     learning: {
-      text: "On Windows, icons show where a file is. A blue cloud means it is only online and needs a connection to open. A green circle with a check mark means it always stays on the computer. Deleting an online-only file removes it from all your devices.",
+      text: "On Windows, icons show where a file is. A blue cloud means it is only online and needs a connection to open. A green circle with a check mark means it always stays on the computer. Deleting an online-only file also deletes it online and on all your devices.",
       sources: ["onDemand"],
     },
     daily: {

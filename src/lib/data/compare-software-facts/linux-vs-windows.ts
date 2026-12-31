@@ -173,7 +173,7 @@ export const LINUX_VS_WINDOWS: Record<string, CompareContentOverride> = {
       {
         question: "Is Windows 10 still supported?",
         answer:
-          "No. Support for Windows 10 ended on October 14, 2025. Home users can still get security updates until October 12, 2027 through Microsoft's Extended Security Updates program. It is free if you back up your PC settings, or costs 1,000 Microsoft Rewards points or a one-time $30 plus tax. The PC must run version 22H2, and you need a Microsoft account. If your PC meets the requirements, the upgrade to Windows 11 is free.",
+          "No. Support for Windows 10 ended on October 14, 2025. Home users can still get security updates until October 12, 2027 through Microsoft's Extended Security Updates program. It is free if you sync your PC settings, or costs 1,000 Microsoft Rewards points or a one-time $30 plus tax. The PC must run version 22H2, and you need a Microsoft account with administrator rights. If your PC meets the requirements, the upgrade to Windows 11 is free.",
       },
       {
         question: "Can I run Linux on a PC that can't run Windows 11?",
@@ -185,7 +185,7 @@ export const LINUX_VS_WINDOWS: Record<string, CompareContentOverride> = {
       "Can I run Windows software on Linux?":
         "Some of it. Valve's Proton, built on a tool called Wine, lets many Windows games run on Linux. Microsoft 365 is different: Microsoft lists Windows and macOS for its desktop apps, not Linux, so on Linux you use the web versions in a browser. If one Windows program is essential to you, look for a Linux version or a web version before you switch, or keep Windows beside Linux on the same PC.",
       "Is Linux really free, or are there hidden costs?":
-        "Ubuntu is free to download and use, with five years of free updates for its long-term version. Ubuntu Pro, which adds more years of updates, is free on up to five machines. Companies can pay for support. The real cost for most people is time: learning a new system and finding replacements for some apps.",
+        "Ubuntu is free to download and use, with five years of free updates for its long-term version. Ubuntu Pro, which adds more years of updates, is free for personal use on up to five machines. Companies can pay for support. The real cost for most people is time: learning a new system and finding replacements for some apps.",
       "Which OS is more secure: Linux or Windows?":
         "Neither is safe just by its name; what matters most is running a version that still gets updates. Microsoft sends Windows 11 security updates every month, and each yearly version of Home and Pro is covered for 24 months. Ubuntu's long-term version gets five years. Windows 10 no longer gets regular security updates, so a PC still on it should move to Windows 11, join Microsoft's extended updates or switch to Linux.",
       "Can I use Linux for gaming?":
@@ -207,7 +207,7 @@ export const LINUX_VS_WINDOWS: Record<string, CompareContentOverride> = {
       { claim: "Windows 11: free upgrade for eligible Windows 10 PCs", url: WINDOWS_UPGRADE },
       { claim: "Windows 11: one version a year, 24 months of updates for Home and Pro, monthly security updates", url: WINDOWS_RELEASES },
       { claim: "Windows 10: support ended on October 14, 2025", url: WINDOWS_10_END },
-      { claim: "Windows 10 extended updates: until October 12, 2027; free with a settings backup, 1,000 points or $30", url: WINDOWS_10_ESU },
+      { claim: "Windows 10 extended updates: until October 12, 2027; free if you sync your settings, 1,000 points or $30", url: WINDOWS_10_ESU },
       { claim: "Microsoft 365 desktop apps: Windows and macOS; browsers for the web apps", url: OFFICE_SYSTEMS },
       { claim: "Proton: Windows games on Linux, and which anti-cheat works", url: PROTON },
       { claim: "Phone Link: connecting a phone to Windows", url: PHONE_LINK },

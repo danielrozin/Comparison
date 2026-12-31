@@ -17,7 +17,7 @@ const NC_REQUIREMENTS =
   "https://docs.nextcloud.com/server/latest/admin_manual/installation/system_requirements.html";
 const OC_REQUIREMENTS = "https://docs.opencloud.eu/docs/admin/getting-started/requirements/";
 const OC_FEATURES = "https://docs.opencloud.eu/docs/admin/features/";
-const OC_RADICALE = "https://docs.opencloud.eu/docs/admin/configuration/radicale-integration/";
+const OC_RADICALE = "https://docs.opencloud.eu/docs/admin/configuration/integrations/radicale-integration/";
 const OC_DOCKER = "https://docs.opencloud.eu/docs/admin/getting-started/container/docker/";
 const OC_COMPOSE = "https://docs.opencloud.eu/docs/admin/getting-started/container/docker-compose/";
 const NC_INSTALL = "https://nextcloud.com/install/";

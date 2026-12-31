@@ -34,7 +34,7 @@ export const FASTMAIL_UX: UxProfile = {
       sources: ["phone"],
     },
     accessibility: {
-      text: "Fastmail has text sizes from Small to XXXL and keyboard shortcuts, and says Apple's VoiceOver can work well with it. Its help page names no accessibility standard, and we found no public report.",
+      text: "Fastmail has text sizes from Small to XXXL, though its phone app follows your phone's setting, and keyboard shortcuts, and says Apple's VoiceOver can work well with it. Its help page names no accessibility standard, and we found no public report.",
       sources: ["accessibility"],
     },
   },

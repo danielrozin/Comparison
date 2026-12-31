@@ -31,7 +31,7 @@ const PROTON_ENCRYPTION = "https://proton.me/support/proton-mail-encryption-expl
 const PROTON_BUSINESS = "https://proton.me/business/plans";
 const PROTON_PRIVACY = "https://proton.me/mail/privacy-policy";
 
-const SHORT_ANSWER = "Choose Proton Mail if encryption is the point: your inbox uses zero-access encryption and mail between Proton users is end-to-end encrypted, and Mail Plus costs $3.99 a month billed yearly for 15 GB and one custom domain. Choose Fastmail if you want more storage and a fast, standard inbox: Individual is $5 a month billed yearly for 60 GB with custom domains, but Fastmail says it does not offer end-to-end encryption in its own apps. Proton has a free plan; Fastmail has a trial of up to 30 days.";
+const SHORT_ANSWER = "Choose Proton Mail if encryption is the point: your inbox uses zero-access encryption and mail between Proton users is end-to-end encrypted, and Mail Plus costs $3.99 a month billed yearly for 15 GB and one custom domain. Choose Fastmail if you want more storage and a standard inbox: Individual is $5 a month billed yearly for 60 GB with custom domains, but Fastmail says it does not offer end-to-end encryption in its own apps. Proton has a free plan; Fastmail has a trial of up to 30 days.";
 
 const PRICE_TABLE = [
   "Personal and business plans, December 2026, before tax.",
@@ -87,7 +87,7 @@ const BUILT = buildEditorialComparison({
   publishedAt: PUBLISHED,
   updatedAt: UPDATED,
   entities: [
-    {"id": "fastmail", "slug": "fastmail", "name": "Fastmail", "shortDesc": "Paid email service with custom domains, calendars and contacts.", "imageUrl": null, "entityType": "software", "position": 0, "pros": ["60 GB on Individual, $5 a month billed yearly", "Custom domains on Individual, Duo and Family", "EU or USA data residency, passkeys"], "cons": ["No end-to-end encryption in its own apps", "No free plan; trial up to 30 days"], "bestFor": "People who want a fast, roomy inbox on their own domain"},
+    {"id": "fastmail", "slug": "fastmail", "name": "Fastmail", "shortDesc": "Paid email service with custom domains, calendars and contacts.", "imageUrl": null, "entityType": "software", "position": 0, "pros": ["60 GB on Individual, $5 a month billed yearly", "Custom domains on Individual, Duo and Family", "EU or USA data residency, passkeys"], "cons": ["No end-to-end encryption in its own apps", "No free plan; trial up to 30 days"], "bestFor": "People who want a roomy inbox on their own domain"},
     {"id": "proton-mail", "slug": "proton-mail", "name": "Proton Mail", "shortDesc": "Swiss encrypted email service from Proton.", "imageUrl": null, "entityType": "software", "position": 1, "pros": ["Zero-access encryption of the inbox", "End-to-end encryption between Proton users", "Free plan; Mail Plus from $3.99 a month billed yearly"], "cons": ["Mail Plus includes 15 GB", "Subject lines are not end-to-end encrypted"], "bestFor": "People who want encrypted email"},
   ],
   keyDifferences: [{"label": "End-to-end encryption", "entityAValue": "Not in Fastmail's own apps", "entityBValue": "Between Proton users", "winner": "tie"}, {"label": "One person, billed yearly", "entityAValue": "$5 a month, 60 GB", "entityBValue": "$3.99 a month, 15 GB", "winner": "tie"}, {"label": "Free plan", "entityAValue": "None; trial up to 30 days", "entityBValue": "Up to 1 GB", "winner": "tie"}],

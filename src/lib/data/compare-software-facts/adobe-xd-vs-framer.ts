@@ -166,7 +166,7 @@ export const ADOBE_XD_VS_FRAMER: Record<string, CompareContentOverride> = {
       "Can I export production-ready code from Adobe XD and Framer?":
         "Not in the way people often hope. Adobe XD shares design specs that show developers what to build. Framer publishes the finished site itself, and says that it offers no HTML export for hosting the site elsewhere. You can add your own React components to a Framer site.",
       "Which tool is better for design teams without development experience?":
-        "Both work without code. Framer is the better start today, because it is still being developed and gives you a finished website. Adobe XD gets no new features and is no longer sold on its own. Reviewers on G2 rate XD slightly higher for ease of use, and Framer higher for setup and administration.",
+        "Both work without code. Framer is the better start today, because it is still being developed and gives you a finished website. Adobe XD gets no new features and is no longer sold on its own. Reviewers on G2 rate XD slightly higher for ease of use, and Framer slightly higher for setup and higher for administration.",
       "What are the animation differences between Adobe XD and Framer?":
         "Adobe XD animates a prototype: auto-animate, drag gestures, voice and timed transitions show how screens should behave. In Framer the effects are part of the live website, such as elements that appear, or react when you tap, drag or hover over them.",
       "Can both tools handle design system management?":

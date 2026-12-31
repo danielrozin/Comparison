@@ -47,7 +47,7 @@ export const DROPBOX_VS_ONEDRIVE: Record<string, CompareContentOverride> = {
     checkedOn: "2026-12-31",
     replacesStoredSources: true,
     metaDescription:
-      "Dropbox or OneDrive? Prices, free storage, version history, sharing and Linux support compared, with the new 2 TB limit on Microsoft 365 Family.",
+      "Dropbox or OneDrive? Prices, free storage, version history, sharing and Linux support compared, with the new shared 2 TB on Microsoft 365 Family.",
     shortAnswer:
       "OneDrive is the better buy if you also use Word and Excel: Microsoft 365 Personal costs $99.99 a year for one person and includes 1 TB and the Office apps. Dropbox gives you more space for the money if you only need storage: Dropbox Plus has 2 TB for one person at $9.99 a month billed yearly ($119.88). Both keep earlier versions of files for 30 days on those plans. Dropbox also has a Linux app.",
     verdict:
@@ -196,7 +196,7 @@ export const DROPBOX_VS_ONEDRIVE: Record<string, CompareContentOverride> = {
       "Which has better file recovery and version history?":
         "They are equal on the plans for one person: Dropbox Basic and Plus and OneDrive all keep earlier versions for 30 days. Dropbox goes further on its team plans, with 180 days on Standard and 365 on Advanced. With a Microsoft 365 subscription, you can also set your whole OneDrive back to any point in the last 30 days.",
       "Is OneDrive good for Linux users?":
-        "Dropbox does: it has a desktop app for 64-bit Ubuntu 18.04 or later and Fedora 28 or later, and says that other versions of Linux aren't officially supported. Microsoft's list of systems for the OneDrive app has no Linux on it, so there you would use OneDrive in the browser.",
+        "Dropbox does: it has a desktop app for 64-bit Ubuntu 18.04 or later and Fedora 28 or later, and says that other versions of Linux aren't officially supported. Dropbox also says its Linux app is changing and may need extra software. Microsoft's list of systems for the OneDrive app has no Linux on it, so there you would use OneDrive in the browser.",
       "Which service is better for team collaboration?":
         "It depends on where your team works. If you write in Word and Excel, OneDrive comes with those apps, and several people can work on a file saved there at the same time. Dropbox offers this too, from its Standard plan, and working together in the desktop Office apps also needs a business license from Microsoft. Both let you choose who can edit and who can only view.",
     },

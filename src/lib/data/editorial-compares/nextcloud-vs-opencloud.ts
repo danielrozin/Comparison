@@ -22,7 +22,7 @@ const NC_REQUIREMENTS =
   "https://docs.nextcloud.com/server/latest/admin_manual/installation/system_requirements.html";
 const OC_REQUIREMENTS = "https://docs.opencloud.eu/docs/admin/getting-started/requirements/";
 const OC_FEATURES = "https://docs.opencloud.eu/docs/admin/features/";
-const OC_RADICALE = "https://docs.opencloud.eu/docs/admin/configuration/radicale-integration/";
+const OC_RADICALE = "https://docs.opencloud.eu/docs/admin/configuration/integrations/radicale-integration/";
 const OC_DOCKER = "https://docs.opencloud.eu/docs/admin/getting-started/container/docker/";
 const OC_COMPOSE = "https://docs.opencloud.eu/docs/admin/getting-started/container/docker-compose/";
 const NC_INSTALL = "https://nextcloud.com/install/";
@@ -102,7 +102,7 @@ Feature scope
 
 Both products document files, sync, and sharing.
 
-Nextcloud's README is the groupware list: files, contacts, calendars, Mail, Video Chat, and the app store. Nextcloud Office is described as private collaboration on documents, spreadsheets, presentations, and PDFs inside Nextcloud. It is based on Euro-Office, and Nextcloud offers Collabora Online as the other choice.
+Nextcloud's README is the groupware list: files, contacts, calendars, Mail, Video Chat, and the app store. Nextcloud Office is described as private collaboration on documents, spreadsheets, presentations, and PDFs inside Nextcloud. It is based on Euro-Office, and Nextcloud also offers Collabora Online and Thinkfree Office.
 
 OpenCloud's features documentation covers sync across devices, sharing with roles, expiration, and password protection, Spaces as team folders, and clients for Windows, Mac, Linux, Android, iOS, and the web. Files On-Demand is described for Windows desktop and for mobile clients. It says there is no system-side limit on the number or size of stored files, and that capacity depends on the server or storage you deploy. Administrators can set quotas. External sharing is described with password-protected links. Guests can sign in without an account or a password, with a single-use link sent by email that works for 30 minutes.
 
@@ -128,7 +128,7 @@ OpenCloud's Docker guide is for a local instance. It lists Linux, Mac, or Window
 
 A NAS can run either server when that NAS runs Docker and a Linux-style container. OpenCloud's requirements describe production as Linux, from a Raspberry Pi to a data center. Neither guide adds steps for one NAS brand.
 
-Desktop and phone clients are documented for both. Nextcloud's admin manual recommends Windows 10 or later, macOS Monterey (12.0) or later, and 64-bit Linux for the desktop client, and iOS 17.0 or later and Android 9.0 or later for the Files app. OpenCloud's requirements name Windows 10 (version 1809) or later, macOS 13 or later, and a list of Linux versions for the desktop client, and iOS 15.4 or later and Android 8.0 or later for the phone apps.
+Desktop and phone clients are documented for both. Nextcloud's admin manual recommends Windows 10 or later, macOS Monterey (12.0) or later, and 64-bit Linux for the desktop client, and iOS 17.0 or later and Android 9.0 or later for the Files app. OpenCloud's requirements name Windows 10 (version 1809) or later, macOS 13 or later, and a list of Linux versions for the desktop client, and iOS 15.4 or later and Android 8.0 or later for the phone apps. It calls the desktop versions provisional.
 
 Family use
 
@@ -194,7 +194,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       cons: [
         "Community documentation says the project is a fork of ownCloud Infinite Scale and is published under Apache 2.0 and AGPL-3.0",
         "Radicale guide says there is no OpenCloud UI for calendar and contacts",
-        "Calendar and contacts, and several other features, sit outside the professional and premium subscription",
+        "Calendar and contacts are not covered by the professional or premium subscription, and features such as virus scanning and Active Directory are supported only with one",
         "Minimum example is 512 MB RAM and 1 GHz for up to 10 users, and sizing still depends on load and apps such as Collabora",
       ],
       bestFor: "A Go file server for sync, sharing, and Spaces",
@@ -233,7 +233,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
     },
     {
       label: "Web office",
-      entityAValue: "Nextcloud Office, based on Euro-Office, or Collabora Online",
+      entityAValue: "Nextcloud Office, based on Euro-Office, Collabora Online or Thinkfree Office",
       entityBValue: "Collabora Online in the browser",
       winner: "tie",
     },
@@ -329,7 +329,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       SPEC,
       NEXTCLOUD,
       OPENCLOUD,
-      "Documents, spreadsheets, presentations, and PDFs in Nextcloud Office, based on Euro-Office. Collabora Online is the other choice",
+      "Documents, spreadsheets, presentations, and PDFs in Nextcloud Office, based on Euro-Office. Collabora Online and Thinkfree Office are other choices",
       "Collabora Online in the browser, including Microsoft Office and OpenDocument formats"
     ),
     textAttr(
@@ -503,7 +503,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       label: "Nextcloud Office",
       url: NC_OFFICE,
       description:
-        "Collaboration on documents, spreadsheets, presentations, and PDFs in Nextcloud. Based on Euro-Office, with Collabora Online as the other choice.",
+        "Collaboration on documents, spreadsheets, presentations, and PDFs in Nextcloud. Based on Euro-Office, with Collabora Online and Thinkfree Office as other choices.",
     },
     {
       type: "external",

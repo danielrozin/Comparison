@@ -60,6 +60,7 @@ const XD_PRICE =
 export const FIGMA_VS_SKETCH_VS_ADOBE_XD: Record<string, CompareContentOverride> = {
   "figma-vs-sketch-vs-adobe-xd": {
     checkedOn: "2026-12-31",
+    metaTitle: "Figma vs Sketch vs Adobe XD 2026: Which to Choose",
     replacesStoredSources: true,
     metaDescription:
       "Adobe XD gets no new features and isn't sold on its own any more. That leaves Figma and Sketch: compare price, teamwork, systems and offline use.",
