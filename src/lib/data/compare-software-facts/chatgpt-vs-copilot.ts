@@ -28,9 +28,8 @@ const COPILOT_WINDOWS =
   "https://support.microsoft.com/en-us/microsoft-365-copilot/access-microsoft-365-copilot-on-windows";
 const COPILOT_PHONE =
   "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-the-microsoft-365-copilot-mobile-app";
-const COPILOT_MODELS =
-  "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-anthropics-claude-opus-5-6-and-claude-sonnet-5-6-in-microsoft-co/4584239";
-const COPILOT_GPT = "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035";
+const COPILOT_MODELS = "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035";
+const COPILOT_ADMIN = "https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor";
 const GITHUB_COPILOT = "https://docs.github.com/en/copilot/get-started/plans";
 
 export const CHATGPT_VS_COPILOT: Record<string, CompareContentOverride> = {
@@ -155,7 +154,7 @@ export const CHATGPT_VS_COPILOT: Record<string, CompareContentOverride> = {
         "Native access to OneDrive, SharePoint, and Teams documents without uploading":
           "With the business add-on, it answers from work files, emails and chats you have access to",
         "Unified sign-on with Microsoft 365 accounts; admin controls for enterprise security":
-          "Companies sign in with their work accounts, and administrators decide which models are available",
+          "Companies sign in with their work accounts, and administrators can turn some AI models on or off",
         "Integrated into Outlook, Excel, Word, PowerPoint for in-app assistance":
           "Works inside Word, Excel, PowerPoint, Outlook and OneNote with a Microsoft 365 plan for individuals",
         "Standard Copilot uses less advanced model than ChatGPT's GPT-4o; o1 not available":
@@ -228,8 +227,8 @@ export const CHATGPT_VS_COPILOT: Record<string, CompareContentOverride> = {
       { claim: "Copilot: work and personal accounts, and creating Word, Excel and PowerPoint files", url: COPILOT_APP },
       { claim: "Copilot: installed on new Windows 11 PCs, and the Copilot key", url: COPILOT_WINDOWS },
       { claim: "Copilot: phone app, agents and plugins, and information from the web", url: COPILOT_PHONE },
-      { claim: "Copilot: models from several companies, and administrators' control", url: COPILOT_MODELS },
-      { claim: "Copilot: a Claude and a GPT model added in September 2026", url: COPILOT_GPT },
+      { claim: "Copilot: a choice of models from several companies, including Anthropic and OpenAI", url: COPILOT_MODELS },
+      { claim: "Copilot: administrators can turn Anthropic's models on or off, and they aren't offered everywhere", url: COPILOT_ADMIN },
       { claim: "GitHub Copilot: free plan, and Pro at $10 a month", url: GITHUB_COPILOT },
     ],
     retiredClaims: [
