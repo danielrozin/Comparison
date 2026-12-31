@@ -6,7 +6,7 @@ describe("Google Analytics 4 vs Plausible Analytics (ROO-224)", () => {
     const page = expectRoo224Page("ga4-vs-plausible-analytics", {
       category: "software",
       updatedAt: "2026-12-31T00:00:00Z",
-      related: [],
+      related: ["google-analytics-vs-microsoft-clarity"],
       sourceHosts: /^https:\/\/(support\.google\.com|plausible\.io)\//,
       facts: ["54 times smaller", "14 months", "AGPL", "30-day", "cookie"],
     });

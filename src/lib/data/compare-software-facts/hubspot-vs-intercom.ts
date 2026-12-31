@@ -24,7 +24,7 @@ const INTERCOM_HUBSPOT = "https://www.intercom.com/help/en/articles/2128216-hubs
 
 const HUBSPOT_ENTRY = "$20 per seat a month (Service Hub Starter, list price); free for up to 2 users";
 const INTERCOM_ENTRY = "$39 per seat a month (Essential), or $29 billed yearly";
-const HUBSPOT_AI = "Customer Agent answers customers and is paid for in HubSpot Credits, at $0.010 each beyond the ones in your plan";
+const HUBSPOT_AI = "Customer Agent answers customers and uses 50 HubSpot Credits per resolved conversation, or $0.50 once your plan's credits run out";
 const INTERCOM_AI = "Fin answers customers and costs from $0.99 per outcome, on top of the seats";
 
 export const HUBSPOT_VS_INTERCOM: Record<string, CompareContentOverride> = {
@@ -160,7 +160,7 @@ export const HUBSPOT_VS_INTERCOM: Record<string, CompareContentOverride> = {
       Intercom: {
         "Industry-leading real-time messaging and chat experience": "Chat, email and tickets in one shared inbox, on every plan",
         "AI-powered routing and automated resolution (Intercom Copilot)":
-          "Fin, its AI agent, is on every plan, and you don't pay when it can't answer, though a handoff you set up as part of a procedure is charged",
+          "Fin, its AI agent, is on every plan. You don't pay when it can't answer, but handoffs you build into its instructions are charged",
         "Strong customer engagement features with targeted in-app messaging":
           "Public help center on every plan",
         "Lower starting price point ($39/month vs $45)": "No minimum number of seats, and a 14-day trial without a card",
@@ -186,6 +186,7 @@ export const HUBSPOT_VS_INTERCOM: Record<string, CompareContentOverride> = {
     },
 
     sources: [
+      { claim: "HubSpot: Customer Agent uses 50 credits per resolved conversation", url: "https://legal.hubspot.com/hubspot-product-and-services-catalog" },
       { claim: "HubSpot Service Hub: Starter $20 list, Professional $90 or $100 plus $1,500, Enterprise from $150 plus $3,500; live chat on every plan; Customer Agent and credits", url: HUBSPOT_SERVICE },
       { claim: "HubSpot free plan: 2 users, 1,000 contacts, 2,000 emails a month, live chat, tickets", url: HUBSPOT_FREE },
       { claim: "HubSpot: the knowledge base needs Service Hub Professional or Enterprise", url: HUBSPOT_KB },

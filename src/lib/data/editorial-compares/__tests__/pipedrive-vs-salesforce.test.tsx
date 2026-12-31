@@ -149,9 +149,9 @@ describe("Pipedrive vs Salesforce", () => {
 
   it("dates today, never the future, and lists official sources", () => {
     expect(page().metadata.publishedAt).toBe(TODAY);
-    expect(page().metadata.updatedAt).toBe(TODAY);
-    expect(page().citationStats?.lastResearched).toBe("2026-12-09");
-    const now = Date.parse("2026-12-10T00:00:00Z");
+    expect(page().metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
+    expect(page().citationStats?.lastResearched).toBe("2026-12-31");
+    const now = Date.parse("2027-01-01T00:00:00Z");
     expect(Date.parse(page().metadata.updatedAt)).toBeLessThan(now);
     expect(readerText(page())).not.toMatch(/\b2027\b/);
     expect(page().citationStats?.dataPointCount).toBe(0);

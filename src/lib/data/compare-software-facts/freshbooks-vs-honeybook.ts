@@ -109,7 +109,7 @@ export const FRESHBOOKS_VS_HONEYBOOK: Record<string, CompareContentOverride> = {
       },
       "direct-accounting-integrations": {
         FreshBooks: { valueText: "$11 a month each, on any plan", valueNumber: null, winner: false },
-        HoneyBook: { valueText: "Up to 2 on Essentials, unlimited on Premium", valueNumber: null, winner: false },
+        HoneyBook: { valueText: "None on Starter, up to 2 on Essentials, unlimited on Premium", valueNumber: null, winner: false },
       },
       "mobile-app-for-client-interaction": {
         FreshBooks: { valueText: "Reports", winner: false },

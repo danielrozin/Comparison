@@ -138,8 +138,8 @@ const BUILT = buildEditorialComparison({
     textAttr("price-upper", "Upper plan", "Pricing", "kajabi", "teachable", "Pro: $399 a month billed annually, $499 billed monthly", "Growth: $139 a month billed annually, $189 billed monthly"),
     textAttr("platform-fee", "Platform fee on sales", "Fees", "kajabi", "teachable", "None on Kajabi Payments; 2% / 1% / 0.5% with an outside processor", "7.5% on Starter; 0% on Builder and Growth with Teachable Payments"),
     textAttr("card-fee", "US card processing", "Fees", "kajabi", "teachable", "2.9% / 2.8% / 2.7% + 30 cents by plan", "2.9% + 30 cents"),
-    textAttr("products", "Products", "Limits", "kajabi", "teachable", "5 / 50 / unlimited", "5 / 10 / 50"),
-    textAttr("admins", "Admins", "Limits", "kajabi", "teachable", "2 / 11 / 26", "1 / 1 / 5"),
+    textAttr("products", "Products", "Limits", "kajabi", "teachable", "5 on Basic, 50 on Growth, unlimited on Pro", "5 on Starter, 10 on Builder, 50 on Growth"),
+    textAttr("admins", "Admins", "Limits", "kajabi", "teachable", "2 on Basic, 11 on Growth, 26 on Pro", "1 on Starter and Builder, 5 on Growth"),
     textAttr("contacts", "Contacts or students", "Limits", "kajabi", "teachable", "2,500 / 25,000 / 100,000", "Unlimited students through Teachable checkout"),
   ],
   faqs: [

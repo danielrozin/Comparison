@@ -41,7 +41,7 @@ export const FRESHBOOKS_VS_QUICKBOOKS: Record<string, CompareContentOverride> = 
     metaDescription:
       "FreshBooks tracks hours on every plan. QuickBooks Online adds inventory, budgets and more users. Compare US prices, payroll, limits and phone apps.",
     shortAnswer:
-      "FreshBooks is the simpler pick for people who bill for their time: every plan tracks hours and puts them on invoices, from $23 a month. QuickBooks Online does more as you move up, with inventory, budgets and project profits, and its Simple Start plan is $38 a month for one user. Watch the limits: FreshBooks Lite stops at five billable clients, and each QuickBooks plan has a set number of users. These are regular US prices.",
+      "FreshBooks is the simpler pick for people who bill for their time: every plan tracks hours and puts them on invoices, from $23 a month. QuickBooks Online does more as you move up, with inventory, budgets and project profits, and its Simple Start plan is $38 a month for one user. If you work alone, it also has a free plan with two invoices a month, and Lite at $20. Watch the limits: FreshBooks Lite stops at five billable clients, and each QuickBooks plan has a set number of users. These are regular US prices.",
     verdict:
       "Choose FreshBooks if you are a freelancer or a small service business, and invoices and hours are most of your bookkeeping. Get Plus, at $43 a month, if your accountant needs access. Choose QuickBooks Online if you keep stock, want budgets or project profits, or your accountant already works in it. Payroll is a paid add-on with both.",
     quickAnswerWinnerName: null,

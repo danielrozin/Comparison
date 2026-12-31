@@ -31,7 +31,7 @@ const THINKIFIC_PAYMENTS = "https://support.thinkific.com/hc/en-us/articles/1500
 const THINKIFIC_GATEWAY = "https://support.thinkific.com/hc/en-us/articles/360030721393";
 
 const SHORT_ANSWER =
-  "Pick Teachable if you sell up to 10 products and want the lowest yearly bill: Builder is $69 a month billed annually with no transaction fee. Pick Thinkific if you need unlimited courses, more admins or a 30-day trial: Start is $82 a month billed annually with unlimited courses and 2 admins. Avoid Teachable Starter ($29 billed annually) once you sell more than about $533 a month, because its 7.5% fee then costs more than moving up to Builder. Prices as of December 2026.";
+  "Pick Teachable if you sell up to 10 products and want the lowest price with no fee on sales: Builder is $69 a month billed annually with no transaction fee. Pick Thinkific if you need unlimited courses, more admins or a 30-day trial: Start is $82 a month billed annually with unlimited courses and 2 admins. Avoid Teachable Starter ($29 billed annually) once you sell more than about $533 a month, because its 7.5% fee then costs more than moving up to Builder. Prices as of December 2026.";
 
 const PRICE_TABLE = [
   "| Plan level | Teachable | Thinkific |",
@@ -83,7 +83,7 @@ Thinkific charges an extra gateway fee only if you connect an outside processor 
 
 ## Products, admins and students
 
-Teachable counts products: 5 on Starter, 10 on Builder, 50 on Growth. Thinkific does not cap courses on any plan and allows 10,000 current students on Start, Grow and Expand. Admin seats run 1, 1 and 5 on Teachable against 2, 6 and 15 on Thinkific.
+Teachable counts products: 5 on Starter, 10 on Builder, 50 on Growth. Thinkific does not cap courses on any plan and allows up to 10,000 current students on Start, Grow and Expand. Admin seats run 1, 1 and 5 on Teachable against 2, 6 and 15 on Thinkific.
 
 ## Marketing and community
 
@@ -161,8 +161,8 @@ const BUILT = buildEditorialComparison({
     textAttr("price-upper", "Upper plan", "Pricing", "teachable", "thinkific", "Growth: $139 a month billed annually, $189 billed monthly", "Expand: $374 a month billed annually, $499 billed monthly"),
     textAttr("platform-fee", "Platform fee on sales", "Fees", "teachable", "thinkific", "7.5% on Starter, 0% on Builder and Growth with Teachable Payments", "None on Thinkific Payments; 2.0% / 1.0% / 0.5% with an outside processor"),
     textAttr("card-fee", "US card processing", "Fees", "teachable", "thinkific", "2.9% + 30 cents", "2.9% + $0.30"),
-    textAttr("products", "Courses or products", "Limits", "teachable", "thinkific", "5 / 10 / 50", "Unlimited"),
-    textAttr("admins", "Admins", "Limits", "teachable", "thinkific", "1 / 1 / 5", "2 / 6 / 15"),
+    textAttr("products", "Courses or products", "Limits", "teachable", "thinkific", "5 on Starter, 10 on Builder, 50 on Growth", "Unlimited"),
+    textAttr("admins", "Admins", "Limits", "teachable", "thinkific", "1 on Starter and Builder, 5 on Growth", "2 on Start, 6 on Grow, 15 on Expand"),
     textAttr("trial", "Trial", "Pricing", "teachable", "thinkific", "7 days, 30-day money-back guarantee", "30 days"),
   ],
   faqs: [
@@ -189,7 +189,7 @@ const BUILT = buildEditorialComparison({
     {
       question: "How many courses can I sell on Teachable and Thinkific?",
       answer:
-        "Teachable allows 5 products on Starter, 10 on Builder and 50 on Growth. Thinkific allows unlimited courses on every plan, with 10,000 current students on Start, Grow and Expand.",
+        "Teachable allows 5 products on Starter, 10 on Builder and 50 on Growth. Thinkific allows unlimited courses on every plan, and up to 10,000 current students on Start, Grow and Expand.",
     },
     {
       question: "When should I move from Teachable Starter to Builder?",

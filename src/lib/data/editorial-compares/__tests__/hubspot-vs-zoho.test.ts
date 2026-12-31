@@ -12,7 +12,7 @@ const QUESTION = "HubSpot vs Zoho CRM";
 
 const SOURCES = [
   "https://www.hubspot.com/pricing/sales",
-  "https://www.hubspot.com/pricing",
+  "https://www.hubspot.com/pricing/suite",
   "https://www.zoho.com/crm/zohocrm-pricing.html",
 ];
 

@@ -32,7 +32,7 @@ export const SALESFORCE_VS_ZOHO: Record<string, CompareContentOverride> = {
     shortAnswer:
       "Zoho CRM costs less per person: Standard is $14 and Professional $23 per user a month billed yearly, and it is free for up to 3 users. Salesforce starts free for 2 users, then Starter Suite is $25 per user a month and Pro Suite $100 billed yearly, with larger editions from $195 to $550. Zoho CRM suits small and mid-sized sales teams that watch the price. Salesforce suits companies that expect to need its larger editions and add-ons.",
     verdict:
-      "Choose Zoho CRM if price per person matters most, or if you may later want Zoho's other business apps, which Zoho One sells as one bundle. Choose Salesforce if you want sales, service and email marketing in one small suite, or if you expect to grow into Core, Advanced or Max, which add more forecasting, AI agents and security tools. Both have a free plan, so try your own sales process in each first.",
+      "Choose Zoho CRM if price per person matters most, or if you may later want Zoho's other business apps, which Zoho One sells as one bundle. Choose Salesforce if you want sales, service and email marketing in one small suite, or if you expect to grow into its larger editions: AI agents can be added from Core, and security tools come with Advanced and Max. Both have a free plan, so try your own sales process in each first.",
     quickAnswerTldr:
       "Zoho CRM is the better pick on price: $14 to $52 per user a month billed yearly, against $25 to $550 for Salesforce. Salesforce is the better pick if you expect to need its larger editions, with AI agents, more security tools and more storage per person.",
     quickAnswerKeyFact:
@@ -68,7 +68,7 @@ export const SALESFORCE_VS_ZOHO: Record<string, CompareContentOverride> = {
         winner: "tie",
       },
       "AI Copilot Capability": {
-        label: "AI Features",
+        label: "AI Included in the Price",
         entityAValue: "Agentforce for Sales is included in Max and can be added from Core",
         entityBValue: "Zia grows with the edition: scores from Professional, churn prediction from Enterprise",
         winner: "b",
@@ -84,7 +84,7 @@ export const SALESFORCE_VS_ZOHO: Record<string, CompareContentOverride> = {
     attributeNames: {
       "entry-level-pricing-per-user-month-": "Price per user a month",
       "api-rate-limits-standard-plan-": "API calls per 24 hours",
-      "ai-copilot-accessibility": "AI features by plan",
+      "ai-copilot-accessibility": "AI included in the price",
       "data-storage-standard-plan-": "Data storage",
     },
     attributeUnits: {
@@ -187,7 +187,7 @@ export const SALESFORCE_VS_ZOHO: Record<string, CompareContentOverride> = {
       "Which CRM is cheaper for a 50-person company?":
         "Zoho CRM. At list prices on yearly billing, 50 people pay $1,150 a month on Zoho CRM Professional ($23 each) or $2,000 on Enterprise ($40 each). On Salesforce they pay $1,250 a month on Starter Suite ($25 each), $5,000 on Pro Suite ($100 each) or $9,750 on Core ($195 each). Tax, add-ons and any help you hire to set it up come on top.",
       "Can Zoho handle the same complexity as Salesforce?":
-        "For many sales teams, yes, but look at the edition. Zoho CRM Enterprise ($40 per user a month billed yearly) adds a sandbox for testing changes, up to 200 custom modules and more approval processes. Salesforce has more above that level: Core, Advanced and Max add AI agents, security tools and more storage per person, at $195 to $550 per user a month billed yearly.",
+        "For many sales teams, yes, but look at the edition. Zoho CRM Enterprise ($40 per user a month billed yearly) adds a sandbox for testing changes, up to 200 custom modules and more approval processes. Salesforce has more above that level, at $195 to $550 per user a month billed yearly: AI agents can be added from Core and are included in Max, and Advanced and Max add security tools and more storage per user.",
       "How do the AI features compare?":
         "Zoho's AI is called Zia, and what it does depends on the edition: it fills in missing data from Standard, scores leads and deals from Professional, and predicts which customers may leave from Enterprise. Salesforce's Starter Suite uses AI to sync emails, events and contacts. Its AI agents, called Agentforce, can be added from Core and are included in Max.",
       "Which has better integration capabilities?": 
@@ -208,7 +208,7 @@ export const SALESFORCE_VS_ZOHO: Record<string, CompareContentOverride> = {
         claim: "Zoho CRM: free for 3 users; what Standard, Professional and Enterprise add; no contract; Zoho One with 50+ apps",
         url: ZOHO_PRICING,
       },
-      { claim: "Zoho CRM: 15-day free trial with no credit card; Enterprise $40 per user a month; 45+ Zoho apps", url: ZOHO_COMPARE },
+      { claim: "Zoho CRM: 15-day free trial with no credit card; Enterprise $40 per user a month", url: ZOHO_COMPARE },
       { claim: "Zoho CRM: records, storage, custom modules and Zia features by edition", url: ZOHO_FEATURES },
       { claim: "Zoho CRM: API credits per 24 hours by edition", url: ZOHO_API },
       { claim: "Zoho CRM: accessibility controls and WCAG 2.2 AA statement", url: ZOHO_ACCESSIBILITY },

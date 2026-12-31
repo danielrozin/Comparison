@@ -80,7 +80,7 @@ export const FRESHBOOKS_VS_WAVE: Record<string, CompareContentOverride> = {
       },
       "Customer Support": {
         entityAValue: "Phone or email in office hours, plus a chatbot at any hour",
-        entityBValue: "Chat and email on weekdays, with Pro or another paid add-on",
+        entityBValue: "Chat and email on weekdays, with Pro or a paid add-on",
         winner: "a",
       },
       "Multi-Currency Support": {

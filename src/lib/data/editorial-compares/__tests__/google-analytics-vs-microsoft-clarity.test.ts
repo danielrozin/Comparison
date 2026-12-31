@@ -6,7 +6,7 @@ describe("Google Analytics vs Microsoft Clarity (ROO-224)", () => {
     const page = expectRoo224Page("google-analytics-vs-microsoft-clarity", {
       category: "software",
       updatedAt: "2026-12-31T00:00:00Z",
-      related: [],
+      related: ["ga4-vs-plausible-analytics"],
       sourceHosts: /^https:\/\/(support\.google\.com|clarity\.microsoft\.com|learn\.microsoft\.com)\//,
       facts: ["30 days", "14 months", "Free forever", "heatmaps", "No sampling"],
     });

@@ -107,12 +107,12 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
       "starting-monthly-price": {
         Klaviyo: {
           valueText: "Email from $20 a month at 500 active profiles; texts billed per message",
-          valueNumber: 20,
+          valueNumber: null,
           winner: false,
         },
         Postscript: {
           valueText: "Starter: no monthly fee, but at least $49 a month in messages. Growth: $100 a month plus messages",
-          valueNumber: 49,
+          valueNumber: null,
           winner: false,
         },
       },

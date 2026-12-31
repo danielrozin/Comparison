@@ -833,7 +833,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   },
   "teachable-vs-thinkific": {
     summary:
-      "Teachable leads you through a new course step by step, so the first one is easier to start. Thinkific puts more tools in its left menu and helps with a checklist and a longer trial. With both, students get an app and you do the building in a web browser.",
+      "Teachable leads you through a new course step by step, so there is less to decide at the start. Thinkific puts more tools in its left menu and helps with a checklist and a longer trial. With both, students get an app and you do the building in a web browser.",
     reviewers: {
       text: "Reviewers on G2 rate Thinkific higher than Teachable for ease of use, setup and administration (December 2026).",
       source: { name: "G2: Teachable vs Thinkific", url: "https://www.g2.com/compare/teachable-vs-thinkific" },

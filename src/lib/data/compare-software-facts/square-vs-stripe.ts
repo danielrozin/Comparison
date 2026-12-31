@@ -158,7 +158,7 @@ export const SQUARE_VS_STRIPE: Record<string, CompareContentOverride> = {
         "All-in-one solution with inventory management, staff scheduling, and customer database":
           "Items, stock, booking and invoices on the Free plan; staff scheduling from Plus",
         "No transaction fees on keyed-in or manual card entries (saves 0.5-1.0% vs Stripe)":
-          "Kitchen, retail, bookings and service modes in one till app",
+          "Restaurant, retail, bookings and service modes in one till app",
         "Higher online payment fees (2.6% + $0.30 vs Stripe's 2.2% + $0.30)":
           "Online fee of 3.3% + 30¢ on the Free plan; typed-in cards cost 3.5% + 15¢ on every plan",
         "Monthly subscription plans ($0-$299/month) add fixed costs for larger merchants":
@@ -180,6 +180,8 @@ export const SQUARE_VS_STRIPE: Record<string, CompareContentOverride> = {
     },
 
     expertAnalysisReplacements: {
+      "Square (now part of Block, Inc.) and Stripe are the two most recognizable names in modern payments infrastructure, but they have evolved to serve different primary audiences: Square is built for physical and omnichannel merchants who need POS hardware plus software; Stripe is built for developers and online businesses who need API-first payment infrastructure.":
+        "Square, part of Block, Inc., and Stripe both take card payments, but for different sellers. Square is made for shops and service businesses that want a till. Stripe is made for online businesses and developers.",
       "By 2026, both have expanded significantly beyond their original core, creating meaningful overlap — but their DNA remains distinct.":
         "The two now overlap: Square also sells online, and Stripe also sells card readers.",
       "Square: Founded 2009 by Jack Dorsey and Jim McKelvey, Square's original insight was the hardware dongle that turned an iPhone into a card reader. The 2026 Square ecosystem is far broader: Square Terminal ($299, countertop POS), Square Register ($799, full touchscreen POS), Square for Restaurants, Square for Retail, Square Appointments, Square Online (website builder with integrated payments), and Square Payroll. Square's flat 2.6% + $0.10 per swipe pricing (for card-present transactions) is predictable for small businesses but not the cheapest option at scale. Square's key advantages: no monthly fee, rapid merchant onboarding (accepting payments in 30 minutes), free basic POS software, and a tightly integrated ecosystem where hardware, software, payments, and business management tools share the same data layer. Square's weakness: international availability is limited (US, Canada, Japan, Australia, UK, Ireland, France, Spain), and API customization depth is significantly shallower than Stripe for complex use cases.":

@@ -26,7 +26,7 @@ const SUBSTACK_STRIPE = "https://support.substack.com/hc/en-us/articles/34520598
 const SUBSTACK_PAID = "https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost";
 
 const SHORT_ANSWER =
-  "Pick Substack if you are starting out or your newsletter is free: publishing costs nothing at any list size, and Substack only takes 10% once readers pay. Pick beehiiv once paid subscriptions earn more than a few hundred dollars a month: beehiiv takes 0% of paid revenue, and its Lite plan is $49 a month billed yearly at 1,000 subscribers. At $1,000 a month in paid revenue, Substack's 10% is $1,200 a year against $588 a year for beehiiv Lite at that tier. Prices as of December 2026.";
+  "Pick Substack if you are starting out or your newsletter is free: publishing costs nothing at any list size, and Substack only takes 10% once readers pay. Pick beehiiv once paid subscriptions earn more than about $490 a month: beehiiv takes 0% of paid revenue, and its Lite plan is $49 a month billed yearly at 1,000 subscribers. At $1,000 a month in paid revenue, Substack's 10% is $1,200 a year against $588 a year for beehiiv Lite at that tier. Prices as of December 2026.";
 
 const COST_TABLE = [
   "| Paid revenue per month | Substack (10% fee) | beehiiv Lite, 1,000-subscriber price |",
@@ -74,10 +74,10 @@ beehiiv charges a monthly plan fee instead. Its Free plan covers up to 2,500 sub
 ## Who should pick which
 
 - **Pick Substack if** your newsletter is free, you are testing an idea, or paid revenue is under about $490 a month.
-- **Pick beehiiv Free if** you want your own branded site and newsletter tools for up to 2,500 readers without paid subscriptions.
+- **Pick beehiiv Free if** you want your own website and newsletter tools for up to 2,500 readers without paid subscriptions.
 - **Pick beehiiv Lite if** paid subscriptions bring in more than about $490 a month, or you want ad revenue and automations.
 
-For self-hosted publishing with no platform fee, see [Ghost vs Substack](/compare/ghost-vs-substack). For email marketing beyond a newsletter, see [Kit vs Mailchimp](/compare/mailchimp-vs-convertkit). For all four side by side, read [what a newsletter platform costs at your size](/blog/newsletter-platform-costs-beehiiv-substack-ghost-kit).`;
+For another platform that takes 0% of paid revenue, see [Ghost vs Substack](/compare/ghost-vs-substack). For email marketing beyond a newsletter, see [Kit vs Mailchimp](/compare/mailchimp-vs-convertkit). For all four side by side, read [what a newsletter platform costs at your size](/blog/newsletter-platform-costs-beehiiv-substack-ghost-kit).`;
 
 const BUILT = buildEditorialComparison({
   slug: "beehiiv-vs-substack",

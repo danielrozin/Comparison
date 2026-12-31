@@ -65,7 +65,7 @@ export const BREVO_VS_OMNISEND: Record<string, CompareContentOverride> = {
       "Shopify Integration Depth": {
         label: "Shopify Connection",
         entityAValue: "Brevo PushOwl app: customers, products, orders and what visitors view",
-        entityBValue: "Omnisend app: customers, products and carts, with orders in minutes when tracked, otherwise hourly",
+        entityBValue: "Omnisend app: customers, products, carts and orders; new orders show up within minutes to an hour",
         winner: "tie",
       },
       "Marketing Automation Workflows": {
@@ -181,7 +181,7 @@ export const BREVO_VS_OMNISEND: Record<string, CompareContentOverride> = {
       "Can I use Brevo or Omnisend without paying anything?":
         "Yes, both. Brevo's free plan sends up to 300 emails a day, stores up to 100,000 contacts and is for one user. Omnisend's sends 500 emails a month to at most 250 contacts, with landing pages, ready-made store automations and 24/7 support. Building your own takes a paid plan. Brevo's is larger, and Omnisend's has more in it for a store.",
       "Which platform is better for Shopify stores?":
-        "Omnisend is the more direct fit, because the whole tool is made for stores: cart, browsing and after-purchase messages come ready-made, and orders arrive within minutes when tracked, otherwise hourly. Brevo covers the same ground with its Brevo PushOwl app, which brings in customers, products and orders, and it costs less for the same list.",
+        "Omnisend is the more direct fit, because the whole tool is made for stores: cart, browsing and after-purchase messages come ready-made, and new orders show up within minutes to an hour. Brevo covers the same ground with its Brevo PushOwl app, which brings in customers, products and orders, and it costs less for the same list.",
       "What's the difference in SMS capabilities?":
         "Brevo lets you send text campaigns on every plan, with credits sold apart, and picture messages if you are in the US and register a toll-free number. Omnisend sells texts to new customers only with Pro, from $59 a month, plus credits. US texts there cost $0.009 each or less. Its picture messages reach the US and Canada.",
       "Which platform has better automation features?":

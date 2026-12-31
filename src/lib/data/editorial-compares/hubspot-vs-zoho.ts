@@ -28,7 +28,7 @@ const HUBSPOT_PRICING = "https://www.hubspot.com/pricing/sales";
 const HUBSPOT_ALL_PRICING = "https://www.hubspot.com/pricing/suite";
 const ZOHO_PRICING = "https://www.zoho.com/crm/zohocrm-pricing.html";
 
-const SHORT_ANSWER = `Choose Zoho CRM if price per seat decides it: Zoho CRM Professional is $23 per user per month billed annually, against $90 per seat for HubSpot Sales Hub Professional plus a one-time $1,500 onboarding fee, as of December 2026. Choose HubSpot if you want sales, marketing and service on one platform and value its free plan for up to 2 users; Zoho's free edition covers up to 3 users.`;
+const SHORT_ANSWER = `Choose Zoho CRM if price per seat decides it: Zoho CRM Professional is $23 per user per month billed annually, against $90 per seat for HubSpot Sales Hub Professional plus a one-time $1,500 onboarding fee, as of December 2026. Choose HubSpot if you want sales, marketing and service on one platform. Both have a free plan: HubSpot's is for up to 2 users, and Zoho's for up to 3 users.`;
 
 const PRICE_TABLE = [
   "| Tier | HubSpot Sales Hub | Zoho CRM |",
@@ -63,7 +63,7 @@ Key takeaways.
 - HubSpot Professional and Enterprise each carry a required one-time onboarding fee ($1,500 and $3,500). Zoho's pricing lists no onboarding fee.
 - Both have a free tier: HubSpot for up to 2 users, Zoho for up to 3 users.
 - HubSpot also sells marketing, sales and service together as its Customer Platform. Paid annually, that bundle starts at $1,300 a month for Professional with 6 seats, and $4,700 for Enterprise with 8 seats.
-- Prices are from each vendor's US pricing, read on 9 December 2026, and HubSpot's again on 31 December. Check the current rates before you choose.
+- Prices are from each vendor's US pricing, read again on 31 December 2026, except Zoho's Ultimate price, which was read on 9 December. Check the current rates before you choose.
 
 ## Prices side by side
 
@@ -159,7 +159,7 @@ const FAQS = [
 
 const VERDICT = `Choose Zoho CRM if you want the lower per-seat price: its Professional edition is $23 per user per month billed annually, against $90 per seat plus a $1,500 onboarding fee for HubSpot Sales Hub Professional. Choose HubSpot if you want sales, marketing and service on one platform and accept its higher seat prices and onboarding fees.
 
-HubSpot Sales Hub Enterprise starts at $150 per seat, plus a $3,500 onboarding fee. Prices are from each vendor's US pricing, read on 9 December 2026; HubSpot's were read again on 31 December 2026.`;
+HubSpot Sales Hub Enterprise starts at $150 per seat, plus a $3,500 onboarding fee. Prices are from each vendor's US pricing, read again on 31 December 2026, except Zoho's Ultimate price, which was read on 9 December.`;
 
 const BUILT = buildEditorialComparison({
   slug: "hubspot-vs-zoho",
@@ -284,15 +284,6 @@ const BUILT = buildEditorialComparison({
       "Required one-time: $1,500 (Professional), $3,500 (Enterprise)",
       "None listed",
     ),
-    textAttr(
-      "ai-credits",
-      "AI credits",
-      "Features",
-      HUBSPOT,
-      ZOHO,
-      "HubSpot Credits: 500 (Starter), 3,000 (Professional), 5,000 (Enterprise) per month; extra at $0.010 each",
-      "Not compared here",
-    ),
   ],
   faqs: FAQS,
   relatedComparisons: [
@@ -318,7 +309,7 @@ const BUILT = buildEditorialComparison({
     sources: [
       { name: "HubSpot: Sales Hub pricing (31 December 2026)", url: HUBSPOT_PRICING },
       { name: "HubSpot: Customer Platform pricing (31 December 2026)", url: HUBSPOT_ALL_PRICING },
-      { name: "Zoho: Zoho CRM pricing and editions (9 December 2026)", url: ZOHO_PRICING },
+      { name: "Zoho: Zoho CRM pricing and editions (31 December 2026)", url: ZOHO_PRICING },
     ],
   },
   resources: [

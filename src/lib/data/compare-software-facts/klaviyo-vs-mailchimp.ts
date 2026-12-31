@@ -37,7 +37,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
     shortAnswer:
       "Klaviyo is built around online stores: it shows which sales came from which message, and it predicts what customers will spend. Mailchimp is a general email tool for small businesses. Both have a free plan for up to 250 contacts and 500 emails a month. At 500 contacts, Klaviyo starts at $20 a month. Mailchimp starts at $13 a month for Essentials or $20 for Standard.",
     verdict:
-      "Choose Klaviyo if you run an online store and want your messages driven by what customers buy, with sales credited to each channel. Choose Mailchimp if you don't sell online, or want the lower price of its Essentials plan and a general tool for emails, landing pages and social posts. Text messages cost extra on both.",
+      "Choose Klaviyo if you run an online store and want your messages driven by what customers buy, with sales credited to each channel. Choose Mailchimp if you don't sell online, or want the lower price of its Essentials plan and a general tool for emails, landing pages and social posts. Text messages are paid for separately on both, though every Klaviyo plan includes $5 of them a month.",
     quickAnswerTldr:
       "Klaviyo suits online stores that want messages tied to sales. Mailchimp suits small businesses of any kind, and costs less on its Essentials plan.",
     quickAnswerKeyFact:
@@ -109,7 +109,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
       },
       "sms-marketing-availability": {
         Klaviyo: {
-          valueText: "Billed per message, from $0.011 in the US with carrier fees; $5 of messages a month on every plan",
+          valueText: "Billed per message, from $0.011 in the US, carrier fees included; $5 of messages a month on every plan",
           winner: true,
         },
         Mailchimp: { valueText: "Add-on to paid plans, from $20 a month; unused credits expire each month", winner: false },
@@ -188,7 +188,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
       "Which platform integrates better with Shopify?":
         "Both connect to Shopify. Klaviyo's setup starts with your store, syncs profiles in both directions and shows credited sales on its home page. Mailchimp syncs your Shopify segments and discount codes, can send abandoned cart reminders on paid plans, and shows campaign revenue in your Shopify dashboard.",
       "Can I send SMS messages with both platforms?":
-        "Yes. Klaviyo bills texts per message, from $0.011 in the US with a toll-free number, carrier fees included, and every plan includes $5 of messages a month. Mailchimp sells texts as an add-on to its paid plans, from $20 a month for credits that expire at the end of each month. Picture messages need Standard or Premium.",
+        "Yes. Klaviyo bills texts per message, from $0.011 in the US with a toll-free number, carrier fees included, and every plan includes $5 of messages a month. Mailchimp sells texts as an add-on to its paid plans, from $20 a month for credits that expire at the end of each month. On Mailchimp, picture messages need the Standard or Premium plan.",
       "Which platform is better for nonprofits?":
         "Mailchimp states a 15% discount for nonprofits and charities. We found no nonprofit discount on Klaviyo's pricing page. Both have a free plan for up to 250 contacts. Klaviyo makes more sense for a nonprofit that runs an online store.",
     },

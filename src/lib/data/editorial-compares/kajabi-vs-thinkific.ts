@@ -48,7 +48,7 @@ Key takeaways
 
 - Thinkific Start costs $61 a month less than Kajabi Basic on annual billing ($82 against $143).
 - Thinkific allows unlimited courses on every plan; Kajabi allows 5 products on Basic and 50 on Growth.
-- Kajabi caps contacts at 2,500, 25,000 and 100,000 by plan; Thinkific allows 10,000 current students on Start, Grow and Expand.
+- Kajabi caps contacts at 2,500, 25,000 and 100,000 by plan; Thinkific allows up to 10,000 current students on Start, Grow and Expand.
 - Both waive their extra processor fee on their own checkout, and both charge 2%, 1% or 0.5% by plan if you use an outside processor instead.
 - At the top end the monthly prices meet: Kajabi Pro and Thinkific Expand are both $499 billed monthly.
 
@@ -138,8 +138,8 @@ const BUILT = buildEditorialComparison({
     textAttr("outside-fee", "Fee with an outside processor", "Fees", "kajabi", "thinkific", "2% / 1% / 0.5% (not PayPal)", "2.0% / 1.0% / 0.5%; PayPal from Grow"),
     textAttr("card-fee", "US card processing on own checkout", "Fees", "kajabi", "thinkific", "2.9% / 2.8% / 2.7% + 30 cents", "2.9% + $0.30"),
     textAttr("products", "Courses or products", "Limits", "kajabi", "thinkific", "5 / 50 / unlimited", "Unlimited"),
-    textAttr("audience", "Audience limit", "Limits", "kajabi", "thinkific", "2,500 / 25,000 / 100,000 contacts", "10,000 current students"),
-    textAttr("admins", "Admins", "Limits", "kajabi", "thinkific", "2 / 11 / 26", "2 / 6 / 15"),
+    textAttr("audience", "Audience limit", "Limits", "kajabi", "thinkific", "2,500 contacts on Basic, 25,000 on Growth, 100,000 on Pro", "Up to 10,000 current students"),
+    textAttr("admins", "Admins", "Limits", "kajabi", "thinkific", "2 on Basic, 11 on Growth, 26 on Pro", "2 on Start, 6 on Grow, 15 on Expand"),
   ],
   faqs: [
     {
@@ -150,7 +150,7 @@ const BUILT = buildEditorialComparison({
     {
       question: "Does Thinkific limit the number of courses?",
       answer:
-        "No. Thinkific allows unlimited courses on Start, Grow and Expand, with 10,000 current students. Kajabi allows 5 products on Basic, 50 on Growth and unlimited on Pro.",
+        "No. Thinkific allows unlimited courses on Start, Grow and Expand, and up to 10,000 current students. Kajabi allows 5 products on Basic, 50 on Growth and unlimited on Pro.",
     },
     {
       question: "Which has better email marketing, Kajabi or Thinkific?",
