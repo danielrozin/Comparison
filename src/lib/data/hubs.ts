@@ -839,7 +839,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "Compare email marketing tools on free plans, yearly cost at 500 contacts and automations: Mailchimp, Hostinger Reach and Kit, with December 2026 prices.",
     h1: "Email Marketing Comparison Hub (2026)",
     intro:
-      "Email marketing tools charge by the size of your list, so start with how many contacts you have. Up to 250, Mailchimp's free plan covers you with 500 sends a month. At 500, Hostinger Reach costs $29.88 for the first year and Mailchimp Essentials $156. If you write a newsletter, Kit is free up to 10,000 subscribers. Prices are US list prices from December 2026, before tax.",
+      "Email marketing tools charge by the size of your list, so start with how many contacts you have. Up to 250, Mailchimp's free plan covers you with 500 sends a month. At 500, Hostinger Reach costs $20.92 for the first year and Mailchimp Essentials $156. If you write a newsletter, Kit is free up to 10,000 subscribers. Prices are US list prices from December 2026, before tax.",
     comparisonSlugs: ["hostinger-reach-vs-mailchimp", "mailchimp-vs-convertkit"],
     faqs: [
       {
@@ -848,7 +848,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       },
       {
         q: "What is the cheapest email marketing tool for a small list?",
-        a: "For 500 contacts with automations, Hostinger Reach Grow at $29.88 for the first year. If you don't need automations, Kit's free plan costs nothing.",
+        a: "For 500 contacts with automations, Hostinger Reach Grow at $20.92 for the first year, then $29.88 a year. If you don't need automations, Kit's free plan costs nothing.",
       },
       {
         q: "Is Mailchimp still worth it?",

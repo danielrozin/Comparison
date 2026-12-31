@@ -10,7 +10,7 @@
  *   fees) and faq.substack.com (free to publish free content)
  * - ghost.org/pricing (Starter $18, Publisher $29, Business $199 a month billed yearly from
  *   1,000 members; Starter has no paid subscriptions; 0% fee)
- * - kit.com/plans (Free up to 10,000 subscribers; Creator $33 a month or $390 a year at 1,000;
+ * - kit.com/plans (Free up to 10,000 subscribers; Creator $39 a month or $390 a year at 1,000;
  *   3.5% + 30c per sale including card processing, of which Kit says it keeps 0.6%)
  * Yearly totals are our arithmetic and leave out card processing, except where noted for Kit.
  * No affiliate links.
@@ -94,7 +94,7 @@ For the head-to-head detail, see [beehiiv vs Substack](/compare/beehiiv-vs-subst
 - **Substack:** zero setup cost and zero monthly fee. You pay only when readers pay. Best for a free newsletter or a writer testing paid posts. ([Substack's fee terms](${SUBSTACK_STRIPE}))
 - **beehiiv:** a free plan up to 2,500 subscribers, then Lite at $49 a month billed yearly with paid subscriptions, ad monetization and automations, and 3 publications. Best for a newsletter that will earn from both subscriptions and ads. ([beehiiv pricing](${BEEHIIV_PRICING}))
 - **Ghost(Pro):** a branded site on your own domain, free on every plan. Publisher at $29 a month billed yearly adds paid subscriptions at a 0% fee, 3 staff users and 3 newsletters. Best for a publication that wants a full website. ([Ghost pricing](${GHOST_PRICING}))
-- **Kit:** an email-first platform. Free covers up to 10,000 subscribers with no sending limit, paid newsletters and digital product sales. Creator, at $33 a month or $390 a year at 1,000 subscribers, adds unlimited automations, sequences and branding removal. Best for creators who also sell products. ([Kit plans](${KIT_PLANS}))
+- **Kit:** an email-first platform. Free covers up to 10,000 subscribers with no sending limit, paid newsletters and digital product sales. Creator, at $39 a month or $390 a year at 1,000 subscribers, adds unlimited automations, sequences and branding removal. Best for creators who also sell products. ([Kit plans](${KIT_PLANS}))
 
 ## How to choose
 

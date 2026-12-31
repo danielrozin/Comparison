@@ -9,7 +9,8 @@ import type { EditorialComparison } from "./types";
  *   community and affiliate program; Growth $189 / $139, 0% fee, 50 products, 5 admins;
  *   Custom via sales. 7-day free trial, 30-day money-back guarantee, no free plan.
  *   Teachable Payments US card 2.9% + 30 cents, international card 3.9% + 30 cents.
- *   Built-in email marketing, quizzes and certificates on all plans; community from Builder.
+ *   Built-in email marketing and quizzes on all plans; community from Builder; course
+ *   certificates on the Growth plan card (read again 31 December 2026).
  * - thinkific.com/pricing and /pricing/comparison: Start $109 / $82, Grow $219 / $164,
  *   Expand $499 / $374; unlimited courses; admins 2 / 6 / 15; 10,000 current students;
  *   communities 1 / 3 / 10; 30-day free trial, no free plan; Start keeps Thinkific branding;
@@ -61,7 +62,7 @@ Key takeaways
 - Teachable Builder ($69 a month billed annually) is the cheapest plan here with no platform fee on sales, but it caps you at 10 products and 1 admin.
 - Thinkific gives unlimited courses on every plan, starting with Start at $82 a month billed annually, and 2 admins on that plan.
 - Teachable Starter charges a 7.5% transaction fee on top of card processing; Teachable Builder and Growth charge 0%.
-- Thinkific waives its third-party gateway fee when you use Thinkific Payments. With Stripe or PayPal it adds 2.0% on Start, 1.0% on Grow and 0.5% on Expand.
+- Thinkific waives its third-party gateway fee when you use Thinkific Payments. With an outside processor such as Stripe it adds 2.0% on Start, 1.0% on Grow and 0.5% on Expand. PayPal is available from Grow.
 - Thinkific's free trial runs 30 days; Teachable's runs 7 days and comes with a 30-day money-back guarantee.
 
 ## Prices side by side
@@ -78,7 +79,7 @@ Teachable Starter is cheapest only while sales stay small. Builder costs $40 a m
 
 Both platforms run their own checkout at 2.9% + 30 cents for a US card. Teachable charges 3.9% + 30 cents for an international card; Thinkific adds 1.5% for international cards and 1% for currency conversion.
 
-Thinkific charges an extra gateway fee only if you connect Stripe or PayPal instead of Thinkific Payments: 2.0% on Start, 1.0% on Grow, 0.5% on Expand, on your first $1M of sales in a calendar year. Teachable Starter's 7.5% applies whichever way you are paid.
+Thinkific charges an extra gateway fee only if you connect an outside processor such as Stripe instead of Thinkific Payments: 2.0% on Start, 1.0% on Grow, 0.5% on Expand, on your first $1M of sales in a calendar year. PayPal is available from Grow, not on Start. Teachable Starter's 7.5% comes on top of card processing.
 
 ## Products, admins and students
 
@@ -86,7 +87,7 @@ Teachable counts products: 5 on Starter, 10 on Builder, 50 on Growth. Thinkific 
 
 ## Marketing and community
 
-Teachable lists built-in email marketing, quizzes and certificates on every plan, and adds a community and an affiliate program from Builder. Thinkific includes a site builder, landing pages, email automation, quizzes, certificates and affiliate reporting on every plan, with one community on Start; bulk email to students starts on Grow, and Start keeps Thinkific branding on your school.
+Teachable lists built-in email marketing and quizzes on every plan, adds a community and an affiliate program from Builder, and names course certificates as a Growth feature. Thinkific includes a site builder, landing pages, email automation, quizzes, certificates and affiliate reporting on every plan, with one community on Start; bulk email to students starts on Grow, and Start keeps Thinkific branding on your school.
 
 ## Who should pick which
 
@@ -105,7 +106,7 @@ const BUILT = buildEditorialComparison({
     "Teachable Builder, at $69 a month billed annually with no transaction fee, is the lower-cost pick for a solo creator with up to 10 products. Thinkific Start, at $82 a month billed annually, is the pick for anyone who needs unlimited courses, 2 or more admins or a 30-day trial.\n\nSkip Teachable Starter once monthly sales pass about $533, where its 7.5% fee outweighs the step up to Builder. Prices as of December 2026.",
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: "2026-12-31T00:00:00Z",
   entities: [
     {
       id: "teachable",
@@ -117,7 +118,7 @@ const BUILT = buildEditorialComparison({
       position: 0,
       pros: [
         "Builder at $69 a month billed annually with 0% transaction fee",
-        "Built-in email marketing, quizzes and certificates on every plan",
+        "Built-in email marketing and quizzes on every plan",
         "30-day money-back guarantee",
       ],
       cons: [
@@ -142,7 +143,7 @@ const BUILT = buildEditorialComparison({
       ],
       cons: [
         "Entry plan costs $82 a month billed annually",
-        "Extra 2.0% gateway fee on Start with Stripe or PayPal",
+        "Extra 2.0% gateway fee on Start with Stripe, and no PayPal until Grow",
         "Start keeps Thinkific branding; bulk email to students from Grow",
       ],
       bestFor: "Growing course businesses and small teams",
@@ -158,7 +159,7 @@ const BUILT = buildEditorialComparison({
     textAttr("price-entry", "Entry plan", "Pricing", "teachable", "thinkific", "Starter: $29 annual, $39 monthly", "Start: $82 annual, $109 monthly"),
     textAttr("price-mid", "Middle plan", "Pricing", "teachable", "thinkific", "Builder: $69 annual, $89 monthly", "Grow: $164 annual, $219 monthly"),
     textAttr("price-upper", "Upper plan", "Pricing", "teachable", "thinkific", "Growth: $139 annual, $189 monthly", "Expand: $374 annual, $499 monthly"),
-    textAttr("platform-fee", "Platform fee on sales", "Fees", "teachable", "thinkific", "7.5% on Starter, 0% on Builder and Growth", "None on Thinkific Payments; 2.0% / 1.0% / 0.5% with Stripe or PayPal"),
+    textAttr("platform-fee", "Platform fee on sales", "Fees", "teachable", "thinkific", "7.5% on Starter, 0% on Builder and Growth with Teachable Payments", "None on Thinkific Payments; 2.0% / 1.0% / 0.5% with an outside processor"),
     textAttr("card-fee", "US card processing", "Fees", "teachable", "thinkific", "2.9% + 30 cents", "2.9% + $0.30"),
     textAttr("products", "Courses or products", "Limits", "teachable", "thinkific", "5 / 10 / 50", "Unlimited"),
     textAttr("admins", "Admins", "Limits", "teachable", "thinkific", "1 / 1 / 5", "2 / 6 / 15"),
@@ -173,12 +174,12 @@ const BUILT = buildEditorialComparison({
     {
       question: "Does Teachable charge transaction fees?",
       answer:
-        "Only on Starter, which charges 7.5% per sale. Builder and Growth charge 0%. Card processing through Teachable Payments is 2.9% + 30 cents for a US card on every plan.",
+        "Only on Starter, which charges 7.5% per sale. Builder and Growth charge 0% when you use Teachable Payments. Card processing through it is 2.9% + 30 cents for a US card on every plan.",
     },
     {
       question: "Does Thinkific charge transaction fees?",
       answer:
-        "Not when you use Thinkific Payments, which charges 2.9% + $0.30 for a US card. If you connect Stripe or PayPal instead, Thinkific adds a gateway fee of 2.0% on Start, 1.0% on Grow and 0.5% on Expand, on your first $1M of sales in a calendar year.",
+        "Not when you use Thinkific Payments, which charges 2.9% + $0.30 for a US card. If you connect an outside processor such as Stripe instead, Thinkific adds a gateway fee of 2.0% on Start, 1.0% on Grow and 0.5% on Expand, on your first $1M of sales in a calendar year. PayPal is available from Grow.",
     },
     {
       question: "Do Teachable and Thinkific have free plans?",
@@ -213,7 +214,7 @@ const BUILT = buildEditorialComparison({
     reviewsAnalyzed: null,
     preferencePercent: null,
     preferenceEntity: null,
-    lastResearched: "2026-12-20",
+    lastResearched: "2026-12-31",
     sources: [
       { name: "Teachable: Plans and pricing comparison", url: TEACHABLE_PRICING },
       { name: "Thinkific: Pricing", url: THINKIFIC_PRICING },

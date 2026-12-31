@@ -64,7 +64,7 @@ Thinkific includes a site builder, landing pages and email automation with ready
 
 ## Fees on each sale
 
-Kajabi Payments charges 2.9% + 30 cents for a US card on Basic, 2.8% on Growth and 2.7% on Pro. Thinkific Payments charges 2.9% + $0.30, plus 1.5% for international cards. Using Stripe or PayPal on Thinkific adds 2.0% on Start, 1.0% on Grow and 0.5% on Expand, on the first $1M of sales a year. Kajabi adds the same 2%, 1% or 0.5% for an outside processor, except PayPal.
+Kajabi Payments charges 2.9% + 30 cents for a US card on Basic, 2.8% on Growth and 2.7% on Pro. Thinkific Payments charges 2.9% + $0.30, plus 1.5% for international cards. Using an outside processor such as Stripe on Thinkific adds 2.0% on Start, 1.0% on Grow and 0.5% on Expand, on the first $1M of sales a year. PayPal is available from Grow. Kajabi adds the same 2%, 1% or 0.5% for an outside processor, except PayPal.
 
 ## Who should pick which
 
@@ -82,7 +82,7 @@ const BUILT = buildEditorialComparison({
     "Thinkific Start, at $82 a month billed annually with unlimited courses, is the better value for course-first businesses. Kajabi Basic, at $143 a month billed annually, is worth the extra $732 a year only if you will use its unlimited marketing emails, funnels and website in place of other tools.\n\nPrices as of December 2026.",
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: "2026-12-31T00:00:00Z",
   entities: [
     {
       id: "kajabi",
@@ -120,7 +120,7 @@ const BUILT = buildEditorialComparison({
       cons: [
         "Bulk email to students starts on Grow",
         "Start keeps Thinkific branding",
-        "2.0% gateway fee on Start with Stripe or PayPal",
+        "2.0% gateway fee on Start with Stripe, and no PayPal until Grow",
       ],
       bestFor: "Course-first businesses with a growing catalog",
     },
@@ -135,7 +135,7 @@ const BUILT = buildEditorialComparison({
     textAttr("price-entry", "Entry plan", "Pricing", "kajabi", "thinkific", "Basic: $143 annual, $179 monthly", "Start: $82 annual, $109 monthly"),
     textAttr("price-mid", "Middle plan", "Pricing", "kajabi", "thinkific", "Growth: $199 annual, $249 monthly", "Grow: $164 annual, $219 monthly"),
     textAttr("price-upper", "Upper plan", "Pricing", "kajabi", "thinkific", "Pro: $399 annual, $499 monthly", "Expand: $374 annual, $499 monthly"),
-    textAttr("outside-fee", "Fee with an outside processor", "Fees", "kajabi", "thinkific", "2% / 1% / 0.5% (not PayPal)", "2.0% / 1.0% / 0.5% (Stripe or PayPal)"),
+    textAttr("outside-fee", "Fee with an outside processor", "Fees", "kajabi", "thinkific", "2% / 1% / 0.5% (not PayPal)", "2.0% / 1.0% / 0.5%; PayPal from Grow"),
     textAttr("card-fee", "US card processing on own checkout", "Fees", "kajabi", "thinkific", "2.9% / 2.8% / 2.7% + 30 cents", "2.9% + $0.30"),
     textAttr("products", "Courses or products", "Limits", "kajabi", "thinkific", "5 / 50 / unlimited", "Unlimited"),
     textAttr("audience", "Audience limit", "Limits", "kajabi", "thinkific", "2,500 / 25,000 / 100,000 contacts", "10,000 current students"),
@@ -160,7 +160,7 @@ const BUILT = buildEditorialComparison({
     {
       question: "What fees do Kajabi and Thinkific charge on sales?",
       answer:
-        "On their own checkouts, both charge 2.9% + 30 cents for a US card on the entry plan; Kajabi drops to 2.8% on Growth and 2.7% on Pro. With an outside processor, Kajabi adds 2%, 1% or 0.5% by plan (not PayPal) and Thinkific adds 2.0%, 1.0% or 0.5% with Stripe or PayPal.",
+        "On their own checkouts, both charge 2.9% + 30 cents for a US card on the entry plan; Kajabi drops to 2.8% on Growth and 2.7% on Pro. With an outside processor, Kajabi adds 2%, 1% or 0.5% by plan (not PayPal) and Thinkific adds 2.0%, 1.0% or 0.5%. Thinkific offers PayPal from Grow.",
     },
     {
       question: "How long are the Kajabi and Thinkific free trials?",
@@ -185,7 +185,7 @@ const BUILT = buildEditorialComparison({
     reviewsAnalyzed: null,
     preferencePercent: null,
     preferenceEntity: null,
-    lastResearched: "2026-12-20",
+    lastResearched: "2026-12-31",
     sources: [
       { name: "Kajabi: Pricing", url: KAJABI_PRICING },
       { name: "Thinkific: Pricing", url: THINKIFIC_PRICING },

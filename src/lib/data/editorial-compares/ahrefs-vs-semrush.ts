@@ -32,7 +32,7 @@ import type { EditorialComparison } from "./types";
  */
 
 const PUBLISHED = "2026-12-19T00:00:00Z";
-const SOURCE_DATE = "2026-12-19";
+const SOURCE_DATE = "2026-12-31";
 
 const SEMRUSH = "semrush";
 const AHREFS = "ahrefs";
@@ -98,7 +98,7 @@ Ahrefs meters research with credits: 100 a month on Starter and 1,000 per user a
 
 ## AI search tracking
 
-Semrush's Starter, Pro+ and Advanced plans add AI search tools, with 50, 100 and 200 AI prompts a day. Ahrefs plans include 5 tracked AI prompts on Lite, 10 on Standard and 20 on Advanced, and Ahrefs sells Brand Radar AI as an add-on from $199 a month.
+Semrush's Starter, Pro+ and Advanced plans add AI search tools, with 50, 100 and 200 AI prompts a day. Ahrefs plans include 5 tracked AI prompts on Lite, 10 on Standard and 20 on Advanced, and Ahrefs sells Brand Radar as an add-on: from $199 a month for each AI platform, or from $50 a month for prompts of your own.
 
 ## Free options and trials
 
@@ -154,7 +154,7 @@ const BUILT = buildEditorialComparison({
   verdict: VERDICT,
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: "2026-12-31T00:00:00Z",
   entities: [
     {
       id: SEMRUSH,
@@ -289,7 +289,7 @@ const BUILT = buildEditorialComparison({
       SEMRUSH,
       AHREFS,
       "50 AI prompts a day on Starter, 100 on Pro+, 200 on Advanced",
-      "5 tracked AI prompts on Lite, 10 on Standard, 20 on Advanced. Brand Radar AI add-on from $199 a month",
+      "5 tracked AI prompts on Lite, 10 on Standard, 20 on Advanced. Brand Radar add-on from $199 a month per AI platform, or $50 for your own prompts",
     ),
     textAttr(
       "free-and-trial",

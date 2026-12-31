@@ -7,7 +7,7 @@ import { NEWSLETTER_PLATFORM_COSTS_BLOG_SLUG } from "@/lib/data/newsletter-platf
 import { getConsolidatedCompareSlug } from "@/lib/redirects/compare-redirects";
 
 /** Newsletter platforms, daily build of 21 December 2026: three no-winner compares, one blog, one hub, one refresh. */
-const UPDATED = "2026-12-21T00:00:00Z";
+const UPDATED = "2026-12-31T00:00:00Z";
 const SLUGS = ["beehiiv-vs-substack", "ghost-vs-substack", "mailchimp-vs-convertkit"];
 
 describe("newsletter platform compares (Dec 2026)", () => {
@@ -37,7 +37,7 @@ describe("newsletter platform compares (Dec 2026)", () => {
       updatedAt: UPDATED,
       related: ["beehiiv-vs-substack", "ghost-vs-substack"],
       sourceHosts: /^https:\/\/(kit\.com|mailchimp\.com)\//,
-      facts: ["10,000 subscribers", "250 contacts", "500 sends", "$33", "$13", "3.5% + 30 cents"],
+      facts: ["10,000 subscribers", "250 contacts", "500 sends", "$39", "$13", "3.5% + 30 cents"],
     });
     expect(getConsolidatedCompareSlug("mailchimp-vs-convertkit")).toBeNull();
     expect(getConsolidatedCompareSlug("convertkit-vs-mailchimp")).toBe("mailchimp-vs-convertkit");
@@ -61,7 +61,7 @@ describe("newsletter platform compares (Dec 2026)", () => {
     const best = BEST_CONFIG["email-marketing-tools-2026"];
     expect(best.updatedAt >= "2026-12-21").toBe(true);
     expect(best.bodyMarkdown).toContain("250 contacts, 500 sends/mo");
-    expect(best.bodyMarkdown).toContain("$33/mo Creator");
+    expect(best.bodyMarkdown).toContain("$39/mo Creator");
     expect(best.bodyMarkdown).toContain("/compare/mailchimp-vs-convertkit");
     expect(best.bodyMarkdown).not.toContain("/compare/kit-vs-mailchimp");
     expect(best.bodyMarkdown).not.toContain("500 contacts / 1,000 sends");

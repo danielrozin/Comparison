@@ -11,7 +11,7 @@ import type { EditorialComparison } from "./types";
  */
 
 const PUBLISHED = "2026-12-09T00:00:00Z";
-const SOURCE_DATE = "2026-12-09";
+const SOURCE_DATE = "2026-12-31";
 
 const PIPEDRIVE = "pipedrive";
 const SALESFORCE = "salesforce";
@@ -25,7 +25,7 @@ const SHORT_ANSWER = `Choose Pipedrive if you want a sales-pipeline CRM at a low
 const PRICE_TABLE = [
   "| Tier | Pipedrive (per seat per month) | Salesforce Sales Cloud (per user per month) |",
   "| --- | --- | --- |",
-  "| Free | No free plan. 14-day free trial | Free Suite, $0 |",
+  "| Free | No free plan. 14-day free trial | Free Suite, $0 for up to 2 users |",
   "| Entry | Lite: $14 billed annually, $24 billed monthly | Starter Suite: $25, billed monthly or annually |",
   "| Mid | Growth: $39 annually, $49 monthly | Pro Suite: $100, billed annually |",
   "| Upper | Premium: $59 annually, $79 monthly | Core: $195, billed annually |",
@@ -56,7 +56,7 @@ Key takeaways.
 
 - Both vendors charge per seat (per user) per month, so the total scales with the number of people who log in.
 - Pipedrive's paid plans are Lite, Growth, Premium and Ultimate, at $14, $39, $59 and $79 per seat per month billed annually, or $24, $49, $79 and $99 billed monthly. Pipedrive says annual billing saves up to 42%.
-- Salesforce Sales Cloud lists Free Suite at $0, Starter Suite at $25 (billed monthly or annually), Pro Suite at $100, Core at $195, Advanced at $395 and Max at $550 per user per month, the last four billed annually.
+- Salesforce Sales Cloud lists Free Suite at $0 for up to 2 users, Starter Suite at $25 (billed monthly or annually), Pro Suite at $100, Core at $195, Advanced at $395 and Max at $550 per user per month, the last four billed annually.
 - Prices are in US dollars, as of December 2026, from each vendor's US pricing page. Pipedrive's prices are VAT exclusive. Check the current rates before you choose.
 
 ## Which CRM to choose
@@ -94,7 +94,7 @@ Pipedrive sells add-ons on any plan, listed as starting from $32.50 for LeadBoos
 
 Salesforce prices Sales Cloud per user, per month, and offers a free 30-day trial of every Sales Cloud edition. The Starter Suite trial covers up to 10 users.
 
-- Free Suite ($0).
+- Free Suite ($0 for up to 2 users): sales, service and email marketing, with a guided setup.
 - Starter Suite ($25, billed monthly or annually): lead, account, contact and opportunity management, built-in sales flows and lead routing, AI that syncs emails, events and contacts, and email marketing with analytics. Salesforce says Slack is included at no extra cost.
 - Pro Suite ($100, billed annually): everything in Starter, plus more customization and automation, and sales quoting and forecasting.
 - Core ($195, billed annually): everything in Pro Suite, plus advanced pipeline management and forecasting, opportunity scoring, conversation intelligence and APIs, with Premier Success, Slack Business+ and Tableau Next. Salesforce lists 500K Flex Credits.
@@ -116,7 +116,7 @@ const FAQS = [
   {
     question: "Is Pipedrive cheaper than Salesforce?",
     answer:
-      "On list prices, yes, at every paid tier. As of December 2026, Pipedrive runs $14 to $79 per seat per month billed annually ($24 to $99 billed monthly). Salesforce Starter Suite is $25 per user per month and Pro Suite is $100, with Core, Advanced and Max at $195, $395 and $550 billed annually. Salesforce also lists a $0 Free Suite; Pipedrive has no free plan.",
+      "On list prices, yes, at every paid tier. As of December 2026, Pipedrive runs $14 to $79 per seat per month billed annually ($24 to $99 billed monthly). Salesforce Starter Suite is $25 per user per month and Pro Suite is $100, with Core, Advanced and Max at $195, $395 and $550 billed annually. Salesforce also has a $0 Free Suite for up to 2 users; Pipedrive has no free plan.",
   },
   {
     question: "How much does Pipedrive cost per user?",
@@ -126,7 +126,7 @@ const FAQS = [
   {
     question: "How much does Salesforce Sales Cloud cost?",
     answer:
-      "As of December 2026, Salesforce lists Starter Suite at $25 per user per month (billed monthly or annually), Pro Suite at $100, Core at $195, Advanced at $395 and Max at $550 per user per month billed annually, plus a $0 Free Suite.",
+      "As of December 2026, Salesforce lists Starter Suite at $25 per user per month (billed monthly or annually), Pro Suite at $100, Core at $195, Advanced at $395 and Max at $550 per user per month billed annually, plus a $0 Free Suite for up to 2 users.",
   },
   {
     question: "Do Pipedrive and Salesforce have free trials?",
@@ -156,7 +156,7 @@ const BUILT = buildEditorialComparison({
   verdict: VERDICT,
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: "2026-12-31T00:00:00Z",
   entities: [
     {
       id: PIPEDRIVE,
@@ -189,7 +189,7 @@ const BUILT = buildEditorialComparison({
       entityType: "software",
       position: 1,
       pros: [
-        "$0 Free Suite and a $25 Starter Suite billed monthly or annually (Salesforce pricing)",
+        "$0 Free Suite for up to 2 users, and a $25 Starter Suite billed monthly or annually (Salesforce pricing)",
         "Starter Suite covers sales, service, marketing and commerce tools, with Slack included",
         "30-day free trial of every Sales Cloud edition",
       ],
@@ -205,7 +205,7 @@ const BUILT = buildEditorialComparison({
     {
       label: "Entry price",
       entityAValue: "Lite: $14 per seat per month billed annually, $24 monthly",
-      entityBValue: "Free Suite $0. Starter Suite $25 per user per month, billed monthly or annually",
+      entityBValue: "Free Suite $0 for up to 2 users. Starter Suite $25 per user per month, billed monthly or annually",
       winner: "tie",
     },
     {
@@ -244,7 +244,7 @@ const BUILT = buildEditorialComparison({
       PIPEDRIVE,
       SALESFORCE,
       "Lite $14, Growth $39, Premium $59, Ultimate $79 billed annually; $24, $49, $79, $99 billed monthly",
-      "Free Suite $0, Starter Suite $25, Pro Suite $100, Core $195, Advanced $395, Max $550",
+      "Free Suite $0 for up to 2 users, Starter Suite $25, Pro Suite $100, Core $195, Advanced $395, Max $550",
     ),
     textAttr(
       "billing",
@@ -297,7 +297,7 @@ const BUILT = buildEditorialComparison({
     },
     {
       slug: "salesforce-vs-zoho",
-      title: "Salesforce vs Zoho",
+      title: "Salesforce vs Zoho CRM",
       category: "software",
     },
   ],

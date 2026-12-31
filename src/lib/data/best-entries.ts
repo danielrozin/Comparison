@@ -816,7 +816,7 @@ This guide covers the seven best email marketing platforms across all use cases:
 | 1 | **Mailchimp** | All-in-one for small businesses | 250 contacts, 500 sends/mo | From $13/mo Essentials (first 12 months) | Good |
 | 2 | **Klaviyo** | E-commerce (Shopify, BigCommerce) | 250 contacts, 500 sends/mo | $20/mo | Excellent |
 | 3 | **ActiveCampaign** | B2B automation + CRM | None | $29/mo Starter | Excellent |
-| 4 | **Kit (ConvertKit)** | Creators, newsletters, solopreneurs | 10,000 subscribers | $33/mo Creator (1,000 subscribers) | Very good |
+| 4 | **Kit (ConvertKit)** | Creators, newsletters, solopreneurs | 10,000 subscribers | $39/mo Creator (1,000 subscribers) | Very good |
 | 5 | **Brevo** | High-volume senders, transactional + marketing | 300 emails/day | $9/mo Starter | Very good |
 | 6 | **GetResponse** | All-in-one with webinars + landing pages | None (free trial) | $19/mo Starter | Good |
 | 7 | **Constant Contact** | Brick-and-mortar, events, nonprofits | None | $12/mo Lite | Good |
@@ -829,7 +829,7 @@ We scored each platform on: **deliverability** (inbox placement rates from Email
 
 ### 1. Mailchimp {#mailchimp}
 
-**Best for:** Small businesses, side projects, and teams that want an all-in-one tool without specialist knowledge. **Price (December 21, 2026):** Free (250 contacts, 500 sends/mo, 1 seat), Essentials from $13/mo and Standard from $20/mo for the first 12 months, Premium from $350/mo. Paid plans send 10x, 12x or 15x your contact count each month, with 3, 5 or unlimited seats. Mailchimp does not print the price after the first 12 months, and prices rise with contacts. **Connections:** Native to most platforms via Zapier and 300+ direct integrations.
+**Best for:** Small businesses, side projects, and teams that want an all-in-one tool without specialist knowledge. **Price (December 21, 2026):** Free (250 contacts, 500 sends/mo, 1 seat), Essentials from $13/mo and Standard from $20/mo for the first 12 months, Premium from $350/mo. Paid plans send 10x, 12x or 15x your contact count each month, with 3, 5 or unlimited seats. A separate price applies after the first 12 months, and prices rise with contacts. **Connections:** Native to most platforms via Zapier and 300+ direct integrations.
 
 **Why it wins:** Mailchimp's brand recognition reflects a genuine product lead in ease of use. The drag-and-drop editor is the best in this guide for beginners — clean, fast, and reliable on mobile preview. The free tier lets a new business try email before paying, though it now stops at 250 contacts and 500 sends a month. The new AI-generated email copy and subject line suggestions (launched 2024, refined 2025) genuinely speed up content creation. Customer Journey Builder — Mailchimp's automation workflow tool — handles basic e-commerce triggers (welcome series, abandoned cart, post-purchase) without requiring technical setup.
 
@@ -859,7 +859,7 @@ We scored each platform on: **deliverability** (inbox placement rates from Email
 
 ### 4. Kit (formerly ConvertKit) {#kit}
 
-**Best for:** Individual creators, newsletter writers, course sellers, and solopreneurs building an audience. **Price (December 21, 2026):** Free (up to 10,000 subscribers, 1 user, no automations or sequences), Creator $33/mo or $390/yr at 1,000 subscribers (unlimited automations and sequences, 2 users), Pro $66/mo or $790/yr at 1,000 subscribers (unlimited users). Paid plans rise with subscriber count; none has a sending limit. Paid newsletters and digital products cost 3.5% + 30c per sale, card processing included, on every plan.
+**Best for:** Individual creators, newsletter writers, course sellers, and solopreneurs building an audience. **Price (December 21, 2026):** Free (up to 10,000 subscribers, 1 user, no automations or sequences), Creator $39/mo or $390/yr at 1,000 subscribers (unlimited automations and sequences, 2 users), Pro $79/mo or $790/yr at 1,000 subscribers (unlimited users). Paid plans rise with subscriber count; none has a sending limit. Paid newsletters and digital products cost 3.5% + 30c per sale, card processing included, on every plan.
 
 **Why it wins:** Kit's most unusual feature is its free tier: 10,000 subscribers with unlimited sends. No other platform in this guide comes close at that scale for free. Kit is purpose-built for creator monetization — paid newsletter subscriptions (via Stripe), digital product sales (courses, ebooks, presets), and audience segmentation by interest tags. The visual automation builder is simple but effective for the use cases creators actually need: welcome sequences, course drip sequences, and broadcast emails. ConvertKit has since rebranded to Kit, reflecting its positioning as a creator business platform rather than just an email tool.
 

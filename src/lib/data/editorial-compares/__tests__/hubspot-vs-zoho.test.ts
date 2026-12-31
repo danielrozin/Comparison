@@ -86,8 +86,8 @@ describe("HubSpot vs Zoho CRM", () => {
 
   it("uses honest, non-future dates", () => {
     expect(page.metadata.publishedAt).toBe("2026-12-09T00:00:00Z");
-    expect(page.metadata.updatedAt).toBe("2026-12-09T00:00:00Z");
-    expect(page.citationStats?.lastResearched).toBe("2026-12-09");
+    expect(page.metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
+    expect(page.citationStats?.lastResearched).toBe("2026-12-31");
     const text = readerText(page);
     expect(text).not.toMatch(/\b2027\b/);
     expect(text).toContain("as of December 2026");

@@ -61,11 +61,11 @@ If you already pay for an email tool and a website, Teachable plus those tools m
 
 ## Fees on each sale
 
-Both run their own checkout at 2.9% + 30 cents for a US card on the entry plan. Kajabi's rate falls to 2.8% on Growth and 2.7% on Pro. If you use an outside processor other than PayPal, Kajabi adds 2% on Basic, 1% on Growth and 0.5% on Pro. Teachable Starter adds a 7.5% transaction fee; Builder and Growth add none.
+Both run their own checkout at 2.9% + 30 cents for a US card on the entry plan. Kajabi's rate falls to 2.8% on Growth and 2.7% on Pro. If you use an outside processor other than PayPal, Kajabi adds 2% on Basic, 1% on Growth and 0.5% on Pro. Teachable Starter adds a 7.5% transaction fee; Builder and Growth add none when you use Teachable Payments.
 
 ## Limits to watch
 
-Kajabi Basic allows 5 products, the same as Teachable Starter and half of Teachable Builder. Kajabi also caps contacts: past 2,500 on Basic you upgrade, or on any plan buy 25,000 more for $125 a month.
+Kajabi Basic allows 5 products, the same as Teachable Starter and half of Teachable Builder. They count differently, though: on Kajabi all your downloads together take one product slot, while on Teachable every published download counts. Kajabi also caps contacts: past 2,500 on Basic you upgrade, or on any plan buy 25,000 more for $125 a month.
 
 ## Who should pick which
 
@@ -83,7 +83,7 @@ const BUILT = buildEditorialComparison({
     "Teachable Builder, at $69 a month billed annually with no transaction fee, is the better buy for creators who mainly sell courses and already have a website or email tool. Kajabi Basic, at $143 a month billed annually, suits creators who want courses, a website, funnels and unlimited marketing email in one subscription.\n\nPrices as of December 2026.",
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: "2026-12-31T00:00:00Z",
   entities: [
     {
       id: "kajabi",
@@ -136,7 +136,7 @@ const BUILT = buildEditorialComparison({
     textAttr("price-entry", "Entry plan", "Pricing", "kajabi", "teachable", "Basic: $143 annual ($1,716 a year), $179 monthly", "Starter: $29 annual, $39 monthly"),
     textAttr("price-mid", "Middle plan", "Pricing", "kajabi", "teachable", "Growth: $199 annual, $249 monthly", "Builder: $69 annual, $89 monthly"),
     textAttr("price-upper", "Upper plan", "Pricing", "kajabi", "teachable", "Pro: $399 annual, $499 monthly", "Growth: $139 annual, $189 monthly"),
-    textAttr("platform-fee", "Platform fee on sales", "Fees", "kajabi", "teachable", "None on Kajabi Payments; 2% / 1% / 0.5% with an outside processor", "7.5% on Starter; 0% on Builder and Growth"),
+    textAttr("platform-fee", "Platform fee on sales", "Fees", "kajabi", "teachable", "None on Kajabi Payments; 2% / 1% / 0.5% with an outside processor", "7.5% on Starter; 0% on Builder and Growth with Teachable Payments"),
     textAttr("card-fee", "US card processing", "Fees", "kajabi", "teachable", "2.9% / 2.8% / 2.7% + 30 cents by plan", "2.9% + 30 cents"),
     textAttr("products", "Products", "Limits", "kajabi", "teachable", "5 / 50 / unlimited", "5 / 10 / 50"),
     textAttr("admins", "Admins", "Limits", "kajabi", "teachable", "2 / 11 / 26", "1 / 1 / 5"),
@@ -156,7 +156,7 @@ const BUILT = buildEditorialComparison({
     {
       question: "Does Teachable charge transaction fees?",
       answer:
-        "Only on Starter, at 7.5% per sale. Builder and Growth charge 0%, and Teachable Payments charges 2.9% + 30 cents for a US card.",
+        "Only on Starter, at 7.5% per sale. Builder and Growth charge 0% when you use Teachable Payments, which costs 2.9% + 30 cents for a US card.",
     },
     {
       question: "How many products can I sell on Kajabi Basic?",
@@ -191,7 +191,7 @@ const BUILT = buildEditorialComparison({
     reviewsAnalyzed: null,
     preferencePercent: null,
     preferenceEntity: null,
-    lastResearched: "2026-12-20",
+    lastResearched: "2026-12-31",
     sources: [
       { name: "Kajabi: Pricing", url: KAJABI_PRICING },
       { name: "Teachable: Plans and pricing comparison", url: TEACHABLE_PRICING },

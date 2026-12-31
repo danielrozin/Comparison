@@ -618,4 +618,255 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "ChatGPT Images is the easier start: you describe a picture and ask for changes in the same chat, also on the free plan. Midjourney shows four pictures at a time and has a menu of settings, so there is more to learn and more to control.",
   },
+  "freshbooks-vs-quickbooks": {
+    databaseProducts: ["freshbooks", "quickbooks-online"],
+    summary:
+      "FreshBooks is the quicker one to find your way around, because it is built around invoices, expenses and hours. QuickBooks Online covers more and lets you rearrange its menus, but you have more to learn. On the phone, both leave some work, such as FreshBooks reports or QuickBooks bank reconciliation, for the computer.",
+    reviewers: {
+      text: "Reviewers on G2 rate FreshBooks higher than QuickBooks Online for ease of use, setup and administration (November 2026).",
+      source: { name: "G2: FreshBooks vs QuickBooks Online", url: "https://www.g2.com/compare/freshbooks-vs-quickbooks-online" },
+    },
+  },
+  "freshbooks-vs-honeybook": {
+    databaseProducts: ["freshbooks", "honeybook"],
+    summary:
+      "FreshBooks opens on money: unpaid invoices, spending and hours you haven't billed. HoneyBook opens on people: new inquiries, messages and tasks. The one that matches the part of your work you find hardest to keep up with will feel easier. HoneyBook asks for more at the start, with contracts, a calendar and client stages to set up.",
+    reviewers: {
+      text: "Reviewers on G2 rate FreshBooks higher than HoneyBook for setup, and slightly higher for ease of use and administration (December 2026).",
+      source: { name: "G2: FreshBooks vs HoneyBook", url: "https://www.g2.com/compare/freshbooks-vs-honeybook" },
+    },
+  },
+  "freshbooks-vs-wave": {
+    databaseProducts: ["freshbooks", "wave"],
+    summary:
+      "Both put everything in a menu on the left, so neither takes long to learn. The difference is in the typing: FreshBooks brings in bank transactions on every plan, while Wave's free plan has you enter them or upload statements. Wave's Pro plan does it for you.",
+    reviewers: {
+      text: "Reviewers on G2 rate FreshBooks slightly higher than Wave for ease of use, and higher for setup and administration (October 2026).",
+      source: { name: "G2: FreshBooks vs Wave", url: "https://www.g2.com/compare/freshbooks-vs-wave" },
+    },
+  },
+  "quickbooks-vs-xero": {
+    databaseProducts: ["quickbooks-online", "xero"],
+    summary:
+      "Both start with connecting your bank, and both have a homepage you can rearrange. Xero keeps more of the daily work on the phone, because you can match bank transactions there. QuickBooks Online leaves bank reconciliation to the web, and what you see depends more on the plan you pay for.",
+    reviewers: {
+      text: "Reviewers on G2 rate Xero higher than QuickBooks Online for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: QuickBooks Online vs Xero", url: "https://www.g2.com/compare/quickbooks-online-vs-xero" },
+    },
+  },
+  "square-vs-stripe": {
+    databaseProducts: ["stripe", "square"],
+    summary:
+      "Square is the easier one at a counter: you add your items, pick a mode for your trade and take payments in the same app. Stripe opens on charts and lists instead of a till. It's simple if you send a payment link, and work for a developer if you want payments inside your own site or app.",
+    reviewers: {
+      text: "Reviewers on G2 rate Square Payments higher than Stripe Payments for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Square Payments vs Stripe Payments", url: "https://www.g2.com/compare/square-payments-vs-stripe-stripe-payments" },
+    },
+  },
+  "clover-vs-square": {
+    databaseProducts: ["square", "clover"],
+    summary:
+      "Square is quicker to try, as its app runs on a phone or tablet you already have and the free plan tracks stock. Clover starts with choosing a plan and a device, and then gives you a counter setup made for the job, with a second screen for the customer on the Station Duo.",
+    reviewers: {
+      text: "Reviewers on G2 rate Square Point of Sale higher than Clover for ease of use, setup and administration (October 2026).",
+      source: { name: "G2: Clover vs Square Point of Sale", url: "https://www.g2.com/compare/clover-vs-square-point-of-sale" },
+    },
+  },
+  "hubspot-vs-intercom": {
+    databaseProducts: ["hubspot", "intercom-support"],
+    summary:
+      "Intercom is the smaller thing to learn: one inbox, a list of conversations and a few states. HubSpot has a long menu, because marketing, sales and service are all in it, but you can start with a few records for free. On a phone, HubSpot's app does far more than Intercom's.",
+    reviewers: {
+      text: "Reviewers on G2 rate Intercom, listed there as Fin, slightly higher than HubSpot Service Hub for ease of use, and the two about level for setup and administration (August 2026).",
+      source: { name: "G2: Fin by Intercom vs Service Hub", url: "https://www.g2.com/compare/hubspot-service-hub-vs-intercom" },
+    },
+  },
+  "hubspot-vs-zoho": {
+    summary:
+      "Both sort your work into people, companies and deals. Zoho CRM adds a step at the start, as a new lead is later converted into the other three. HubSpot spreads over a longer menu that also covers marketing and service. On a phone, HubSpot shows reports in its one app, while Zoho CRM keeps them in a second one.",
+    reviewers: {
+      text: "Reviewers on G2 rate HubSpot Sales Hub higher than Zoho CRM for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: HubSpot Sales Hub vs Zoho CRM", url: "https://www.g2.com/compare/hubspot-sales-hub-vs-zoho-crm" },
+    },
+  },
+  "salesforce-vs-zoho": {
+    databaseProducts: ["salesforce", "zoho"],
+    summary:
+      "Both ask you to learn the same idea: a lead becomes a contact, a company and a possible sale. In Zoho CRM everything sits in one sidebar. Salesforce splits the work into apps, each with its own bar of tabs, so there is more to find your way around.",
+    reviewers: {
+      text: "Reviewers on G2 rate Zoho CRM slightly higher than Salesforce Sales Cloud for ease of use, setup and administration (November 2026).",
+      source: {
+        name: "G2: Salesforce Sales Cloud vs Zoho CRM",
+        url: "https://www.g2.com/compare/salesforce-salesforce-sales-cloud-vs-zoho-crm",
+      },
+    },
+  },
+  "pipedrive-vs-salesforce": {
+    summary:
+      "Pipedrive is the easier start: it puts every deal on one board, and there are few terms to learn. Salesforce covers more than sales, so you first learn how its apps, tabs and settings fit together.",
+    reviewers: {
+      text: "Reviewers on G2 rate Pipedrive higher than Salesforce Sales Cloud for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Pipedrive vs Salesforce Sales Cloud", url: "https://www.g2.com/compare/pipedrive-vs-salesforce-sales-cloud" },
+    },
+  },
+  "power-bi-vs-sigma": {
+    databaseProducts: ["microsoft-power-bi", "sigma"],
+    summary:
+      "People who live in spreadsheets will recognize Sigma's tables and formula bar, but someone has to connect a company database first. Power BI can start from an Excel file, and asks you to learn how its data, reports and dashboards fit together.",
+    reviewers: {
+      text: "Reviewers on G2 rate Sigma slightly higher than Microsoft Power BI for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Microsoft Power BI vs Sigma", url: "https://www.g2.com/compare/microsoft-microsoft-power-bi-vs-sigma-computing-sigma" },
+    },
+  },
+  "bamboohr-vs-greenhouse": {
+    databaseProducts: ["bamboohr-management", "greenhouse-analytics"],
+    summary:
+      "The two ask different things of you. For most staff, BambooHR is a place to ask for time off or sign a document, so there is little to learn. Greenhouse is for the people who hire, and works best once the team has agreed on interview steps, scorecards and who decides.",
+    reviewers: {
+      text: "Reviewers on G2 rate BambooHR higher than Greenhouse for ease of use, setup and administration (read in December 2026).",
+      source: { name: "G2: BambooHR vs Greenhouse", url: "https://www.g2.com/compare/bamboohr-vs-greenhouse" },
+    },
+  },
+  "gusto-vs-hibob": {
+    databaseProducts: ["gusto-compliance", "hibob"],
+    summary:
+      "Gusto is the one you can start on your own: it leads you question by question to a first payroll. HiBob starts with a quote and a choice of modules, and comes with help to set it up. Day to day, Gusto centers on the payroll run, and HiBob on the people, their time off and their news.",
+    reviewers: {
+      text: "Reviewers on G2 rate Gusto higher than HiBob for ease of use, setup and administration (August 2026).",
+      source: { name: "G2: Gusto vs HiBob", url: "https://www.g2.com/compare/gusto-vs-hibob-hris" },
+    },
+  },
+  "hibob-vs-lattice": {
+    databaseProducts: ["hibob", "lattice"],
+    summary:
+      "Lattice has less to find your way around, because it keeps to 1:1s, feedback, goals, reviews and surveys. HiBob also holds employee records, documents and time off, so a company has more to set up, and staff get one place for more of their HR tasks.",
+    reviewers: {
+      text: "Reviewers on G2 rate Lattice higher than HiBob for ease of use, setup and administration (August 2026).",
+      source: { name: "G2: HiBob vs Lattice", url: "https://www.g2.com/compare/hibob-hris-vs-lattice-lattice" },
+    },
+  },
+  "activecampaign-vs-constant-contact": {
+    databaseProducts: ["activecampaign", "constant-contact"],
+    summary:
+      "Constant Contact is the easier start: a checklist leads you to your first email, and you can call support on every plan. ActiveCampaign has more areas to find your way around, and gives you longer automations and deals in the same account once you know it.",
+    reviewers: {
+      text: "Reviewers on G2 rate Constant Contact higher than ActiveCampaign for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: ActiveCampaign vs Constant Contact", url: "https://www.g2.com/compare/activecampaign-vs-constant-contact" },
+    },
+  },
+  "activecampaign-vs-drip": {
+    databaseProducts: ["activecampaign", "drip"],
+    summary:
+      "Drip has less to take in: a few tabs, and workflows you build from top to bottom. ActiveCampaign spreads over more areas, such as deals, WhatsApp and your website. If you work from a phone, ActiveCampaign has an app, while Drip runs only in the phone's browser.",
+    reviewers: {
+      text: "Reviewers on G2 rate Drip higher than ActiveCampaign for ease of use, setup and administration, going by far fewer answers (December 2026).",
+      source: { name: "G2: ActiveCampaign vs Drip", url: "https://www.g2.com/compare/activecampaign-vs-drip" },
+    },
+  },
+  "brevo-vs-omnisend": {
+    databaseProducts: ["brevo", "omnisend"],
+    summary:
+      "Omnisend is quicker to grasp if you run an online store: you connect it, and the usual store messages are ready to switch on. Brevo suits other kinds of work too, so its menu holds more that you may not need. Neither has a phone app for email campaigns that we could find.",
+    reviewers: {
+      text: "Reviewers on G2 rate the two about level for ease of use, and Omnisend slightly higher for setup and administration (December 2026).",
+      source: { name: "G2: Brevo Marketing Platform vs Omnisend", url: "https://www.g2.com/compare/brevo-marketing-platform-vs-omnisend" },
+    },
+  },
+  "klaviyo-vs-mailchimp": {
+    databaseProducts: ["klaviyo", "mailchimp"],
+    summary:
+      "Klaviyo starts with your online store and opens on your sales, so there is more to connect and to read at first. Mailchimp asks for less: an account, one audience and an email built from blocks. If you don't sell online, Mailchimp will feel closer to what you need.",
+    reviewers: {
+      text: "Reviewers on G2 rate the two almost level: Mailchimp slightly higher for ease of use and setup, Klaviyo slightly higher for administration (December 2026).",
+      source: { name: "G2: Klaviyo vs Mailchimp", url: "https://www.g2.com/compare/klaviyo-vs-mailchimp" },
+    },
+  },
+  "klaviyo-vs-postscript": {
+    databaseProducts: ["klaviyo", "postscript"],
+    summary:
+      "Postscript has less to learn: it centers on text messages, works with Shopify, and draws each campaign as a chart of steps. Klaviyo covers email and texts, so its setup asks more questions and there are more parts to find your way around.",
+    reviewers: {
+      text: "Reviewers on G2 rate Postscript higher than Klaviyo for ease of use, setup and administration, going by far fewer answers (December 2026).",
+      source: { name: "G2: Klaviyo vs Postscript", url: "https://www.g2.com/compare/klaviyo-vs-postscript" },
+    },
+  },
+  "hostinger-reach-vs-mailchimp": {
+    summary:
+      "Reach writes a first version of your email from a description, and you click on what you want to change. In Mailchimp you put the email together from blocks yourself. Reach needs a domain of your own before you can send. Mailchimp has apps for iPhone and Android, and we found none for Reach.",
+  },
+  "mailchimp-vs-convertkit": {
+    summary:
+      "Kit is the simpler idea: one list of readers, and emails that you write and send. Mailchimp gives you blocks to design an email with, and asks you to understand audiences, tags, groups and segments. Mailchimp also has phone apps. We found none for Kit.",
+  },
+  "medium-vs-substack": {
+    databaseProducts: ["substack", "medium"],
+    summary:
+      "Medium asks less of you: click Write and publish a story, with no site or list to look after. Substack adds a profile, a dashboard and subscribers to manage, and in return the readers and their email addresses are yours. Both let you write and publish from a phone app.",
+  },
+  "beehiiv-vs-substack": {
+    summary:
+      "Substack is the quicker start, because there is little to choose between writing a post and sending it. beehiiv walks each post through five steps, from writing to a final review, so there is more to learn and more to set for each send. You can write from a phone with both: in Substack's app, or in beehiiv's own editor.",
+  },
+  "ghost-vs-substack": {
+    summary:
+      "Substack will feel easier to someone who only wants to write and send, and you can do it from a phone app. Ghost is just as plain to write in, but it is a whole website with members and designs behind it, and you work in a web browser.",
+    reviewers: {
+      text: "Reviewers on G2 rate Substack higher than Ghost for ease of use and setup. G2 has too few answers to compare them on administration (December 2026).",
+      source: { name: "G2: Ghost vs Substack", url: "https://www.g2.com/compare/ghost-vs-substack" },
+    },
+  },
+  "kajabi-vs-teachable": {
+    summary:
+      "Teachable is the simpler of the two to grasp: a guided form starts a course, and you fill in lessons, price and sales page. Kajabi shows new users a checklist, but it also holds your website, email and offers, so there is more to learn. Kajabi has a phone app for running your business, while Teachable's apps are for students.",
+    reviewers: {
+      text: "Reviewers on G2 find the two equally easy to use. They rate Teachable slightly higher for setup and Kajabi slightly higher for administration (December 2026).",
+      source: { name: "G2: Kajabi vs Teachable", url: "https://www.g2.com/compare/kajabi-kajabi-vs-teachable" },
+    },
+  },
+  "kajabi-vs-thinkific": {
+    summary:
+      "Both greet you with a checklist. Thinkific keeps its tools in one left menu built around courses, and gives you 30 days to look around. Kajabi asks you to learn products, offers, pages and emails together, in a 14-day trial. Kajabi lets you follow sales and contacts from a phone app, while Thinkific's app is for students only.",
+    reviewers: {
+      text: "Reviewers on G2 rate Thinkific higher than Kajabi for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Kajabi vs Thinkific", url: "https://www.g2.com/compare/kajabi-kajabi-vs-thinkific" },
+    },
+  },
+  "teachable-vs-thinkific": {
+    summary:
+      "Teachable leads you through a new course step by step, so the first one is easier to start. Thinkific puts more tools in its left menu and helps with a checklist and a longer trial. With both, students get an app and you do the building in a web browser.",
+    reviewers: {
+      text: "Reviewers on G2 rate the two about level for setup, and Thinkific higher than Teachable for administration (December 2026).",
+      source: { name: "G2: Teachable vs Thinkific", url: "https://www.g2.com/compare/teachable-vs-thinkific" },
+    },
+  },
+  "fathom-vs-plausible": {
+    databaseProducts: ["fathom-analytics", "plausible-analytics"],
+    summary:
+      "These two feel much alike: one script to add, one page to read, and a click on any entry filters the rest. Fathom puts the views of many sites in one place on its lowest plan. Plausible's lowest plan is for one person and one site, and its funnels need a higher plan.",
+  },
+  "amplitude-vs-pendo": {
+    databaseProducts: ["amplitude-strategies", "pendo"],
+    summary:
+      "Amplitude asks you to learn one thing well: how to turn events into a chart. Pendo has more places to find your way around, because analytics and in-app guides share one menu, and you mark the Pages and Features to count yourself. In return, you can act on what you see without another tool.",
+    reviewers: {
+      text: "Reviewers on G2 rate Amplitude and Pendo nearly level for ease of use and setup, and level for administration (December 2026).",
+      source: { name: "G2: Amplitude Analytics vs Pendo", url: "https://www.g2.com/compare/amplitude-analytics-vs-pendo-io-pendo" },
+    },
+  },
+  "ahrefs-vs-semrush": {
+    summary:
+      "Semrush starts from your own site: it builds a dashboard for it and offers more tools one button at a time. Ahrefs is quick when you want to look up any website, but on its lower plans you have to watch your credits as you open reports. Semrush also has more toolkits to tell apart.",
+    reviewers: {
+      text: "Reviewers on G2 rate Ahrefs higher than Semrush for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Ahrefs vs Semrush", url: "https://www.g2.com/compare/ahrefs-vs-semrush" },
+    },
+  },
+  "ga4-vs-plausible-analytics": {
+    summary:
+      "Plausible is the easier one to read: everything is on one page, and there are no reports to build. Google Analytics has more to set up and learn, with accounts, properties, data streams and key events, and in return lets you build your own explorations. Google has its own phone app, while Plausible points to apps made by others.",
+  },
+  "google-analytics-vs-microsoft-clarity": {
+    summary:
+      "Clarity takes less learning, because you watch recordings and look at heatmaps. Google Analytics asks you to understand events and reports first, and answers a different question: where people come from and how many do what you hoped for. Many sites can use both, since Clarity connects to Google Analytics.",
+  },
 };
