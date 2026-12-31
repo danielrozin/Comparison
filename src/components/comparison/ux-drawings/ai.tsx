@@ -14,6 +14,7 @@ export const AI_DRAWINGS = {
   "editor-and-chat": editorAndChat,
   "terminal-agent": terminalAgent,
   "ide-tool-windows": ideToolWindows,
+  "chat-and-picture": chatAndPicture,
 };
 
 /** A question on the right in a bubble, and the answer under it as lines of text. */
@@ -356,6 +357,26 @@ function ideToolWindows() {
           {bar(35, 141 + i * 11, width)}
         </g>
       ))}
+    </>
+  );
+}
+
+/** One request, one large picture as the answer, and a box for the next change. */
+function chatAndPicture() {
+  return (
+    <>
+      {frame(24)}
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x="21" y={18 + i * 18} width="10" height="10" rx={i ? 5 : 2} className={i ? "fill-slate-400" : "fill-slate-700"} />
+      ))}
+      <rect x="172" y="16" width="120" height="18" rx="7" className="fill-slate-200" />
+      {bar(182, 22.5, 94, "fill-slate-500")}
+      <rect x="52" y="42" width="152" height="92" rx="6" className="fill-sky-200" />
+      <circle cx="172" cy="62" r="9" className="fill-amber-400" />
+      <path d="M52 128 V112 L88 78 L122 112 L142 96 L176 128 Z" className="fill-slate-500" />
+      <path d="M52 122 H204 V128 A6 6 0 0 1 198 134 H58 A6 6 0 0 1 52 128 Z" className="fill-emerald-500" />
+      {askBox(52, 144, 240)}
+      {bar(64, 151.5, 92)}
     </>
   );
 }

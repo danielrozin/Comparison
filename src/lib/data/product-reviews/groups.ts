@@ -21,7 +21,7 @@ const GROUPS: readonly { name: string; slugs: readonly string[] }[] = [
   {
     name: "Design and video",
     slugs: [
-      "figma", "canva", "photoshop", "sketch", "penpot", "adobe-express", "miro", "lucidchart", "davinci-resolve",
+      "figma", "canva", "photoshop", "sketch", "penpot", "adobe-express", "adobe-xd", "miro", "lucidchart", "davinci-resolve",
       "kdenlive", "shotcut",
     ],
   },
@@ -30,9 +30,21 @@ const GROUPS: readonly { name: string; slugs: readonly string[] }[] = [
     name: "AI and coding",
     slugs: [
       "cursor", "chatgpt", "claude", "gemini", "perplexity", "microsoft-copilot", "github-copilot", "claude-code",
-      "jetbrains-ides", "elevenlabs", "murf",
+      "jetbrains-ides", "chatgpt-images", "midjourney", "elevenlabs", "murf",
     ],
   },
+  {
+    name: "Browsers, search and maps",
+    slugs: ["google-chrome", "firefox", "safari", "microsoft-edge", "brave", "duckduckgo", "apple-maps", "waze"],
+  },
+  {
+    name: "Email, files and documents",
+    slugs: [
+      "gmail", "outlook", "proton-mail", "fastmail", "zoho-mail", "hostinger-email", "microsoft-365", "microsoft-word",
+      "libreoffice", "dropbox", "microsoft-onedrive", "pcloud", "nextcloud", "opencloud",
+    ],
+  },
+  { name: "Phones and computers", slugs: ["windows-11", "linux", "android", "grapheneos", "lineageos"] },
 ];
 
 export const OTHER_GROUP = "More software";

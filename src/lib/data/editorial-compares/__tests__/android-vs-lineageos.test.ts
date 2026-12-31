@@ -5,7 +5,7 @@ describe("Android vs LineageOS (ROO-224)", () => {
   it("publishes a no-winner compare from official sources", () => {
     const page = expectRoo224Page("android-vs-lineageos", {
       category: "software",
-      updatedAt: "2026-10-16T00:00:00Z",
+      updatedAt: "2026-12-31T00:00:00Z",
       related: [],
       sourceHosts: /^https:\/\/(source\.android\.com|lineageos\.org|wiki\.lineageos\.org)\//,
       facts: ["Android 17", "20 manufacturers", "MicroG", "Play Integrity", "Q4"],

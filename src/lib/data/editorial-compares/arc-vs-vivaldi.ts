@@ -54,7 +54,7 @@ export const ARC_VS_VIVALDI: EditorialComparison = buildArcRivalPage({
   title: "Arc vs Vivaldi",
   arcFirst: true,
   publishedAt: "2026-06-24T05:42:06.137Z",
-  updatedAt: "2026-12-27T00:00:00Z",
+  updatedAt: "2026-12-31T00:00:00Z",
   rival: {
     slug: "vivaldi",
     name: "Vivaldi",
@@ -70,7 +70,7 @@ export const ARC_VS_VIVALDI: EditorialComparison = buildArcRivalPage({
     ],
     bestFor: "Arc users who liked Spaces and want no AI built in",
     platforms: "Desktop, Android, iOS",
-    price: "No price listed; asks for donations",
+    price: "Free; asks for donations",
     ai: "None, by choice",
     tabs: "Workspaces, tab stacks, tiling",
     blocking: "Built-in ad and tracker blocker",

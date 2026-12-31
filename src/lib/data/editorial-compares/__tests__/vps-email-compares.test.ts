@@ -19,7 +19,7 @@ const PAGES: { slug: string; related: string[]; facts: string[] }[] = [
 describe("VPS and email compares with Hostinger (Dec 2026)", () => {
   for (const page of PAGES) {
     it(page.slug, () => {
-      expectRoo224Page(page.slug, { category: "software", updatedAt: UPDATED, related: page.related, sourceHosts: HOSTS, facts: page.facts });
+      expectRoo224Page(page.slug, { category: "software", updatedAt: page.slug === "google-workspace-vs-hostinger-email" ? "2026-12-31T00:00:00Z" : UPDATED, related: page.related, sourceHosts: HOSTS, facts: page.facts });
     });
   }
 

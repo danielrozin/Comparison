@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { expectRoo224Page, readerText } from "./roo224-page-checks";
 
 /** Email hosting category, 19 December 2026: four new no-winner compares from official sources. */
-const UPDATED = "2026-12-19T00:00:00Z";
+const UPDATED = "2026-12-31T00:00:00Z";
 
 describe("email hosting compares (Dec 2026)", () => {
   it("Zoho Mail vs Google Workspace", () => {

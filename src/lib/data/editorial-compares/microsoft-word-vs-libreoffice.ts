@@ -2,7 +2,7 @@ import { buildEditorialComparison, textAttr } from "./helpers";
 import type { EditorialComparison } from "./types";
 
 /**
- * Microsoft Word vs LibreOffice Writer, checked 3 October 2026.
+ * Microsoft Word vs LibreOffice Writer, checked 3 October 2026; plan storage and version 31 December 2026.
  * Microsoft: the Microsoft 365 plan comparison, free Word for the web, and the
  * Word file-format reference on Microsoft Learn.
  * LibreOffice: the download page, licenses, the suite overview, system
@@ -15,6 +15,7 @@ const WORD = "microsoft-word";
 const WRITER = "libreoffice-writer";
 
 const M365 = "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products";
+const STORAGE = "https://support.microsoft.com/en-us/onedrive/microsoft-storage-quotas";
 const FREE_WEB = "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web";
 const FORMATS = "https://learn.microsoft.com/en-us/office/compatibility/office-file-format-reference";
 const DOWNLOAD = "https://www.libreoffice.org/download/";
@@ -24,12 +25,13 @@ const REQUIREMENTS = "https://www.libreoffice.org/get-help/system-requirements/"
 const OTHER = "https://www.libreoffice.org/download-other/";
 const GUIDE = "https://books.libreoffice.org/en/GS262/GS26202-GettingStartedWithWriter.html";
 
-const SOURCE_DATE = "2026-10-03";
+const SOURCE_DATE = "2026-12-31";
 const PUBLISHED = "2026-10-03T00:00:00Z";
+const UPDATED = "2026-12-31T00:00:00Z";
 const SPEC = "Product";
 
 const SHORT_ANSWER =
-  "Microsoft Word is included in Microsoft 365. Personal is $9.99 a month or $99.99 a year, and Word for the web is free when the file is saved in OneDrive. LibreOffice Writer is the word processor in LibreOffice, which the project offers at no cost under the Mozilla Public License 2.0. The current download is LibreOffice 26.8.0. There is no winner.";
+  "Microsoft Word is included in Microsoft 365. Personal is $9.99 a month or $99.99 a year, and Word for the web is free with a Microsoft account. LibreOffice Writer is the word processor in LibreOffice, which the project offers at no cost under the Mozilla Public License 2.0. The current download is LibreOffice 26.8.4. There is no winner.";
 
 const FAQS = [
   {
@@ -55,7 +57,7 @@ const FAQS = [
   {
     question: "Which computers can run them?",
     answer:
-      "Microsoft 365 apps are compatible with PC, Mac, Android, and iOS, and Personal lets one person sign in to five devices at once. Features and app availability may vary by region. A subscription's apps go into reduced functionality if the computer is not online at least every 31 days: you can view or print, but not edit or create, until you reconnect. Once installed, Word, Excel, and PowerPoint do not need a constant connection. LibreOffice runs on Windows 10 or 11 and Windows Server 2012 through 2022, macOS 11 or newer on Intel or Apple silicon, and Linux with kernel 4.18 or higher. LibreOffice 26.8.0 offers Windows x86-64 and ARM64, macOS Apple silicon and Intel, and Linux rpm and deb packages.",
+      "Microsoft 365 apps are compatible with PC, Mac, Android, and iOS, and Personal lets one person sign in to five devices at once. Features and app availability may vary by region. A subscription's apps go into reduced functionality if the computer is not online at least every 31 days: you can view or print, but not edit or create, until you reconnect. Once installed, Word, Excel, and PowerPoint do not need a constant connection. LibreOffice runs on Windows 10 or 11 and Windows Server 2012 through 2022, macOS 11 or newer on Intel or Apple silicon, and Linux with kernel 4.18 or higher. LibreOffice 26.8.4 offers Windows x86-64 and ARM64, macOS Apple silicon and Intel, and Linux rpm and deb packages.",
   },
   {
     question: "Which one should you install?",
@@ -64,29 +66,29 @@ const FAQS = [
   },
 ];
 
-const VERDICT = `Best fit for OneDrive and Microsoft 365: Word. Personal is $9.99 a month or $99.99 a year, and Word for the web is free when the file is in OneDrive.
+const VERDICT = `Best fit for OneDrive and Microsoft 365: Word. Personal is $9.99 a month or $99.99 a year, and Word for the web is free with a Microsoft account.
 
-Best fit for a no-cost desktop word processor: LibreOffice Writer. The download is offered at no cost under the Mozilla Public License 2.0. The current download is LibreOffice 26.8.0.
+Best fit for a no-cost desktop word processor: LibreOffice Writer. The download is offered at no cost under the Mozilla Public License 2.0. The current download is LibreOffice 26.8.4.
 
 There is no single winner.`;
 
 const EXPERT_ANALYSIS = `Choose Word if you want Microsoft's word processor in Microsoft 365 or in the free web app. Choose LibreOffice Writer if you want the desktop suite the project offers at no cost, with OpenDocument as the default format. There is no winner.
 
-Price and license
+## Price and license
 
-Microsoft 365 Personal is $9.99 a month or $99.99 a year for one person, with Word, Excel, PowerPoint, Outlook, and OneNote desktop apps, 1 TB of cloud storage, and sign-in on five devices at once. Family is $12.99 a month or $129.99 a year for one to six people, with up to 6 TB (1 TB per person). Premium is $19.99 a month or $199.99 a year. Office Home 2024 is a $179.99 one-time purchase for PC or Mac and includes Word. Word for the web is free. Microsoft says features and app availability may vary by region.
+Microsoft 365 Personal is $9.99 a month or $99.99 a year for one person, with Word, Excel, PowerPoint, Outlook, and OneNote desktop apps, 1 TB of cloud storage, and sign-in on five devices at once. Family is $12.99 a month or $129.99 a year for one to six people. A new Family or Premium subscription has 2 TB, shared by everyone on it. One that started before October 8, 2026 keeps 1 TB per person until it renews on or after May 2, 2027. Premium is $19.99 a month or $199.99 a year. Office Home 2024 is a $179.99 one-time purchase for PC or Mac and includes Word. Word for the web is free. Microsoft says features and app availability may vary by region.
 
 LibreOffice offers the tools at no cost. The license is the Mozilla Public License 2.0. Website downloads for Windows, macOS, and Linux do not add a price. Microsoft Store and Mac App Store copies have a small charge. The amount is not published.
 
-Files
+## Files
 
-Word's default format is .docx. Microsoft says Word can open and save .odt, and that formatting might be lost. Writer's default save is .odt, and a .docx or .doc copy is a separate file. Save the OpenDocument copy first. LibreOffice 26.8 adds Markdown import and export. Other versions of LibreOffice may differ in appearance and functionality.
+Word's default format is .docx. Microsoft says Word can open and save .odt, and that formatting might be lost. Writer's default save is .odt, and a .docx or .doc copy is a separate file. Save the OpenDocument copy first. LibreOffice 26.8 adds Markdown import and export.
 
-Working together
+## Working together
 
 Word for the web collaborates in real time when the file is in OneDrive. LibreOffice Online can edit in a browser only after someone integrates it with file storage and sign-in. The Document Foundation says it is not building a hosted service of its own. A deployment past 10 concurrent documents or 20 connections shows a not-supported notice.
 
-Who should install which
+## Who should install which
 
 Install Word, through Microsoft 365 or the free web app, when the people you write with already use OneDrive. Download LibreOffice Writer when you want a local word processor at no cost from libreoffice.org, and you are willing to keep an OpenDocument original before you hand someone a .docx copy.`;
 
@@ -97,7 +99,7 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
   verdict: VERDICT,
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: UPDATED,
   entities: [
     {
       id: WORD,
@@ -119,13 +121,13 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
         "Subscription apps need an internet connection at least every 31 days or they stop editing (Microsoft)",
         "Formatting might be lost when saving and opening .odt files",
       ],
-      bestFor: "Best for OneDrive and Microsoft 365",
+      bestFor: "People who work in OneDrive and Microsoft 365",
     },
     {
       id: WRITER,
       slug: WRITER,
       name: "LibreOffice Writer",
-      shortDesc: "The word processor in LibreOffice 26.8.0, under the Mozilla Public License 2.0.",
+      shortDesc: "The word processor in LibreOffice 26.8.4, under the Mozilla Public License 2.0.",
       imageUrl: null,
       entityType: "software",
       position: 1,
@@ -139,9 +141,8 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
         "Microsoft Store and Mac App Store copies have a small charge. The amount is not published",
         "LibreOffice Online is not a hosted service from The Document Foundation",
         "Past 10 concurrent documents or 20 connections, LibreOffice Online shows a not-supported notice",
-        "Other versions of LibreOffice may differ in appearance and functionality",
       ],
-      bestFor: "Best for a no-cost desktop download",
+      bestFor: "People who want a free word processor on their computer",
     },
   ],
   keyDifferences: [
@@ -172,14 +173,14 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
     {
       label: "Named release",
       entityAValue: "Microsoft 365 and Office Home 2024",
-      entityBValue: "LibreOffice 26.8.0",
+      entityBValue: "LibreOffice 26.8.4",
       winner: "tie",
     },
   ],
   attributes: [
     textAttr("price", "Published price", SPEC, WORD, WRITER, "Personal $9.99/month or $99.99/year. Family $12.99/month or $129.99/year. Premium $19.99/month or $199.99/year. Word for the web is free. Office Home 2024 is $179.99 one-time for PC or Mac", "At no cost from the project. Store copies: a small charge, amount not published"),
     textAttr("license", "License", SPEC, WORD, WRITER, "Microsoft 365 subscription, or Office Home 2024 as a one-time purchase for one PC or Mac", "Mozilla Public License 2.0. Contributions are also asked under the GNU Lesser GPL v3 or later"),
-    textAttr("platforms", "Platforms", SPEC, WORD, WRITER, "PC, Mac, Android, and iOS. Personal: five devices at once. Web app: browser, iOS, and Android", "Windows 10 or 11, Windows Server 2012 through 2022, macOS 11 or newer, Linux kernel 4.18 or higher. 26.8.0 builds for Windows, macOS, and Linux"),
+    textAttr("platforms", "Platforms", SPEC, WORD, WRITER, "PC, Mac, Android, and iOS. Personal: five devices at once. Web app: browser, iOS, and Android", "Windows 10 or 11, Windows Server 2012 through 2022, macOS 11 or newer, Linux kernel 4.18 or higher. 26.8.4 builds for Windows, macOS, and Linux. On a phone: a viewer for Android with experimental editing, and a separate app from Collabora for Android and iOS"),
     textAttr("formats", "File formats", SPEC, WORD, WRITER, ".docx is the default. .odt can be opened and saved, and formatting might be lost. .doc, .pdf, and .rtf are also supported", "Default .odt, with a separate save as .docx or .doc. LibreOffice 26.8 adds Markdown import and export"),
     textAttr("collab", "Collaboration", SPEC, WORD, WRITER, "Word for the web collaborates in real time when the file is saved in and shared from OneDrive", "LibreOffice Online edits in a browser after you add file access and sign-in. Not a hosted Document Foundation cloud. Notice past 10 documents or 20 connections"),
     textAttr("offline", "Offline use", SPEC, WORD, WRITER, "Installed Word does not need a constant connection. A subscription still needs the internet at least every 31 days or editing stops", "Desktop download runs on the computer and does not require an account"),
@@ -193,10 +194,10 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
     winnerReason:
       "Word for Microsoft 365 and OneDrive collaboration, including a free web app. LibreOffice Writer for a no-cost desktop download under the Mozilla Public License.",
     keyFact:
-      "Microsoft 365 Personal is $9.99 a month or $99.99 a year, Word for the web is free with OneDrive, and the current LibreOffice download is 26.8.0.",
+      "Microsoft 365 Personal is $9.99 a month or $99.99 a year, Word for the web is free with a Microsoft account, and the current LibreOffice download is 26.8.4.",
   },
   citationStats: {
-    sourceCount: 9,
+    sourceCount: 10,
     dataPointCount: 6,
     reviewsAnalyzed: null,
     preferencePercent: null,
@@ -204,6 +205,7 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
     lastResearched: SOURCE_DATE,
     sources: [
       { name: "Microsoft — Microsoft 365 plan comparison", url: M365 },
+      { name: "Microsoft Support: Microsoft storage quotas", url: STORAGE },
       { name: "Microsoft — free Word, Excel, and PowerPoint for the web", url: FREE_WEB },
       { name: "Microsoft Learn — Word, Excel, and PowerPoint file formats", url: FORMATS },
       { name: "LibreOffice — download", url: DOWNLOAD },
@@ -224,6 +226,12 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
     },
     {
       type: "external",
+      label: "Microsoft storage quotas",
+      url: STORAGE,
+      description: "A new Family or Premium subscription has 2 TB shared by everyone on it since October 8, 2026.",
+    },
+    {
+      type: "external",
       label: "Free Word for the web",
       url: FREE_WEB,
       description: "Free Word for the web, 5 GB OneDrive, real-time collaboration when the file is in OneDrive.",
@@ -238,7 +246,7 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
       type: "external",
       label: "LibreOffice download",
       url: DOWNLOAD,
-      description: "LibreOffice 26.8.0 for Windows, macOS, and Linux, with Markdown import and export.",
+      description: "LibreOffice 26.8.4 for Windows, macOS, and Linux, with Markdown import and export.",
     },
     {
       type: "external",

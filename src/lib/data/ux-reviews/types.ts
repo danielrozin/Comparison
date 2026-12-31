@@ -97,7 +97,32 @@ export type UxDrawing =
   | "lists-and-task-detail"
   | "projects-and-sections"
   | "project-tool-cards"
-  | "work-and-code-menu";
+  | "work-and-code-menu"
+  | "canvas-mode-tabs"
+  | "chat-and-picture"
+  | "browser-top-tabs"
+  | "browser-side-tabs"
+  | "browser-sidebar-tools"
+  | "browser-tab-overview"
+  | "browser-blocker-panel"
+  | "browser-search-home"
+  | "map-and-route-card"
+  | "map-driving-reports"
+  | "phone-home"
+  | "phone-app-permissions"
+  | "phone-quick-settings"
+  | "desktop-side-dock"
+  | "desktop-windows"
+  | "mail-list"
+  | "mail-three-panes"
+  | "mail-folders-and-labels"
+  | "mail-apps-and-tabs"
+  | "app-launcher"
+  | "folder-and-phone"
+  | "folder-with-cloud-icons"
+  | "virtual-drive"
+  | "file-list"
+  | "document-ribbon";
 
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the

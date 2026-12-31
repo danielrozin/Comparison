@@ -39,6 +39,9 @@ describe("Wikipedia resource links (ROO-101)", () => {
     expect(resolveEntityWikipediaUrl(entity("Confluence", "confluence"))).toBe("https://en.wikipedia.org/wiki/Confluence_(software)");
     expect(resolveEntityWikipediaUrl(entity("Basecamp", "basecamp"))).toBe("https://en.wikipedia.org/wiki/37signals");
     expect(resolveEntityWikipediaUrl(entity("Quip", "quip"))).toBe("https://en.wikipedia.org/wiki/Quip_(software)");
+    expect(resolveEntityWikipediaUrl(entity("Safari", "safari"))).toBe("https://en.wikipedia.org/wiki/Safari_(web_browser)");
+    expect(resolveEntityWikipediaUrl(entity("Android", "android"))).toBe("https://en.wikipedia.org/wiki/Android_(operating_system)");
+    expect(resolveEntityWikipediaUrl(entity("Sweep", "sweep"))).not.toContain("/wiki/Sweep");
   });
 
   it("does not guess China_Economy for the stored China Economy entity", () => {

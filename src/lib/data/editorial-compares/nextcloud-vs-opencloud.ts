@@ -22,7 +22,7 @@ const NC_REQUIREMENTS =
   "https://docs.nextcloud.com/server/latest/admin_manual/installation/system_requirements.html";
 const OC_REQUIREMENTS = "https://docs.opencloud.eu/docs/admin/getting-started/requirements/";
 const OC_FEATURES = "https://docs.opencloud.eu/docs/admin/features/";
-const OC_RADICALE = "https://docs.opencloud.eu/docs/admin/configuration/radicale-integration/";
+const OC_RADICALE = "https://docs.opencloud.eu/docs/admin/configuration/integrations/radicale-integration/";
 const OC_DOCKER = "https://docs.opencloud.eu/docs/admin/getting-started/container/docker/";
 const OC_COMPOSE = "https://docs.opencloud.eu/docs/admin/getting-started/container/docker-compose/";
 const NC_INSTALL = "https://nextcloud.com/install/";
@@ -33,8 +33,9 @@ const NC_PRICING = "https://nextcloud.com/pricing/";
 const NC_ENTERPRISE = "https://nextcloud.com/enterprise/";
 const OC_PRICING = "https://opencloud.eu/en/subscription-support";
 
-const SOURCE_DATE = "2026-11-05";
+const SOURCE_DATE = "2026-12-31";
 const PUBLISHED = "2026-11-05T00:00:00Z";
+const UPDATED = "2026-12-31T00:00:00Z";
 const SPEC = "Spec";
 
 const SHORT_ANSWER =
@@ -44,7 +45,7 @@ const FAQS = [
   {
     question: "Is OpenCloud better than Nextcloud?",
     answer:
-      "No single score says that. OpenCloud's server repository is a Go codebase for file management, sharing, and collaboration. Nextcloud's server README lists files, contacts, calendars, and more, and names an app store plus Mail and Video Chat. Use OpenCloud for that file server. Use Nextcloud when those apps are part of the same server project.",
+      "It depends on what you need. OpenCloud's server repository is a Go codebase for file management, sharing, and collaboration. Nextcloud's server README lists files, contacts, calendars, and more, and names an app store plus Mail and Video Chat. Use OpenCloud for that file server. Use Nextcloud when those apps are part of the same server project.",
   },
   {
     question: "Is OpenCloud a fork of Nextcloud?",
@@ -54,7 +55,7 @@ const FAQS = [
   {
     question: "Which is easier to maintain?",
     answer:
-      "OpenCloud's requirements say the server has no database and stores files on storage. Nextcloud's admin manual documents PHP 8.3, 8.4, or 8.5, Apache or nginx, and a database such as MariaDB or PostgreSQL, plus apps. OpenCloud's documented server stack is narrower. That is not a measured maintenance score.",
+      "OpenCloud's requirements say the server has no database and stores files on storage. Nextcloud's admin manual documents PHP 8.3, 8.4, or 8.5, Apache or nginx, and a database such as MariaDB or PostgreSQL, plus apps. OpenCloud's documented server stack is narrower.",
   },
   {
     question: "Can I run Nextcloud or OpenCloud on a NAS with Docker?",
@@ -64,7 +65,7 @@ const FAQS = [
   {
     question: "Are Nextcloud and OpenCloud free?",
     answer:
-      "You can self-host both from public source code. OpenCloud states that you can download and use the source code free of charge and without obligation, and that OpenCloud GmbH also offers paid builds when you want support. Nextcloud server is under AGPL-3.0-or-later, and Nextcloud GmbH offers Nextcloud Enterprise. Plan names are on the Nextcloud pricing site and the OpenCloud subscription site. Amounts are not copied here.",
+      "You can self-host both from public source code. OpenCloud states that you can download and use the source code free of charge and without obligation, and that OpenCloud GmbH also offers paid builds when you want support. Nextcloud server is under AGPL-3.0-or-later, and Nextcloud GmbH offers Nextcloud Enterprise. Plan names and amounts are on the Nextcloud pricing site and the OpenCloud subscription site.",
   },
   {
     question: "Can either replace Google Drive for a family?",
@@ -83,7 +84,7 @@ Neither server is the right pick for every family.`;
 
 const EXPERT_ANALYSIS = `${SHORT_ANSWER}
 
-Key takeaways
+## Key takeaways
 
 The nextcloud/server repository is PHP. GitHub records it as created on 2 June 2016. The README license header is AGPL-3.0-or-later, and GitHub labels the repository AGPL-3.0. The README copyright line names Nextcloud GmbH and Nextcloud contributors from 2016 and ownCloud, Inc. from 2013-2016. The admin manual copyright line runs 2016-2026.
 
@@ -91,19 +92,19 @@ The opencloud-eu/opencloud repository is Go. GitHub records it as created on 10 
 
 OpenCloud states that you can download and use the source code free of charge and without obligation, and that paid builds exist when you want support. Nextcloud's pricing site names Standard, Premium, and Ultimate, and its open-source row says the AGPL license provides legal certainty for customers and users. Amounts stay on those sites.
 
-What each product is
+## What each product is
 
 Nextcloud's server README calls it a safe home for all your data. It says you can store files, contacts, calendars, and more on a server you choose, sync them across devices, and share them. It says the server is expandable with hundreds of apps, and it names Calendar, Contacts, Mail, and Video Chat, plus the app store at apps.nextcloud.com. The Notes repository describes itself as distraction-free notes and writing. It is AGPL-3.0 and was created on 19 October 2016.
 
 OpenCloud's repository description calls it an open source platform for file management, sharing, and collaboration. The README says the backend authenticates users with OpenID Connect, using an external identity provider such as Keycloak or the embedded LibreGraph Connect identity provider. It says the backend does not use a database and stores all data in the filesystem. By default the root directory is $HOME/.opencloud/.
 
-Feature scope
+## Feature scope
 
 Both products document files, sync, and sharing.
 
-Nextcloud's README is the groupware list: files, contacts, calendars, Mail, Video Chat, and the app store. Nextcloud Office is described as private collaboration on documents, spreadsheets, presentations, and PDFs inside Nextcloud. The Office site names Collabora Online.
+Nextcloud's README is the groupware list: files, contacts, calendars, Mail, Video Chat, and the app store. Nextcloud Office is described as private collaboration on documents, spreadsheets, presentations, and PDFs inside Nextcloud. It is based on Euro-Office, and Nextcloud also offers Collabora Online and Thinkfree Office.
 
-OpenCloud's features documentation covers sync across devices, sharing with roles, expiration, and password protection, Spaces as team folders, and clients for Windows, Mac, Linux, Android, iOS, and the web. Files On-Demand is described for Windows desktop and for mobile clients. It says there is no system-side limit on the number or size of stored files, and that capacity depends on the server or storage you deploy. Administrators can set quotas. External sharing is described with password-protected links. Guest accounts are marked soon.
+OpenCloud's features documentation covers sync across devices, sharing with roles, expiration, and password protection, Spaces as team folders, and clients for Windows, Mac, Linux, Android, iOS, and the web. Files On-Demand is described for Windows desktop and for mobile clients. It says there is no system-side limit on the number or size of stored files, and that capacity depends on the server or storage you deploy. Administrators can set quotas. External sharing is described with password-protected links. Guests can sign in without an account or a password, with a single-use link sent by email that works for 30 minutes.
 
 OpenCloud's web office section says Collabora Online opens office documents in the browser, with comments, real-time co-editing, and compatibility with Microsoft Office and OpenDocument formats. Its calendar and contacts section says CalDAV and CardDAV integration is for shared calendars and contacts, names Apple Calendar, Outlook, Thunderbird, and Evolution, and says this feature is not supported in the professional or premium subscription. The Radicale guide says OpenCloud can proxy authenticated CalDAV and CardDAV to Radicale, that OpenCloud does not currently provide a UI for calendar and contacts, that this needs OpenCloud 2.3.0 or later, and that the feature is best effort, without warranty, and not covered by the professional or premium license.
 
@@ -111,7 +112,7 @@ OpenCloud's features documentation also marks items such as virus scanning, wate
 
 OpenCloud describes the interface as fast and responsive in folders with many files. That is OpenCloud's description. Neither of these documentations gives a timed comparison of the two servers.
 
-Architecture and upkeep
+## Architecture and upkeep
 
 Nextcloud's admin manual recommends a 64-bit CPU, OS, and PHP. It lists PHP 8.3, 8.4, and 8.5, with 8.5 recommended. It lists Apache 2.4 with mod_php or php-fpm, and nginx with php-fpm. Databases it names are MySQL 8.4 or 9.7, MariaDB (recommended), PostgreSQL (recommended), Oracle Database only as part of an enterprise subscription, and SQLite only for testing and minimal instances. It says Nextcloud needs a minimum of 128 MB RAM per process, recommends a minimum of 512 MB RAM per process, and says the built-in Updater needs at least 256 MB. It says memory needs vary with users, apps, files, and activity. It says old PHP versions are dropped over time.
 
@@ -127,21 +128,21 @@ OpenCloud's Docker guide is for a local instance. It lists Linux, Mac, or Window
 
 A NAS can run either server when that NAS runs Docker and a Linux-style container. OpenCloud's requirements describe production as Linux, from a Raspberry Pi to a data center. Neither guide adds steps for one NAS brand.
 
-Desktop and phone clients are documented for both. Nextcloud's admin manual recommends Windows 10 or later, macOS Monterey (12.0) or later, and 64-bit Linux for the desktop client, and iOS 17.0 or later and Android 9.0 or later for the Files app. OpenCloud's features documentation names Windows, Mac, Linux, Android, iOS, and the web, and does not give those minimum OS numbers.
+Desktop and phone clients are documented for both. Nextcloud's admin manual recommends Windows 10 or later, macOS Monterey (12.0) or later, and 64-bit Linux for the desktop client, and iOS 17.0 or later and Android 9.0 or later for the Files app. OpenCloud's requirements name Windows 10 (version 1809) or later, macOS 13 or later, and a list of Linux versions for the desktop client, and iOS 15.4 or later and Android 8.0 or later for the phone apps. It calls the desktop versions provisional.
 
-Family use
+## Family use
 
 Nextcloud's README is the family feature list: each person can have files, contacts, and calendars on the server, synced to their devices, with sharing for the people you choose. Mail, Video Chat, and Notes are separate apps in the Nextcloud project. Nextcloud Office is the in-browser document editor described above.
 
 OpenCloud's features documentation gives each user a personal storage area, Spaces for a shared family or project folder, internal sharing with rights such as read, edit, or upload, and external links with passwords. It says a client can hold multiple accounts. Calendar and contacts, when you enable the documented CalDAV and CardDAV path, are for external clients such as Apple Calendar, Outlook, Thunderbird, and Evolution, not an OpenCloud calendar screen. The Radicale guide says OpenCloud does not currently provide that UI.
 
-Who should pick which
+## Who should pick which
 
 Choose OpenCloud when the job is file sync and sharing, you want the Go server that stores data on the filesystem, and calendar or office can be the documented add-ons (Collabora, and CalDAV or CardDAV without an OpenCloud UI).
 
 Choose Nextcloud when the same server should also run Nextcloud's calendar and contacts apps, Mail, Video Chat, Notes, and other apps from the app store, with Nextcloud Office for documents in the browser.
 
-Moving a family off Google Drive or OneDrive is a different decision from which of these servers you install. Google Drive vs OneDrive is at /compare/google-drive-vs-onedrive. Google Drive alternatives are at /alternatives/google-drive.`;
+Moving a family off Google Drive or OneDrive is a different decision from which of these servers you install. Our [Google Drive vs OneDrive comparison](/compare/google-drive-vs-onedrive) and [Google Drive alternatives](/alternatives/google-drive) help with that one.`;
 
 export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialComparison({
   slug: "nextcloud-vs-opencloud",
@@ -150,7 +151,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
   verdict: VERDICT,
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: UPDATED,
   entities: [
     {
       id: NEXTCLOUD,
@@ -171,9 +172,8 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
         "Admin manual documents PHP, Apache or nginx, and a database",
         "Minimum 128 MB RAM per process, 512 MB recommended per process, 256 MB for the updater",
         "PHP versions in the manual are 8.3, 8.4, and 8.5, and old PHP versions are dropped over time",
-        "Enterprise plan amounts are on the pricing site and are not copied here",
       ],
-      bestFor: "Files plus calendar apps, mail, and an app store on one server",
+      bestFor: "People who want files, calendar, mail and more apps on one server",
     },
     {
       id: OPENCLOUD,
@@ -193,10 +193,10 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       cons: [
         "Community documentation says the project is a fork of ownCloud Infinite Scale and is published under Apache 2.0 and AGPL-3.0",
         "Radicale guide says there is no OpenCloud UI for calendar and contacts",
-        "Calendar and contacts, and several other features, sit outside the professional and premium subscription",
+        "Calendar and contacts are not covered by the professional or premium subscription, and features such as virus scanning and Active Directory are supported only with one",
         "Minimum example is 512 MB RAM and 1 GHz for up to 10 users, and sizing still depends on load and apps such as Collabora",
       ],
-      bestFor: "A Go file server for sync, sharing, and Spaces",
+      bestFor: "People who only need file sync, sharing and team Spaces",
     },
   ],
   keyDifferences: [
@@ -232,7 +232,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
     },
     {
       label: "Web office",
-      entityAValue: "Nextcloud Office, Collabora Online named",
+      entityAValue: "Nextcloud Office, based on Euro-Office, Collabora Online or Thinkfree Office",
       entityBValue: "Collabora Online in the browser",
       winner: "tie",
     },
@@ -258,12 +258,6 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       label: "Self-host cost",
       entityAValue: "Public source. Enterprise plans priced on the site",
       entityBValue: "Source free of charge. Paid builds and subscriptions exist",
-      winner: "tie",
-    },
-    {
-      label: "Documented memory figure",
-      entityAValue: "128 MB RAM minimum per process",
-      entityBValue: "512 MB RAM in the up-to-10-users example",
       winner: "tie",
     },
   ],
@@ -328,7 +322,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       SPEC,
       NEXTCLOUD,
       OPENCLOUD,
-      "Documents, spreadsheets, presentations, and PDFs in Nextcloud. Collabora Online is named",
+      "Documents, spreadsheets, presentations, and PDFs in Nextcloud Office, based on Euro-Office. Collabora Online and Thinkfree Office are other choices",
       "Collabora Online in the browser, including Microsoft Office and OpenDocument formats"
     ),
     textAttr(
@@ -347,7 +341,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       NEXTCLOUD,
       OPENCLOUD,
       "Desktop: Windows 10+, macOS Monterey 12+, 64-bit Linux. Files app: iOS 17+, Android 9+",
-      "Windows, Mac, Linux, Android, iOS, and web. Minimum OS versions are not in the features documentation"
+      "Desktop: Windows 10 (version 1809)+, macOS 13+, Linux. Phone apps: iOS 15.4+, Android 8+. Also in the browser"
     ),
     textAttr(
       "memory",
@@ -373,8 +367,8 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       SPEC,
       NEXTCLOUD,
       OPENCLOUD,
-      "Public source under AGPL. Pricing site lists Standard, Premium, and Ultimate. Amounts are not copied here",
-      "Source free of charge. Paid builds exist. Subscription site lists Basic, Professional, and Premium, plus a Community Edition on GitHub. Amounts are not copied here"
+      "Public source under AGPL. Pricing site lists Standard, Premium, and Ultimate. The amounts are on its own site",
+      "Source free of charge. Paid builds exist. Subscription site lists Basic, Professional, and Premium, plus a Community Edition on GitHub. The amounts are on its own site"
     ),
   ],
   faqs: FAQS,
@@ -502,7 +496,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       label: "Nextcloud Office",
       url: NC_OFFICE,
       description:
-        "Collaboration on documents, spreadsheets, presentations, and PDFs in Nextcloud. Names Collabora Online.",
+        "Collaboration on documents, spreadsheets, presentations, and PDFs in Nextcloud. Based on Euro-Office, with Collabora Online and Thinkfree Office as other choices.",
     },
     {
       type: "external",
@@ -515,7 +509,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       label: "Nextcloud pricing",
       url: NC_PRICING,
       description:
-        "Standard, Premium, and Ultimate. AGPL row says the license provides legal certainty. Amounts are not copied here.",
+        "Standard, Premium, and Ultimate. AGPL row says the license provides legal certainty. The amounts are on its own site.",
     },
     {
       type: "external",
@@ -528,7 +522,7 @@ export const NEXTCLOUD_VS_OPENCLOUD: EditorialComparison = buildEditorialCompari
       label: "OpenCloud subscription and support",
       url: OC_PRICING,
       description:
-        "Basic, Professional, and Premium. Community Edition is the self-hosted version on GitHub. Amounts are not copied here.",
+        "Basic, Professional, and Premium. Community Edition is the self-hosted version on GitHub. The amounts are on its own site.",
     },
   ],
   metaTitle: "Nextcloud vs OpenCloud",

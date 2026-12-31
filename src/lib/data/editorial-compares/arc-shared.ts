@@ -62,7 +62,7 @@ export const ARC_DATA =
   "Arc accounts were switched off the same day, and The Browser Company says it deletes the personal data tied to each account within 30 days. Data saved on your own computer stays there.";
 
 export const ARC_TO_DIA =
-  "If Arc is still installed, Dia's setup can bring over your Spaces, Favorites, pinned tabs and folders. Opening Arc now only shows a thank-you note and a button to download Dia.";
+  "If Arc is still installed, Dia's setup can bring over your Spaces, Favorites, pinned tabs and folders. Spaces become Profiles there. Opening Arc now shows a thank-you note and a button to download Dia, and you can still export your data as a list of links from that screen.";
 
 export const ARC_MOBILE =
   "Arc Search for iPhone keeps working as a basic mobile browser. Arc Search for Android was retired on the same day and taken off Google Play; if it's still on your phone, you can save your open tabs from its settings.";

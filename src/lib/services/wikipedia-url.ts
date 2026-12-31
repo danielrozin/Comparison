@@ -42,6 +42,13 @@ const REJECTED_ARTICLE_TITLES = new Set([
   "Mac_macOS",
   // Stored display names with no English article. Search instead of a 404.
   "Buying_a_Home",
+  // Software with no article of its own: the plain word is a trade, a helper or a list.
+  "Aider",
+  "ChatGPT_Images",
+  "Framer",
+  "InVision",
+  "OpenCloud",
+  "Sweep",
   "Dyson_Airwrap",
   "Shark_FlexStyle",
   // GPU model names with no English article (ROO-236).
@@ -133,6 +140,15 @@ const TITLE_BY_SLUG: Record<string, string> = {
   confluence: "Confluence_(software)",
   quip: "Quip_(software)",
   shortcut: "Shortcut_Software",
+  // Apps whose plain name is a list of meanings, a journey, a robot or a drawing.
+  android: "Android_(operating_system)",
+  "android-worldwide": "Android_(operating_system)",
+  brave: "Brave_(web_browser)",
+  "brave-browser": "Brave_(web_browser)",
+  "hostinger-email": "Hostinger",
+  outlook: "Outlook.com",
+  safari: "Safari_(web_browser)",
+  sketch: "Sketch_(software)",
   "mac-macos": "MacOS",
   "keto-diet": "Ketogenic_diet",
   "s-corp": "S_corporation",

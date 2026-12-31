@@ -19,10 +19,13 @@ const EDGE_EXTENSIONS =
   "https://support.microsoft.com/en-us/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026";
 const EDGE_FEATURES = "https://www.microsoft.com/en-us/edge/features";
 const EDGE_DOWNLOAD = "https://www.microsoft.com/en-us/edge/download";
+const CHROME_TWO_WEEKS = "https://developer.chrome.com/blog/chrome-two-week-start";
+const CHROME_AI = "https://support.google.com/chrome/answer/16821166";
 const EDGE_SCHEDULE = "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-release-schedule";
 
-const SOURCE_DATE = "2026-10-19";
+const SOURCE_DATE = "2026-12-31";
 const PUBLISHED = "2026-10-19T00:00:00Z";
+const UPDATED = "2026-12-31T00:00:00Z";
 const GROUP = "Browsers";
 
 const SHORT_ANSWER =
@@ -42,7 +45,7 @@ const FAQS = [
   {
     question: "Which browser has AI built in?",
     answer:
-      "Both. Chrome includes Gemini in Chrome and AI Mode; Google says auto browse is limited to Google AI Pro and Ultra subscribers in the U.S. Edge includes Copilot summaries, Compare across tabs, Copilot Vision and Journeys.",
+      "Both. Chrome includes Gemini in Chrome and AI Mode; Google says auto browse is limited to Google AI Plus, Pro and Ultra subscribers in the U.S. and India. Edge includes Copilot summaries, Compare across tabs, Copilot Vision and Journeys.",
   },
   {
     question: "Do Chrome and Edge run on Linux?",
@@ -52,7 +55,7 @@ const FAQS = [
   {
     question: "How often do Chrome and Edge update?",
     answer:
-      "Google says a new Chrome update ships every four weeks. Microsoft says Edge Stable moved to a two-week major release cycle starting with version 152, with an eight-week Extended Stable option for managed environments.",
+      "Both now get a new major version every two weeks. Google moved Chrome to a two-week cycle with version 153 in September 2026, and Microsoft moved Edge Stable to one with version 152. Both also offer organizations an Extended Stable version that changes every eight weeks.",
   },
   {
     question: "Do Chrome or Edge cost money?",
@@ -74,7 +77,7 @@ Key takeaways
 - Chrome and Edge both run on Chromium, which Google created.
 - Edge can install extensions from the Chrome Web Store.
 - Chrome builds in Gemini and Google Password Manager; Edge builds in Copilot and Defender SmartScreen.
-- Google ships a Chrome update every four weeks; Edge Stable moved to a two-week major cycle from version 152.
+- Chrome and Edge both get a new major version every two weeks: Chrome from version 153, Edge from version 152.
 - Both browsers are free.
 
 Engine and extensions
@@ -83,7 +86,7 @@ Both browsers share the Chromium engine. Microsoft says Chromium was first creat
 
 AI features
 
-Chrome includes Gemini in Chrome and AI Mode, and Google says auto browse is available only to Google AI Pro and Ultra subscribers in the U.S. Edge includes Copilot summarization, Compare across tabs, Copilot Vision, Copilot Memory and Journeys.
+Chrome includes Gemini in Chrome and AI Mode, and Google says auto browse is available only to Google AI Plus, Pro and Ultra subscribers in the U.S. and India. Edge includes Copilot summarization, Compare across tabs, Copilot Vision, Copilot Memory and Journeys.
 
 Security and passwords
 
@@ -91,7 +94,7 @@ Chrome offers Google Password Manager, Enhanced Safe Browsing, Safety Check and 
 
 Tabs, sync and updates
 
-1. Chrome: tab groups, vertical tabs, split view, Memory Saver and Energy Saver, sync through your Google account, and a new update every four weeks.
+1. Chrome: tab groups, vertical tabs, split view, Memory Saver and Energy Saver, sync through your Google account, and a two-week release cycle from version 153.
 2. Edge: Workspaces, split screen, PC gaming boost, sync for passwords and favorites, and a two-week Stable release cycle from version 152.
 
 Who should pick which
@@ -105,7 +108,7 @@ const BUILT = buildEditorialComparison({
   verdict: VERDICT,
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: UPDATED,
   entities: [
     {
       id: A,
@@ -120,7 +123,7 @@ const BUILT = buildEditorialComparison({
         "Google Password Manager, Enhanced Safe Browsing and Safety Check",
         "Tab groups, vertical tabs, split view, Memory Saver and Energy Saver",
       ],
-      cons: ["Auto browse limited to Google AI Pro and Ultra subscribers in the U.S.", "Sync and AI tied to a Google account"],
+      cons: ["Auto browse limited to Google AI Plus, Pro and Ultra subscribers in the U.S. and India", "Sync and AI tied to a Google account"],
       bestFor: "People who use Google services",
     },
     {
@@ -144,16 +147,16 @@ const BUILT = buildEditorialComparison({
     { label: "Engine", entityAValue: "Chromium", entityBValue: "Chromium (since 2020)", winner: "tie" },
     { label: "Built-in AI", entityAValue: "Gemini in Chrome, AI Mode", entityBValue: "Copilot summaries, Compare across tabs, Copilot Vision", winner: "tie" },
     { label: "Safety tools", entityAValue: "Enhanced Safe Browsing, Safety Check", entityBValue: "Defender SmartScreen, scareware blocker", winner: "tie" },
-    { label: "Release cadence", entityAValue: "Every four weeks", entityBValue: "Two-week Stable cycle from version 152", winner: "tie" },
+    { label: "Release cadence", entityAValue: "Two-week cycle from version 153", entityBValue: "Two-week cycle from version 152", winner: "tie" },
   ],
   attributes: [
     textAttr("developer", "Developer", GROUP, A, B, "Google", "Microsoft"),
     textAttr("engine", "Engine", GROUP, A, B, "Chromium", "Chromium"),
-    textAttr("platforms", "Desktop platforms", GROUP, A, B, "Windows, Mac and Linux", "Windows, macOS and Linux (.deb); also iOS and Android"),
-    textAttr("ai", "AI assistant", GROUP, A, B, "Gemini in Chrome; auto browse for Google AI Pro and Ultra in the U.S.", "Copilot summarization, Compare across tabs, Copilot Vision, Journeys"),
+    textAttr("platforms", "Platforms", GROUP, A, B, "Windows, Mac, Linux and ChromeOS; also iPhone and Android", "Windows, macOS and Linux (.deb); also iOS and Android"),
+    textAttr("ai", "AI assistant", GROUP, A, B, "Gemini in Chrome; auto browse for Google AI Plus, Pro and Ultra in the U.S. and India", "Copilot summarization, Compare across tabs, Copilot Vision, Journeys"),
     textAttr("passwords", "Passwords", GROUP, A, B, "Google Password Manager", "Password generator and passkeys"),
     textAttr("extensions", "Extensions", GROUP, A, B, "Chrome Web Store", "Microsoft Edge Add-ons and Chrome Web Store"),
-    textAttr("updates", "Updates", GROUP, A, B, "New update every four weeks", "Two-week major Stable cycle from version 152; eight-week Extended Stable"),
+    textAttr("updates", "Updates", GROUP, A, B, "Two-week major cycle from version 153; eight-week Extended Stable", "Two-week major Stable cycle from version 152; eight-week Extended Stable"),
     textAttr("price", "Price", GROUP, A, B, "Free", "Free"),
   ],
   faqs: FAQS,
@@ -170,7 +173,7 @@ const BUILT = buildEditorialComparison({
     keyFact: "Both browsers run on Chromium, and Edge installs Chrome Web Store extensions.",
   },
   citationStats: {
-    sourceCount: 7,
+    sourceCount: 9,
     dataPointCount: 16,
     reviewsAnalyzed: null,
     preferencePercent: null,
@@ -179,6 +182,8 @@ const BUILT = buildEditorialComparison({
     sources: [
       { name: "Google: Chrome", url: CHROME },
       { name: "Chrome Help: Download and install Google Chrome", url: CHROME_INSTALL },
+      { name: "Chrome for Developers: The two-week release cycle is here", url: CHROME_TWO_WEEKS },
+      { name: "Chrome Help: Auto browse in Chrome", url: CHROME_AI },
       { name: "Microsoft Edge: What is Chromium", url: EDGE_CHROMIUM },
       { name: "Microsoft Support: Add, turn off, or remove extensions in Microsoft Edge", url: EDGE_EXTENSIONS },
       { name: "Microsoft Edge: Features", url: EDGE_FEATURES },
@@ -187,8 +192,10 @@ const BUILT = buildEditorialComparison({
     ],
   },
   resources: [
-    { type: "external", label: "Google: Chrome", url: CHROME, description: "Gemini in Chrome, AI Mode, Google Password Manager, Enhanced Safe Browsing, tab groups, Memory Saver, updates every four weeks." },
+    { type: "external", label: "Google: Chrome", url: CHROME, description: "Gemini in Chrome, AI Mode, Google Password Manager, Enhanced Safe Browsing, tab groups and Memory Saver." },
     { type: "external", label: "Chrome Help: Download and install Google Chrome", url: CHROME_INSTALL, description: "Chrome downloads at no charge for Windows, Mac and Linux." },
+    { type: "external", label: "Chrome for Developers: The two-week release cycle is here", url: CHROME_TWO_WEEKS, description: "Two-week releases from Chrome 153, September 2026; eight-week Extended Stable." },
+    { type: "external", label: "Chrome Help: Auto browse in Chrome", url: CHROME_AI, description: "Auto browse for Google AI Plus, Pro and Ultra subscribers in the U.S. and India." },
     { type: "external", label: "Microsoft Edge: What is Chromium", url: EDGE_CHROMIUM, description: "Chromium was first created by Google; Edge relaunched on Chromium in 2020." },
     { type: "external", label: "Microsoft Support: Add, turn off, or remove extensions in Microsoft Edge", url: EDGE_EXTENSIONS, description: "Extensions designed for Google Chrome can also be used in Edge." },
     { type: "external", label: "Microsoft Edge: Features", url: EDGE_FEATURES, description: "Copilot summarization, Compare across tabs, Copilot Vision, Journeys, Defender SmartScreen, Workspaces, passkeys." },

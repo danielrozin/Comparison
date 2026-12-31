@@ -262,7 +262,7 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
     title: "Cold War vs WWII: Causes, Deaths & Impact | A Versus B",
   },
   "figma-vs-invision": {
-    title: "InVision vs Figma 2026: Prototyping & Price | A Versus B",
+    title: "Figma vs InVision: InVision Closed, What to Use Now | A Versus B",
   },
   "metlife-vs-state-farm": {
     title: "MetLife vs State Farm 2026: Which Insurer Wins? | A Versus B",

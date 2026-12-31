@@ -19,6 +19,28 @@ function row(overrides: Partial<ComparisonPageData>): ComparisonPageData {
 }
 
 describe("applyCompareContentOverride", () => {
+  it("puts a value added for the middle product in its own column, and renames the row", () => {
+    const entity = (id: string, name: string) => ({ id, name, slug: id, pros: [], cons: [] });
+    const value = (entityId: string, valueText: string) => ({ entityId, valueText, valueNumber: null, valueBoolean: null });
+    const out = applyCompareContentOverride(
+      "figma-vs-sketch-vs-adobe-xd",
+      row({
+        entities: [entity("f", "Figma"), entity("s", "Sketch"), entity("x", "Adobe XD")] as never,
+        attributes: [
+          {
+            id: "1",
+            slug: "monthly-subscription-standard-plan-",
+            name: "Monthly Subscription (Standard Plan)",
+            values: [value("f", "$12/month"), value("x", "$9.99/month")],
+          },
+        ] as never,
+      }),
+    );
+    expect(out.attributes[0].name).toBe("Price");
+    expect(out.attributes[0].values.map((v) => v.entityId)).toEqual(["f", "s", "x"]);
+    expect(out.attributes[0].values[1].valueText).toContain("Mac-only license");
+  });
+
   it("leaves slugs without an override untouched", () => {
     const input = row({});
     expect(applyCompareContentOverride("no-such-slug", input)).toBe(input);
