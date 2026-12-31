@@ -45,7 +45,8 @@ export const FIGMA_VS_INVISION: Record<string, CompareContentOverride> = {
       "InVision closed on December 31, 2024, so Figma is the only one of the two you can still use. Figma has a free plan and covers design, prototypes, shared components and handoff to developers.",
     quickAnswerKeyFact:
       "InVision announced on January 4, 2024 that it would end its design services, including prototypes and its design system manager, at the end of that year.",
-    quickAnswerWinnerName: "Figma",
+    // The answer names Figma in words; a stored winner would draw a made-up score out of 10.
+    quickAnswerWinnerName: null,
     quickAnswerWinnerReason: "InVision closed at the end of 2024, while Figma is still sold and has a free plan.",
 
     // Neither maker gives a user number, and InVision has no users left.

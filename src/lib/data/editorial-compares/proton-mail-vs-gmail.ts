@@ -68,7 +68,7 @@ Proton Mail Plus includes one custom domain and Proton Unlimited includes three,
 
 ## Who should pick which
 
-Pick Proton Mail if privacy is the reason you are switching, or if you want your own domain for under $4 a month. Pick Gmail if you want the most free storage or rely on Google Docs, Photos and Calendar. If you want a private inbox without Proton's encryption trade-offs, see Fastmail vs Proton Mail.`;
+Pick Proton Mail if privacy is the reason you are switching, or if you want your own domain for under $4 a month. Pick Gmail if you want the most free storage or rely on Google Docs, Photos and Calendar. If you want a private inbox without end-to-end encryption, see Fastmail vs Proton Mail.`;
 
 const BUILT = buildEditorialComparison({
   slug: "proton-mail-vs-gmail",
@@ -82,7 +82,7 @@ const BUILT = buildEditorialComparison({
     {"id": "proton-mail", "slug": "proton-mail", "name": "Proton Mail", "shortDesc": "Swiss encrypted email service from Proton.", "imageUrl": null, "entityType": "software", "position": 0, "pros": ["Zero-access encryption of the inbox", "End-to-end encryption between Proton users", "Custom domain on Mail Plus from $3.99 a month billed yearly"], "cons": ["Free plan up to 1 GB and 150 messages a day", "Subject lines are not end-to-end encrypted"], "bestFor": "People switching email for privacy"},
     {"id": "gmail", "slug": "gmail", "name": "Gmail", "shortDesc": "Google's free email service, part of every Google account.", "imageUrl": null, "entityType": "software", "position": 1, "pros": ["Up to 15 GB free", "Same account opens Drive, Docs, Calendar and Photos", "Familiar apps on Android, iOS and the web"], "cons": ["Storage shared with Drive and Photos", "No end-to-end encryption or custom domain on personal accounts"], "bestFor": "People who live in Google's apps"},
   ],
-  keyDifferences: [{"label": "Encryption", "entityAValue": "Zero-access; end-to-end between Proton users", "entityBValue": "Not end-to-end encrypted", "winner": "tie"}, {"label": "Free storage", "entityAValue": "Up to 1 GB", "entityBValue": "Up to 15 GB, shared", "winner": "tie"}, {"label": "Custom domain", "entityAValue": "Mail Plus, $3.99 a month yearly", "entityBValue": "Needs Google Workspace, from $7", "winner": "tie"}],
+  keyDifferences: [{"label": "Encryption", "entityAValue": "Zero-access; end-to-end between Proton users", "entityBValue": "Not end-to-end encrypted", "winner": "tie"}, {"label": "Free storage", "entityAValue": "Up to 1 GB", "entityBValue": "Up to 15 GB, shared", "winner": "tie"}, {"label": "Lowest price with your own domain, a month", "entityAValue": "$3.99 on Mail Plus, billed yearly", "entityBValue": "$7 on Google Workspace, for each user", "winner": "tie"}],
   attributes: [
     textAttr("a0", "Encryption", "Email", "proton-mail", "gmail", "Zero-access storage; end-to-end between Proton users", "Not end-to-end on personal accounts"),
     textAttr("a1", "Free storage", "Email", "proton-mail", "gmail", "Up to 1 GB (starts at 500 MB)", "Up to 15 GB shared with Drive and Photos"),

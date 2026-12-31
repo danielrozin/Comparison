@@ -44,7 +44,7 @@ export const ANDROID_VS_GRAPHENEOS: Record<string, CompareContentOverride> = {
     shortAnswer:
       "Android comes ready on phones from many makers, usually with Google's apps. GrapheneOS is a version of Android with stronger protection and nothing from Google built in, which you install yourself on a Google Pixel. You can still add Google Play, and it then runs like any other app, without special access. The price is a smaller choice of phones, an installation that wipes the phone, and some banking apps that may not work.",
     verdict:
-      "Choose regular Android if you want a phone that works from the box, any brand you like, and the fewest surprises with banking apps. Choose GrapheneOS if privacy and security come first, and you own or would buy a Pixel. The project recommends the Pixel 8 and newer, which have hardware memory tagging and seven years of updates. Check your banking apps before you switch.",
+      "Choose regular Android if you want a phone that works from the box, any brand you like, and the fewest surprises with banking apps. Choose GrapheneOS if privacy and security come first, and you own or would buy a Pixel. The project recommends the Pixel 8 and newer, which get seven years of updates and have hardware memory tagging, a chip feature that helps stop attacks through memory errors. Check your banking apps before you switch.",
     quickAnswerTldr:
       "Regular Android suits most people: any phone, Google's apps included, nothing to install. GrapheneOS suits Pixel owners who want no Google services built in, extra switches for every app and stronger protection by default.",
     quickAnswerKeyFact:

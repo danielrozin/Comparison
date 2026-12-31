@@ -30,7 +30,7 @@ const PRICE_TABLE = [
   "| Free plan | Mail Free: up to 5 users, 5 GB each, one domain | None. 14-day trial |",
   "| Cheapest paid mailbox | Mail Lite: $1 (5 GB) or $1.25 (10 GB), yearly only | Business Starter: $7 with a one-year commitment, $8.40 without |",
   "| Bigger mailbox | Mail Premium: $4 (50 GB + 50 GB retention), yearly only | Business Standard: $14 with a one-year commitment (2 TB pooled) |",
-  "| Mail plus office apps | Workplace Standard: $3 yearly, $4 monthly (30 GB mail) | Business Starter: $7 with a one-year commitment (30 GB pooled) |",
+  "| Mail plus office apps | Workplace Standard: $3 a month billed yearly, or $4 billed monthly (30 GB mail) | Business Starter: $7 with a one-year commitment (30 GB pooled) |",
   "| Highest plan with a listed price | Workplace Professional: $6 yearly, $7 monthly (100 GB mail) | Business Plus: $22 with a one-year commitment (5 TB pooled) |",
 ].join("\n");
 
@@ -56,7 +56,7 @@ Zoho Mail Free gives up to 5 users a 5 GB mailbox each on one custom domain. It 
 
 ## Apps
 
-Google Workspace includes Gmail, Drive, Docs, Sheets, Slides, Meet, Calendar, Chat and Gemini on every business plan. Zoho Mail plans are email-first; Zoho Workplace bundles mail with Writer, Sheet and Show, WorkDrive, Cliq and Meeting.
+Google Workspace includes Gmail, Drive, Docs, Sheets, Slides, Meet, Calendar and Chat on every business plan. Gemini works in Gmail on every plan, and in Docs and Sheets from Business Standard. Zoho Mail plans are email-first; Zoho Workplace bundles mail with Writer, Sheet and Show, WorkDrive, Cliq and Meeting.
 
 ## Storage
 
@@ -83,7 +83,7 @@ const BUILT = buildEditorialComparison({
     textAttr("a0", "Free plan", "Business email", "zoho-mail", "google-workspace", "Up to 5 users, 5 GB each, one domain; no IMAP/POP/ActiveSync", "None; 14-day trial"),
     textAttr("a1", "Entry price", "Business email", "zoho-mail", "google-workspace", "Mail Lite $1 (5 GB) or $1.25 (10 GB), yearly", "Business Starter $7 with a one-year commitment, $8.40 without"),
     textAttr("a2", "Mid tier", "Business email", "zoho-mail", "google-workspace", "Mail Premium $4 (50 GB), yearly", "Business Standard $14 with a one-year commitment (2 TB pooled)"),
-    textAttr("a3", "Suite with office apps", "Business email", "zoho-mail", "google-workspace", "Workplace Standard $3 yearly, Professional $6", "Docs, Sheets, Slides on every plan"),
+    textAttr("a3", "Suite with office apps", "Business email", "zoho-mail", "google-workspace", "Workplace Standard $3 a month, Professional $6, billed yearly", "Docs, Sheets, Slides on every plan"),
     textAttr("a4", "Mailbox storage", "Business email", "zoho-mail", "google-workspace", "5 GB to 100 GB per user by plan", "30 GB / 2 TB / 5 TB pooled per user"),
   ],
   faqs: [

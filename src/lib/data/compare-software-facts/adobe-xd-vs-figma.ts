@@ -62,7 +62,8 @@ export const ADOBE_XD_VS_FIGMA: Record<string, CompareContentOverride> = {
       "Adobe XD is in maintenance mode: it gets fixes but no new features, and is no longer sold on its own. Figma is still being developed and has a free plan, so it is the better choice for new work.",
     quickAnswerKeyFact:
       "Adobe's own page about XD, updated in September 2026, says it \"continues to be in maintenance mode\". Adobe will choose an end date for support and announce it well in advance.",
-    quickAnswerWinnerName: "Figma",
+    // The answer names Figma in words; a stored winner would draw a made-up score out of 10.
+    quickAnswerWinnerName: null,
     quickAnswerWinnerReason:
       "Figma is still being developed and has a free plan, while Adobe XD gets no new features and is no longer sold on its own.",
 
@@ -104,6 +105,9 @@ export const ADOBE_XD_VS_FIGMA: Record<string, CompareContentOverride> = {
       "supported-operating-systems",
       "design-system-component-version-control",
     ],
+    attributeNames: {
+      "design-system-component-version-control": "Components and Libraries",
+    },
     attributeUnits: {
       "monthly-subscription-cost-individual-": null,
       "free-tier-editable-files": null,
@@ -187,7 +191,7 @@ export const ADOBE_XD_VS_FIGMA: Record<string, CompareContentOverride> = {
       {
         question: "Is Adobe XD discontinued?",
         answer:
-          "Not yet, but Adobe has stopped developing it. Adobe says XD is in maintenance mode: it gets fixes for bugs, security and privacy, and no new features. Adobe will choose a date for the end of support and announce it well in advance. Since January 2024 at the latest, XD hasn't been sold on its own.",
+          "Not yet, but Adobe has stopped developing it. Adobe says XD is in maintenance mode: it gets fixes for bugs, security and privacy, and no new features. Adobe will choose a date for the end of support and announce it well in advance. XD is no longer sold on its own; an Adobe employee confirmed that in January 2024.",
       },
       {
         question: "How do I move from Adobe XD to Figma?",

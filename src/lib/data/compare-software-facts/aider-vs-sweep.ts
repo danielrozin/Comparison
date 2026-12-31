@@ -92,6 +92,9 @@ export const AIDER_VS_SWEEP: Record<string, CompareContentOverride> = {
       "github-integration-depth",
       "cost-for-individuals",
     ],
+    attributeNames: {
+      "github-integration-depth": "Works With Git and GitHub",
+    },
     attributeUnits: {
       "supported-ai-models": null,
       "required-platform": null,
@@ -110,7 +113,7 @@ export const AIDER_VS_SWEEP: Record<string, CompareContentOverride> = {
       },
       "required-platform": {
         Aider: { valueText: "A terminal and a git repository, with any editor", valueNumber: null, winner: true },
-        Sweep: { valueText: "An editor; the full version is for JetBrains, such as IntelliJ, PyCharm or WebStorm", valueNumber: null, winner: false },
+        Sweep: { valueText: "Its plugin for JetBrains editors, such as IntelliJ, PyCharm or WebStorm", valueNumber: null, winner: false },
       },
       "code-privacy-local-execution-": {
         Aider: { valueText: "Yes, if you use a model on your own computer", valueNumber: null, winner: true },
@@ -185,7 +188,7 @@ export const AIDER_VS_SWEEP: Record<string, CompareContentOverride> = {
       "Can Aider and Sweep be used together?":
         "They don't depend on each other, so a developer with a JetBrains editor could use Sweep in the editor and Aider in a terminal on the same project. Aider works in any git repository and saves its changes as commits. Check first that Sweep's plugin still takes new customers.",
       "Does Sweep work with self-hosted GitHub or GitLab?":
-        "That question was about Sweep's GitHub bot, which its website and guide no longer mention. Sweep is now a plugin for your editor, so it works on the code you have open there. Aider works in a git repository on your own computer, so it doesn't matter where the repository is hosted.",
+        "Not any more, as far as its website and guide show: that was Sweep's GitHub bot, and they no longer mention it. Sweep is now a plugin for your editor, so it works on the code you have open there. Aider works in a git repository on your own computer, so it doesn't matter where the repository is hosted.",
       "What's the cost difference between Aider and Sweep?":
         "Aider is free and open source. With a cloud model you pay the AI company for what you use, and a model on your own computer has no such charge. Sweep's assistant for JetBrains is a paid product, and we couldn't confirm in December 2026 which plans are still sold.",
       "Can Aider work offline or with private code?":

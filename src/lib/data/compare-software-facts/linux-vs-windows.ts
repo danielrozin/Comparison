@@ -96,6 +96,10 @@ export const LINUX_VS_WINDOWS: Record<string, CompareContentOverride> = {
       "total-cost-of-ownership-single-user-3-years-",
       "minimum-ram-requirement-base-installation-",
     ],
+    attributeNames: {
+      "cloud-server-operating-system-market-dominance": "Share of Customer Cores in Azure",
+      "total-cost-of-ownership-single-user-3-years-": "License Price",
+    },
     attributeUnits: {
       "global-desktop-operating-system-market-share": null,
       "cloud-server-operating-system-market-dominance": null,

@@ -13,7 +13,7 @@ import type { UxProfile } from "./types";
 export const NEXTCLOUD_UX: UxProfile = {
   slug: "nextcloud",
   name: "Nextcloud",
-  feel: "Like a small office in the browser: files first, with other apps one click away along the top.",
+  feel: "Like a small office in the browser: a Dashboard to start on, with files and other apps one click away along the top.",
   media: {
     kind: "image",
     whole: true,

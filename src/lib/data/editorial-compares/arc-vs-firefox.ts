@@ -21,7 +21,7 @@ import type { EditorialComparison } from "./types";
 
 const FIREFOX_162 = "https://www.firefox.com/en-US/firefox/162.0/releasenotes/";
 const FIREFOX_SIDEBAR = "https://www.firefox.com/en-US/features/sidebar-browser/";
-const SHORT_ANSWER = `Use Firefox. ${ARC_GONE} Firefox is free, backed by the non-profit Mozilla, runs on Windows, Mac, Linux, Android and iPhone, and blocks ad trackers and fingerprinting. If you want Arc's Workspaces feel on Firefox's engine, Zen is a free, open-source browser with Workspaces and Split View.`;
+const SHORT_ANSWER = `Use Firefox. ${ARC_GONE} Firefox is free, made by a company that the nonprofit Mozilla Foundation owns, runs on Windows, Mac, Linux, Android and iPhone, and blocks ad trackers and fingerprinting. If you want something like Arc's Spaces on Firefox's engine, Zen is a free, open-source browser with Workspaces and Split View.`;
 
 const ANALYSIS = `${SHORT_ANSWER}
 
@@ -41,7 +41,7 @@ ${ARC_MOBILE}
 
 ## Why Firefox
 
-- **Free, with a non-profit behind it**: Firefox is backed by Mozilla.
+- **Free, with a nonprofit behind it**: the Mozilla Foundation owns the company that makes Firefox.
 - **Every platform**: Windows, macOS, Linux, Android and iOS.
 - **Import from Arc**: Mozilla says that since version 162, Firefox can bring over Arc's Spaces and Favorites as bookmarks, if Arc is still installed.
 - **Vertical tabs**: right-click the toolbar and turn on vertical tabs to list your tabs down the side, as Arc did.
@@ -60,9 +60,9 @@ export const ARC_VS_FIREFOX: EditorialComparison = buildArcRivalPage({
   rival: {
     slug: "firefox",
     name: "Firefox",
-    shortDesc: "Free browser from Mozilla, a non-profit, on Windows, macOS, Linux, Android and iOS.",
+    shortDesc: "Free browser from Mozilla, which a nonprofit foundation owns, on Windows, macOS, Linux, Android and iOS.",
     pros: [
-      "Free and backed by a non-profit",
+      "Free, with a nonprofit behind it",
       "Windows, macOS, Linux, Android and iOS",
       "Ad tracker blocking and fingerprint blocking",
     ],
@@ -79,7 +79,7 @@ export const ARC_VS_FIREFOX: EditorialComparison = buildArcRivalPage({
   },
   shortAnswer: SHORT_ANSWER,
   verdict:
-    "Use Firefox. Arc stopped working on Mac and Windows on December 22, 2026. Firefox is free, private and on every platform. If you want Arc's Workspaces on top of Firefox's engine, try Zen; if you want your Arc Spaces moved over, try Dia.",
+    "Use Firefox. Arc stopped working on Mac and Windows on December 22, 2026. Firefox is free, private and on every platform. If you want something like Arc's Spaces on Firefox's engine, try Zen; if you want your Arc Spaces moved over, try Dia.",
   analysis: ANALYSIS,
   faqs: [
     ARC_FAQ_STILL_WORKS,

@@ -74,21 +74,21 @@ There is no single winner.`;
 
 const EXPERT_ANALYSIS = `Choose Word if you want Microsoft's word processor in Microsoft 365 or in the free web app. Choose LibreOffice Writer if you want the desktop suite the project offers at no cost, with OpenDocument as the default format. There is no winner.
 
-Price and license
+## Price and license
 
 Microsoft 365 Personal is $9.99 a month or $99.99 a year for one person, with Word, Excel, PowerPoint, Outlook, and OneNote desktop apps, 1 TB of cloud storage, and sign-in on five devices at once. Family is $12.99 a month or $129.99 a year for one to six people. A new Family or Premium subscription has 2 TB, shared by everyone on it. One that started before October 8, 2026 keeps 1 TB per person until it renews on or after May 2, 2027. Premium is $19.99 a month or $199.99 a year. Office Home 2024 is a $179.99 one-time purchase for PC or Mac and includes Word. Word for the web is free. Microsoft says features and app availability may vary by region.
 
 LibreOffice offers the tools at no cost. The license is the Mozilla Public License 2.0. Website downloads for Windows, macOS, and Linux do not add a price. Microsoft Store and Mac App Store copies have a small charge. The amount is not published.
 
-Files
+## Files
 
-Word's default format is .docx. Microsoft says Word can open and save .odt, and that formatting might be lost. Writer's default save is .odt, and a .docx or .doc copy is a separate file. Save the OpenDocument copy first. LibreOffice 26.8 adds Markdown import and export. Other versions of LibreOffice may differ in appearance and functionality.
+Word's default format is .docx. Microsoft says Word can open and save .odt, and that formatting might be lost. Writer's default save is .odt, and a .docx or .doc copy is a separate file. Save the OpenDocument copy first. LibreOffice 26.8 adds Markdown import and export.
 
-Working together
+## Working together
 
 Word for the web collaborates in real time when the file is in OneDrive. LibreOffice Online can edit in a browser only after someone integrates it with file storage and sign-in. The Document Foundation says it is not building a hosted service of its own. A deployment past 10 concurrent documents or 20 connections shows a not-supported notice.
 
-Who should install which
+## Who should install which
 
 Install Word, through Microsoft 365 or the free web app, when the people you write with already use OneDrive. Download LibreOffice Writer when you want a local word processor at no cost from libreoffice.org, and you are willing to keep an OpenDocument original before you hand someone a .docx copy.`;
 
@@ -121,7 +121,7 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
         "Subscription apps need an internet connection at least every 31 days or they stop editing (Microsoft)",
         "Formatting might be lost when saving and opening .odt files",
       ],
-      bestFor: "Best for OneDrive and Microsoft 365",
+      bestFor: "People who work in OneDrive and Microsoft 365",
     },
     {
       id: WRITER,
@@ -141,9 +141,8 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
         "Microsoft Store and Mac App Store copies have a small charge. The amount is not published",
         "LibreOffice Online is not a hosted service from The Document Foundation",
         "Past 10 concurrent documents or 20 connections, LibreOffice Online shows a not-supported notice",
-        "Other versions of LibreOffice may differ in appearance and functionality",
       ],
-      bestFor: "Best for a no-cost desktop download",
+      bestFor: "People who want a free word processor on their computer",
     },
   ],
   keyDifferences: [
@@ -229,7 +228,7 @@ export const MICROSOFT_WORD_VS_LIBREOFFICE: EditorialComparison = buildEditorial
       type: "external",
       label: "Microsoft storage quotas",
       url: STORAGE,
-      description: "A new Family or Premium subscription has 2 TB for everyone on it since October 8, 2026.",
+      description: "A new Family or Premium subscription has 2 TB shared by everyone on it since October 8, 2026.",
     },
     {
       type: "external",

@@ -35,7 +35,7 @@ export const FIREFOX_UX: UxProfile = {
       sources: ["android", "ios", "sync"],
     },
     accessibility: {
-      text: "Mozilla publishes a WCAG 2.2 report for Firefox on Windows, dated April 2024. You can enlarge only the text, set a minimum font size, use your own colors, and move through a page with the arrow keys.",
+      text: "Mozilla publishes a WCAG 2.2 report for Firefox on Windows, dated April 2024. You can enlarge the text without enlarging the rest of the page, set a minimum font size, use your own colors, and move through a page with the arrow keys.",
       sources: ["accessibility"],
     },
   },

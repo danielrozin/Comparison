@@ -60,6 +60,9 @@ export const BRAVE_VS_DUCKDUCKGO: Record<string, CompareContentOverride> = {
       "ai-assistant-available",
       "integrated-vpn-firewall",
     ],
+    attributeNames: {
+      "integrated-vpn-firewall": "VPN",
+    },
     attributeUnits: { "tracker-blocking": null },
     attributes: {
       "cross-platform-support": {
@@ -124,7 +127,7 @@ export const BRAVE_VS_DUCKDUCKGO: Record<string, CompareContentOverride> = {
     },
     faqAnswers: {
       "Is DuckDuckGo as good as Google for searching?": "It depends on what you look for. DuckDuckGo gives direct answers for things like sports scores, maps and places, and does not track what you search for. We have not tested its results against Google's, so try your own typical searches for a few days. If a result is not good enough, add !g to the search and it runs on Google instead.",
-      "Is Brave Browser actually private?": "Brave blocks third-party ads, trackers and cross-site cookies from the start, and changes the details that sites use to recognize your browser, which is called fingerprinting. It also has private windows that go through the Tor network, which hides your IP address. No browser makes you anonymous: a site you sign in to still knows who you are. Brave Rewards, which pays you for viewing ads, is off until you turn it on.",
+      "Is Brave Browser actually private?": "Brave blocks third-party ads, trackers and cross-site cookies from the start, and makes it harder for sites to recognize your browser by its settings, which is called fingerprinting. It also has private windows that go through the Tor network, which hides your IP address. No browser makes you anonymous: a site you sign in to still knows who you are. Brave Rewards, which pays you for viewing ads, is off until you turn it on.",
       "Should I use Brave or Chrome?": "Both are built on Chromium, and both take extensions from the Chrome Web Store, so they feel alike. Brave blocks third-party ads and trackers by default. Chrome blocks third-party cookies by default only in Incognito mode, and otherwise leaves the choice to you in its settings. Chrome suits you if you want your Google Account to carry bookmarks, passwords and tabs between devices. Brave has its own sync for the same things.",
       "What are DuckDuckGo Bangs and how do they work?": "A bang is a short code that starts with an exclamation mark and sends your search straight to another site. Type \"!a bags\" in DuckDuckGo and you land on Amazon's results for bags. DuckDuckGo lists over a thousand of them. Your search then runs on that other site, so its own privacy rules apply, not DuckDuckGo's.",
     },

@@ -41,7 +41,7 @@ export const GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL = buildHostingerPage({
     ["renewal", "Renewal", "Pricing", "No higher renewal price listed", "Starter $1.59, Standard $2.79 a month"],
     ["next", "Next plan up", "Pricing", "Business Standard $14, 2 TB per user", "Standard $0.99, 20 GB"],
     ["calendar", "Calendar", "Features", "Yes", "Yes, but you can't share it"],
-    ["ai", "AI help with writing", "Features", "Gemini", "From Standard"],
+    ["ai", "AI help with writing", "Features", "Gemini in Gmail; in Docs from Business Standard", "From Standard"],
     ["trial", "Trial", "Terms", "14 days", "30-day money-back guarantee"],
   ],
   takeaways: [
@@ -49,7 +49,7 @@ export const GOOGLE_WORKSPACE_VS_HOSTINGER_EMAIL = buildHostingerPage({
     "Workspace adds Docs, Sheets, Drive and Meet. Hostinger gives you email and a calendar.",
     "Workspace Starter has 30 GB per user. Hostinger has 5, 20 or 50 GB per mailbox.",
     "Hostinger's prices rise at renewal: Standard goes from $0.99 to $2.79 a month, still under half of Workspace Starter.",
-    "If your team lives in Google Docs already, the cheaper mailbox won't save you much trouble.",
+    "If your team lives in Google Docs already, a cheaper mailbox won't replace them.",
   ],
   costTable: [
     "| Cost for five people | Google Workspace Starter | Hostinger Standard |",

@@ -152,7 +152,7 @@ const BUILT = buildEditorialComparison({
   attributes: [
     textAttr("developer", "Developer", GROUP, A, B, "Google", "Microsoft"),
     textAttr("engine", "Engine", GROUP, A, B, "Chromium", "Chromium"),
-    textAttr("platforms", "Desktop platforms", GROUP, A, B, "Windows, Mac, Linux and ChromeOS; also iPhone and Android", "Windows, macOS and Linux (.deb); also iOS and Android"),
+    textAttr("platforms", "Platforms", GROUP, A, B, "Windows, Mac, Linux and ChromeOS; also iPhone and Android", "Windows, macOS and Linux (.deb); also iOS and Android"),
     textAttr("ai", "AI assistant", GROUP, A, B, "Gemini in Chrome; auto browse for Google AI Plus, Pro and Ultra in the U.S. and India", "Copilot summarization, Compare across tabs, Copilot Vision, Journeys"),
     textAttr("passwords", "Passwords", GROUP, A, B, "Google Password Manager", "Password generator and passkeys"),
     textAttr("extensions", "Extensions", GROUP, A, B, "Chrome Web Store", "Microsoft Edge Add-ons and Chrome Web Store"),

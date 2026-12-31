@@ -11,6 +11,8 @@ export const FIREFOX_VS_SAFARI: Record<string, CompareContentOverride> = {
   "firefox-vs-safari": {
     checkedOn: "2026-12-31",
     replacesStoredSources: true,
+    // The answer depends on the reader, so nobody is crowned; a winner would draw a made-up score out of 10.
+    quickAnswerWinnerName: null,
     metaTitle: "Firefox vs Safari 2026: Devices, Privacy & Extensions",
     metaDescription: "Safari comes with Apple devices and syncs through iCloud. Firefox also runs on Windows, Linux and Android. Compare privacy, extensions and AI features.",
     shortAnswer: "Safari comes with every iPhone, iPad and Mac, syncs through iCloud and limits tracking by default, but runs only on Apple devices. Firefox runs on Windows, Mac, Linux, Android and iPhone, blocks trackers by default and has over 30,000 extensions. Choose Safari if everything you own is from Apple, and Firefox if you also use Windows, Linux or Android.",

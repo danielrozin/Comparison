@@ -91,6 +91,9 @@ export const FIGMA_VS_SKETCH_VS_ADOBE_XD: Record<string, CompareContentOverride>
       "developer-handoff-tools",
       "ai-assisted-features",
     ],
+    attributeNames: {
+      "monthly-subscription-standard-plan-": "Price",
+    },
     attributeUnits: { "monthly-subscription-standard-plan-": null, "ai-assisted-features": null },
     attributes: {
       "monthly-subscription-standard-plan-": {

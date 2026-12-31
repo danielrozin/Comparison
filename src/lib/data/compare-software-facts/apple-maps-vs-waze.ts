@@ -92,6 +92,9 @@ export const APPLE_MAPS_VS_WAZE: Record<string, CompareContentOverride> = {
       "offline-map-download-size-regional-",
       "hazard-report-categories",
     ],
+    attributeNames: {
+      "offline-map-download-size-regional-": "Offline Maps",
+    },
     attributeUnits: {
       "platforms-supported": null,
       "offline-map-download-size-regional-": null,
@@ -111,7 +114,7 @@ export const APPLE_MAPS_VS_WAZE: Record<string, CompareContentOverride> = {
         },
       },
       "offline-map-download-size-regional-": {
-        "Apple Maps": { valueText: "Depends on the area; shown before you download", valueNumber: null, winner: true },
+        "Apple Maps": { valueText: "Yes, you download an area first", valueNumber: null, winner: true },
         Waze: { valueText: "Needs a connection to work out a route", valueNumber: null, winner: false },
       },
       "hazard-report-categories": {

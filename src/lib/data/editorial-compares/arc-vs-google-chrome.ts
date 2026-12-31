@@ -22,7 +22,7 @@ import type { EditorialComparison } from "./types";
  */
 
 const CHROME_AI = "https://support.google.com/chrome/answer/16821166";
-const SHORT_ANSWER = `Chrome is the easy landing spot if you just want things to keep working. ${ARC_GONE} Chrome now has vertical tabs down the side, tab groups and split view, plus Gemini built in, on Windows, Mac, Chromebook, Android and iPhone. If you want Arc's Spaces and pinned tabs moved over as they were, use Dia from Arc's own team instead.`;
+const SHORT_ANSWER = `Chrome is the easy landing spot if you just want things to keep working. ${ARC_GONE} Chrome now has vertical tabs down the side, tab groups and split view, plus Gemini built in, on Windows, Mac, Linux, Chromebook, Android and iPhone. If you want Arc's Spaces and pinned tabs moved over as they were, use Dia from Arc's own team instead.`;
 
 const ANALYSIS = `${SHORT_ANSWER}
 
@@ -71,11 +71,11 @@ export const ARC_VS_GOOGLE_CHROME: EditorialComparison = buildArcRivalPage({
       "Auto browse needs a paid Google AI plan, and works only in the US and India",
     ],
     bestFor: "Arc users who want the most common browser with vertical tabs",
-    platforms: "Windows, Mac, Chromebook, Android, iOS",
+    platforms: "Windows, Mac, Linux, ChromeOS, Android, iOS",
     price: "Free",
     ai: "Gemini in Chrome",
     tabs: "Vertical tabs, tab groups, split view",
-    blocking: "Safe Browsing; no built-in ad blocker listed",
+    blocking: "Blocks ads only on sites with intrusive ads",
   },
   shortAnswer: SHORT_ANSWER,
   verdict:

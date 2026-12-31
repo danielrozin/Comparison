@@ -12,10 +12,12 @@ export const CHROME_VS_FIREFOX: Record<string, CompareContentOverride> = {
   "chrome-vs-firefox": {
     checkedOn: "2026-12-31",
     replacesStoredSources: true,
+    // The answer depends on the reader, so nobody is crowned; a winner would draw a made-up score out of 10.
+    quickAnswerWinnerName: null,
     metaTitle: "Chrome vs Firefox 2026: Privacy, Extensions & AI",
     metaDescription: "Chrome works best with a Google Account. Firefox blocks trackers by default and takes extensions on Android. Compare privacy, extensions, tabs and AI.",
     shortAnswer: "Google Chrome is the easier choice if you use a Google Account, which carries your bookmarks and passwords between devices, and it has the Gemini assistant built in. Firefox blocks tracking cookies and fingerprinters by default, takes extensions on Android as well as on computers, and is made by a company that a nonprofit owns. Both are free and run on Windows, Mac, Linux, Android and iPhone.",
-    verdict: "Choose Chrome if you live in Google's services, want Gemini in the browser, or need an extension that exists only in the Chrome Web Store. Choose Firefox if you want tracker blocking without changing a setting, the older and more powerful kind of ad blocker, or extensions on an Android phone.",
+    verdict: "Choose Chrome if you live in Google's services, want Gemini in the browser, or need an extension that exists only in the Chrome Web Store. Choose Firefox if you want tracker blocking without changing a setting, full ad blocker extensions such as uBlock Origin, or extensions on an Android phone.",
     dropKeyDifferences: [
       "Memory Usage (Idle)",
       "JavaScript Execution Speed",

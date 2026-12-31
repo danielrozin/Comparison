@@ -475,7 +475,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "chrome-vs-firefox": {
     databaseProducts: ["google-chrome", "mozilla-firefox"],
     summary:
-      "Both work much the same way, with tabs on top or down the side. Chrome is easier to carry between devices if you already have a Google Account. Firefox gives you a sidebar to arrange and blocks trackers from the start, but on an iPhone it takes no extensions.",
+      "Both work much the same way, with tabs on top or down the side. Chrome is easier to carry between devices if you already have a Google Account. Firefox gives you a sidebar to arrange and blocks trackers from the start, but neither takes extensions on an iPhone.",
     reviewers: {
       text: "G2 lists Chrome as Chrome Enterprise. Its reviewers rate it higher than Firefox for ease of use, and slightly higher for setup and administration (December 2026).",
       source: { name: "G2: Chrome Enterprise vs Mozilla Firefox", url: "https://www.g2.com/compare/chrome-vs-mozilla-firefox" },

@@ -38,7 +38,7 @@ const ONEDRIVE_WINDOWS = "Already installed on Windows 11, with its folder in Fi
 const DROPBOX_LINUX = "Desktop app for Ubuntu 18.04 or later and Fedora 28 or later (64-bit)";
 const ONEDRIVE_LINUX = "No desktop app listed; use the browser";
 const DROPBOX_SHARING = "Can edit or can view; passwords and end dates on links need Standard or higher";
-const ONEDRIVE_SHARING = "Can edit, can review, can view or can't download; passwords and end dates on extra links";
+const ONEDRIVE_SHARING = "Can edit, can review, can view or can't download; a link can also have a password and an end date";
 const DROPBOX_APPS = "Not included; people on Standard and higher can edit Office files together";
 const ONEDRIVE_APPS = "Word, Excel, PowerPoint and Outlook come with 1 TB in Microsoft 365 Personal";
 
@@ -100,6 +100,10 @@ export const DROPBOX_VS_ONEDRIVE: Record<string, CompareContentOverride> = {
       "granular-folder-permission-controls",
       "microsoft-365-bundle-inclusion",
     ],
+    attributeNames: {
+      "standard-plan-annual-price-2026-": "Yearly Price for One Person",
+      "standard-plan-storage-capacity": "Storage for One Person",
+    },
     attributeUnits: {
       "free-storage-tier": null,
       "standard-plan-storage-capacity": null,

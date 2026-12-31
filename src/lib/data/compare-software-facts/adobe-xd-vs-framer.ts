@@ -154,7 +154,7 @@ export const ADOBE_XD_VS_FRAMER: Record<string, CompareContentOverride> = {
       {
         question: "Is Adobe XD discontinued?",
         answer:
-          "Not yet, but Adobe has stopped developing it. Adobe says XD is in maintenance mode: it gets fixes for bugs, security and privacy, and no new features. Adobe will choose a date for the end of support and announce it well in advance. Since January 2024 at the latest, XD hasn't been sold on its own.",
+          "Not yet, but Adobe has stopped developing it. Adobe says XD is in maintenance mode: it gets fixes for bugs, security and privacy, and no new features. Adobe will choose a date for the end of support and announce it well in advance. XD is no longer sold on its own; an Adobe employee confirmed that in January 2024.",
       },
       {
         question: "Is Framer a replacement for Adobe XD?",

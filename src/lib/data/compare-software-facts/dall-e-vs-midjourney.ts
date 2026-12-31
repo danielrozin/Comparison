@@ -98,6 +98,11 @@ export const DALL_E_VS_MIDJOURNEY: Record<string, CompareContentOverride> = {
       "primary-platform",
       "release-date",
     ],
+    attributeNames: {
+      "free-trial-images-per-month": "Free Images",
+      "release-date": "Current Version",
+      "text-rendering-accuracy-in-images": "Words in Pictures",
+    },
     attributeUnits: {
       "monthly-subscription-cost": null,
       "free-trial-images-per-month": null,
@@ -128,8 +133,8 @@ export const DALL_E_VS_MIDJOURNEY: Record<string, CompareContentOverride> = {
         Midjourney: { valueText: MJ_ACCESS, valueNumber: null, winner: false },
       },
       "release-date": {
-        "DALL-E 3": { valueText: "Current version: Images 2.6, November 4, 2026", valueNumber: null, winner: false },
-        Midjourney: { valueText: "Current version: V9, the default since December 9, 2026", valueNumber: null, winner: false },
+        "DALL-E 3": { valueText: "Images 2.6, November 4, 2026", valueNumber: null, winner: false },
+        Midjourney: { valueText: "V9, the default since December 9, 2026", valueNumber: null, winner: false },
       },
     },
 

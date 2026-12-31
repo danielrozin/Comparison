@@ -53,6 +53,8 @@ export interface CompareContentOverride {
   keepAttributeSlugs?: string[];
   /** attribute slug → unit shown beside the row's name, or null when the corrected text says it itself. */
   attributeUnits?: Record<string, string | null>;
+  /** Attribute slug -> row name, for a stored name that doesn't fit the corrected values. */
+  attributeNames?: Record<string, string>;
   /** keyDifferences patched by stored label. A patch may reword the label itself. */
   keyDifferences?: Record<string, Partial<Pick<KeyDifference, "label" | "entityAValue" | "entityBValue" | "winner">>>;
   /** attribute slug → entity name → value. A product with no stored value for the row gets one. */
@@ -449,11 +451,14 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
     // A "scorecard:" id marks a row the metric table wrote itself for a kept row, on an earlier pass.
     .filter((attr) => !keptSlugs || keptSlugs.has(attr.slug) || attr.id.startsWith("scorecard:"))
     .map((attr) => (o.attributeUnits && attr.slug in o.attributeUnits ? { ...attr, unit: o.attributeUnits[attr.slug] } : attr))
+    .map((attr) => (o.attributeNames?.[attr.slug] ? { ...attr, name: o.attributeNames[attr.slug] } : attr))
     .map((attr) => {
     const byName = o.attributes?.[attr.slug];
     if (!byName) return attr;
     const stored = new Set(attr.values.map((v) => v.entityId));
     const missing = [...idByName].filter(([name, id]) => byName[name] && !stored.has(id));
+    // The tables read values by position, so a value added here goes in its product's place.
+    const place = new Map(comparison.entities.map((e, i) => [e.id, i]));
     return {
       ...attr,
       values: [
@@ -463,7 +468,7 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
           return patch ? { ...v, ...patch } : v;
         }),
         ...missing.map(([name, entityId]) => ({ entityId, valueNumber: null, valueBoolean: null, ...byName[name] })),
-      ],
+      ].sort((x, y) => (place.get(x.entityId) ?? 0) - (place.get(y.entityId) ?? 0)),
     };
   });
 
