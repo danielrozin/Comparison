@@ -8,8 +8,12 @@
 
 import type { CompareContentOverride } from "@/lib/data/compare-content-overrides";
 import { ADOBE_EXPRESS_VS_SKETCH } from "./adobe-express-vs-sketch";
+import { AIRTABLE_VS_CLICKUP } from "./airtable-vs-clickup";
+import { AIRTABLE_VS_MONDAY } from "./airtable-vs-monday";
 import { AMAZON_VS_SHOPIFY } from "./amazon-vs-shopify";
 import { ASANA_VS_CLICKUP } from "./asana-vs-clickup";
+import { AZURE_DEVOPS_VS_JIRA } from "./azure-devops-vs-jira";
+import { BASECAMP_VS_NOTION } from "./basecamp-vs-notion";
 import { CANVA_VS_FIGMA } from "./canva-vs-figma";
 import { CANVA_VS_PHOTOSHOP } from "./canva-vs-photoshop";
 import { CHATGPT_VS_COPILOT } from "./chatgpt-vs-copilot";
@@ -18,6 +22,9 @@ import { CLAUDE_VS_CURSOR } from "./claude-vs-cursor";
 import { CLAUDE_VS_PERPLEXITY } from "./claude-vs-perplexity";
 import { CLICKUP_VS_NOTION } from "./clickup-vs-notion";
 import { CLICKUP_VS_TRELLO } from "./clickup-vs-trello";
+import { CODA_VS_GOOGLE_DOCS } from "./coda-vs-google-docs";
+import { CODA_VS_QUIP } from "./coda-vs-quip";
+import { CONFLUENCE_VS_OBSIDIAN } from "./confluence-vs-obsidian";
 import { CURSOR_VS_CLAUDE_CODE } from "./cursor-vs-claude-code";
 import { CURSOR_VS_COPILOT } from "./cursor-vs-copilot";
 import { CURSOR_VS_JETBRAINS } from "./cursor-vs-jetbrains";
@@ -27,9 +34,13 @@ import { FIGMA_VS_PHOTOSHOP } from "./figma-vs-photoshop";
 import { FIGMA_VS_SKETCH } from "./figma-vs-sketch";
 import { FRAMER_VS_WIX } from "./framer-vs-wix";
 import { GOOGLE_MEET_VS_MICROSOFT_TEAMS } from "./google-meet-vs-microsoft-teams";
+import { GOOGLE_WORKSPACE_VS_NOTION } from "./google-workspace-vs-notion";
+import { LINEAR_VS_SHORTCUT } from "./linear-vs-shortcut";
 import { LUCIDCHART_VS_MIRO } from "./lucidchart-vs-miro";
 import { MATTERMOST_VS_MICROSOFT_TEAMS } from "./mattermost-vs-microsoft-teams";
 import { MATTERMOST_VS_SLACK } from "./mattermost-vs-slack";
+import { MICROSOFT_PLANNER_VS_PROJECT } from "./microsoft-planner-vs-project";
+import { MONDAY_VS_ZOHO } from "./monday-vs-zoho";
 import { NOTION_VS_SMARTSHEET } from "./notion-vs-smartsheet";
 import { PENPOT_VS_SKETCH } from "./penpot-vs-sketch";
 import { PRESTASHOP_VS_WOOCOMMERCE } from "./prestashop-vs-woocommerce";
@@ -42,8 +53,12 @@ import { ZOOM_VS_MICROSOFT_TEAMS } from "./zoom-vs-microsoft-teams";
 
 export const SOFTWARE_FACTS: Record<string, CompareContentOverride> = {
   ...ADOBE_EXPRESS_VS_SKETCH,
+  ...AIRTABLE_VS_CLICKUP,
+  ...AIRTABLE_VS_MONDAY,
   ...AMAZON_VS_SHOPIFY,
   ...ASANA_VS_CLICKUP,
+  ...AZURE_DEVOPS_VS_JIRA,
+  ...BASECAMP_VS_NOTION,
   ...CANVA_VS_FIGMA,
   ...CANVA_VS_PHOTOSHOP,
   ...CHATGPT_VS_COPILOT,
@@ -52,6 +67,9 @@ export const SOFTWARE_FACTS: Record<string, CompareContentOverride> = {
   ...CLAUDE_VS_PERPLEXITY,
   ...CLICKUP_VS_NOTION,
   ...CLICKUP_VS_TRELLO,
+  ...CODA_VS_GOOGLE_DOCS,
+  ...CODA_VS_QUIP,
+  ...CONFLUENCE_VS_OBSIDIAN,
   ...CURSOR_VS_CLAUDE_CODE,
   ...CURSOR_VS_COPILOT,
   ...CURSOR_VS_JETBRAINS,
@@ -61,9 +79,13 @@ export const SOFTWARE_FACTS: Record<string, CompareContentOverride> = {
   ...FIGMA_VS_SKETCH,
   ...FRAMER_VS_WIX,
   ...GOOGLE_MEET_VS_MICROSOFT_TEAMS,
+  ...GOOGLE_WORKSPACE_VS_NOTION,
+  ...LINEAR_VS_SHORTCUT,
   ...LUCIDCHART_VS_MIRO,
   ...MATTERMOST_VS_MICROSOFT_TEAMS,
   ...MATTERMOST_VS_SLACK,
+  ...MICROSOFT_PLANNER_VS_PROJECT,
+  ...MONDAY_VS_ZOHO,
   ...NOTION_VS_SMARTSHEET,
   ...PENPOT_VS_SKETCH,
   ...PRESTASHOP_VS_WOOCOMMERCE,

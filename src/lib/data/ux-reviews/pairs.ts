@@ -360,4 +360,111 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "Cursor, now Grok Build, is one editor for many languages, and familiar if you know VS Code. A JetBrains IDE is made for one main language and has more panels and commands to learn, with refactoring built in.",
   },
+  "microsoft-planner-vs-project": {
+    databaseProducts: ["microsoft-planner", "microsoft-project"],
+    summary:
+      "Planner is easier to start with: tasks sit in columns on a board, in the browser or in Teams. Project asks you to link tasks and set how long they take first, and gives whoever runs the schedule more control over dates and costs.",
+    reviewers: {
+      text: "Reviewers on G2 rate Planner higher than Microsoft Project for ease of use, setup and administration (November 2026).",
+      source: { name: "G2: Microsoft Planner vs Microsoft Project & Portfolio Management", url: "https://www.g2.com/compare/microsoft-planner-vs-microsoft-microsoft-project-portfolio-management" },
+    },
+  },
+  "google-workspace-vs-notion": {
+    databaseProducts: ["google-workspace-collaboration", "notion"],
+    summary:
+      "Google Workspace is a set of familiar apps, each with one job, so there is little to design. Notion starts as a blank page: you shape the wiki and databases yourself, which takes longer and fits your team more closely.",
+    reviewers: {
+      text: "Reviewers on G2 rate Google Workspace higher than Notion for ease of use, setup and administration (August 2026).",
+      source: { name: "G2: Google Workspace vs Notion", url: "https://www.g2.com/compare/google-workspace-vs-notion" },
+    },
+  },
+  "coda-vs-google-docs": {
+    databaseProducts: ["google-docs-collaboration", "coda"],
+    summary:
+      "Google Docs will feel familiar to anyone who has used a word processor. Coda, now called Superhuman Docs, also starts as a page, but its tables, views and formulas take longer to learn.",
+  },
+  "coda-vs-quip": {
+    databaseProducts: ["coda", "quip"],
+    summary:
+      "Quip has fewer ideas to learn, but it is closed to new customers and is being retired. Coda, now called Superhuman Docs, takes longer to learn because of its tables and formulas, and it is the one you can still sign up for.",
+  },
+  "confluence-vs-obsidian": {
+    databaseProducts: ["confluence", "obsidian"],
+    summary:
+      "Obsidian is the simpler start for one person: you pick a folder and write, with Markdown and links to learn. Confluence asks a team to set up spaces, invite people and publish pages, and in return everyone can edit the same page together.",
+    reviewers: {
+      text: "Reviewers on G2 rate Obsidian higher than Confluence for ease of use and setup, going by only a few answers about Obsidian (December 2026).",
+      source: { name: "G2: Confluence vs Obsidian", url: "https://www.g2.com/compare/confluence-vs-obsidian" },
+    },
+  },
+  "notion-vs-obsidian": {
+    summary:
+      "Obsidian gives you plain notes in a folder, with links between them to learn first. Notion starts as a blank page too, but its databases take longer to learn and suit people who want tables, dates and projects next to their notes.",
+    reviewers: {
+      text: "Reviewers on G2 rate Obsidian higher than Notion for ease of use and setup (October 2026).",
+      source: { name: "G2: Notion vs Obsidian", url: "https://www.g2.com/compare/notion-vs-obsidian" },
+    },
+  },
+  "microsoft-to-do-vs-todoist": {
+    summary:
+      "Microsoft To Do has less to learn: lists, tasks, steps and a My Day list that starts empty each day, but its apps retire on June 30, 2027. Todoist adds projects, sections, labels and filters, which you can leave alone at first and simply type tasks with their dates.",
+    reviewers: {
+      text: "Reviewers on G2 rate Microsoft To Do higher than Todoist for setup, and the two about level for ease of use and administration (December 2026).",
+      source: { name: "G2: Microsoft To Do vs Todoist", url: "https://www.g2.com/compare/microsoft-to-do-vs-todoist" },
+    },
+  },
+  "airtable-vs-clickup": {
+    databaseProducts: ["airtable-power", "clickup"],
+    summary:
+      "Airtable opens as a grid you fill in, and gets harder when you link tables. ClickUp gives you task lists and boards from the start, but asks you to arrange Spaces and Lists first.",
+    reviewers: {
+      text: "Reviewers on G2 rate Airtable slightly higher than ClickUp for ease of use, setup and administration (October 2026).",
+      source: { name: "G2: Airtable vs ClickUp", url: "https://www.g2.com/compare/airtable-vs-clickup" },
+    },
+  },
+  "airtable-vs-monday": {
+    databaseProducts: ["airtable-workflows", "monday-com"],
+    summary:
+      "Both start as rows and columns. Monday.com stays with one idea, the board, while Airtable lets you link tables, which gives more freedom and takes more planning.",
+    reviewers: {
+      text: "Reviewers on G2 rate Monday.com higher than Airtable for ease of use, setup and administration (November 2026).",
+      source: { name: "G2: Airtable vs Monday.com", url: "https://www.g2.com/compare/airtable-vs-monday-com-monday-com" },
+    },
+  },
+  "azure-devops-vs-jira": {
+    databaseProducts: ["azure-devops", "jira"],
+    summary:
+      "Jira is about planning alone, and has phone apps. Azure DevOps has five sections to find your way around, which pays off if your code and builds live there too.",
+    reviewers: {
+      text: "G2 compares Jira only with Azure Boards, the planning part of Azure DevOps. Reviewers rate Azure Boards higher for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Azure Boards vs Jira", url: "https://www.g2.com/compare/azure-boards-vs-jira" },
+    },
+  },
+  "basecamp-vs-notion": {
+    databaseProducts: ["basecamp", "notion"],
+    summary:
+      "In Basecamp you add ready-made tools to a project. Notion starts from a page and you build the setup yourself, which gives more freedom and takes more time.",
+    reviewers: {
+      text: "Reviewers on G2 rate Basecamp higher than Notion for ease of use, setup and administration (October 2026).",
+      source: { name: "G2: Basecamp vs Notion", url: "https://www.g2.com/compare/basecamp-vs-notion" },
+    },
+  },
+  "linear-vs-shortcut": {
+    databaseProducts: ["linear", "shortcut"],
+    summary:
+      "Both are made for software teams and open a command bar with Cmd or Ctrl K. Linear also has phone apps, while Shortcut runs in the phone's browser.",
+    reviewers: {
+      text: "Reviewers on G2 rate Linear higher than Shortcut for ease of use, the two nearly level for setup, and Shortcut higher for administration (November 2026).",
+      source: { name: "G2: Linear vs Shortcut", url: "https://www.g2.com/compare/linear-vs-shortcut" },
+    },
+  },
+  "monday-vs-zoho": {
+    databaseProducts: ["monday-com", "zoho-projects"],
+    summary:
+      "Monday.com asks you to learn one thing, a board with rows and columns. Zoho Projects follows classic planning with phases, task lists and Gantt charts, which suits people who have planned projects that way before.",
+    reviewers: {
+      text: "Reviewers on G2 rate Monday.com higher than Zoho Projects for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Zoho Projects vs Monday.com", url: "https://www.g2.com/compare/zoho-projects-vs-monday-com" },
+    },
+  },
 };

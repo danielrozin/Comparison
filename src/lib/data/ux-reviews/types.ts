@@ -86,7 +86,18 @@ export type UxDrawing =
   | "agents-window"
   | "editor-and-chat"
   | "terminal-agent"
-  | "ide-tool-windows";
+  | "ide-tool-windows"
+  | "gantt-chart"
+  | "doc-with-page-list"
+  | "doc-and-conversation"
+  | "document-editor"
+  | "mail-and-side-panel"
+  | "wiki-page-tree"
+  | "notes-and-links"
+  | "lists-and-task-detail"
+  | "projects-and-sections"
+  | "project-tool-cards"
+  | "work-and-code-menu";
 
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the
