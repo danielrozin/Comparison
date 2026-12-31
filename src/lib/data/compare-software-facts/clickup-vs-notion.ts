@@ -60,6 +60,7 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
       "Free Plan Storage": { entityAValue: NOTION_STORAGE, entityBValue: CLICKUP_STORAGE, winner: "tie" },
     },
 
+    quickAnswerWinnerName: null,
     keepAttributeSlugs: [
       "built-in-task-scheduling",
       "knowledge-management-documentation",

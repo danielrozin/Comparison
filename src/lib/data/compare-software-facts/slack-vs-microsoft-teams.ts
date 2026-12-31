@@ -70,6 +70,7 @@ export const SLACK_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = 
       },
     },
 
+    quickAnswerWinnerName: null,
     keepAttributeSlugs: [
       "app-integrations",
       "paid-starting-price",

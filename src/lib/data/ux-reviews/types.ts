@@ -40,6 +40,8 @@ export interface UxImage extends UxMediaBase {
   kind: "image";
   /** Full size: the page shows a smaller copy and links to this one. */
   src: string;
+  /** Show the whole picture, with bars beside it, instead of filling the frame. */
+  whole?: boolean;
 }
 
 /** Plain layouts we draw ourselves. Generic on purpose: they copy no product's screen. */

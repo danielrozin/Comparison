@@ -88,7 +88,7 @@ export interface CompareContentOverride {
   quickAnswerKeyFact?: string;
   /** Replaces the stored Quick Answer winner reason. */
   quickAnswerWinnerReason?: string;
-  /** Replaces the stored Quick Answer winner. Null when neither side wins, so no "… wins" badge shows. */
+  /** Replaces the stored Quick Answer winner. Null when neither side wins, so no "… wins" badge or "Best pick" shows. */
   quickAnswerWinnerName?: string | null;
   /**
    * Existing FAQ questions reworded, by exact old question text. Applied after
@@ -480,10 +480,11 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
     ...(o.shortAnswer ? { shortAnswer: o.shortAnswer } : {}),
     ...(o.verdict ? { verdict: o.verdict } : {}),
     ...((o.quickAnswerTldr || o.quickAnswerKeyFact || o.quickAnswerWinnerReason || o.quickAnswerWinnerName !== undefined) &&
-    comparison.quickAnswer
+    (comparison.quickAnswer || o.quickAnswerWinnerName === null)
       ? {
           quickAnswer: {
-            ...comparison.quickAnswer,
+            // No stored quick answer: only the "no winner" mark, so the verdict card crowns nobody.
+            ...(comparison.quickAnswer ?? { tldr: "", keyFact: "", winnerReason: null, winnerName: null }),
             ...(o.quickAnswerTldr ? { tldr: o.quickAnswerTldr } : {}),
             ...(o.quickAnswerKeyFact ? { keyFact: o.quickAnswerKeyFact } : {}),
             ...(o.quickAnswerWinnerReason ? { winnerReason: o.quickAnswerWinnerReason } : {}),

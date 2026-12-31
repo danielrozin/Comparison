@@ -18,6 +18,7 @@ export const KDENLIVE_UX: UxProfile = {
   feel: "Everything in one window: your clips at the top left, two preview screens beside them, and the timeline below.",
   media: {
     kind: "image",
+    whole: true,
     src: "https://docs.kdenlive.org/en/_images/kdenlive_main_window.webp",
     alt: "Kdenlive's main window, with a list of clips at the top left, two preview screens beside it, and an empty timeline with video and audio tracks below",
     caption:

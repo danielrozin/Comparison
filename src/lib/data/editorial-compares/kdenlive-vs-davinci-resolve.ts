@@ -320,4 +320,6 @@ export const KDENLIVE_VS_DAVINCI_RESOLVE: EditorialComparison = buildEditorialCo
     },
   ],
   metaTitle: "Kdenlive vs DaVinci Resolve",
+  metaDescription:
+    "Kdenlive is free, open-source and one window. DaVinci Resolve has eight pages and a paid Studio version. Compare requirements, limits and daily use.",
 });

@@ -164,7 +164,7 @@ function ProductLook({ product, onPlay }: { product: UxProfile; onPlay: () => vo
                 alt={media.alt}
                 fill
                 sizes="(min-width: 1024px) 470px, 50vw"
-                className="object-cover"
+                className={media.whole ? "object-contain" : "object-cover"}
                 onError={() => setFailed(true)}
               />
               <span className="sr-only"> (opens full size in new tab)</span>

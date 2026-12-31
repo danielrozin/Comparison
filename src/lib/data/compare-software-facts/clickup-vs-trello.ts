@@ -157,7 +157,7 @@ export const CLICKUP_VS_TRELLO: Record<string, CompareContentOverride> = {
     },
     faqAnswers: {
       "Which platform is better for small teams?":
-        "Trello, if your work fits on a board. It is free for up to 10 people and 10 boards, there is little to learn, and Standard is $5 per user a month billed yearly. ClickUp suits small teams that also want docs, goals or Gantt charts, or that have more than 10 people and no budget: its free plan has no limit on members, but only 60 MB of storage.",
+        "Trello, if your work fits on a board. It is free for up to 10 people and 10 boards, there is little to learn, and Standard is $5 per user a month billed yearly. That becomes $6, and Premium $12, at your first renewal from February 1, 2027. ClickUp suits small teams that also want docs, goals or Gantt charts, or that have more than 10 people and no budget: its free plan has no limit on members, but only 60 MB of storage.",
       "Can I use ClickUp or Trello offline?":
         "Yes, both, within limits. Trello's phone apps let you work offline and sync your changes when you reconnect, but Trello in a web browser needs a connection. ClickUp's Offline Mode works on the web, desktop and phone: you can view tasks you have already opened and create new ones, but you cannot edit tasks until you are back online.",
       "How much does automation cost on each platform?":
@@ -181,6 +181,10 @@ export const CLICKUP_VS_TRELLO: Record<string, CompareContentOverride> = {
         claim:
           "Trello: Free for 10 collaborators and 10 boards; Standard $5 yearly or $6 monthly; Premium $10; Enterprise $17.50; views, file size and automation runs by plan",
         url: TRELLO_PRICING,
+      },
+      {
+        claim: "Trello: from February 1, 2027, renewals cost $6 (Standard) and $12 (Premium) a month billed yearly",
+        url: "https://support.atlassian.com/trello/docs/trello-pricing-changes/",
       },
       { claim: "Trello: automation is available to all accounts at no extra cost, with monthly runs by plan", url: TRELLO_AUTOMATION },
       { claim: "Trello: phone apps sync offline work, the web version does not", url: TRELLO_QUESTIONS },

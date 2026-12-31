@@ -59,7 +59,7 @@ export const PENPOT_VS_SKETCH: Record<string, CompareContentOverride> = {
         winner: "a",
       },
       "Pricing Model (2026)": {
-        entityAValue: "Free for up to 8 team members; Unlimited is $7 per editor a month, at most $175",
+        entityAValue: "Free for up to 8 team members; Unlimited is $7 per editor a month, at most $175 a month",
         entityBValue:
           "Standard: $12 per editor a month billed yearly. Mac-only license: $120 per seat, paid once, with a year of updates",
         winner: "a",

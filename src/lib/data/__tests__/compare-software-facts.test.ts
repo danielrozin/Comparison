@@ -43,7 +43,9 @@ describe("software facts corrected with the user experience section", () => {
   });
 
   it.each(entries)("%s shows only the rows it checked, under its own sources", (slug, fix) => {
-    const names = Object.keys(fix.entityText ?? {});
+    const names = [
+      ...new Set([fix.entityText, fix.prosCons, ...Object.values(fix.attributes ?? {})].flatMap((byName) => Object.keys(byName ?? {}))),
+    ];
     const attributes = [...(fix.keepAttributeSlugs ?? []), "an-older-row-behind-the-25-row-limit"].map((row) => ({
       id: row,
       slug: row,
@@ -78,6 +80,10 @@ describe("software facts corrected with the user experience section", () => {
       if (fix.attributeUnits && row.slug in fix.attributeUnits) expect(row.unit).toBe(fix.attributeUnits[row.slug]);
     }
     if (fix.quickAnswerWinnerName === null) expect(out.quickAnswer?.winnerName).toBeNull();
+    // Without a stored quick answer the verdict card would crown whoever wins more rows.
+    if (fix.quickAnswerWinnerName === null) {
+      expect(applyCompareContentOverride(slug, { ...page, quickAnswer: undefined }).quickAnswer?.winnerName).toBeNull();
+    }
     expect(out.citationStats?.lastResearched).toBe(fix.checkedOn);
     expect(out.citationStats?.sourceCount).toBe(new Set(fix.sources?.map((source) => source.url)).size);
   });

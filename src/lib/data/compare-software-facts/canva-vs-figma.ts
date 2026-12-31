@@ -73,6 +73,7 @@ export const CANVA_VS_FIGMA: Record<string, CompareContentOverride> = {
       },
     },
 
+    quickAnswerWinnerName: null,
     keepAttributeSlugs: [
       "monthly-cost",
       "professional-templates",

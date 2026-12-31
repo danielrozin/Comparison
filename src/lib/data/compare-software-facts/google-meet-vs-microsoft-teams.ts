@@ -79,6 +79,7 @@ export const GOOGLE_MEET_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverri
       },
     },
 
+    quickAnswerWinnerName: null,
     keepAttributeSlugs: [
       "maximum-free-participants",
       "built-in-ai-features",

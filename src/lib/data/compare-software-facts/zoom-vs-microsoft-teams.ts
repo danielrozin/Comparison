@@ -74,6 +74,7 @@ export const ZOOM_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = {
       },
     },
 
+    quickAnswerWinnerName: null,
     keepAttributeSlugs: [
       "built-in-ai-features",
       "meeting-recording-storage-free-plan",

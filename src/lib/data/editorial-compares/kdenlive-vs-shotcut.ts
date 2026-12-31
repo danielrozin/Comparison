@@ -357,4 +357,6 @@ export const KDENLIVE_VS_SHOTCUT: EditorialComparison = buildEditorialComparison
     },
   ],
   metaTitle: "Kdenlive vs Shotcut",
+  metaDescription:
+    "Two free video editors compared: Kdenlive and Shotcut, with their current versions, RAM and system requirements, proxy tools and how each one is to use.",
 });
