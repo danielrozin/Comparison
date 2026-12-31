@@ -4,12 +4,14 @@ import type { EditorialComparison } from "./types";
 /**
  * Shared Hostinger sources and page shape for the Hostinger category pages (24 December 2026).
  * Every page is a no-winner compare with "who should pick which", list prices read on each
- * company's own site on 24 December 2026, and totals that are our arithmetic.
+ * company's own site on 24 December 2026, and totals that are our arithmetic. A page checked again
+ * later passes its own `updatedAt`.
  *
  * Hostinger list prices on that date (US, before tax):
- * - Hosting and AI Builder share the plans. 48 months paid up front: Premium $2.99/mo ($143.52,
- *   renews $10.99/mo), Unlimited $3.99/mo ($191.52, renews $16.99/mo), Pro $7.99/mo ($383.52,
- *   renews $25.99/mo). 12 months: Unlimited $4.99/mo ($59.88), Pro $9.99/mo ($119.88).
+ * - Hosting and AI Builder share the plans. Read again on 31 December 2026, during a sale with no end
+ *   date shown. 48 months paid up front: Premium $1.99/mo ($95.52, renews $10.99/mo), Unlimited
+ *   $2.99/mo ($143.52, renews $16.99/mo), Pro $6.99/mo ($335.52, renews $25.99/mo). 12 months:
+ *   Unlimited $2.99/mo ($35.88), Pro $6.99/mo ($83.88). On 24 December each was $1 to $3 more.
  * - VPS, 24 months: KVM 1 $6.49 (renews $11.99), KVM 2 $8.99 ($14.99), KVM 4 $12.99 ($28.99),
  *   KVM 8 $25.99 ($49.99). n8n hosting, 24 months: VM 1 $4.99 ($9.99) to VM 4 $11.99 ($18.99).
  * - .com: $0.01 first year on a 3-year term ($39.99 in total), renews $19.99/yr.
@@ -62,6 +64,8 @@ export interface HostingerPageInput {
   dataPoints: number;
   metaTitle: string;
   metaDescription: string;
+  /** The day the prices were last read, when later than HOSTINGER_PUBLISHED. */
+  updatedAt?: string;
 }
 
 export function buildHostingerPage(input: HostingerPageInput): EditorialComparison {
@@ -97,7 +101,7 @@ export function buildHostingerPage(input: HostingerPageInput): EditorialComparis
     verdict: input.verdict,
     category: "software",
     publishedAt: HOSTINGER_PUBLISHED,
-    updatedAt: HOSTINGER_PUBLISHED,
+    updatedAt: input.updatedAt ?? HOSTINGER_PUBLISHED,
     entities: [side(a, 0), side(b, 1)],
     keyDifferences: input.rows.slice(0, 4).map(([, label, , entityAValue, entityBValue]) => ({
       label,
@@ -121,7 +125,7 @@ export function buildHostingerPage(input: HostingerPageInput): EditorialComparis
       reviewsAnalyzed: null,
       preferencePercent: null,
       preferenceEntity: null,
-      lastResearched: "2026-12-24",
+      lastResearched: (input.updatedAt ?? HOSTINGER_PUBLISHED).slice(0, 10),
       sources: input.sources.map(({ name, url }) => ({ name, url })),
     },
     resources: input.sources.map(({ name, url, description }) => ({ type: "external", label: name, url, description })),

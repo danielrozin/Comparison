@@ -209,4 +209,99 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
       source: { name: "G2: Lucid vs Miro", url: "https://www.g2.com/compare/lucidchart-vs-miro" },
     },
   },
+  "webflow-vs-squarespace": {
+    databaseProducts: ["webflow", "squarespace"],
+    summary:
+      "Squarespace is the easier start: you pick a design, add sections and drag blocks around a grid. Webflow asks you to learn ideas from web code, such as classes, flexbox and grid, and gives a designer more control in return.",
+    reviewers: {
+      text: "Reviewers on G2 rate Squarespace higher than Webflow for ease of use and setup, and the two nearly level for administration (October 2026).",
+      source: { name: "G2: Squarespace vs Webflow", url: "https://www.g2.com/compare/squarespace-vs-webflow" },
+    },
+  },
+  "squarespace-vs-wix": {
+    summary:
+      "Both build a page from sections that you fill by dragging things in. Wix can start you off with an AI assistant that asks questions and has a free plan, while Squarespace has one set of features for every design and a 14-day trial.",
+    reviewers: {
+      text: "Reviewers on G2 rate Wix slightly higher for ease of use, the two level for setup, and Squarespace slightly higher for administration (December 2026).",
+      source: { name: "G2: Squarespace vs Wix", url: "https://www.g2.com/compare/squarespace-vs-wix" },
+    },
+  },
+  "framer-vs-wix": {
+    databaseProducts: ["framer", "wix"],
+    summary:
+      "Wix will feel easier if you have never designed a page: its assistant can build a first version, and you change it by clicking and dragging. Framer will feel familiar if you know design tools, with an open canvas, layers on the left and settings on the right.",
+    reviewers: {
+      text: "Reviewers on G2 rate Wix slightly higher for ease of use, the two level for setup, and Framer slightly higher for administration (November 2026).",
+      source: { name: "G2: Framer vs Wix", url: "https://www.g2.com/compare/framer-vs-wix" },
+    },
+  },
+  "webflow-vs-wix": {
+    databaseProducts: ["webflow", "wix"],
+    summary:
+      "Wix is the easier start for someone who has never built a site, because its assistant can make a first version to change. Webflow suits people who know, or want to learn, how web pages are built, and it needs a computer with a mouse and a wide screen.",
+    reviewers: {
+      text: "Reviewers on G2 rate Wix higher than Webflow for ease of use, slightly higher for setup, and the two level for administration (November 2026).",
+      source: { name: "G2: Webflow vs Wix", url: "https://www.g2.com/compare/webflow-vs-wix" },
+    },
+  },
+  "wordpress-vs-wix": {
+    databaseProducts: ["wordpress", "wix"],
+    summary:
+      "Wix is the quicker start: an AI assistant can build a first version, and there is no host to choose. WordPress asks you to pick a host, a theme and plugins, and lets you change more in return.",
+    reviewers: {
+      text: "Reviewers on G2 rate Wix higher than WordPress.org for ease of use, setup and administration (November 2026).",
+      source: { name: "G2: Wix vs WordPress.org", url: "https://www.g2.com/compare/wix-vs-wordpress-org" },
+    },
+  },
+  "shopify-vs-wordpress": {
+    databaseProducts: ["shopify", "wordpress"],
+    summary:
+      "Shopify starts with the shop: add a product, choose a theme and connect a domain. WordPress starts with a website, and the shop comes from a plugin that you add and look after.",
+    reviewers: {
+      text: "Reviewers on G2 rate Shopify slightly higher than WordPress.org for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Shopify vs WordPress.org", url: "https://www.g2.com/compare/shopify-vs-wordpress-org" },
+    },
+  },
+  "shopify-vs-woocommerce": {
+    summary:
+      "Shopify keeps orders, products and customers in one sidebar, with no server to set up. WooCommerce puts the shop inside WordPress, which feels familiar if you already use it and is more to learn if you don't.",
+    reviewers: {
+      text: "Reviewers on G2 rate Shopify slightly higher than WooCommerce for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Shopify vs WooCommerce", url: "https://www.g2.com/compare/shopify-vs-woocommerce" },
+    },
+  },
+  "prestashop-vs-woocommerce": {
+    databaseProducts: ["prestashop", "woocommerce"],
+    summary:
+      "WooCommerce is a plugin you add to a WordPress site, with a wizard to guide you. PrestaShop is separate software, and its free version needs a database, a file upload and an installer before you see the shop.",
+    reviewers: {
+      text: "Reviewers on G2 rate WooCommerce higher than PrestaShop for ease of use and administration, and slightly higher for setup (December 2026).",
+      source: { name: "G2: PrestaShop vs WooCommerce", url: "https://www.g2.com/compare/prestashop-vs-woocommerce" },
+    },
+  },
+  "amazon-vs-shopify": {
+    databaseProducts: ["amazon", "shopify"],
+    summary:
+      "On Amazon you add offers to Amazon's own product pages, and run your sales from Seller Central. On Shopify you build your own store, and you decide how it looks.",
+  },
+  "hostinger-vs-wix": {
+    summary:
+      "Both can build a first version with AI. Hostinger asks you to choose between chatting and dragging, while Wix's assistant builds the site and you then edit it on the page.",
+  },
+  "hostinger-vs-squarespace": {
+    summary:
+      "Hostinger lets you build by chatting or by dragging things around a page. In Squarespace you start from a ready-made design, or one its AI makes, then add sections and drag blocks around a grid.",
+  },
+  "hostinger-vs-shopify": {
+    summary:
+      "Hostinger's builder starts from the website, and the store is one of its tools. Shopify starts from products and orders, so it suits people whose main job is selling.",
+  },
+  "hostinger-vs-lovable": {
+    summary:
+      "In Lovable you build by chatting and watching the app change. Hostinger offers that too, plus a mode where you drag things around a page yourself.",
+  },
+  "base44-vs-lovable": {
+    summary:
+      "Both put a chat on the left and your app on the right. Base44 adds a mode that only plans and lets you click text and colors to change them. Lovable gives you tabs for the code and files.",
+  },
 };
