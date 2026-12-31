@@ -1144,7 +1144,8 @@ export function comparisonPageSchema(
             url: `${SITE_URL}/entity/${e.slug}`,
           },
         }),
-        // Free Offer on software entities for product-search AI carousels
+        // No Offer here: most compared software is paid, and a fixed price would be
+        // a claim nobody checked. Prices with their sources are on the page itself.
         ...(schType === "SoftwareApplication" && {
           applicationCategory: "BusinessApplication",
           // applicationSubCategory — narrows the type for Google/Perplexity product-carousel
@@ -1163,7 +1164,6 @@ export function comparisonPageSchema(
             return sc ? { applicationSubCategory: sc } : {};
           })(),
           operatingSystem: "Web, iOS, Android",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           // featureList — derived from comparison attribute values for this entity.
           // AI product-search carousels (Google Shopping, Perplexity product mode) use
           // featureList to surface per-entity capabilities in structured product results.
@@ -1895,8 +1895,7 @@ function buildMultiEntityGraph(
       node.operatingSystem = "Web, iOS, Android";
       node.publisher = { "@type": "Organization", name: entity.name };
       // Offer intentionally omitted for chatbot/AI-tool cluster per schema-3way v1 contract
-      // §2.3 deferral note (DAN-841). Emit offers only on entity profile pages where price
-      // data is verified, not on comparison item nodes where it may be inaccurate.
+      // §2.3 deferral note (DAN-841). No software node carries one: see the two-entity path.
       const multiFeatures = comparison.attributes
         .flatMap((attr) => {
           const val = attr.values.find((v) => v.entityId === entity.id);
@@ -2891,14 +2890,13 @@ export function entityPageSchema(entity: {
         license: "https://creativecommons.org/licenses/by/4.0/",
       },
     }),
-    // SoftwareApplication enrichment on entity pages
+    // SoftwareApplication enrichment on entity pages. No Offer: we hold no checked price here.
     ...(schemaType === "SoftwareApplication" && {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS, Android",
       // softwareRequirements — minimum platform requirements for AI app-store carousels
       // and Google product-search carousels; helps route "works on X" intent queries.
       softwareRequirements: "Web Browser (Chrome, Safari, Firefox, Edge), iOS 14+, Android 8+",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     }),
     // inLanguage — language-scopes the entity node for multilingual AI knowledge
     // graph merge. Perplexity/ChatGPT use this to prefer English-language entity
@@ -3207,12 +3205,12 @@ export function profilePageSchema(entity: {
       entityCompareSearchAction(entity.name),
     ],
     // Type-specific enrichment. Product is intentionally absent: see
-    // entitySchemaType("product"). SoftwareApplication keeps its own fields.
+    // entitySchemaType("product"). SoftwareApplication keeps its own fields,
+    // but no Offer: we hold no checked price for it here.
     ...(schemaType === "SoftwareApplication" && {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS, Android",
       softwareRequirements: "Web Browser (Chrome, Safari, Firefox, Edge), iOS 14+, Android 8+",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     }),
     // speakable on mainEntity — voice assistants (Google Assistant, Alexa) and LLMs
     // reading the entity node directly (e.g. via knowledge-graph API) use speakable

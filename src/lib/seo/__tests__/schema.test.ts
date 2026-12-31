@@ -10,7 +10,14 @@
  *  - ClaimReview is not emitted. The site is not a fact-checking organization.
  */
 import { describe, it, expect } from "vitest";
-import { comparisonPageSchema, entityCompareSearchAction, webSiteSchema, type ComparisonVoteData } from "../schema";
+import {
+  comparisonPageSchema,
+  entityCompareSearchAction,
+  entityPageSchema,
+  profilePageSchema,
+  webSiteSchema,
+  type ComparisonVoteData,
+} from "../schema";
 import { SITE_URL, SITE_NAME } from "@/lib/utils/constants";
 import type { ComparisonPageData, ComparisonEntityData } from "@/types";
 
@@ -392,5 +399,28 @@ describe("no placeholder address in JSON-LD except the search template", () => {
   ])("%s", (_name, build) => {
     const placeholders = JSON.stringify(build()).match(/https?:[^"]*\{[^"}]+\}/g) ?? [];
     expect(placeholders.filter((url) => !url.endsWith("{search_term_string}"))).toEqual([]);
+  });
+});
+
+describe("software nodes state no price", () => {
+  // Most compared software is paid. A fixed "$0" Offer told search engines that all of it is free.
+  const software = { name: "Jira", slug: "jira", shortDesc: "Work tracker", entityType: "software", imageUrl: null };
+  const compared = (n: number) =>
+    baseComparison(
+      "x-vs-y",
+      "X vs Y",
+      Array.from({ length: n }, (_, i) => entity(i, `Tool ${i}`, `tool-${i}`)),
+    );
+
+  it.each([
+    ["two-product comparison", () => comparisonPageSchema(compared(2))],
+    ["three-product comparison", () => comparisonPageSchema(compared(3))],
+    ["entity page", () => entityPageSchema(software)],
+    ["profile page", () => profilePageSchema(software)],
+  ])("%s", (_name, build) => {
+    const json = JSON.stringify(build());
+    expect(json).toContain('"SoftwareApplication"');
+    expect(json).not.toContain('"offers"');
+    expect(json).not.toContain('"Offer"');
   });
 });

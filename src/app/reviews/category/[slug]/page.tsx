@@ -287,12 +287,6 @@ export default async function ReviewCategoryPage({ params }: PageProps) {
             worstRating: 1,
           },
         }),
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-        },
       },
     })),
   } : null;
