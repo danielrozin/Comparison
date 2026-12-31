@@ -164,10 +164,10 @@ export default function ReviewsPage() {
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-text">
             <li>
-              They are drafted with AI from each maker&apos;s own guides, price lists and help pages. Every figure links to
-              its source, with the day it was read.
+              They are drafted with AI from each maker&apos;s own guides, price lists and help pages. Each review
+              lists its sources and the day we read its prices.
             </li>
-            <li>We haven&apos;t tested these products ourselves. If we do, the review will say who used it and how.</li>
+            <li>Unless a review says who used the product and how, we haven&apos;t tested it ourselves.</li>
             <li>There are no star scores. We don&apos;t copy ratings from other sites or make up our own.</li>
             <li>Some pages have affiliate links, which are labeled. They don&apos;t change what we write.</li>
           </ul>

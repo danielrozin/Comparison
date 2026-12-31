@@ -108,7 +108,7 @@ export async function GET() {
     "- Comparisons: `/compare/{entity-a}-vs-{entity-b}` — each includes short answer, attributes, verdict, FAQs",
     "- Entity profiles: `/entity/{entity-slug}` — all comparisons involving an entity",
     `- Alternatives: \`/alternatives/{entity-slug}\` — best alternatives to a product/service (example: ${SITE_URL}/alternatives/chatgpt)`,
-    `- Reviews: \`/reviews/{product-slug}\` — what a product is like to use, its plans and limits, who it suits, and how it compares; every figure sourced, no star scores (list: ${SITE_URL}/reviews, example: ${SITE_URL}/reviews/monday-com)`,
+    `- Reviews: \`/reviews/{product-slug}\` — what a product is like to use, its plans and limits, who it suits, and how it compares; sources listed on each page, no star scores (list: ${SITE_URL}/reviews, example: ${SITE_URL}/reviews/monday-com)`,
     "- Hub pages: `/hub/{hub-slug}` — curated comparison collections around a topic (VPN, project management, AI chatbots, etc.)",
     "- Best-of lists: `/best/{list-slug}` — ranked guides (e.g. 'best project management tools')",
     "- Blog: `/blog/{article-slug}` — in-depth comparison guides",
@@ -242,7 +242,7 @@ export async function GET() {
   lines.push("- `image.contentUrl` — machine-readable OG image URL (1200×630 PNG) on Article and BlogPosting nodes");
   lines.push("- `thumbnailUrl` — direct OG image URL for AI visual crawlers on comparison Article, BlogPosting, and schema API Article nodes");
   lines.push("- `contentReferenceTime` — ISO 8601 \"data as of\" timestamp on comparison Article and BlogPosting schemas; tells LLMs the freshness window for time-qualified answers");
-  lines.push("- Sitemap shards 1–4 (`/sitemap/1.xml`–`/sitemap/4.xml`) include `<image:image>` entries for every comparison, entity, alternatives, blog, and review URL — Google Images + AI visual crawlers get primary images without a separate image sitemap fetch");
+  lines.push("- Sitemap shards 1–4 (`/sitemap/1.xml`–`/sitemap/4.xml`) include `<image:image>` entries for every comparison, entity, alternatives, and blog URL — Google Images + AI visual crawlers get primary images without a separate image sitemap fetch");
   lines.push("- Compared products are typed `Thing`, not `Product`. Compared goods are editorial subjects, not merchant listings. Do not expect `offers` or `aggregateRating` on those nodes. The only `Product` nodes are A Versus B Pro and Business on `/pricing`, each with a priced `Offer` and `image`.");
 
   const body = lines.join("\n");

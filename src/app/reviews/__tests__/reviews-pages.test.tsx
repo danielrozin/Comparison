@@ -46,7 +46,9 @@ describe("/reviews/[slug]", () => {
     expect(article.citation).toEqual(listed);
     expect(JSON.stringify(jsonLd(container))).not.toMatch(/ratingValue|reviewRating|aggregateRating/);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/review$/);
-    expect(container.textContent).toMatch(/We haven't tested .+ ourselves/);
+    const untested = /We haven't tested .+ ourselves/;
+    if (getProductReview(slug)!.review.handsOn) expect(container.textContent).not.toMatch(untested);
+    else expect(container.textContent).toMatch(untested);
   });
 
   it("shows the labeled partner link where there is an approved program, and none elsewhere", async () => {

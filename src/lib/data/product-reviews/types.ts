@@ -66,5 +66,6 @@ export interface ProductReview {
   /** Moves only when the text here changes. */
   updatedAt: string;
   metaDescription: string;
+  /** The owner's own notes. With them the page drops "We haven't tested…"; change the same line in UxReviewSection too. */
   handsOn?: HandsOnNotes;
 }
