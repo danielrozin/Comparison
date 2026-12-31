@@ -12,6 +12,7 @@ const SLUG = "kdenlive-vs-shotcut";
 
 const KDENLIVE_HOME = "https://kdenlive.org/";
 const KDENLIVE_DOWNLOAD = "https://kdenlive.org/download/";
+const KDENLIVE_MANUAL = "https://docs.kdenlive.org/en/getting_started/installation.html";
 const KDENLIVE_ABOUT = "https://kdenlive.org/about/";
 const KDENLIVE_GITHUB = "https://github.com/KDE/kdenlive";
 const SHOTCUT_HOME = "https://shotcut.org/";
@@ -69,7 +70,7 @@ describe("Kdenlive vs Shotcut (ROO-266)", () => {
     const description = clampDescription(page().metadata.metaDescription);
     expect(description.length).toBeGreaterThanOrEqual(70);
     expect(description.length).toBeLessThanOrEqual(160);
-    expect(page().metadata.updatedAt).toBe("2026-11-05T00:00:00Z");
+    expect(page().metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
     expect(page().category).toBe("software");
     for (const diff of page().keyDifferences) expect(diff.winner).toBe("tie");
     for (const attr of page().attributes) {
@@ -107,8 +108,8 @@ describe("Kdenlive vs Shotcut (ROO-266)", () => {
   it("states the vendor facts and links the other compare", () => {
     const text = readerText(page());
     for (const fact of [
-      "26.08.2",
-      "26.9.27",
+      "26.12.0",
+      "26.11.15",
       "GPL",
       "MLT",
       "4 GB",
@@ -119,7 +120,7 @@ describe("Kdenlive vs Shotcut (ROO-266)", () => {
       "Preview Scaling",
       "proxies",
       "Windows 10",
-      "macOS 13",
+      "macOS 14.4",
       "macOS 12 - 27",
       "GPLv3",
       "/compare/kdenlive-vs-davinci-resolve",
@@ -134,6 +135,7 @@ describe("Kdenlive vs Shotcut (ROO-266)", () => {
     expect(page().citationStats?.sources.map((source) => source.url)).toEqual([
       KDENLIVE_HOME,
       KDENLIVE_DOWNLOAD,
+      KDENLIVE_MANUAL,
       KDENLIVE_ABOUT,
       KDENLIVE_GITHUB,
       SHOTCUT_HOME,

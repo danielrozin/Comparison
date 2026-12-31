@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { UX_TOPICS, type UxDrawing, type UxProfile, type UxReview, type UxSource } from "@/lib/data/ux-reviews/types";
+import { LayoutDrawing } from "@/components/comparison/UxLayoutDrawing";
+import { UX_TOPICS, type UxProfile, type UxReview, type UxSource } from "@/lib/data/ux-reviews/types";
 import { trackUxDemoPlay } from "@/lib/utils/analytics";
 
 const LINK = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
@@ -163,7 +164,7 @@ function ProductLook({ product, onPlay }: { product: UxProfile; onPlay: () => vo
                 alt={media.alt}
                 fill
                 sizes="(min-width: 1024px) 470px, 50vw"
-                className="object-cover"
+                className={media.whole ? "object-contain" : "object-cover"}
                 onError={() => setFailed(true)}
               />
               <span className="sr-only"> (opens full size in new tab)</span>
@@ -197,217 +198,6 @@ function ProductLook({ product, onPlay }: { product: UxProfile; onPlay: () => vo
         </p>
       </figcaption>
     </figure>
-  );
-}
-
-const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
-  "columns-board": columnsBoard,
-  "task-list": taskList,
-  "sidebar-list": sidebarList,
-  sheet: sheet,
-  "page-and-table": pageAndTable,
-};
-
-/** Our own plain layouts. Generic on purpose: they copy no product's screen. */
-function LayoutDrawing({ drawing, label }: { drawing: UxDrawing; label: string }) {
-  return (
-    <svg viewBox="0 0 320 180" role="img" aria-label={label} className="absolute inset-0 h-full w-full">
-      {DRAWINGS[drawing]()}
-    </svg>
-  );
-}
-
-function columnsBoard() {
-  const columns = [
-    { title: "To do", cards: 3 },
-    { title: "In progress", cards: 2 },
-    { title: "Done", cards: 3 },
-  ];
-  return columns.map((column, c) => {
-    const x = 14 + c * 99;
-    return (
-      <g key={column.title}>
-        <rect x={x} y="14" width="94" height="152" rx="6" className="fill-slate-200" />
-        <text x={x + 8} y="31" fontSize="11" fontWeight="600" className="fill-slate-700">
-          {column.title}
-        </text>
-        {Array.from({ length: column.cards }, (_, i) => (
-          <g key={i}>
-            <rect x={x + 6} y={40 + i * 41} width="82" height="35" rx="4" className="fill-white" />
-            <rect x={x + 12} y={47 + i * 41} width={i % 2 ? 48 : 62} height="5" rx="2.5" className="fill-slate-400" />
-            <rect x={x + 12} y={59 + i * 41} width="24" height="8" rx="2" className="fill-slate-300" />
-            <circle cx={x + 79} cy={64 + i * 41} r="5" className="fill-slate-400" />
-          </g>
-        ))}
-      </g>
-    );
-  });
-}
-
-/** Rows of work under two headings, each row with a tick circle, an owner and a date. */
-function taskList() {
-  const groups = [
-    { title: "This week", y: 14, widths: [118, 92, 134] },
-    { title: "Later", y: 98, widths: [104, 126] },
-  ];
-  return (
-    <>
-      <rect x="14" y="8" width="292" height="164" rx="6" className="fill-white" />
-      {groups.map((group) => (
-        <g key={group.title}>
-          <text x="26" y={group.y + 14} fontSize="11" fontWeight="600" className="fill-slate-700">
-            {group.title}
-          </text>
-          {group.widths.map((width, i) => {
-            const y = group.y + 32 + i * 20;
-            return (
-              <g key={i}>
-                <circle cx="31" cy={y} r="4.5" strokeWidth="1.5" className="fill-white stroke-slate-400" />
-                <rect x="44" y={y - 2.5} width={width} height="5" rx="2.5" className="fill-slate-400" />
-                <circle cx="226" cy={y} r="5" className="fill-slate-300" />
-                <rect x="250" y={y - 4} width="42" height="8" rx="2" className="fill-slate-200" />
-                <line x1="26" x2="294" y1={y + 10} y2={y + 10} className="stroke-slate-200" />
-              </g>
-            );
-          })}
-        </g>
-      ))}
-    </>
-  );
-}
-
-/** A sidebar of Spaces and Lists, with view tabs above a list of tasks. */
-function sidebarList() {
-  const sidebar = [
-    { indent: 0, width: 44 },
-    { indent: 12, width: 40 },
-    { indent: 12, width: 34 },
-    { indent: 0, width: 50 },
-    { indent: 12, width: 30 },
-    { indent: 12, width: 42 },
-    { indent: 0, width: 38 },
-  ];
-  return (
-    <>
-      <rect x="14" y="8" width="292" height="164" rx="6" className="fill-white" />
-      <path d="M20 8 H104 V172 H20 A6 6 0 0 1 14 166 V14 A6 6 0 0 1 20 8 Z" className="fill-slate-200" />
-      <text x="24" y="27" fontSize="11" fontWeight="600" className="fill-slate-700">
-        Spaces
-      </text>
-      {sidebar.map((row, i) => (
-        <g key={i}>
-          <rect x={24 + row.indent} y={38 + i * 18} width="8" height="8" rx="2" className="fill-slate-400" />
-          <rect x={36 + row.indent} y={39.5 + i * 18} width={row.width - 6} height="5" rx="2.5" className="fill-slate-300" />
-        </g>
-      ))}
-      {["List", "Board", "Docs"].map((tab, i) => (
-        <text key={tab} x={116 + i * 42} y="27" fontSize="11" fontWeight="600" className={i === 0 ? "fill-slate-700" : "fill-slate-500"}>
-          {tab}
-        </text>
-      ))}
-      <line x1="104" x2="306" y1="36" y2="36" className="stroke-slate-200" />
-      <line x1="116" x2="136" y1="36" y2="36" strokeWidth="2" className="stroke-slate-700" />
-      {[92, 74, 104, 66, 96, 82, 58].map((width, i) => {
-        const y = 48 + i * 18;
-        return (
-          <g key={i}>
-            <circle cx="121" cy={y} r="4" strokeWidth="1.5" className="fill-white stroke-slate-400" />
-            <rect x="132" y={y - 2.5} width={width} height="5" rx="2.5" className="fill-slate-400" />
-            <circle cx="253" cy={y} r="4.5" className="fill-slate-300" />
-            <rect x="266" y={y - 4} width="30" height="8" rx="2" className="fill-slate-200" />
-            <line x1="116" x2="296" y1={y + 9} y2={y + 9} className="stroke-slate-200" />
-          </g>
-        );
-      })}
-    </>
-  );
-}
-
-/** A grid of numbered rows and named columns. */
-function sheet() {
-  const columns = [
-    { title: "Task", x: 34, width: 106 },
-    { title: "Owner", x: 140, width: 52 },
-    { title: "Start", x: 192, width: 54 },
-    { title: "Status", x: 246, width: 60 },
-  ];
-  return (
-    <>
-      <rect x="14" y="14" width="292" height="152" className="fill-white" />
-      <rect x="14" y="14" width="292" height="22" className="fill-slate-200" />
-      {columns.map((column) => (
-        <g key={column.title}>
-          <line x1={column.x} x2={column.x} y1="14" y2="166" className="stroke-slate-300" />
-          <text x={column.x + 6} y="29" fontSize="11" fontWeight="600" className="fill-slate-700">
-            {column.title}
-          </text>
-        </g>
-      ))}
-      {[1, 2, 3, 4, 5, 6].map((row) => {
-        const y = 14 + row * 21.7;
-        return (
-          <g key={row}>
-            <line x1="14" x2="306" y1={y + 21.7} y2={y + 21.7} className="stroke-slate-300" />
-            <text x="24" y={y + 15} fontSize="9" textAnchor="middle" className="fill-slate-500">
-              {row}
-            </text>
-            {columns.map((column, c) => (
-              <rect
-                key={column.title}
-                x={column.x + (c === 0 && row % 3 !== 1 ? 14 : 6)}
-                y={y + 9}
-                width={column.width - 20 - ((row * 7 + c * 5) % 12)}
-                height="5"
-                rx="2.5"
-                className={c === 0 ? "fill-slate-400" : "fill-slate-300"}
-              />
-            ))}
-          </g>
-        );
-      })}
-    </>
-  );
-}
-
-/** A document with a heading and text, and a small table inside it. */
-function pageAndTable() {
-  return (
-    <>
-      <rect x="14" y="8" width="292" height="164" rx="6" className="fill-white" />
-      <text x="34" y="34" fontSize="15" fontWeight="700" className="fill-slate-700">
-        Team plan
-      </text>
-      {[238, 206].map((width, i) => (
-        <rect key={width} x="34" y={46 + i * 12} width={width} height="5" rx="2.5" className="fill-slate-300" />
-      ))}
-      <rect x="34" y="78" width="252" height="80" strokeWidth="1" className="fill-white stroke-slate-300" />
-      <rect x="34" y="78" width="252" height="20" className="fill-slate-200" />
-      {[
-        { title: "Name", x: 34 },
-        { title: "Date", x: 186 },
-        { title: "Status", x: 234 },
-      ].map((column) => (
-        <g key={column.title}>
-          <line x1={column.x} x2={column.x} y1="78" y2="158" className="stroke-slate-300" />
-          <text x={column.x + 6} y="92" fontSize="11" fontWeight="600" className="fill-slate-700">
-            {column.title}
-          </text>
-          {[0, 1, 2].map((row) => (
-            <g key={row}>
-              <line x1="34" x2="286" y1={98 + row * 20} y2={98 + row * 20} className="stroke-slate-300" />
-              <rect
-                x={column.x + 6}
-                y={106 + row * 20}
-                width={column.x === 34 ? 88 - row * 14 : 34}
-                height="5"
-                rx="2.5"
-                className="fill-slate-400"
-              />
-            </g>
-          ))}
-        </g>
-      ))}
-    </>
   );
 }
 
