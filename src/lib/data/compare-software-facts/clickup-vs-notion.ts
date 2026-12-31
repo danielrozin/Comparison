@@ -36,6 +36,7 @@ const CLICKUP_STORAGE = "60 MB in total, 5 Spaces, unlimited tasks and members";
 export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
   "clickup-vs-notion": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
     metaDescription:
       "Compare Notion and ClickUp: plan prices, free plan limits, AI, phone apps and task tools, and which one fits your team.",
     shortAnswer:
@@ -59,41 +60,21 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
       "Free Plan Storage": { entityAValue: NOTION_STORAGE, entityBValue: CLICKUP_STORAGE, winner: "tie" },
     },
 
-    dropAttributeSlugs: [
-      // Repeats of the pricing row, with older figures.
-      "monthly-cost",
-      "monthly-cost-individual-",
-      // Percentages, scores and hours with no source.
-      "user-satisfaction-value-for-money",
-      "ease-of-use-rating",
-      "learning-curve-ease-score-",
-      "customization-score",
-      "team-size-sweet-spot",
-      "setup-time-average-",
-      "best-for-task-execution",
-      // Notion only, and of little use without a ClickUp value.
-      "active-users",
-      "storage-location",
-      "data-ownership",
-      "uptime-guarantee",
+    keepAttributeSlugs: [
+      "built-in-task-scheduling",
+      "knowledge-management-documentation",
+      "slack-integration",
+      "team-collaboration-features",
+      "offline-capability",
+      "database-relation-support",
+      "native-ai-features",
+      "automation-sophistication",
     ],
+    attributeUnits: {
+      "database-relation-support": null,
+      "automation-sophistication": null,
+    },
     attributes: {
-      "scorecard-curve-learning": {
-        Notion: { valueText: NOTION_LEARNING, winner: false },
-        ClickUp: { valueText: CLICKUP_LEARNING, winner: false },
-      },
-      "scorecard-app-capability-mobile": {
-        Notion: { valueText: NOTION_PHONE, winner: false },
-        ClickUp: { valueText: CLICKUP_PHONE, winner: false },
-      },
-      "scorecard-customization-flexibility": {
-        Notion: { valueText: NOTION_FLEX, winner: true },
-        ClickUp: { valueText: CLICKUP_FLEX, winner: false },
-      },
-      "scorecard-free-plan-storage": {
-        Notion: { valueText: NOTION_STORAGE, valueNumber: null, winner: false },
-        ClickUp: { valueText: CLICKUP_STORAGE, valueNumber: null, winner: false },
-      },
       "built-in-task-scheduling": {
         Notion: { valueText: "Calendar and timeline views, with dependencies between tasks" },
         ClickUp: { valueText: "Calendar on every plan, Gantt charts from Core, timeline from Business" },
@@ -114,15 +95,19 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
           valueText: "Saved pages can be viewed and edited in the desktop and phone apps, not in a browser",
           valueNumber: null,
         },
+        ClickUp: { valueText: "Tasks you have opened can be viewed and new ones created, but not edited, until you reconnect" },
       },
       "database-relation-support": {
         Notion: { valueText: "Relations, rollups and formulas between databases" },
+        ClickUp: { valueText: "Relationships and rollup fields that connect tasks, on every plan" },
       },
       "native-ai-features": {
         Notion: { valueText: "Included from Business, $20 per seat a month; limited trial on Free and Plus" },
+        ClickUp: { valueText: "ClickUp Brain, with 1,000 AI credits per user a month on Core and 1,500 on Business; none on Free" },
       },
       "automation-sophistication": {
         Notion: { valueText: "Buttons on Free; database automations on paid plans", valueNumber: null },
+        ClickUp: { valueText: "100 actions a month free, 1,000 on Core and 10,000 on Business" },
       },
     },
 
@@ -203,12 +188,13 @@ export const CLICKUP_VS_NOTION: Record<string, CompareContentOverride> = {
       { claim: "Notion: Notion AI open to everyone on February 22, 2023", url: NOTION_AI_2023 },
       {
         claim:
-          "ClickUp: Core $9 and Business $17 per user a month billed yearly; Free Forever with 60 MB, 5 Spaces, unlimited members and 100 automation actions; Gantt, goals and time tracking from Core; timeline from Business; SAML on Enterprise",
+          "ClickUp: Core $9 and Business $17 per user a month billed yearly; Free Forever with 60 MB, 5 Spaces, unlimited members and 100 automation actions; AI credits from Core; Gantt, goals and time tracking from Core; timeline from Business; SAML on Enterprise",
         url: CLICKUP_PRICING,
       },
       { claim: "ClickUp: over 2 million teams, 15+ views", url: CLICKUP_FAQS },
       { claim: "ClickUp: what is not in the phone app", url: CLICKUP_MOBILE },
       { claim: "ClickUp: rollup fields on every plan", url: CLICKUP_ROLLUPS },
+      { claim: "ClickUp: what Offline Mode can and can't do", url: "https://help.clickup.com/hc/en-us/articles/6308895791127-Offline-Mode" },
       { claim: "ClickUp: ClickUp Brain announced in January 2024", url: CLICKUP_BRAIN },
     ],
     retiredClaims: [

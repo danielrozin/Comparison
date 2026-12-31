@@ -42,6 +42,7 @@ const TEAMS_ROOMS_JOIN = "https://learn.microsoft.com/en-us/microsoftteams/rooms
 export const GOOGLE_MEET_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = {
   "google-meet-vs-microsoft-teams": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
 
     metaDescription:
       "Google Meet does meetings in the browser. Microsoft Teams adds chat, channels and a calendar. Compare free limits, prices, recording and AI notes.",
@@ -78,40 +79,48 @@ export const GOOGLE_MEET_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverri
       },
     },
 
-    dropAttributeSlugs: [
-      "scorecard-gartner-rating-user",
-      // Says 150 on the free plan; the right figure, 100, has its own row.
-      "free-plan-participant-limit",
-      // No source from Google, or a count that can't be checked.
-      "video-quality-free-plan",
-      "chat-message-formatting-options",
-      "virtual-background-library",
-      "update-frequency-2026",
-      "setup-time-minutes",
-      // Repeats of other rows with different values.
-      "ai-meeting-assistant",
-      "free-tier-recording-storage",
-      "native-google-workspace-integration",
-      "automatic-meeting-notes-ai-",
+    keepAttributeSlugs: [
+      "maximum-free-participants",
+      "built-in-ai-features",
+      "engagement-tools-available",
+      "meeting-recording-storage-free-plan",
+      "mobile-app-support",
+      "security-certifications",
+      "free-plan-monthly-cost",
+      "pro-standard-plan-monthly-cost",
+      "pro-plan-participant-limit",
+      "cloud-storage-included",
+      "maximum-participants",
+      "end-to-end-encryption-coverage",
     ],
+    attributeUnits: {
+      "maximum-free-participants": null,
+      "engagement-tools-available": null,
+      "meeting-recording-storage-free-plan": null,
+      "security-certifications": null,
+      "pro-plan-participant-limit": null,
+      "cloud-storage-included": null,
+      "maximum-participants": null,
+    },
     attributes: {
-      "scorecard-365-integration": {
-        "Google Meet": { valueText: "Not built in; made for Google Docs, Sheets and Drive" },
-      },
       "built-in-ai-features": {
         "Google Meet": {
           valueText: "Gemini notes, summaries and speech translation, from Business Standard",
           valueNumber: null,
         },
+        "Microsoft Teams": { valueText: "AI recap, with Teams Premium or a Microsoft Copilot license" },
       },
       "engagement-tools-available": {
         "Google Meet": { valueText: "Breakout rooms, polls and Q&A, from Business Standard", valueNumber: null },
+        "Microsoft Teams": { valueText: "Breakout rooms, with a business license" },
       },
       "meeting-recording-storage-free-plan": {
         "Google Meet": { valueText: "No recording on the free plan" },
+        "Microsoft Teams": { valueText: "No recording on the free plan" },
       },
       "mobile-app-support": {
         "Google Meet": { valueText: "iPhone and Android" },
+        "Microsoft Teams": { valueText: "iPhone and Android" },
       },
       "security-certifications": {
         "Google Meet": {
@@ -131,21 +140,29 @@ export const GOOGLE_MEET_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverri
       },
       "pro-standard-plan-monthly-cost": {
         "Google Meet": { valueText: "$14 per user billed yearly (Business Standard)", valueNumber: 14 },
+        "Microsoft Teams": { valueText: "$7 per user billed yearly (Microsoft 365 Business Basic)", valueNumber: 7 },
       },
       "pro-plan-participant-limit": {
         "Google Meet": { valueText: "150 participants (Business Standard)", valueNumber: 150 },
+        "Microsoft Teams": { valueText: "300 participants (Teams Essentials and Business plans)", valueNumber: 300 },
       },
       "cloud-storage-included": {
         "Google Meet": {
           valueText: "Per user, pooled: 30 GB (Starter), 2 TB (Standard) or 5 TB (Plus)",
           valueNumber: null,
         },
+        "Microsoft Teams": { valueText: "10 GB per user (Teams Essentials) or 1 TB per user (Microsoft 365 Business Basic)" },
       },
       "maximum-participants": {
         "Google Meet": { valueText: "1,000 on Enterprise plans", valueNumber: 1000 },
+        "Microsoft Teams": { valueText: "1,000 on enterprise plans", valueNumber: 1000 },
       },
       "end-to-end-encryption-coverage": {
         "Google Meet": { valueText: "Optional, only for calls between personal accounts; meetings are cloud encrypted by default" },
+        "Microsoft Teams": { valueText: "Optional, with the Teams Premium add-on" },
+      },
+      "maximum-free-participants": {
+        "Microsoft Teams": { valueText: "100 participants", valueNumber: 100 },
       },
     },
 
@@ -235,7 +252,7 @@ export const GOOGLE_MEET_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverri
       { claim: "Meeting chat and Google Chat", url: MEET_CHAT },
       { claim: "Meet hardware can join Teams meetings at no additional cost", url: MEET_HARDWARE },
       { claim: "Google Workspace: ISO 27001, SOC 2, SOC 3, FedRAMP", url: WORKSPACE_SECURITY },
-      { claim: "Teams Essentials $4, Business Basic $7, Teams Premium $10 and Teams Phone from $10, billed yearly", url: TEAMS_BUSINESS_PRICING },
+      { claim: "Teams Essentials $4, Business Basic $7, Teams Premium $10 and Teams Phone from $10, billed yearly; storage of 10 GB or 1 TB per user", url: TEAMS_BUSINESS_PRICING },
       { claim: "Microsoft 365 Business Standard $14 per user a month, billed yearly", url: M365_PRICING },
       { claim: "Microsoft 365 suites are sold with and without Teams; new prices from July 1, 2026", url: M365_PRICE_UPDATE },
       { claim: "Microsoft 365 Copilot for enterprise $30 per user a month, billed yearly", url: COPILOT_PRICING },

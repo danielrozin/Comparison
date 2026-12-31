@@ -53,7 +53,16 @@ export type UxDrawing =
   | "chat-apps"
   | "chat-threads"
   | "chat-voice"
-  | "video-call";
+  | "video-call"
+  | "design-side-panel"
+  | "design-two-panels"
+  | "photo-editor"
+  | "canvas-panels"
+  | "canvas-minimap"
+  | "timeline-editor"
+  | "timeline-pages"
+  | "diagram-canvas"
+  | "whiteboard";
 
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the

@@ -30,6 +30,7 @@ const CLICKUP_TIME = "Yes, from Core ($9 per user a month billed yearly)";
 export const ASANA_VS_CLICKUP: Record<string, CompareContentOverride> = {
   "asana-vs-clickup": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
     metaTitle: "Asana vs ClickUp 2026: Pricing, Features & Ease of Use",
     metaDescription:
       "Compare Asana and ClickUp: paid plan prices, free plan limits, time tracking, integrations and sign-in security, and which tool fits your team.",
@@ -61,7 +62,20 @@ export const ASANA_VS_CLICKUP: Record<string, CompareContentOverride> = {
       },
     },
 
-    dropAttributeSlugs: ["g2-overall-rating-2025-", "user-onboarding-difficulty"],
+    quickAnswerWinnerName: null,
+    keepAttributeSlugs: [
+      "starter-plan-cost-per-user",
+      "free-plan-storage-capacity",
+      "built-in-time-tracking",
+      "sso-on-starter-plan",
+      "number-of-view-types",
+    ],
+    attributeUnits: {
+      "free-plan-storage-capacity": null,
+      "built-in-time-tracking": null,
+      "sso-on-starter-plan": null,
+      "number-of-view-types": null,
+    },
     attributes: {
       "starter-plan-cost-per-user": {
         Asana: { valueText: ASANA_START, valueNumber: 10.99, winner: false },

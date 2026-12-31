@@ -1,14 +1,25 @@
+import { ADOBE_EXPRESS_UX } from "./adobe-express";
 import { ASANA_UX } from "./asana";
+import { CANVA_UX } from "./canva";
 import { CLICKUP_UX } from "./clickup";
+import { DAVINCI_RESOLVE_UX } from "./davinci-resolve";
 import { DISCORD_UX } from "./discord";
+import { FIGMA_UX } from "./figma";
 import { GOOGLE_MEET_UX } from "./google-meet";
 import { JIRA_UX } from "./jira";
+import { KDENLIVE_UX } from "./kdenlive";
 import { LINEAR_UX } from "./linear";
+import { LUCIDCHART_UX } from "./lucidchart";
 import { MATTERMOST_UX } from "./mattermost";
 import { MICROSOFT_TEAMS_UX } from "./microsoft-teams";
+import { MIRO_UX } from "./miro";
 import { MONDAY_COM_UX } from "./monday-com";
 import { NOTION_UX } from "./notion";
 import { UX_PAIRS } from "./pairs";
+import { PENPOT_UX } from "./penpot";
+import { PHOTOSHOP_UX } from "./photoshop";
+import { SHOTCUT_UX } from "./shotcut";
+import { SKETCH_UX } from "./sketch";
 import { SLACK_UX } from "./slack";
 import { SMARTSHEET_UX } from "./smartsheet";
 import { TELEGRAM_UX } from "./telegram";
@@ -17,16 +28,27 @@ import type { UxProfile, UxReview } from "./types";
 import { ZOOM_UX } from "./zoom";
 
 export const UX_PROFILES: readonly UxProfile[] = [
+  ADOBE_EXPRESS_UX,
   ASANA_UX,
+  CANVA_UX,
   CLICKUP_UX,
+  DAVINCI_RESOLVE_UX,
   DISCORD_UX,
+  FIGMA_UX,
   GOOGLE_MEET_UX,
   JIRA_UX,
+  KDENLIVE_UX,
   LINEAR_UX,
+  LUCIDCHART_UX,
   MATTERMOST_UX,
   MICROSOFT_TEAMS_UX,
+  MIRO_UX,
   MONDAY_COM_UX,
   NOTION_UX,
+  PENPOT_UX,
+  PHOTOSHOP_UX,
+  SHOTCUT_UX,
+  SKETCH_UX,
   SLACK_UX,
   SMARTSHEET_UX,
   TELEGRAM_UX,

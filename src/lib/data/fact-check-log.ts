@@ -29,6 +29,9 @@ export { NOV_2026_CHECK_DATE };
 
 // Page H1s at the time of the check, so the log reads as page names, not slugs.
 const TITLES: Record<string, string> = {
+  "compare/asana-vs-clickup": "Asana vs ClickUp",
+  "compare/clickup-vs-notion": "ClickUp vs Notion",
+  "compare/clickup-vs-trello": "ClickUp vs Trello",
   "compare/nfl-vs-nba-viewership": "NFL vs NBA: Revenue, Viewers & Comparison",
   "compare/nfl-vs-nba-revenue": "NFL vs NBA: Revenue, Games & Viewership",
   "compare/ufc-vs-boxing": "UFC vs Boxing: Revenue, Injuries & Viewership",

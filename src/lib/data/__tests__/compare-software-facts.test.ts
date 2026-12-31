@@ -41,4 +41,44 @@ describe("software facts corrected with the user experience section", () => {
     expect(out.shortAnswer).toBe(SOFTWARE_FACTS["slack-vs-microsoft-teams"].shortAnswer);
     expect(out.shortAnswer).not.toBe(page.shortAnswer);
   });
+
+  it.each(entries)("%s shows only the rows it checked, under its own sources", (slug, fix) => {
+    const names = Object.keys(fix.entityText ?? {});
+    const attributes = [...(fix.keepAttributeSlugs ?? []), "an-older-row-behind-the-25-row-limit"].map((row) => ({
+      id: row,
+      slug: row,
+      name: row,
+      unit: "count",
+      category: null,
+      dataType: "text",
+      higherIsBetter: null,
+      // Only the first product has a stored value, as on many of these pages.
+      values: [{ entityId: "0", valueText: "old", valueNumber: null, valueBoolean: null }],
+    }));
+    const page = {
+      shortAnswer: "",
+      verdict: "",
+      keyDifferences: [],
+      attributes,
+      entities: names.map((name, id) => ({ id: String(id), name, pros: [], cons: [] })),
+      faqs: [],
+      quickAnswer: { tldr: "", keyFact: "", winnerName: "Depends on use case", winnerReason: "" },
+    } as unknown as ComparisonPageData;
+    const out = applyCompareContentOverride(slug, page);
+
+    expect(fix.keepAttributeSlugs?.length).toBeGreaterThan(0);
+    expect(out.attributes.map((row) => row.slug)).toEqual(fix.keepAttributeSlugs);
+    for (const row of Object.keys(fix.attributes ?? {})) expect(fix.keepAttributeSlugs).toContain(row);
+    for (const row of out.attributes) {
+      const patched = names.filter((name) => fix.attributes?.[row.slug]?.[name]);
+      for (const name of patched) {
+        const value = row.values.find((v) => v.entityId === String(names.indexOf(name)));
+        expect(value?.valueText, `${row.slug}: ${name}`).toBe(fix.attributes?.[row.slug][name].valueText);
+      }
+      if (fix.attributeUnits && row.slug in fix.attributeUnits) expect(row.unit).toBe(fix.attributeUnits[row.slug]);
+    }
+    if (fix.quickAnswerWinnerName === null) expect(out.quickAnswer?.winnerName).toBeNull();
+    expect(out.citationStats?.lastResearched).toBe(fix.checkedOn);
+    expect(out.citationStats?.sourceCount).toBe(new Set(fix.sources?.map((source) => source.url)).size);
+  });
 });

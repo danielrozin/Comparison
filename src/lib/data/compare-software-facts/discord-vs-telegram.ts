@@ -25,6 +25,7 @@ const TELEGRAM_SLOW_MODE = "https://telegram.org/blog/silent-messages-slow-mode"
 export const DISCORD_VS_TELEGRAM: Record<string, CompareContentOverride> = {
   "discord-vs-telegram": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
 
     shortAnswer:
       "Discord is built for communities: each server has its own text and voice channels, with roles that decide who can do what. Telegram is a messaging app with one list of chats, groups of up to 200,000 members and channels for any number of subscribers. Telegram sends much larger files. Normal text chats are not end-to-end encrypted on either app; on Telegram, only secret chats and calls are.",
@@ -61,6 +62,21 @@ export const DISCORD_VS_TELEGRAM: Record<string, CompareContentOverride> = {
       },
     },
 
+    keepAttributeSlugs: [
+      "monthly-active-users",
+      "voice-channel-bitrate",
+      "max-file-upload-size",
+      "end-to-end-encryption-by-default",
+      "maximum-group-video-call-participants",
+      "server-community-moderation-tools",
+      "message-search-capability",
+    ],
+    attributeUnits: {
+      "monthly-active-users": null,
+      "voice-channel-bitrate": null,
+      "max-file-upload-size": null,
+      "maximum-group-video-call-participants": null,
+    },
     attributes: {
       "monthly-active-users": {
         Discord: { valueText: "More than 200 million (April 2025)", valueNumber: 200, winner: false },

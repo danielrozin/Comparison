@@ -32,6 +32,7 @@ const TEAMS_RECAP = "https://support.microsoft.com/en-us/teams/meetings/recap-in
 export const ZOOM_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = {
   "zoom-vs-microsoft-teams": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
 
     metaDescription:
       "Zoom is built around the meeting, Microsoft Teams around chats and channels. Compare free plans, prices, recording, meeting size and AI features.",
@@ -73,37 +74,38 @@ export const ZOOM_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = {
       },
     },
 
-    dropAttributeSlugs: [
-      // Says 300 people; the free plan holds 100, which has its own row.
-      "maximum-free-participants",
-      // No source from Zoom.
-      "video-quality-free-plan",
-      "chat-message-formatting-options",
-      "engagement-tools-available",
-      "virtual-background-library",
-      "update-frequency-2026",
-      "setup-time-minutes",
-      "gartner-review-rating",
-      "advanced-meeting-analytics",
-      "cisco-hardware-integration",
-      // Repeats of the Pro price, the AI row and the Google row with other values.
-      "pro-standard-plan-monthly-cost",
-      "basic-plan-monthly-cost",
-      "ai-meeting-assistant",
-      "native-google-workspace-integration",
+    keepAttributeSlugs: [
+      "built-in-ai-features",
+      "meeting-recording-storage-free-plan",
+      "mobile-app-support",
+      "free-plan-monthly-cost",
+      "pro-plan-participant-limit",
+      "cloud-storage-included",
+      "pro-plan-monthly-cost",
+      "free-plan-group-meeting-duration",
+      "free-plan-participant-limit",
+      "integrated-calling-plans",
     ],
+    attributeUnits: {
+      "meeting-recording-storage-free-plan": null,
+      "pro-plan-participant-limit": null,
+      "cloud-storage-included": null,
+      "free-plan-group-meeting-duration": null,
+      "free-plan-participant-limit": null,
+      "integrated-calling-plans": null,
+    },
     attributes: {
       "built-in-ai-features": {
         Zoom: { valueText: "Meeting summaries, in-meeting questions and note-taking (limited on the free plan)", valueNumber: null },
-      },
-      "google-workspace-integration": {
-        Zoom: { valueText: "Zoom's own add-on for Gmail and Google Calendar" },
+        "Microsoft Teams": { valueText: "AI recap, with Teams Premium or a Microsoft Copilot license" },
       },
       "meeting-recording-storage-free-plan": {
         Zoom: { valueText: "No cloud storage; recordings are saved to your computer" },
+        "Microsoft Teams": { valueText: "No recording on the free plan" },
       },
       "mobile-app-support": {
         Zoom: { valueText: "iPhone and Android" },
+        "Microsoft Teams": { valueText: "iPhone and Android" },
       },
       "free-plan-monthly-cost": {
         Zoom: { valueText: "$0", valueNumber: 0, winner: false },
@@ -111,9 +113,11 @@ export const ZOOM_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = {
       },
       "pro-plan-participant-limit": {
         Zoom: { valueText: "100 participants", valueNumber: 100 },
+        "Microsoft Teams": { valueText: "Up to 300 people (Teams Essentials)", valueNumber: 300 },
       },
       "cloud-storage-included": {
         Zoom: { valueText: "10 GB per user on Pro and Business", valueNumber: 10 },
+        "Microsoft Teams": { valueText: "10 GB per user (Teams Essentials) or 1 TB per user (Microsoft 365 Business Basic)" },
       },
       "pro-plan-monthly-cost": {
         Zoom: {
@@ -128,6 +132,10 @@ export const ZOOM_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = {
       },
       "integrated-calling-plans": {
         Zoom: { valueText: "Zoom Phone, a separate license" },
+        "Microsoft Teams": { valueText: "Teams Phone Standard, a separate license at $10 per user a month billed yearly" },
+      },
+      "free-plan-participant-limit": {
+        "Microsoft Teams": { valueText: "100 participants", valueNumber: 100 },
       },
     },
 
@@ -226,7 +234,7 @@ export const ZOOM_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = {
       { claim: "Zoom add-in for Outlook", url: ZOOM_OUTLOOK },
       { claim: "Zoom add-on for Gmail and Google Calendar", url: ZOOM_GOOGLE },
       {
-        claim: "Teams Essentials $4, Microsoft 365 Business Basic $7 and Teams Premium $10, billed yearly; Teams Rooms Basic free for up to 25 rooms",
+        claim: "Teams Essentials $4, Microsoft 365 Business Basic $7 and Teams Premium $10 and Teams Phone Standard $10, billed yearly; storage of 10 GB or 1 TB per user; Teams Rooms Basic free for up to 25 rooms",
         url: TEAMS_BUSINESS_PRICING,
       },
       { claim: "Business Basic rose from $6 to $7 on July 1, 2026; suites are sold with and without Teams", url: M365_PRICE_UPDATE },

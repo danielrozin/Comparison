@@ -12,6 +12,8 @@ const SLUG = "kdenlive-vs-davinci-resolve";
 
 const KDENLIVE_HOME = "https://kdenlive.org/";
 const KDENLIVE_DOWNLOAD = "https://kdenlive.org/download/";
+const KDENLIVE_MANUAL = "https://docs.kdenlive.org/en/getting_started/installation.html";
+const RESOLVE_IPAD = "https://apps.apple.com/us/app/davinci-resolve-for-ipad/id1581363826";
 const KDENLIVE_ABOUT = "https://kdenlive.org/about/";
 const KDENLIVE_GITHUB = "https://github.com/KDE/kdenlive";
 const RESOLVE_PRODUCT = "https://www.blackmagicdesign.com/products/davinciresolve";
@@ -63,7 +65,7 @@ describe("Kdenlive vs DaVinci Resolve (ROO-266)", () => {
     const description = clampDescription(page().metadata.metaDescription);
     expect(description.length).toBeGreaterThanOrEqual(70);
     expect(description.length).toBeLessThanOrEqual(160);
-    expect(page().metadata.updatedAt).toBe("2026-11-05T00:00:00Z");
+    expect(page().metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
     expect(page().category).toBe("software");
     for (const diff of page().keyDifferences) expect(diff.winner).toBe("tie");
     for (const attr of page().attributes) {
@@ -101,7 +103,7 @@ describe("Kdenlive vs DaVinci Resolve (ROO-266)", () => {
   it("quotes Blackmagic's operating-system lines and does not invent a GPU floor", () => {
     const text = readerText(page());
     for (const fact of [
-      "26.08.2",
+      "26.12.0",
       "DaVinci Resolve 21",
       "macOS 12 Monterey",
       "Windows 10 Creators Update",
@@ -127,10 +129,12 @@ describe("Kdenlive vs DaVinci Resolve (ROO-266)", () => {
     expect(page().citationStats?.sources.map((source) => source.url)).toEqual([
       KDENLIVE_HOME,
       KDENLIVE_DOWNLOAD,
+      KDENLIVE_MANUAL,
       KDENLIVE_ABOUT,
       KDENLIVE_GITHUB,
       RESOLVE_PRODUCT,
       RESOLVE_DOWNLOAD,
+      RESOLVE_IPAD,
       PREMIERE_GUIDE,
     ]);
     expect(page().relatedComparisons.map((item) => item.slug)).toEqual(["kdenlive-vs-shotcut"]);

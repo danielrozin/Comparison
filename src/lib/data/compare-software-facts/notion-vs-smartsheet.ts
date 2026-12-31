@@ -37,6 +37,7 @@ const SMARTSHEET_AI_TEXT = "Smart Assist and other AI features on every plan, fr
 export const NOTION_VS_SMARTSHEET: Record<string, CompareContentOverride> = {
   "notion-vs-smartsheet": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
     metaDescription:
       "Compare Notion and Smartsheet: plan prices, Gantt and timeline views, AI, automations and compliance, and which one fits your team.",
     shortAnswer:
@@ -81,12 +82,18 @@ export const NOTION_VS_SMARTSHEET: Record<string, CompareContentOverride> = {
     },
 
     // Counts with no source; the automation row above has the real limits.
-    dropAttributeSlugs: ["pre-built-automation-workflows"],
+    keepAttributeSlugs: [
+      "base-monthly-cost-single-user-",
+      "team-plan-cost-per-user-month",
+      "relational-database-capabilities",
+      "ai-assistant-included",
+      "hipaa-compliance-baa-",
+      "maximum-file-storage-pro-mid-tier-",
+    ],
+    attributeUnits: {
+      "maximum-file-storage-pro-mid-tier-": null,
+    },
     attributes: {
-      "scorecard-chart-gantt-native-support": {
-        Notion: { valueText: NOTION_GANTT, winner: false },
-        Smartsheet: { valueText: SMARTSHEET_GANTT, winner: true },
-      },
       "base-monthly-cost-single-user-": {
         Notion: { valueText: "Free", valueNumber: 0, winner: true },
         Smartsheet: { valueText: "$9 billed yearly (Pro)", valueNumber: 9, winner: false },
@@ -100,8 +107,8 @@ export const NOTION_VS_SMARTSHEET: Record<string, CompareContentOverride> = {
         Smartsheet: { valueText: "Cross-sheet formulas, up to 100 references per sheet", winner: false },
       },
       "ai-assistant-included": {
-        Notion: { valueText: `Yes. ${NOTION_AI}`, winner: false },
-        Smartsheet: { valueText: `Yes. ${SMARTSHEET_AI_TEXT}`, winner: true },
+        Notion: { valueText: NOTION_AI, winner: false },
+        Smartsheet: { valueText: SMARTSHEET_AI_TEXT, winner: true },
       },
       "hipaa-compliance-baa-": {
         Notion: { valueText: "Yes, on Enterprise", winner: false },

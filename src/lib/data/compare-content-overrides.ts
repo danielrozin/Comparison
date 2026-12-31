@@ -14,7 +14,7 @@
 // ("about"): the sources are third-party price trackers, not the publishers'
 // own pricing pages.
 
-import type { ComparisonPageData as Comparison, FAQData, KeyDifference } from "@/types";
+import type { CitationStats, ComparisonPageData as Comparison, FAQData, KeyDifference } from "@/types";
 import { FACT_FIXES_2026_11 } from "@/lib/data/compare-fact-fixes-2026-11";
 import { FACT_FIXES_2026_12 } from "@/lib/data/compare-fact-fixes-2026-12";
 import { VERDICTS_2026_12 } from "@/lib/data/compare-verdicts-2026-12";
@@ -44,9 +44,18 @@ export interface CompareContentOverride {
    * "Monthly Price (Annual Plan)"), which dropAttributes treats as one name.
    */
   dropAttributeSlugs?: string[];
+  /**
+   * The only stored attribute rows shown, by slug. For a page whose every row
+   * was checked: the table shows at most 25 rows, so dropping one can bring up
+   * an unchecked row that was waiting behind it, and enrichment can add more.
+   * Rows built from the key differences still show.
+   */
+  keepAttributeSlugs?: string[];
+  /** attribute slug → unit shown beside the row's name, or null when the corrected text says it itself. */
+  attributeUnits?: Record<string, string | null>;
   /** keyDifferences patched by label. */
   keyDifferences?: Record<string, Partial<Pick<KeyDifference, "entityAValue" | "entityBValue" | "winner">>>;
-  /** attribute slug → entity name → value. */
+  /** attribute slug → entity name → value. A product with no stored value for the row gets one. */
   attributes?: Record<string, Record<string, AttributeValueOverride>>;
   /** entity name → old pro/con text → new text. */
   prosCons?: Record<string, Record<string, string>>;
@@ -79,6 +88,8 @@ export interface CompareContentOverride {
   quickAnswerKeyFact?: string;
   /** Replaces the stored Quick Answer winner reason. */
   quickAnswerWinnerReason?: string;
+  /** Replaces the stored Quick Answer winner. Null when neither side wins, so no "… wins" badge shows. */
+  quickAnswerWinnerName?: string | null;
   /**
    * Existing FAQ questions reworded, by exact old question text. Applied after
    * faqAnswers, so faqAnswers stays keyed by the stored question.
@@ -88,6 +99,12 @@ export interface CompareContentOverride {
   sources?: { claim: string; url: string }[];
   /** ISO date the sources were checked; defaults to the Nov 2026 round. */
   checkedOn?: string;
+  /**
+   * True when every checkable claim on the page was read again for this
+   * override. The strip near the top then names these sources and this date,
+   * not the ones the stored text was first written from.
+   */
+  replacesStoredSources?: boolean;
   /** Reader who reported the error, credited in "Sources checked" and /corrections. */
   credit?: FactCheckCredit;
   /**
@@ -388,6 +405,24 @@ function replacePassages(text: string, map: Record<string, string>): string {
   return Object.entries(map).reduce((out, [from, to]) => out.split(from).join(to), text);
 }
 
+/** The strip near the top of the page, from the sources checked by hand: one entry per site. */
+function checkedSourceStats(sources: { url: string }[], checkedOn: string): CitationStats {
+  const firstBySite = new Map<string, string>();
+  for (const { url } of sources) {
+    const site = new URL(url).hostname.replace(/^www\./, "");
+    if (!firstBySite.has(site)) firstBySite.set(site, url);
+  }
+  return {
+    sourceCount: new Set(sources.map((source) => source.url)).size,
+    dataPointCount: 0,
+    reviewsAnalyzed: null,
+    preferencePercent: null,
+    preferenceEntity: null,
+    lastResearched: checkedOn,
+    sources: [...firstBySite].map(([name, url]) => ({ name, url })),
+  };
+}
+
 /** Returns a corrected copy of the comparison; the input is not mutated. */
 export function applyCompareContentOverride<T extends Comparison>(slug: string, comparison: T): T {
   const o = COMPARE_CONTENT_OVERRIDES[slug];
@@ -398,6 +433,7 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
   const droppedDiffs = new Set((o.dropKeyDifferences ?? []).map(normalizeMetricLabel));
   const droppedRows = new Set((o.dropAttributes ?? []).map(normalizeMetricLabel));
   const droppedSlugs = new Set(o.dropAttributeSlugs ?? []);
+  const keptSlugs = o.keepAttributeSlugs && new Set(o.keepAttributeSlugs);
 
   const keyDifferences = (comparison.keyDifferences ?? [])
     .filter((d) => !droppedDiffs.has(normalizeMetricLabel(d.label)))
@@ -405,16 +441,23 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
 
   const attributes = (comparison.attributes ?? [])
     .filter((attr) => !droppedRows.has(normalizeMetricLabel(attr.name)) && !droppedSlugs.has(attr.slug))
+    .filter((attr) => !keptSlugs || keptSlugs.has(attr.slug))
+    .map((attr) => (o.attributeUnits && attr.slug in o.attributeUnits ? { ...attr, unit: o.attributeUnits[attr.slug] } : attr))
     .map((attr) => {
     const byName = o.attributes?.[attr.slug];
     if (!byName) return attr;
+    const stored = new Set(attr.values.map((v) => v.entityId));
+    const missing = [...idByName].filter(([name, id]) => byName[name] && !stored.has(id));
     return {
       ...attr,
-      values: attr.values.map((v) => {
-        const name = [...idByName.entries()].find(([, id]) => id === v.entityId)?.[0];
-        const patch = name ? byName[name] : undefined;
-        return patch ? { ...v, ...patch } : v;
-      }),
+      values: [
+        ...attr.values.map((v) => {
+          const name = [...idByName.entries()].find(([, id]) => id === v.entityId)?.[0];
+          const patch = name ? byName[name] : undefined;
+          return patch ? { ...v, ...patch } : v;
+        }),
+        ...missing.map(([name, entityId]) => ({ entityId, valueNumber: null, valueBoolean: null, ...byName[name] })),
+      ],
     };
   });
 
@@ -436,13 +479,15 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
     ...comparison,
     ...(o.shortAnswer ? { shortAnswer: o.shortAnswer } : {}),
     ...(o.verdict ? { verdict: o.verdict } : {}),
-    ...((o.quickAnswerTldr || o.quickAnswerKeyFact || o.quickAnswerWinnerReason) && comparison.quickAnswer
+    ...((o.quickAnswerTldr || o.quickAnswerKeyFact || o.quickAnswerWinnerReason || o.quickAnswerWinnerName !== undefined) &&
+    comparison.quickAnswer
       ? {
           quickAnswer: {
             ...comparison.quickAnswer,
             ...(o.quickAnswerTldr ? { tldr: o.quickAnswerTldr } : {}),
             ...(o.quickAnswerKeyFact ? { keyFact: o.quickAnswerKeyFact } : {}),
             ...(o.quickAnswerWinnerReason ? { winnerReason: o.quickAnswerWinnerReason } : {}),
+            ...(o.quickAnswerWinnerName !== undefined ? { winnerName: o.quickAnswerWinnerName } : {}),
           },
         }
       : {}),
@@ -454,6 +499,9 @@ export function applyCompareContentOverride<T extends Comparison>(slug: string, 
             ...(o.metaTitle ? { metaTitle: o.metaTitle } : {}),
           },
         }
+      : {}),
+    ...(o.replacesStoredSources && o.sources?.length && o.checkedOn
+      ? { citationStats: checkedSourceStats(o.sources, o.checkedOn) }
       : {}),
     ...(o.expertAnalysisReplacements && comparison.expertAnalysis
       ? { expertAnalysis: replacePassages(comparison.expertAnalysis, o.expertAnalysisReplacements) }

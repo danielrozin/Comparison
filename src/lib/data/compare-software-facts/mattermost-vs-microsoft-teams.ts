@@ -33,6 +33,7 @@ const MICROSOFT_HIPAA = "https://learn.microsoft.com/en-us/compliance/regulatory
 export const MATTERMOST_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = {
   "mattermost-vs-microsoft-teams": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
 
     metaDescription:
       "Mattermost usually runs on your own server. Microsoft Teams is a cloud service with large meetings. Compare prices, calls, AI and data control.",
@@ -76,14 +77,16 @@ export const MATTERMOST_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverrid
       },
     },
 
-    dropAttributeSlugs: [
-      // No figure from Mattermost to set against Microsoft's.
-      "monthly-active-users-2025-",
-      // No source for unlimited storage; Entry shows 10,000 messages.
-      "message-storage-cloud-plan-",
-      // Neither maker claims a HIPAA certification; the FAQ says what each offers.
-      "hipaa-compliance-certification",
+    keepAttributeSlugs: [
+      "base-subscription-cost-per-user-month-",
+      "meeting-participant-limit-single-meeting-",
+      "real-time-ai-meeting-transcription",
+      "api-customization-extensibility",
+      "native-microsoft-office-integration",
     ],
+    attributeUnits: {
+      "meeting-participant-limit-single-meeting-": null,
+    },
     attributes: {
       "base-subscription-cost-per-user-month-": {
         Mattermost: { valueText: "Free (Entry or Team Edition, on your own server); paid plans by quote", valueNumber: null },

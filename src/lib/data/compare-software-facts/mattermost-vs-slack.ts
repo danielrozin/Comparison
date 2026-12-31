@@ -25,6 +25,10 @@ const SLACK_VS_MM = "https://slack.com/blog/compare/slack-vs-mattermost";
 export const MATTERMOST_VS_SLACK: Record<string, CompareContentOverride> = {
   "mattermost-vs-slack": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
+
+    metaDescription:
+      "Mattermost usually runs on your own server. Slack is a cloud service. Compare prices, free plans, integrations, compliance and data control.",
 
     shortAnswer:
       "Slack is a cloud service you sign up for and start using. Mattermost is usually installed on your organization's own server, so you decide where the data is kept. Slack Pro costs $7.25 per user a month billed yearly, or $8.75 billed monthly. Mattermost has two free versions, Entry and Team Edition, and prices its paid plans by quote.",
@@ -69,7 +73,17 @@ export const MATTERMOST_VS_SLACK: Record<string, CompareContentOverride> = {
     },
 
     // Users: no source for either. Setup time: invented figures.
-    dropAttributeSlugs: ["global-daily-active-users-2026-", "time-to-deploy-typical-setup-"],
+    quickAnswerWinnerName: null,
+    keepAttributeSlugs: [
+      "source-code-access",
+      "available-integrations",
+      "monthly-cost-100-person-org-pro-tier-",
+      "deployment-options",
+      "soc-2-compliance",
+    ],
+    attributeUnits: {
+      "available-integrations": null,
+    },
     attributes: {
       "source-code-access": {
         Mattermost: { valueText: "Open core: source code under AGPL v3, paid features proprietary", winner: true },

@@ -36,6 +36,7 @@ const NEW_TEAMS = "https://www.microsoft.com/en-us/microsoft-365/blog/2023/03/27
 export const SLACK_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = {
   "slack-vs-microsoft-teams": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
 
     metaDescription:
       "Slack centers on channels and apps. Microsoft Teams adds larger meetings and a calendar. Compare prices, free plans, calls and AI features.",
@@ -69,29 +70,20 @@ export const SLACK_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = 
       },
     },
 
-    dropAttributeSlugs: [
-      // Daily and monthly users are not the same measure.
-      "scorecard-active-daily-users",
-      // Repeats of the starting price, one of them with an old Microsoft price.
-      "standalone-monthly-pricing-pro-tier",
-      "base-monthly-cost-per-user",
-      // $15 per user is the Business+ price, not Pro.
-      "monthly-cost-per-20-person-team",
-      // No source from either company.
-      "message-search-speed",
-      "mobile-app-feature-parity",
-      "global-market-share",
-      "asynchronous-communication-strength",
-      "ai-features-count-2026-",
-      "free-trial-duration",
-      // Repeats of the call size and app rows with other values.
-      "free-tier-meeting-participant-limit",
-      "native-video-conferencing",
-      "available-integrations",
-      // Both say only that Slack runs in the cloud, with nothing for Teams.
-      "self-hosting-available",
-      "deployment-options",
+    keepAttributeSlugs: [
+      "app-integrations",
+      "paid-starting-price",
+      "annual-cost-per-user-pro-tier",
+      "video-meeting-capacity",
+      "native-office-integration",
+      "ai-copilot-features",
+      "meeting-recording-auto-transcription",
+      "business-tier-monthly-cost-per-user",
     ],
+    attributeUnits: {
+      "app-integrations": null,
+      "video-meeting-capacity": null,
+    },
     attributes: {
       "app-integrations": {
         "Microsoft Teams": { valueText: "2,000+ (March 2024)", valueNumber: 2000, winner: false },
@@ -128,17 +120,13 @@ export const SLACK_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = 
         Slack: { valueText: "Conversation summaries and huddle notes from Pro; AI search and recaps from Business+" },
         "Microsoft Teams": { valueText: "AI meeting recap with the Teams Premium add-on or a Microsoft Copilot license" },
       },
-      "message-history-retention-on-free-plan": {
-        Slack: { valueText: "Last 90 days visible; anything over a year old is deleted", valueNumber: 90 },
-      },
       "meeting-recording-auto-transcription": {
         Slack: { valueText: "AI huddle notes with a transcript, on paid plans" },
-      },
-      "google-workspace-integration-level": {
-        Slack: { valueText: "Through the Google Drive and Google Calendar apps", valueNumber: null },
+        "Microsoft Teams": { valueText: "Recordings and transcripts from Teams Essentials; AI recap with Teams Premium or a Microsoft Copilot license" },
       },
       "business-tier-monthly-cost-per-user": {
         Slack: { valueText: "$15 billed yearly, $18 billed monthly", valueNumber: 15 },
+        "Microsoft Teams": { valueText: "$14 billed yearly, $16.80 billed monthly (Microsoft 365 Business Standard)", valueNumber: 14 },
       },
     },
 
@@ -225,6 +213,10 @@ export const SLACK_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverride> = 
       { claim: "Apps named for Teams, such as Salesforce and DocuSign", url: "https://www.microsoft.com/en-us/microsoft-teams/apps-and-workflows" },
       { claim: "Teams AI recap needs Teams Premium or a Microsoft Copilot license", url: TEAMS_RECAP },
       { claim: "Teams became available worldwide on March 14, 2017", url: TEAMS_LAUNCH },
+      {
+        claim: "Microsoft 365 Business Standard $14 billed yearly or $16.80 billed monthly",
+        url: "https://www.microsoft.com/en-us/microsoft-365/business/with-teams-plans-and-pricing",
+      },
       { claim: "New Teams app: up to twice as fast with half the memory (2023)", url: NEW_TEAMS },
     ],
 

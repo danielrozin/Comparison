@@ -150,4 +150,63 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "Telegram is one list of chats: open the app, pick a chat, write. Discord is built from servers, each with its own text and voice channels, so there is more to learn and more room to keep a big community's topics apart.",
   },
+  "canva-vs-photoshop": {
+    databaseProducts: ["canva", "photoshop"],
+    summary:
+      "Canva hands you a finished template and you change it. Photoshop opens on an empty canvas or your own photo, and expects you to learn layers and tools first. If you want a post or flyer today, Canva is the easier start; if you need close control over one picture, the time spent on Photoshop pays back.",
+    reviewers: {
+      text: "Reviewers on G2 rate Canva higher than Photoshop for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Adobe Photoshop vs Canva", url: "https://www.g2.com/compare/adobe-photoshop-vs-canva" },
+    },
+  },
+  "figma-vs-sketch": {
+    databaseProducts: ["figma", "sketch"],
+    summary:
+      "The two work much alike: a large canvas, layers on the left, settings on the right. The difference is where. Figma opens in a web browser on any computer, while designing in Sketch needs its Mac app.",
+    reviewers: {
+      text: "Reviewers on G2 rate Figma slightly higher than Sketch for ease of use, the two about level for setup, and Sketch higher for administration (December 2026).",
+      source: { name: "G2: Figma vs Sketch", url: "https://www.g2.com/compare/figma-vs-sketch" },
+    },
+  },
+  "canva-vs-figma": {
+    databaseProducts: ["canva", "figma"],
+    summary:
+      "Canva is quicker for a one-off design, because you start from a template. Figma asks you to learn frames and components first, and that work helps you later, when many screens have to stay alike.",
+    reviewers: {
+      text: "Reviewers on G2 rate Canva higher than Figma for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Figma vs Canva", url: "https://www.g2.com/compare/figma-vs-canva" },
+    },
+  },
+  "figma-vs-photoshop": {
+    databaseProducts: ["figma", "adobe-photoshop-2026"],
+    summary:
+      "Figma is laid out for designing many screens on one canvas, in a browser if you like. Photoshop is laid out for working on one picture, layer by layer. Go by what you make, screens or pictures.",
+  },
+  "adobe-express-vs-sketch": {
+    databaseProducts: ["adobe-express", "sketch"],
+    summary:
+      "In Adobe Express you pick a template and change it, on the web or on a phone. Sketch starts from an empty canvas and needs a Mac, and gives you frames and reusable components for app and website screens.",
+  },
+  "penpot-vs-sketch": {
+    databaseProducts: ["penpot", "sketch"],
+    summary:
+      "Penpot is the easier one to try: it opens in a browser and is free for a team of up to eight. Sketch has to be installed on a Mac, and designing in it is paid after 30 days.",
+  },
+  "kdenlive-vs-shotcut": {
+    summary:
+      "The two start much alike: each asks for a folder, and each can work out the video settings from your first clip. Kdenlive shows the original clip and your edit in two previews side by side, while Shotcut is built from panels that you switch on as you need them.",
+  },
+  "kdenlive-vs-davinci-resolve": {
+    summary:
+      "Kdenlive keeps the whole job in one window. DaVinci Resolve spreads it over eight pages, one for each kind of work, so there is more to find your way around and more room for color, effects and sound.",
+  },
+  "lucidchart-vs-miro": {
+    databaseProducts: ["lucidchart-documentation", "miro"],
+    summary:
+      "Miro is easier to start with for notes and workshops, because you add things to an open board. Lucidchart is easier for flowcharts and other diagrams, because its shapes and connecting lines are made for that.",
+    reviewers: {
+      text: "Reviewers on G2 compare the whole Lucid suite with Miro. They rate the two level for ease of use, about level for setup, and Lucid higher for administration (December 2026).",
+      source: { name: "G2: Lucid vs Miro", url: "https://www.g2.com/compare/lucidchart-vs-miro" },
+    },
+  },
 };

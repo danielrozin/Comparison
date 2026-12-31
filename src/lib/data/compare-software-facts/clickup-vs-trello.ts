@@ -32,6 +32,7 @@ const TRELLO_OFFLINE_TEXT = "Yes: changes made offline sync later";
 export const CLICKUP_VS_TRELLO: Record<string, CompareContentOverride> = {
   "clickup-vs-trello": {
     checkedOn: "2026-12-31",
+    replacesStoredSources: true,
     metaDescription:
       "Compare ClickUp vs Trello: plan prices, free plan limits, views, automation and ease of use, and which one fits your team.",
     shortAnswer:
@@ -72,7 +73,21 @@ export const CLICKUP_VS_TRELLO: Record<string, CompareContentOverride> = {
       },
     },
 
-    dropAttributeSlugs: ["time-to-proficiency"],
+    quickAnswerWinnerName: null,
+    keepAttributeSlugs: [
+      "starting-price",
+      "free-plan-storage-limit",
+      "view-types-available",
+      "native-automation-included",
+      "api-rate-limit",
+      "mobile-app-offline-support",
+      "team-collaboration-real-time-features",
+    ],
+    attributeUnits: {
+      "free-plan-storage-limit": null,
+      "view-types-available": null,
+      "api-rate-limit": null,
+    },
     attributes: {
       "starting-price": {
         ClickUp: { valueText: "$9 per user a month billed yearly (Core)", valueNumber: 9, winner: false },

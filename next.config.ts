@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "monday.com", pathname: "/p/wp-content/uploads/**" },
       // Telegram's public domain screenshots (src/lib/data/ux-reviews/telegram.ts).
       { protocol: "https", hostname: "telegram.org", pathname: "/file/**" },
+      // Pictures in Kdenlive's manual, CC BY-SA 4.0 (src/lib/data/ux-reviews/kdenlive.ts).
+      { protocol: "https", hostname: "docs.kdenlive.org", pathname: "/en/_images/**" },
     ],
   },
   async redirects() {
