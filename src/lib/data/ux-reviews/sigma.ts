@@ -22,7 +22,7 @@ export const SIGMA_UX: UxProfile = {
   },
   notes: {
     setup: {
-      text: "Nothing to install: it runs in a web browser. The 7-day trial comes with sample data. For your own data, someone with the right access has to connect a data platform such as Snowflake, BigQuery, Redshift or Databricks.",
+      text: "Nothing to install: it runs in a web browser. The 7-day trial comes with sample data, and the free Sigma Public takes CSV files but no private data. For company data, someone with the right access has to connect a data platform such as Snowflake, BigQuery, Redshift or Databricks.",
       sources: ["trial", "platforms"],
     },
     learning: {

@@ -37,7 +37,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
     shortAnswer:
       "Klaviyo is built around online stores: it shows which sales came from which message, and it predicts what customers will spend. Mailchimp is a general email tool for small businesses. Both have a free plan for up to 250 contacts and 500 emails a month. At 500 contacts, Klaviyo starts at $20 a month. Mailchimp starts at $13 a month for Essentials or $20 for Standard.",
     verdict:
-      "Choose Klaviyo if you run an online store and want your messages driven by what customers buy, with sales credited to each channel. Choose Mailchimp if you don't sell online, or want a lower price and a general tool for emails, landing pages and social posts. Text messages cost extra on both.",
+      "Choose Klaviyo if you run an online store and want your messages driven by what customers buy, with sales credited to each channel. Choose Mailchimp if you don't sell online, or want the lower price of its Essentials plan and a general tool for emails, landing pages and social posts. Text messages cost extra on both.",
     quickAnswerTldr:
       "Klaviyo suits online stores that want messages tied to sales. Mailchimp suits small businesses of any kind, and costs less on its Essentials plan.",
     quickAnswerKeyFact:
@@ -63,7 +63,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
       },
       "Segmentation Capabilities": {
         label: "Segments",
-        entityAValue: "Segments update by themselves; predictions of spending and churn once at least 500 customers have ordered",
+        entityAValue: "Segments update by themselves; predictions of spending and churn once at least 500 customers have ordered and you have 180 days of orders",
         entityBValue: "Tags, groups and segments; predictive segments on Standard and Premium",
         winner: "tie",
       },
@@ -120,7 +120,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
       },
       "segmentation-type": {
         Klaviyo: {
-          valueText: "Update by themselves; predictions of spending and churn once at least 500 customers have ordered",
+          valueText: "Update by themselves; predictions of spending and churn once at least 500 customers have ordered and you have 180 days of orders",
           winner: false,
         },
         Mailchimp: { valueText: "Built from filters; predictive segments on Standard and Premium", winner: false },
@@ -148,7 +148,7 @@ export const KLAVIYO_VS_MAILCHIMP: Record<string, CompareContentOverride> = {
     prosCons: {
       Klaviyo: {
         "Advanced behavioral and predictive segmentation for precise targeting":
-          "Predicts what a customer will spend and how likely they are to leave, once at least 500 customers have ordered",
+          "Predicts what a customer will spend and how likely they are to leave, once at least 500 customers have ordered and you have 180 days of orders",
         "SMS marketing included in all paid plans with dedicated mobile features":
           "$5 of text messages a month on every plan, then billed per message from $0.011 in the US",
         "Native Shopify, WooCommerce, and custom integration with direct revenue tracking":

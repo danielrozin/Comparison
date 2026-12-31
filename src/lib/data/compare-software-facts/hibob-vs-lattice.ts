@@ -54,7 +54,7 @@ export const HIBOB_VS_LATTICE: Record<string, CompareContentOverride> = {
       "Onboarding Capabilities": { label: "Onboarding", entityAValue: HIBOB_ONBOARD, entityBValue: LATTICE_ONBOARD, winner: "a" },
       "Goal Setting & OKR Tools": { entityAValue: HIBOB_GOALS, entityBValue: LATTICE_GOALS, winner: "tie" },
       "Performance Review Features": {
-        entityAValue: "Self, peer, manager and upward reviews, with calibration",
+        entityAValue: "Self, peer, manager and upward reviews, with calibration and succession planning",
         entityBValue: "Reviews with calibration, plus promotions and succession planning",
         winner: "tie",
       },
@@ -164,9 +164,9 @@ export const HIBOB_VS_LATTICE: Record<string, CompareContentOverride> = {
       "Can I use HiBob and Lattice together?":
         "Yes. Lattice has an integration that copies the people you choose from HiBob every night, including name, work email, job title, department, manager and start date. It goes one way, so you make changes in HiBob. You need to be an admin in both.",
       "Which is better for continuous feedback and modern performance management?":
-        "Both cover the basics: reviews, goals, 1:1s and feedback between reviews. Lattice is built around them, and its Performance product also lists promotions, succession planning and improvement plans. In HiBob they come with the Talent module, next to the employee records. Ask to see one full review cycle in each demo.",
+        "Both cover the basics: reviews, goals, 1:1s and feedback between reviews. Lattice is built around them, and its Performance product also lists promotions and improvement plans. Both offer succession planning. In HiBob these tools come with the Talent module, next to the employee records. Ask to see one full review cycle in each demo.",
       "How long does implementation typically take?":
-        "HiBob says most setups take 6 to 8 weeks, depending on company size and data. Lattice gives no time on the pages we read. It says there is no extra fee to set up its performance software, and that every contract includes support from a person.",
+        "HiBob gives 6 to 8 weeks, with a specialist to help. Lattice gives no time on the pages we read. It says there is no extra fee to set up its performance software, and that every contract includes support from a person.",
       "Which platform has better employee engagement scores?":
         "Both offer engagement surveys with AI that sums up the answers. In Lattice they are a separate product, Engagement, at $4 per seat a month billed yearly, with pulse, onboarding and exit surveys. HiBob adds shoutouts, kudos and polls in its app. We found no figure from either maker that would let you compare results fairly.",
     },
@@ -179,7 +179,7 @@ export const HIBOB_VS_LATTICE: Record<string, CompareContentOverride> = {
       { claim: "HiBob: payroll for the US and UK, and the list of modules, learning included", url: HIBOB_FAQ },
       { claim: "HiBob: review types, calibration, goals and OKRs, 1-on-1s and surveys", url: HIBOB_PERFORMANCE },
       { claim: "HiBob: onboarding tasks, documents and e-signatures; learning paths", url: HIBOB_ONBOARDING },
-      { claim: "HiBob: most setups take 6 to 8 weeks", url: HIBOB_SETUP },
+      { claim: "HiBob: 6 to 8 weeks with a specialist", url: HIBOB_SETUP },
       {
         claim:
           "Lattice: Foundations $13, Performance $10, Goals & OKRs $8, Engagement $4, Compensation +$6 and Grow +$4 per seat a month, billed yearly, with a $4,000 yearly minimum; what each includes",

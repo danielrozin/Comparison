@@ -683,7 +683,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   },
   "hubspot-vs-zoho": {
     summary:
-      "Both sort your work into people, companies and deals. Zoho CRM adds a step at the start, as a new lead is later converted into the other three. HubSpot spreads over a longer menu that also covers marketing and service. On a phone, HubSpot shows reports in its one app, while Zoho CRM keeps them in a second one.",
+      "Both sort your work into people, companies and deals. Zoho CRM adds a step at the start, as a new lead is later converted into the other three. HubSpot spreads over a longer menu that also covers marketing and service. On a phone, HubSpot has one app, while Zoho CRM adds a second one made for dashboards and reports.",
     reviewers: {
       text: "Reviewers on G2 rate HubSpot Sales Hub higher than Zoho CRM for ease of use, setup and administration (December 2026).",
       source: { name: "G2: HubSpot Sales Hub vs Zoho CRM", url: "https://www.g2.com/compare/hubspot-sales-hub-vs-zoho-crm" },
@@ -712,7 +712,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "power-bi-vs-sigma": {
     databaseProducts: ["microsoft-power-bi", "sigma"],
     summary:
-      "People who live in spreadsheets will recognize Sigma's tables and formula bar, but someone has to connect a company database first. Power BI can start from an Excel file, and asks you to learn how its data, reports and dashboards fit together.",
+      "People who live in spreadsheets will recognize Sigma's tables and formula bar, but for company data someone has to connect a database first. Power BI can start from an Excel file, and asks you to learn how its data, reports and dashboards fit together.",
     reviewers: {
       text: "Reviewers on G2 rate Sigma slightly higher than Microsoft Power BI for ease of use, setup and administration (December 2026).",
       source: { name: "G2: Microsoft Power BI vs Sigma", url: "https://www.g2.com/compare/microsoft-microsoft-power-bi-vs-sigma-computing-sigma" },

@@ -35,7 +35,7 @@ export const ZOHO_CRM_UX: UxProfile = {
       sources: ["interface", "account", "features"],
     },
     phone: {
-      text: "iPhone and Android. You can update deals, plan visits, and change records without a connection and sync later. A separate Zoho app scans business cards into contacts. Dashboards and reports are in a separate app, Zoho CRM Analytics.",
+      text: "iPhone and Android. You can update deals, plan visits, and change records without a connection and sync later. A separate Zoho app scans business cards into contacts. Another one, Zoho CRM Analytics, is made for dashboards and reports.",
       sources: ["phone"],
     },
     accessibility: {

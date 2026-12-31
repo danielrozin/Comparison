@@ -29,7 +29,7 @@ export const GUSTO_UX: UxProfile = {
       sources: ["onboarding"],
     },
     daily: {
-      text: "Every plan has unlimited payroll runs and files federal, state and local payroll forms. Simple covers one state and basic time off. Paying staff in several states and time tracking come with Plus.",
+      text: "Every plan has unlimited payroll runs and files federal, state and local payroll forms. Simple covers one state and basic time off. Paying staff in several states takes Plus. Time tracking comes with Plus, or as a paid add-on on Simple.",
       sources: ["plans"],
     },
     phone: {

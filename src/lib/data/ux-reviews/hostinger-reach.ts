@@ -16,7 +16,7 @@ export const HOSTINGER_REACH_UX: UxProfile = {
     kind: "drawing",
     drawing: "email-with-ai-tabs",
     alt: "Simple drawing of an email editor with a side panel of three tabs, one of them a chat, and a preview of the email beside it",
-    caption: "Our drawing of the layout. Hostinger describes the real screen in its own guide.",
+    caption: "Our drawing of the idea. The panel may sit on the other side. Hostinger describes the real screen in its own guide.",
     credit: {
       name: "Hostinger Help: Creating email templates in Reach",
       url: "https://www.hostinger.com/support/hostinger-reach-creating-email-templates-with-html-ai-and-design-tools/",
@@ -24,7 +24,7 @@ export const HOSTINGER_REACH_UX: UxProfile = {
   },
   notes: {
     setup: {
-      text: "Hostinger names four stages: add contacts, connect a domain, create a template and create your first campaign. You need a domain of your own to send. If it's at Hostinger, the technical records are added for you.",
+      text: "Hostinger names four stages: connect a domain, add contacts, create a template and send your first campaign. You need a domain of your own to send. If it's at Hostinger, the technical records are added for you.",
       sources: ["start", "plan"],
     },
     learning: {

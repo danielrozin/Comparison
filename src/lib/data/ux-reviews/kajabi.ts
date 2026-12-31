@@ -33,8 +33,8 @@ export const KAJABI_UX: UxProfile = {
       sources: ["customerApp", "creatorApp"],
     },
     accessibility: {
-      text: "Customers can turn on captions in the app, in any language the site has added, and Kajabi has a lesson on making videos accessible. We found no accessibility statement or public report on its product and help pages.",
-      sources: ["customerApp", "videos"],
+      text: "Kajabi's policy says it strives to meet level AA of WCAG 2.1 on its website. It was last edited in May 2021 and doesn't mention the app or the sites customers build. In the app, customers can turn on captions in any language the site has added.",
+      sources: ["policy", "customerApp"],
     },
   },
   sources: {
@@ -55,9 +55,9 @@ export const KAJABI_UX: UxProfile = {
       name: "Kajabi Help: The Kajabi Creator app",
       url: "https://help.kajabi.com/en/articles/17175659-explore-the-kajabi-creator-mobile-app",
     },
-    videos: {
-      name: "Kajabi Help: Make your videos accessible",
-      url: "https://help.kajabi.com/video-library/make-your-videos-accessible",
+    policy: {
+      name: "Kajabi: Accessibility policy (May 2021)",
+      url: "https://legal.kajabi.com/policies/accessibility-policy",
     },
   },
   checkedOn: "2026-12-26",

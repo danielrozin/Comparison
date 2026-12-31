@@ -22,7 +22,7 @@ export const HONEYBOOK_UX: UxProfile = {
   notes: {
     setup: {
       text: "You can try it for 30 days without a card. HoneyBook's checklist then has you import your clients and contracts, connect your email and calendar, add your logo and set up your pipeline, the list of stages a client goes through.",
-      sources: ["pricing", "checklist"],
+      sources: ["trial", "checklist"],
     },
     learning: {
       text: "The homepage opens with HoneyBook's AI chat. Under it, a bar counts new leads, unread messages and tasks, followed by blocks such as calendar, payments and recent activity. You can hide or move them. The work for each client sits in a project.",
@@ -42,6 +42,7 @@ export const HONEYBOOK_UX: UxProfile = {
     },
   },
   sources: {
+    trial: { name: "HoneyBook: Key facts", url: "https://www.honeybook.com/ai-information" },
     pricing: { name: "HoneyBook: Pricing", url: "https://www.honeybook.com/pricing" },
     checklist: {
       name: "HoneyBook Help: Getting started checklist",

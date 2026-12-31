@@ -35,7 +35,7 @@ const PLAN_TABLE = [
   "| Free plan | Up to 250 contacts, 500 sends a month (250 a day), 1 seat | Up to 10,000 subscribers, no sending limit, 1 user |",
   "| Entry paid plan | Essentials: from $13 a month at 500 contacts, 3 seats | Creator: $39 a month or $390 a year at 1,000 subscribers, 2 users |",
   "| Next plan | Standard: from $20 a month at 500 contacts, 5 seats | Pro: $79 a month or $790 a year at 1,000 subscribers, unlimited users |",
-  "| Top plan | Premium: from $350 a month, unlimited seats | Pro is the top listed plan |",
+  "| Top plan | Premium: from $350 a month at 10,000 contacts, unlimited seats | Pro is the top listed plan |",
   "| Monthly sends | 10x, 12x or 15x your contacts by plan | No sending limits |",
   "| Free trial | 14 days on Essentials and Standard | 14 days on Creator and Pro |",
   "",
@@ -103,7 +103,7 @@ const BUILT = buildEditorialComparison({
       ],
       cons: [
         "Free plan stops at 250 contacts and 500 sends a month",
-        "Prices double from 500 to 1,000 contacts",
+        "Prices more than double from 500 to 1,000 contacts",
         "Sends capped at 10x to 15x contacts",
       ],
       bestFor: "Small businesses with a modest list and a team",
@@ -132,7 +132,7 @@ const BUILT = buildEditorialComparison({
   keyDifferences: [
     { label: "Free plan", entityAValue: "250 contacts, 500 sends a month", entityBValue: "10,000 subscribers, no sending limit", winner: "tie" },
     { label: "Entry paid plan", entityAValue: "Essentials from $13 a month at 500 contacts", entityBValue: "Creator $39 a month or $390 a year at 1,000 subscribers", winner: "tie" },
-    { label: "Paid newsletter", entityAValue: "Not part of Mailchimp's plans", entityBValue: "Every plan, 3.5% + 30 cents per sale", winner: "tie" },
+    { label: "Paid newsletter", entityAValue: "Not listed in Mailchimp's plans", entityBValue: "Every plan, 3.5% + 30 cents per sale", winner: "tie" },
     { label: "Seats on entry paid plan", entityAValue: "3", entityBValue: "2", winner: "tie" },
   ],
   attributes: [

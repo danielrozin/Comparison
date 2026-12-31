@@ -33,7 +33,7 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
     metaDescription:
       "Klaviyo sends email and texts for many store platforms. Postscript centers on texts for Shopify stores. Compare plans, cost per text and segments.",
     shortAnswer:
-      "Klaviyo handles email and text messages, and connects to Shopify, WooCommerce, Magento and BigCommerce. Postscript centers on text messages for Shopify stores, and only added email in September 2026. For US texts, Klaviyo starts at $0.011 a message with carrier fees included. Postscript's Starter plan charges $0.009 plus carrier fees, about $0.013 in all, with a $49 monthly minimum.",
+      "Klaviyo handles email and text messages, and connects to Shopify, WooCommerce, Magento, BigCommerce and others. Postscript centers on text messages for Shopify stores, and only added email in September 2026. For US texts, Klaviyo starts at $0.011 a message with carrier fees included. Postscript's Starter plan charges $0.009 plus carrier fees, about $0.013 in all, with a $49 monthly minimum.",
     verdict:
       "Choose Klaviyo if you want email and texts in one tool, or if your store isn't on Shopify. Choose Postscript if your store is on Shopify and texting is the channel you want to work on: G2 reviewers rate it easier to set up and use. Count the carrier fees when you compare prices: with them, a text on Postscript Starter costs more than Klaviyo's starting rate.",
     quickAnswerTldr:
@@ -58,7 +58,7 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
       },
       "Segmentation Capabilities": {
         label: "Segments",
-        entityAValue: "Conditions on what people did or bought; predicted spending and churn once at least 500 customers have ordered",
+        entityAValue: "Conditions on what people did or bought; predicted spending and churn once at least 500 customers have ordered and you have 180 days of orders",
         entityBValue: "More than 45 filters, including Shopify data and past texts; unlimited segments on every plan",
         winner: "tie",
       },
@@ -82,7 +82,7 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
       },
       "E-commerce Platform Integrations (2026)": {
         label: "Store platforms",
-        entityAValue: "Shopify, WooCommerce, Magento and BigCommerce",
+        entityAValue: "Shopify, WooCommerce, Magento, BigCommerce and others",
         entityBValue: "Shopify",
         winner: "a",
       },
@@ -126,7 +126,7 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
       },
       "segmentation-features": {
         Klaviyo: {
-          valueText: "Update by themselves; predictions of spending and churn once at least 500 customers have ordered",
+          valueText: "Update by themselves; predictions of spending and churn once at least 500 customers have ordered and you have 180 days of orders",
           winner: false,
         },
         Postscript: { valueText: "More than 45 filters, including Shopify data and past texts; unlimited segments", winner: false },
@@ -157,9 +157,9 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
     prosCons: {
       Klaviyo: {
         "Advanced predictive analytics and behavioral segmentation (RFM, cohort analysis)":
-          "Predicts what a customer will spend and how likely they are to leave, once at least 500 customers have ordered",
+          "Predicts what a customer will spend and how likely they are to leave, once at least 500 customers have ordered and you have 180 days of orders",
         "150+ integrations including Shopify, WooCommerce, Magento, and custom APIs":
-          "More than 350 integrations, including Shopify, WooCommerce, Magento and BigCommerce",
+          "More than 350 integrations, including Shopify, WooCommerce, Magento, BigCommerce and others",
         "Dynamic content and smart send-time optimization powered by AI":
           "Composer, its AI assistant, drafts campaigns from your account data and waits for your approval",
         "Powerful automation workflows with conditional logic and multi-channel triggers":
@@ -167,7 +167,7 @@ export const KLAVIYO_VS_POSTSCRIPT: Record<string, CompareContentOverride> = {
         "Detailed revenue attribution and ROI tracking for campaigns":
           "The home page credits sales to each channel, email and texts included",
         "Higher price point starting at $20/month with higher per-SMS costs ($0.01-0.015)":
-          "Two bills to watch: email from $20 a month at 500 active profiles, and texts per message",
+          "Two costs to watch: email from $20 a month at 500 active profiles, and texts per message",
         "Steeper learning curve due to extensive feature set and configuration options":
           "Rated harder to set up and use than Postscript by G2 reviewers",
       },

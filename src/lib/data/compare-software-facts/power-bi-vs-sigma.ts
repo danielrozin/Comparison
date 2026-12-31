@@ -33,7 +33,7 @@ export const POWER_BI_VS_SIGMA: Record<string, CompareContentOverride> = {
     shortAnswer:
       "Power BI and Sigma both turn company data into charts and reports. Power BI is Microsoft's: you can build reports for free, and sharing them takes Power BI Pro at $14 per user a month billed yearly. Sigma works in a web browser, looks like a spreadsheet and queries your own data warehouse live, but we found no public price in its help. Power BI suits teams that use Microsoft products and want a known price. Sigma suits teams whose data already sits in a platform such as Snowflake, BigQuery or Databricks.",
     verdict:
-      "Choose Power BI if you use Microsoft products, want to start free or with Excel files, or need phone apps. Choose Sigma if your company already has a cloud data warehouse, and the people asking the questions are more at home with tables and formulas than with report design. Before you decide on Sigma, ask it for a quote: what you pay depends on how many people build workbooks and how many only view them.",
+      "Choose Power BI if you use Microsoft products, want to start with Excel files, or need phone apps. Choose Sigma if your company already has a cloud data warehouse, and the people asking the questions are more at home with tables and formulas than with report design. Before you decide on Sigma, ask it for a quote: what you pay depends on how many people build workbooks and how many only view them.",
     quickAnswerTldr:
       "Power BI is the better pick for a known, low price and for Microsoft users: Pro is $14 per user a month billed yearly. Sigma is the better pick if your data is in a cloud warehouse and your team thinks in spreadsheets.",
     quickAnswerKeyFact:
@@ -190,7 +190,7 @@ export const POWER_BI_VS_SIGMA: Record<string, CompareContentOverride> = {
         "Flexible external AI integrations including Anthropic (2026), enabling custom LLM-powered insights":
           "Your company chooses the AI provider, such as OpenAI, Google Gemini or Anthropic",
         "Low barrier to entry for analyst-led organizations without legacy BI infrastructure":
-          "Nothing to install, and a 7-day trial with sample data",
+          "Nothing to install, with a 7-day trial and a free public version for data that isn't sensitive",
         "Starting at $15/user/month, 50% higher entry cost than Power BI (2026)":
           "No public price in its help: you have to ask for a quote",
         "Limited native integration with Microsoft ecosystem; weaker mobile-first consumption experience vs. Power BI":
@@ -199,7 +199,7 @@ export const POWER_BI_VS_SIGMA: Record<string, CompareContentOverride> = {
     },
     faqAnswers: {
       "Which is cheaper for a 50-person analytics team?":
-        "Only Power BI lets you work it out in advance. For 50 people, Pro comes to $700 a month and Premium Per User to $1,200 a month, both billed yearly. Companies with Microsoft 365 E5 already have Pro. We found no public prices for Sigma, so ask for a quote and say how many people will build workbooks and how many will only view them. Count the cost of the data warehouse too, because Sigma runs its queries there.",
+        "Only Power BI lets you work it out in advance. For 50 people, Pro comes to $700 a month and Premium Per User to $1,200 a month, both billed yearly. People who only view shared reports usually need a license too. Companies with Microsoft 365 E5 already have Pro. We found no public prices for Sigma, so ask for a quote and say how many people will build workbooks and how many will only view them. Count the cost of the data warehouse too, because Sigma runs its queries there.",
       "Can business users build reports without a data engineer in each tool?":
         "Yes, in both, once the data is there. In Power BI you can load an Excel file, tick fields and choose a chart without writing a formula. Cleaning up messy data or adding advanced calculations means learning Power Query and DAX. In Sigma you add tables and charts and type formulas, but somebody first has to connect your data platform, and you need a Build license to make a workbook.",
       "Which integrates better with Microsoft products?":

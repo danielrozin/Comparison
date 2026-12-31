@@ -24,9 +24,9 @@ const GUSTO_PRICE = "$49 a month plus $6 per person on the Simple plan";
 const HIBOB_PRICE = "No public price; HiBob gives a custom quote";
 const GUSTO_TAX = "Federal, state and local payroll tax filing, on every plan";
 const HIBOB_TAX = "Federal and state filing in all 50 states with US Payroll, a separate module";
-const GUSTO_TIME = "Included in Plus and Premium, with clock-in limited to a set area";
+const GUSTO_TIME = "Included in Plus and Premium; on Simple, an add-on at $6 per person a month";
 const HIBOB_TIME_TEXT = "A paid add-on, with clock-in, timesheets and a link to payroll";
-const GUSTO_REVIEWS = "Performance tools on Plus and Premium for new customers";
+const GUSTO_REVIEWS = "Included in Premium, and in Plus for customers who joined from October 1, 2026";
 const HIBOB_REVIEWS = "Self, peer, manager and upward reviews, goals and 1-on-1s, in the Talent module";
 
 export const GUSTO_VS_HIBOB: Record<string, CompareContentOverride> = {
@@ -151,7 +151,7 @@ export const GUSTO_VS_HIBOB: Record<string, CompareContentOverride> = {
         "Time and attendance requires third-party integrations; not natively built-in":
           "Time tracking, payroll and reviews are modules on top of the core",
         "Steeper learning curve for small businesses without dedicated HR teams":
-          "Setup takes time: HiBob says most take 6 to 8 weeks",
+          "Setup takes time: HiBob gives 6 to 8 weeks, with a specialist to help",
       },
     },
     faqAnswers: {
@@ -179,7 +179,7 @@ export const GUSTO_VS_HIBOB: Record<string, CompareContentOverride> = {
       { claim: "Gusto: setup steps, and who you can choose to pay", url: GUSTO_ONBOARDING },
       { claim: "HiBob: custom pricing, usually per employee, and what the core and the modules hold", url: HIBOB_PRICING },
       { claim: "HiBob: company sizes, payroll for the US and UK, and 100+ integrations", url: HIBOB_FAQ },
-      { claim: "HiBob: most setups take 6 to 8 weeks", url: HIBOB_SETUP },
+      { claim: "HiBob: 6 to 8 weeks with a specialist", url: HIBOB_SETUP },
       { claim: "HiBob: US Payroll files in all 50 states, supported by Gusto's Embedded Payroll Engine", url: HIBOB_US_PAYROLL },
       { claim: "HiBob: Time & Attendance is an add-on; time off is in the core", url: HIBOB_TIME },
       { claim: "HiBob: reviews, goals, 1-on-1s and surveys", url: HIBOB_PERFORMANCE },
