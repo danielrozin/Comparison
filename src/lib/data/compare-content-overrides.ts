@@ -19,6 +19,7 @@ import { FACT_FIXES_2026_11 } from "@/lib/data/compare-fact-fixes-2026-11";
 import { FACT_FIXES_2026_12 } from "@/lib/data/compare-fact-fixes-2026-12";
 import { VERDICTS_2026_12 } from "@/lib/data/compare-verdicts-2026-12";
 import { FRESHNESS_2027_01 } from "@/lib/data/compare-freshness-2027-01";
+import { SOFTWARE_FACTS } from "@/lib/data/compare-software-facts";
 import { layerCompareOverrides } from "@/lib/data/merge-compare-override";
 import { normalizeMetricLabel } from "@/lib/services/table-consistency-guard";
 
@@ -361,11 +362,12 @@ const BASE_OVERRIDES: Record<string, CompareContentOverride> = {
 /** Date the Nov 2026 fact-check rounds (PRs #573–#575) were researched and shipped. */
 export const NOV_2026_CHECK_DATE = "2026-11-30";
 
-// January 2027 freshness round, layered onto each page's earlier corrections
-// (see merge-compare-override.ts) instead of replacing them.
+// January 2027 freshness round, then the software facts corrected with the user
+// experience section, each layered onto a page's earlier corrections (see
+// merge-compare-override.ts) instead of replacing them.
 export const COMPARE_CONTENT_OVERRIDES: Record<string, CompareContentOverride> = layerCompareOverrides(
-  BASE_OVERRIDES,
-  FRESHNESS_2027_01,
+  layerCompareOverrides(BASE_OVERRIDES, FRESHNESS_2027_01),
+  SOFTWARE_FACTS,
 );
 
 /**
