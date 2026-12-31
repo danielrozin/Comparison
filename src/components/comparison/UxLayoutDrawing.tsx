@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import type { UxDrawing } from "@/lib/data/ux-reviews/types";
 import { AI_DRAWINGS } from "./ux-drawings/ai";
+import { MAIL_AND_FILE_DRAWINGS } from "./ux-drawings/mail-files";
 import { bar, button, chatPanel, frame, label, layerRows, topStrip } from "./ux-drawings/parts";
+import { SCREEN_DRAWINGS } from "./ux-drawings/screens";
 import { WORK_DRAWINGS } from "./ux-drawings/work";
 
 const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
@@ -35,7 +37,10 @@ const DRAWINGS: Record<UxDrawing, () => ReactNode> = {
   "chat-and-preview": chatAndPreview,
   "chat-and-dashboard": chatAndDashboard,
   ...AI_DRAWINGS,
+  "canvas-mode-tabs": canvasModeTabs,
   ...WORK_DRAWINGS,
+  ...MAIL_AND_FILE_DRAWINGS,
+  ...SCREEN_DRAWINGS,
 };
 
 /** Our own plain layouts for the user experience section. Generic on purpose: they copy no product's screen. */
@@ -983,6 +988,41 @@ function chatAndDashboard() {
           {bar(192, 92 + i * 16, 44 - (i % 3) * 7)}
           {bar(262, 92 + i * 16, 32, "fill-slate-400")}
           <line x1="190" x2="298" y1={102.5 + i * 16} y2={102.5 + i * 16} className="stroke-slate-200" />
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** Three tabs for three jobs, tools on the left, two linked phone screens and settings on the right. */
+function canvasModeTabs() {
+  return (
+    <>
+      <rect x="14" y="8" width="292" height="164" rx="6" className="fill-slate-300" />
+      {topStrip("fill-slate-100")}
+      {["Draw", "Link", "Share"].map((name, i) => label(24 + i * 38, 23, name, i ? "fill-slate-500" : "fill-slate-800", 10))}
+      <path d="M22 29 H50" strokeWidth="2.5" className="stroke-slate-700" />
+      <path d="M14 30 H36 V172 H20 A6 6 0 0 1 14 166 Z" className="fill-slate-100" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x="20" y={39 + i * 18} width="10" height="10" rx={i % 2 ? 5 : 2} className={i ? "fill-slate-400" : "fill-slate-700"} />
+      ))}
+      {[62, 150].map((x, i) => (
+        <g key={x}>
+          <rect x={x} y="44" width="58" height="110" rx="6" className="fill-white" />
+          <rect x={x + 7} y="54" width="44" height={i ? 20 : 38} rx="3" className="fill-slate-300" />
+          {[40, 34].map((width, row) => bar(x + 7, (i ? 84 : 100) + row * 11, width, "fill-slate-400"))}
+          <rect x={x + 7} y="132" width="44" height="13" rx="4" className="fill-slate-600" />
+        </g>
+      ))}
+      <path d="M113 138.5 C134 138.5 128 70 147 70" fill="none" strokeWidth="2" className="stroke-blue-500" />
+      <path d="M145 66 l6 4 l-6 4 z" className="fill-blue-500" />
+      <path d="M226 30 H306 V166 A6 6 0 0 1 300 172 H226 Z" className="fill-slate-100" />
+      {[0, 1, 2].map((group) => (
+        <g key={group}>
+          {bar(235, 42 + group * 42, 34, "fill-slate-600")}
+          {[0, 1].map((i) => (
+            <rect key={i} x={235 + i * 33} y={53 + group * 42} width="28" height="13" rx="3" className="fill-white" />
+          ))}
         </g>
       ))}
     </>
