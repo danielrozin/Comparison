@@ -44,6 +44,35 @@ describe("Wikipedia resource links (ROO-101)", () => {
     expect(resolveEntityWikipediaUrl(entity("Sweep", "sweep"))).not.toContain("/wiki/Sweep");
   });
 
+  it("links security, VPN and hosting products to their own article", () => {
+    const url = (name: string, slug: string) => resolveEntityWikipediaUrl({ name, slug });
+    const wiki = "https://en.wikipedia.org/wiki/";
+    // "Norton" is a list of meanings; "Aura" is one too, and the service has no article.
+    expect(url("Norton", "norton")).toBe(`${wiki}Norton_(software)`);
+    expect(url("Norton", "some-db-copy")).toBe(`${wiki}Norton_(software)`);
+    expect(url("Norton 360", "norton-360")).toBe(`${wiki}Norton_(software)`);
+    expect(url("Aura", "aura")).toBe("https://en.wikipedia.org/w/index.php?search=Aura");
+    // Slugs and names with a plan or an older product name
+    expect(url("Avast One", "avast-one")).toBe(`${wiki}Avast`);
+    expect(url("Bitdefender Total Security", "bitdefender-total-security")).toBe(`${wiki}Bitdefender`);
+    expect(url("ESET Internet Security", "eset-internet-security")).toBe(`${wiki}ESET`);
+    expect(url("GoDaddy Ecosystem", "godaddy-ecosystem")).toBe(`${wiki}GoDaddy`);
+    expect(url("Kaspersky", "kaspersky")).toBe(`${wiki}Kaspersky_Lab`);
+    expect(url("Kaspersky Internet Security", "kaspersky-internet-security")).toBe(`${wiki}Kaspersky_Lab`);
+    expect(url("McAfee Total Protection", "mcafee-total-protection")).toBe(`${wiki}McAfee`);
+    expect(url("n8n Cloud", "n8n-cloud")).toBe(`${wiki}N8n`);
+    expect(url("ProtonVPN", "protonvpn")).toBe(`${wiki}Proton_VPN`);
+    // The plain name is already the article (checked 31 Dec 2026)
+    for (const name of [
+      "1Password", "Bitwarden", "LastPass", "KeePass", "Dashlane", "NordPass", "NordVPN", "Surfshark",
+      "ExpressVPN", "LifeLock", "Incogni", "DeleteMe", "ESET", "Bitdefender", "McAfee", "Avast",
+      "Malwarebytes", "Bluehost", "SiteGround", "GoDaddy", "Namecheap", "Cloudflare", "Cloudways",
+      "DigitalOcean", "Hetzner", "Hostinger",
+    ]) {
+      expect(url(name, name.toLowerCase()), name).toBe(wiki + name);
+    }
+  });
+
   it("does not guess China_Economy for the stored China Economy entity", () => {
     const urls = wikipediaUrls("us-economy-vs-china-economy", [
       entity("US Economy", "us-economy", 0),

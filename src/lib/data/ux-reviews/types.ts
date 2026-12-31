@@ -167,7 +167,39 @@ export type UxDrawing =
   | "chart-with-three-modules"
   | "guide-over-your-app"
   | "seo-lookup-and-history"
-  | "seo-dashboard-setup-buttons";
+  | "seo-dashboard-setup-buttons"
+  | "vault-three-columns"
+  | "protection-app-tiles"
+  | "security-app-switchboard"
+  | "security-hub-cards"
+  | "vault-list-and-folders"
+  | "host-site-grades"
+  | "domain-details-tabs"
+  | "host-servers-and-apps"
+  | "vault-menu-and-action-bar"
+  | "privacy-report-by-site"
+  | "cloud-create-form"
+  | "security-left-menu"
+  | "vpn-power-button"
+  | "host-plan-shortcuts"
+  | "cloud-server-type-table"
+  | "host-menu-and-domain-cards"
+  | "server-menu-and-usage"
+  | "removal-progress-dashboard"
+  | "security-scan-and-sections"
+  | "vault-groups-table"
+  | "vault-popup-on-login"
+  | "monitored-info-sections"
+  | "security-tray-panel"
+  | "security-score-and-steps"
+  | "workflow-canvas-nodes"
+  | "domain-list-manage"
+  | "vault-table-with-tabs"
+  | "vpn-map-and-search"
+  | "security-tool-groups"
+  | "vpn-list-and-map"
+  | "host-pinned-tools"
+  | "vpn-button-and-locations";
 
 /**
  * For makers that don't clear their screenshots: our own plain drawing of the
@@ -213,6 +245,11 @@ export interface UxPair {
    * can check both have a profile. Pages in editorial-compares/ don't need it.
    */
   databaseProducts?: [string, string];
+  /**
+   * The page's product slug -> the profile to show, when one name stands for
+   * several products: Hostinger is a site builder, web hosting and a VPS.
+   */
+  profileFor?: Readonly<Record<string, string>>;
 }
 
 export interface UxReview extends UxPair {

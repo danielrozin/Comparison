@@ -33,7 +33,7 @@ export const BEST_PASSWORD_MANAGERS_BLOG_SLUG = "best-password-managers-2026-1pa
 
 /** Original DB publish date is preserved; only updatedAt moves. */
 const PUBLISHED_AT = "2026-03-29T14:11:16.422Z";
-const UPDATED_AT = "2026-12-09T00:00:00Z";
+const UPDATED_AT = "2026-12-31T00:00:00Z";
 
 const OP_PRICING = "https://1password.com/pricing/password-manager";
 const OP_SECRET_KEY = "https://support.1password.com/secret-key/";
@@ -53,6 +53,11 @@ export const BEST_PASSWORD_MANAGERS_FAQS = [
     question: "Is Bitwarden really free?",
     answer:
       "Yes. Bitwarden says its free plan is always free and includes unlimited passwords, unlimited devices, passkey management and zero-knowledge encryption. Premium ($19.80 a year) adds an integrated authenticator, file attachments, emergency access and security reports.",
+  },
+  {
+    question: "Did 1Password, Bitwarden or LastPass have a security incident in 2026?",
+    answer:
+      "All three did. In April 2026, a harmful copy of Bitwarden's command-line tool, version 2026.4.0, was handed out through npm for about an hour and a half. Bitwarden says it found no evidence that vault data was accessed. In June 2026, LastPass said an attacker who had broken into its supplier Klue took customers' contact details and support case data from its customer system. It says vaults were not affected. In November 2026, 1Password said an attacker who got into an employee's GitHub account ran code on its live service, and copied source code and account records of some customers, such as names and email addresses. It says vault contents were not accessed.",
   },
   {
     question: "Does 1Password have a free plan?",
@@ -78,7 +83,7 @@ export const BEST_PASSWORD_MANAGERS_FAQS = [
 
 const FAQ_SECTION = BEST_PASSWORD_MANAGERS_FAQS.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n");
 
-const CONTENT = `**Updated Dec 2026.** 1Password vs Bitwarden comes down to price versus polish. Bitwarden has a free plan with unlimited passwords on unlimited devices and charges $19.80 a year for Premium; 1Password has no free plan and costs $3.99 a month ($47.88 a year) for one person, with extras like Travel mode and a Secret Key. LastPass sits in between on price ($36 a year for Premium) but its free plan works on only one device type, and its 2022 breach is still a factor for many buyers.
+const CONTENT = `**Updated Dec 2026.** 1Password vs Bitwarden comes down to what you want to pay for. Bitwarden has a free plan with unlimited passwords on unlimited devices and charges $19.80 a year for Premium; 1Password has no free plan and costs $3.99 a month ($47.88 a year) for one person, with extras like Travel mode and a Secret Key. LastPass sits in between on price ($36 a year for Premium) but its free plan works on only one device type, and its 2022 breach is still a factor for many buyers.
 
 | | 1Password | Bitwarden | LastPass |
 | --- | --- | --- | --- |
@@ -91,7 +96,7 @@ const CONTENT = `**Updated Dec 2026.** 1Password vs Bitwarden comes down to pric
 | Self-hosting | Not listed | Yes (organizations) | Not listed |
 | Passkeys | Yes | Yes, in every account | Yes |
 
-*Table: regular US prices billed annually, as listed on each company's pricing page on December 9, 2026. Taxes not included; promotions below.*
+*Table: regular US prices billed annually, as listed on each company's pricing page. 1Password was read on December 30, 2026, Bitwarden on December 31 and LastPass on December 9. Taxes not included; promotions below.*
 
 For a full spec-by-spec view, see our [1Password vs Bitwarden comparison](/compare/1password-vs-bitwarden).
 
@@ -105,7 +110,7 @@ Both store passkeys and both offer family plans. Bitwarden's family plan covers 
 
 ## How much does 1Password cost?
 
-As of December 2026, 1Password Individual is $3.99 a month and Families is $5.99 a month for up to 5 people, both billed yearly. Each user gets 1 GB of storage. A holiday promotion for new customers cuts the first year to $2.99 (Individual) and $4.49 (Families) a month with annual billing; 1Password says promotions do not apply through Google Play, the App Store or other third-party stores. There is no free plan, but both plans have a 14-day trial with no credit card required. Official site: [1Password pricing](${OP_PRICING}).
+As of December 2026, 1Password Individual is $3.99 a month and Families is $5.99 a month for up to 5 people, both billed yearly. Each user gets 1 GB of storage. New customers who pay yearly on 1Password's website pay $2.99 (Individual) or $4.49 (Families) a month for the first 12 months. The offer doesn't apply in app stores. There is no free plan, but both plans have a 14-day trial with no credit card required. Official site: [1Password pricing](${OP_PRICING}).
 
 ## How much does Bitwarden cost?
 
@@ -128,6 +133,14 @@ LastPass says it never stores master passwords, so the attacker would have to gu
 
 In December 2025 the UK Information Commissioner's Office fined LastPass UK GBP 1.2 million over the breach, which affected up to 1.6 million UK users. The ICO said there was no evidence the hackers decrypted customer passwords.
 
+## Security incidents in 2026
+
+All three companies had one this year.
+
+- In April 2026, a harmful copy of Bitwarden's command-line tool, version 2026.4.0, was handed out through npm for about an hour and a half. Bitwarden says it found no evidence that vault data was accessed.
+- In June 2026, LastPass said an attacker who had broken into its supplier Klue took customers' contact details and support case data from its customer system. It says vaults were not affected.
+- In November 2026, 1Password said an attacker who got into an employee's GitHub account ran code on its live service, and copied source code and account records of some customers, such as names and email addresses. It says vault contents were not accessed.
+
 ## Which one is best for a business?
 
 All three sell business plans with admin controls. Bitwarden is the only one of the three that lets organizations self-host: its Enterprise plan lists self-hosting, and its help center says Families and Enterprise organizations can be imported to a self-hosted server. LastPass Teams is capped at 50 users. 1Password sells business plans separately from its personal plans. Compare LastPass with another option in [Dashlane vs LastPass](/compare/dashlane-vs-lastpass).
@@ -149,6 +162,9 @@ ${FAQ_SECTION}
 - [LastPass: Pricing](${LP_PRICING})
 - [LastPass: Notice of recent security incident (2022, updated December 22, 2022)](${LP_INCIDENT})
 - [The Record: UK fines LastPass over 2022 data breach (December 11, 2025)](${RECORD_ICO})
+- [1Password: Update on the November 2026 security incident](https://1password.com/blog/update-on-nov-2026-security-incident)
+- [Bitwarden: Statement on the April 2026 npm incident](https://community.bitwarden.com/t/bitwarden-statement-on-checkmarx-supply-chain-incident/96127)
+- [LastPass: Klue incident (June 22, 2026)](https://blog.lastpass.com/posts/klue-supply-chain-incident-and-lastpass-response)
 `;
 
 export const BEST_PASSWORD_MANAGERS_ARTICLE: BlogArticle = {

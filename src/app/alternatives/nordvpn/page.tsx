@@ -58,15 +58,15 @@ export const metadata: Metadata = {
     "citation_journal_title": "A Versus B",
     "citation_language": "en",
     "citation_abstract": PAGE_DESCRIPTION,
-      "citation_publication_date": "2024-01-01",
-      "citation_online_date": "2024-01-01",
+      "citation_publication_date": "2026-05-01",
+      "citation_online_date": "2026-05-01",
     "DC.title": PAGE_TITLE,
     "DC.creator": SITE_NAME,
     "DC.publisher": "A Versus B",
     "DC.language": "en",
     "DC.type": "Text",
     "DC.format": "text/html",
-      "DC.date": "2024-01-01",
+      "DC.date": "2026-05-01",
     "DC.identifier": PAGE_URL,
   },
 };
@@ -86,7 +86,7 @@ const itemListSchema = {
         name: "Proton VPN",
         applicationCategory: "VPN / Privacy",
         operatingSystem: "Web, Windows, macOS, iOS, Android, Linux",
-        offers: { "@type": "Offer", price: "4.99", priceCurrency: "USD" },
+        offers: { "@type": "Offer", price: "3.49", priceCurrency: "USD" },
         url: "https://protonvpn.com",
       },
     },
@@ -110,7 +110,7 @@ const itemListSchema = {
         name: "ExpressVPN",
         applicationCategory: "VPN / Streaming",
         operatingSystem: "Web, Windows, macOS, iOS, Android, Linux",
-        offers: { "@type": "Offer", price: "6.67", priceCurrency: "USD" },
+        offers: { "@type": "Offer", price: "2.99", priceCurrency: "USD" },
         url: "https://www.expressvpn.com",
       },
     },
@@ -122,7 +122,7 @@ const itemListSchema = {
         name: "Surfshark",
         applicationCategory: "VPN / Value",
         operatingSystem: "Web, Windows, macOS, iOS, Android, Linux",
-        offers: { "@type": "Offer", price: "2.49", priceCurrency: "USD" },
+        offers: { "@type": "Offer", price: "2.09", priceCurrency: "USD" },
         url: "https://surfshark.com",
       },
     },
@@ -192,7 +192,7 @@ const faqPageSchema = {
       name: "What is the best free NordVPN alternative?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Proton VPN's free tier is the strongest free VPN on the market — unlimited bandwidth, five country locations, no ads, no time limit, and the same open-source app stack as the paid plans. Windscribe Free (10 GB/mo across 11 countries) is the second-best long-term free option.",
+        text: "Proton VPN's free tier is the strongest free VPN on the market — unlimited bandwidth, ten countries picked for you, no ads, no time limit, and the same open-source app stack as the paid plans. Windscribe Free (10 GB/mo across 10 countries) is the second-best long-term free option.",
       },
     },
     {
@@ -200,7 +200,7 @@ const faqPageSchema = {
       name: "Is Proton VPN actually safer than NordVPN?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Both are independently audited and no-logs verified, with neither based in a Five Eyes jurisdiction (Proton VPN in Switzerland, NordVPN in Panama). Proton VPN edges ahead on open-source apps across all platforms, Secure Core multi-hop, and a free tier that means you never have to give up payment details. NordVPN edges ahead on raw server count and bundled features.",
+        text: "Both are independently audited and no-logs verified, with neither based in a Five Eyes jurisdiction (Proton VPN in Switzerland, NordVPN in Panama). Proton VPN edges ahead on open-source apps across all platforms, Secure Core multi-hop, and a free tier that means you never have to give up payment details. NordVPN edges ahead on bundled features.",
       },
     },
     {
@@ -216,7 +216,7 @@ const faqPageSchema = {
       name: "Can I switch from NordVPN mid-subscription?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Most alternatives offer a 30-day money-back guarantee (ExpressVPN, Surfshark, PIA, Windscribe Pro), a 7-day refund window (IVPN), a 3-day free trial (AirVPN), a free tier (Proton VPN, Windscribe), or month-to-month billing (Mullvad). Run a two-week side-by-side test on your real workload, then cancel NordVPN before it auto-renews if the alternative wins.",
+        text: "Yes. Most alternatives offer a 30-day money-back guarantee (ExpressVPN, Surfshark, PIA, Windscribe Pro), a 30-day refund (IVPN), a 3-day free trial (AirVPN), a free tier (Proton VPN, Windscribe), or month-to-month billing (Mullvad). Run a two-week side-by-side test on your real workload, then cancel NordVPN before it auto-renews if the alternative wins.",
       },
     },
     {
@@ -319,7 +319,7 @@ const TABLE_ROWS: AlternativeRow[] = [
     bestFor: "Streaming / global server presence",
     freeTier: "No",
     paidEntry: "Basic $2.99/mo (2-yr + 4 free)",
-    advantage: "Lightway protocol, BVI jurisdiction, broader unblocking coverage",
+    advantage: "Lightway protocol, BVI jurisdiction, 145 countries",
   },
   {
     rank: 4,
@@ -335,7 +335,7 @@ const TABLE_ROWS: AlternativeRow[] = [
     bestFor: "Privacy purist / transparent ownership",
     freeTier: "No",
     paidEntry: "$6/mo Standard",
-    advantage: "Account-number signup, named owners, anti-tracker AntiTracker DNS",
+    advantage: "Account-number signup, named owners, AntiTracker blocking",
   },
   {
     rank: 6,
@@ -350,7 +350,7 @@ const TABLE_ROWS: AlternativeRow[] = [
     name: "Windscribe",
     bestFor: "Generous free tier / Build-A-Plan",
     freeTier: "Yes (10 GB/mo)",
-    paidEntry: "From $1/mo (Build-A-Plan)",
+    paidEntry: "From $3/mo (Build-A-Plan)",
     advantage: "Free tier with 10 GB/mo, pay only for the regions you use",
   },
   {
@@ -433,8 +433,8 @@ export default async function NordVPNAlternativesPage() {
           <p className="text-text leading-relaxed mb-4">
             NordVPN is still one of the largest consumer VPNs by paid subscribers, and for
             good reason — the network is fast, the apps are polished on every platform, and
-            the 2018 Finland server breach is now seven years and several independent
-            security audits in the rearview mirror. But &ldquo;largest&rdquo; isn&rsquo;t
+            it has had several independent security audits since someone got into one of its rented
+            servers in Finland in 2018. But &ldquo;largest&rdquo; isn&rsquo;t
             the same as &ldquo;best fit,&rdquo; and 2026 is the clearest year yet that
             there&rsquo;s a better VPN than NordVPN for almost every specific use case.
           </p>
@@ -555,7 +555,7 @@ export default async function NordVPNAlternativesPage() {
           <p className="text-text leading-relaxed mb-4">
             <strong>Why it beats NordVPN:</strong> Proton VPN is run by the same Swiss team
             behind Proton Mail and is the rare consumer VPN that pairs a credible free tier
-            (unlimited bandwidth, five country locations, no ads) with an open-source
+            (unlimited bandwidth, ten countries picked for you, no ads) with an open-source
             codebase across Android, iOS, macOS, Windows, and Linux. Apps are independently
             audited annually by Securitum, and the no-logs policy has been verified in Swiss
             courts more than once. The Secure Core multi-hop architecture routes your traffic
@@ -576,7 +576,6 @@ export default async function NordVPNAlternativesPage() {
           </ul>
           <h3 className="font-semibold text-text mt-4 mb-2">When to stick with NordVPN:</h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You need NordLynx-level peak speeds in distant regions where Proton&rsquo;s server count is thinner</li>
             <li>You value the all-in-one NordVPN bundle (Threat Protection + NordPass + NordLocker)</li>
           </ul>
           <p className="text-text leading-relaxed mb-3">
@@ -625,7 +624,7 @@ export default async function NordVPNAlternativesPage() {
           <h3 className="font-semibold text-text mt-4 mb-2">When to stick with NordVPN:</h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
             <li>Streaming unblocking is a primary use case (Mullvad doesn&rsquo;t optimize for it)</li>
-            <li>You want a large country count (Mullvad covers ~40 countries vs Nord&rsquo;s ~110)</li>
+            <li>You want a large country count (Mullvad covers 50 countries vs Nord&rsquo;s 150)</li>
             <li>You want polished hand-holding apps with a wider feature surface</li>
           </ul>
           <p className="text-text leading-relaxed mb-3">
@@ -651,12 +650,11 @@ export default async function NordVPNAlternativesPage() {
           <p className="text-text leading-relaxed mb-4">
             <strong>Why it beats NordVPN:</strong> ExpressVPN runs the Lightway protocol
             (open-sourced and Cure53-audited) which is competitive with NordVPN&rsquo;s
-            NordLynx on real-world throughput, and the network footprint covers 105+ countries
+            NordLynx on real-world throughput, and the network footprint covers 145 countries
             with TrustedServer RAM-only infrastructure that wipes on every reboot. For
             streaming specifically — Netflix in regions Nord struggles with, BBC iPlayer,
-            Hulu, regional Disney+ catalogs — ExpressVPN has historically held a slight edge
-            in consistency and is the choice most &ldquo;best VPN for streaming&rdquo; buyers
-            settle on after a head-to-head trial. BVI jurisdiction (no mandatory data
+            Hulu, regional Disney+ catalogs — try both within their 30-day refund periods, because
+            what works changes often. BVI jurisdiction (no mandatory data
             retention, no MLAT membership with Five Eyes) plus a 2017 Turkey seizure incident
             that publicly proved the no-logs claim make ExpressVPN the strongest mainstream
             non-Nord choice for buyers who want a polished commercial product.
@@ -671,7 +669,7 @@ export default async function NordVPNAlternativesPage() {
           </ul>
           <h3 className="font-semibold text-text mt-4 mb-2">When to stick with NordVPN:</h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You want NordVPN&rsquo;s larger network: 6,823 servers in 150 countries</li>
+            <li>You want a few more countries: NordVPN lists 150, ExpressVPN 145</li>
             <li>You want Threat Protection / NordPass / NordLocker bundled</li>
             <li>You need P2P-optimized servers (Nord&rsquo;s P2P infrastructure is broader)</li>
           </ul>
@@ -705,7 +703,9 @@ export default async function NordVPNAlternativesPage() {
             independently developed and the protocol stack is competitive: WireGuard, IKEv2,
             and OpenVPN with CleanWeb (DNS-level ad/tracker blocking) covering the same ground
             as Nord&rsquo;s Threat Protection. For value-conscious buyers who don&rsquo;t need
-            every Nord feature, Surfshark is the cleanest sideways move.
+            every Nord feature, Surfshark is the cleanest sideways move. In September 2026 someone got
+            into an internal Surfshark test server; Surfshark says no user data was affected. We
+            found no figure for its renewal price.
           </p>
           <h3 className="font-semibold text-text mt-4 mb-2">
             When to choose Surfshark over NordVPN:
@@ -713,7 +713,7 @@ export default async function NordVPNAlternativesPage() {
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
             <li>You connect more than 10 devices simultaneously</li>
             <li>Price per month on the 2-year plan is your primary lever</li>
-            <li>You want CleanWeb&rsquo;s ad/tracker blocking and the Alert breach-monitoring feature</li>
+            <li>You want CleanWeb&rsquo;s ad/tracker blocking and the Alert breach-monitoring feature (One plan or higher)</li>
           </ul>
           <h3 className="font-semibold text-text mt-4 mb-2">When to stick with NordVPN:</h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
@@ -749,14 +749,13 @@ export default async function NordVPNAlternativesPage() {
             5. IVPN — best NordVPN alternative for privacy purists
           </h2>
           <p className="text-text leading-relaxed mb-4">
-            <strong>Why it beats NordVPN:</strong> IVPN is the smaller, founder-named-and-public
-            ($6/month) privacy VPN that takes Mullvad&rsquo;s signup-without-email model and
+            <strong>Why it beats NordVPN:</strong> IVPN is a small privacy VPN
+            ($6/month) with named owners that takes Mullvad&rsquo;s signup-without-email model and
             pairs it with a more aggressive feature set: AntiTracker (DNS blocklist), multi-hop
-            routing on Pro, port forwarding, and open-source apps on every platform. Annual
-            independent audits (Cure53), public canaries, named ownership (the company is
-            publicly registered to its founders), and a no-logs policy that&rsquo;s been tested
-            by warrants make IVPN the second-best choice for buyers whose threat model rules out
-            Mullvad on country coverage but still rules out NordVPN on jurisdiction or app-stack
+            routing, and open-source apps on every platform. Annual
+            independent audits (Cure53), public canaries, and named ownership (the company is
+            publicly registered to its founders) make IVPN the second-best choice for buyers whose threat model rules out
+            NordVPN on jurisdiction or app-stack
             opacity. Gibraltar jurisdiction puts IVPN outside Five Eyes and EU bulk data
             retention.
           </p>
@@ -770,13 +769,13 @@ export default async function NordVPNAlternativesPage() {
           </ul>
           <h3 className="font-semibold text-text mt-4 mb-2">When to stick with NordVPN:</h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You need a large country count (IVPN covers ~30 countries vs Nord&rsquo;s ~110)</li>
+            <li>You need a large country count (IVPN covers 41 countries vs Nord&rsquo;s 150)</li>
             <li>Streaming unblocking is in scope (IVPN doesn&rsquo;t optimize for it)</li>
             <li>You want a feature-rich consumer app with bundled extras</li>
           </ul>
           <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> Standard $6/mo · Pro $10/mo (multi-hop + port forwarding)
-            · 7-day refund window · pay by card, PayPal, Bitcoin, Monero, cash
+            <strong>Pricing:</strong> Standard $6/mo · Pro $10/mo
+            · 30-day refund · pay by card, PayPal, Bitcoin, Monero, cash
           </p>
           <p className="text-text">
             Compare:{" "}
@@ -799,7 +798,7 @@ export default async function NordVPNAlternativesPage() {
             <strong>Why it beats NordVPN:</strong> Private Internet Access (PIA) runs one of
             the largest server fleets in the category — north of 30,000 servers across 90+
             countries — and gives every paying subscriber port forwarding by default, which
-            Nord removed from its consumer apps in 2024. PIA&rsquo;s apps are open-source on
+            NordVPN offers only with its Dedicated Server add-on. PIA&rsquo;s apps are open-source on
             GitHub (a posture Nord hasn&rsquo;t matched), the no-logs policy has been tested in
             US court more than once, and a multi-year subscription on PIA prices below most
             competitors at roughly $2.03/month on the 3-year deal. The Kape Technologies parent
@@ -812,7 +811,7 @@ export default async function NordVPNAlternativesPage() {
             When to choose PIA over NordVPN:
           </h3>
           <ul className="list-disc pl-6 text-text leading-relaxed space-y-1 mb-4">
-            <li>You need port forwarding (PIA has it, post-2024 Nord doesn&rsquo;t)</li>
+            <li>You need port forwarding (PIA has it, NordVPN only with an add-on)</li>
             <li>You want the largest possible server fleet for IP rotation</li>
             <li>You&rsquo;re on a multi-year price budget under $3/month</li>
             <li>Open-source apps matter to you</li>
@@ -845,7 +844,7 @@ export default async function NordVPNAlternativesPage() {
           </h2>
           <p className="text-text leading-relaxed mb-4">
             <strong>Why it beats NordVPN:</strong> Windscribe&rsquo;s free plan gives you 10
-            GB/month of bandwidth across 11 server locations with no time limit and no upsell
+            GB/month of bandwidth across 10 server locations with no time limit and no upsell
             prompts, which is by far the most usable free VPN tier of any provider on this list
             except Proton VPN&rsquo;s unlimited-data free tier. For users whose VPN need is
             occasional (public Wi-Fi at airports, a few hours of region-shifted streaming a
@@ -870,8 +869,8 @@ export default async function NordVPNAlternativesPage() {
             <li>The Windscribe brand voice doesn&rsquo;t fit your team (it&rsquo;s deliberately irreverent)</li>
           </ul>
           <p className="text-text leading-relaxed mb-3">
-            <strong>Pricing:</strong> Free (10 GB/mo, 11 locations) · Pro $9/mo · Pro yearly
-            $69/yr · Build-A-Plan from $1/mo per region
+            <strong>Pricing:</strong> Free (10 GB/mo, 10 locations) · Pro $9/mo · Pro yearly
+            $69/yr · Build-A-Plan $1/mo per region, $3 minimum
           </p>
           <p className="text-text">
             Compare:{" "}
@@ -950,7 +949,7 @@ export default async function NordVPNAlternativesPage() {
               Anonymous signup / flat pricing<span aria-hidden="true"> →</span> <strong>Mullvad</strong>
             </li>
             <li>
-              Privacy purist with port forwarding<span aria-hidden="true"> →</span> <strong>IVPN</strong>
+              Privacy purist with named owners<span aria-hidden="true"> →</span> <strong>IVPN</strong>
             </li>
             <li>
               Open-source community-run<span aria-hidden="true"> →</span> <strong>AirVPN</strong>
@@ -971,7 +970,7 @@ export default async function NordVPNAlternativesPage() {
             </li>
             <li>
               Self-host adjacent (port forwarding for seedboxes, game hosting)<span aria-hidden="true"> →</span>{" "}
-              <strong>PIA</strong>, <strong>AirVPN</strong>, <strong>Mullvad</strong>
+              <strong>PIA</strong>, <strong>AirVPN</strong>
             </li>
           </ul>
           <p className="text-text font-semibold mb-2">By budget:</p>
@@ -980,8 +979,7 @@ export default async function NordVPNAlternativesPage() {
               $0<span aria-hidden="true"> →</span> <strong>Proton VPN Free</strong> or <strong>Windscribe Free</strong>
             </li>
             <li>
-              Under $3/month (multi-year)<span aria-hidden="true"> →</span> <strong>PIA</strong>, <strong>Surfshark</strong>,{" "}
-              <strong>Proton VPN Plus 2-yr</strong>
+              Under $3/month (multi-year)<span aria-hidden="true"> →</span> <strong>PIA</strong>, <strong>Surfshark</strong>
             </li>
             <li>
               Flat pricing, no promotional cliff<span aria-hidden="true"> →</span> <strong>Mullvad</strong> (€5/mo),{" "}
@@ -1012,9 +1010,9 @@ export default async function NordVPNAlternativesPage() {
               </h3>
               <p className="text-text leading-relaxed">
                 Proton VPN&rsquo;s free tier is the strongest free VPN on the market —
-                unlimited bandwidth, five country locations, no ads, no time limit, and the
+                unlimited bandwidth, ten countries picked for you, no ads, no time limit, and the
                 same open-source app stack as the paid plans. Windscribe Free (10 GB/mo across
-                11 countries) is the second-best long-term free option.
+                10 countries) is the second-best long-term free option.
               </p>
             </div>
 
@@ -1027,7 +1025,7 @@ export default async function NordVPNAlternativesPage() {
                 Five Eyes jurisdiction (Proton VPN in Switzerland, NordVPN in Panama). Proton
                 VPN edges ahead on open-source apps across all platforms, Secure Core
                 multi-hop, and a free tier that means you never have to give up payment
-                details. NordVPN edges ahead on raw server count and bundled features. See{" "}
+                details. NordVPN edges ahead on bundled features. See{" "}
                 <CompareLink
                   href="/compare/nordvpn-vs-proton-vpn"
                   className="text-primary-600 font-semibold hover:underline"
@@ -1057,7 +1055,7 @@ export default async function NordVPNAlternativesPage() {
               </h3>
               <p className="text-text leading-relaxed">
                 Yes. Most alternatives offer a 30-day money-back guarantee (ExpressVPN,
-                Surfshark, PIA, Windscribe Pro), a 7-day refund window (IVPN), a 3-day free
+                Surfshark, PIA, Windscribe Pro), a 30-day refund (IVPN), a 3-day free
                 trial (AirVPN), a free tier (Proton VPN, Windscribe), or month-to-month billing
                 (Mullvad). Run a two-week side-by-side test on your real workload, then cancel
                 NordVPN before it auto-renews if the alternative wins.

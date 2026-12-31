@@ -4,6 +4,8 @@ import {
   applyCompareContentOverride,
   COMPARE_CONTENT_OVERRIDES,
 } from "@/lib/data/compare-content-overrides";
+import { SOFTWARE_FACTS } from "@/lib/data/compare-software-facts";
+import { mergeCompareOverride } from "@/lib/data/merge-compare-override";
 import type { ComparisonPageData } from "@/types";
 
 function row(overrides: Partial<ComparisonPageData>): ComparisonPageData {
@@ -150,7 +152,13 @@ describe("FACT_FIXES_2026_11", () => {
   it("is merged into the overrides, cites sources and has no HTML entities", async () => {
     const { FACT_FIXES_2026_11 } = await import("@/lib/data/compare-fact-fixes-2026-11");
     for (const [slug, fix] of Object.entries(FACT_FIXES_2026_11)) {
-      if (slug in FRESHNESS_2027_01) {
+      if (slug in SOFTWARE_FACTS) {
+        // Layered with the facts corrected beside the user experience section:
+        // the newer file wins, and this round's other corrections stay under it.
+        const earlier = slug in FRESHNESS_2027_01 ? mergeCompareOverride(fix, FRESHNESS_2027_01[slug]) : fix;
+        expect(COMPARE_CONTENT_OVERRIDES[slug], slug).toEqual(mergeCompareOverride(earlier, SOFTWARE_FACTS[slug]));
+        expect(COMPARE_CONTENT_OVERRIDES[slug].checkedOn, slug).toBe(SOFTWARE_FACTS[slug].checkedOn);
+      } else if (slug in FRESHNESS_2027_01) {
         // Layered with the January 2027 round: still carries this round's corrections.
         expect(COMPARE_CONTENT_OVERRIDES[slug].checkedOn, slug).toBe(FRESHNESS_2027_01[slug].checkedOn);
       } else {

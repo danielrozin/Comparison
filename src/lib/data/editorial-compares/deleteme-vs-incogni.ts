@@ -32,7 +32,8 @@ import type { EditorialComparison } from "./types";
  */
 
 const PUBLISHED = "2026-12-19T00:00:00Z";
-const SOURCE_DATE = "2026-12-19";
+const SOURCE_DATE = "2026-12-31";
+const UPDATED = "2026-12-31T00:00:00Z";
 
 const DELETEME = "deleteme";
 const INCOGNI = "incogni";
@@ -42,6 +43,10 @@ const DM_HELP_PLAN = "https://help.joindeleteme.com/hc/en-us/articles/8583943913
 const DM_HELP_COST = "https://help.joindeleteme.com/hc/en-us/articles/8170827356563-How-much-does-DeleteMe-cost";
 const IN_PRICING = "https://incogni.com/pricing";
 const IN_SUPPORT = "https://support.incogni.com/hc/en-us/articles/26753632381970-Plans-and-prices-of-Incogni-service";
+const DM_REFUND = "https://help.joindeleteme.com/hc/en-us/articles/8171940305683-What-is-your-refund-policy-for-DeleteMe-subscriptions";
+const DM_CUSTOM = "https://joindeleteme.com/blog/new-deleteme-dashboard-custom-removals/";
+const IN_ABOUT = "https://incogni.com/about-us";
+const IN_PROTECT = "https://support.incogni.com/hc/en-us/articles/32595216826898-What-does-Protect-plan-offer-and-how-to-get-it";
 
 const SHORT_ANSWER = `Choose Incogni if you want the lower price or month-to-month billing: Standard is $7.99 a month billed annually ($95.88 a year) or $15.98 billed monthly, and it sends automated removal requests to 420+ data brokers. Choose DeleteMe if you want custom removal requests, quarterly privacy reports and a personal privacy expert on every plan, starting at $129 a year for one person.`;
 
@@ -56,7 +61,7 @@ const PRICE_TABLE = [
   "| Larger family plan | Plans for 4 people | Family Unlimited: $22.99 a month billed annually ($275.88 a year), up to 5 members |",
   "| Data brokers covered | Major data broker and people-search sites | 420+ |",
   "| Extras | Quarterly privacy reports and a personal expert | Unlimited plans add an Exposure Scanner and a Privacy Score |",
-  "| Guarantee | 100% satisfaction guarantee | 30-day money-back guarantee |",
+  "| Refund | Full until your first privacy report, then pro-rated | 30-day money-back guarantee |",
 ].join("\n");
 
 const EXPERT_ANALYSIS = `${SHORT_ANSWER}
@@ -72,13 +77,13 @@ Key takeaways.
 
 ## Which one to choose
 
-Choose Incogni for the lowest yearly price, for month-to-month billing, or for a family plan that covers up to 5 members. Choose DeleteMe if you want people, not only automation, handling removals: custom removal requests, quarterly reports and a named privacy expert come with every DeleteMe plan.
+Choose Incogni for the lowest yearly price, for month-to-month billing, or for a family plan that covers up to 5 members. Choose DeleteMe if you want custom removal requests, quarterly reports and a personal privacy expert on every plan.
 
 ${PRICE_TABLE}
 
 ## Price and billing
 
-As of December 2026, Incogni sells four data removal plans. Standard is $7.99 a month billed annually ($95.88 a year), or $15.98 a month billed monthly. Unlimited is $14.99 a month billed annually ($179.88 a year). Family is $15.99 a month billed annually ($191.88 a year) and Family Unlimited is $22.99 a month billed annually ($275.88 a year). Incogni's 12-month plans are paid upfront at purchase.
+As of December 2026, Incogni sells four data removal plans. Standard is $7.99 a month billed annually ($95.88 a year), or $15.98 a month billed monthly. Unlimited is $14.99 a month billed annually ($179.88 a year). Family is $15.99 a month billed annually ($191.88 a year) and Family Unlimited is $22.99 a month billed annually ($275.88 a year). Incogni's 12-month plans are paid upfront at purchase. Incogni is owned by Surfshark, a VPN company.
 
 DeleteMe standard coverage starts at $129 a year for one person on a 1-year plan. DeleteMe also sells plans for 2 and 4 people and 2-year terms, and offers discounts for multi-person and family plans. Plans renew automatically unless canceled.
 
@@ -86,9 +91,9 @@ Over a year for one person, the list prices come to $95.88 for Incogni Standard 
 
 ## How removal works
 
-Incogni is automated. It sends removal requests to 420+ data brokers and repeats them over the subscription. Each plan covers up to 3 email addresses, 3 home addresses and 3 phone numbers. Unlimited adds unlimited custom removal requests for sites outside the automated list, an Exposure Scanner, a Privacy Score and live phone support.
+Incogni's standard removals are automated. It sends removal requests to 420+ data brokers and repeats them over the subscription. Each plan covers up to 3 email addresses, 3 home addresses and 3 phone numbers. Unlimited adds unlimited custom removal requests for sites outside the automated list, handled by its privacy experts, an Exposure Scanner, a Privacy Score and live phone support.
 
-DeleteMe combines automated services with custom removal requests on every plan. It removes unlimited aliases, previous names and email addresses, and adds email and phone masking tools. Each customer gets a personal DeleteMe expert and four privacy reports a year, with support by email, chat and phone.
+DeleteMe combines automated services with custom removal requests on every plan. New customers can send custom requests once their first privacy report has arrived. It removes unlimited aliases, previous names and email addresses, and adds email and phone masking tools. Each customer gets a personal DeleteMe expert and four privacy reports a year, with support by email, chat and phone.
 
 ## Families
 
@@ -96,11 +101,11 @@ Incogni Family and Family Unlimited cover up to 5 members, with family account m
 
 ## Guarantees and availability
 
-Incogni offers a 30-day money-back guarantee on all plans. DeleteMe advertises a 100% satisfaction guarantee. DeleteMe's consumer plans are for U.S. residents only.
+Incogni offers a 30-day money-back guarantee on all plans. DeleteMe advertises a 100% satisfaction guarantee. You can get a full refund until your first privacy report arrives, and a pro-rated refund for unused time after that. The first report comes about a week after you sign up. DeleteMe's consumer plans are for U.S. residents only.
 
 ## Identity theft protection
 
-Both services focus on removing listings from data brokers and people-search sites. Incogni also sells Protect, an individual plan for U.S. residents that adds up to $1 million in identity theft insurance and TransUnion credit monitoring. For full identity theft protection plans, see Aura vs Incogni and Aura vs LifeLock.`;
+Both services focus on removing listings from data brokers and people-search sites. Incogni also sells Protect, an individual plan for U.S. residents that adds up to $1 million in identity theft insurance and TransUnion credit monitoring. Residents of New York and Washington get the plan without the insurance. For full identity theft protection plans, see Aura vs Incogni and Aura vs LifeLock.`;
 
 const FAQS = [
   {
@@ -131,7 +136,7 @@ const FAQS = [
   {
     question: "Do DeleteMe or Incogni offer a refund?",
     answer:
-      "Incogni offers a 30-day money-back guarantee on all plans; contact its support within 30 days of signing up. DeleteMe advertises a 100% satisfaction guarantee. DeleteMe plans are for U.S. residents only.",
+      "Incogni offers a 30-day money-back guarantee on all plans; contact its support within 30 days of signing up. DeleteMe advertises a 100% satisfaction guarantee: you can get a full refund until your first privacy report arrives, about a week after you sign up, and a pro-rated refund for unused time after that. DeleteMe plans are for U.S. residents only.",
   },
 ];
 
@@ -146,7 +151,7 @@ const BUILT = buildEditorialComparison({
   verdict: VERDICT,
   category: "software",
   publishedAt: PUBLISHED,
-  updatedAt: PUBLISHED,
+  updatedAt: UPDATED,
   entities: [
     {
       id: DELETEME,
@@ -213,8 +218,8 @@ const BUILT = buildEditorialComparison({
       winner: "tie",
     },
     {
-      label: "Guarantee",
-      entityAValue: "100% satisfaction guarantee",
+      label: "Refund",
+      entityAValue: "Full until your first privacy report, then pro-rated",
       entityBValue: "30-day money-back guarantee",
       winner: "tie",
     },
@@ -267,11 +272,11 @@ const BUILT = buildEditorialComparison({
     ),
     textAttr(
       "guarantee",
-      "Guarantee",
+      "Refund",
       "Pricing",
       DELETEME,
       INCOGNI,
-      "100% satisfaction guarantee. U.S. residents only",
+      "Full until your first privacy report, then pro-rated for unused time",
       "30-day money-back guarantee on all plans",
     ),
   ],
@@ -302,7 +307,7 @@ const BUILT = buildEditorialComparison({
       "As of December 2026, Incogni Standard lists at $7.99 a month billed annually ($95.88 a year) and DeleteMe starts at $129 a year for one person. Incogni covers 420+ data brokers; DeleteMe adds custom removal requests on every plan.",
   },
   citationStats: {
-    sourceCount: 5,
+    sourceCount: 9,
     dataPointCount: 0,
     reviewsAnalyzed: null,
     preferencePercent: null,
@@ -314,6 +319,10 @@ const BUILT = buildEditorialComparison({
       { name: "DeleteMe Help Center: How much does DeleteMe cost", url: DM_HELP_COST },
       { name: "Incogni: Pricing", url: IN_PRICING },
       { name: "Incogni Support: Plans and prices of Incogni service", url: IN_SUPPORT },
+      { name: "DeleteMe Help Center: Refund policy", url: DM_REFUND },
+      { name: "DeleteMe: The new dashboard with custom removals", url: DM_CUSTOM },
+      { name: "Incogni: About us", url: IN_ABOUT },
+      { name: "Incogni Support: What does the Protect plan offer", url: IN_PROTECT },
     ],
   },
   resources: [
@@ -349,6 +358,34 @@ const BUILT = buildEditorialComparison({
       url: IN_SUPPORT,
       description:
         "Automated removals from 420+ sites on every plan. Family plans up to 5 members. 12-month plans paid upfront.",
+    },
+    {
+      type: "external",
+      label: "DeleteMe refund policy",
+      url: DM_REFUND,
+      description:
+        "Full refund before the first privacy report, pro-rated refund for unused time after that.",
+    },
+    {
+      type: "external",
+      label: "DeleteMe custom removals",
+      url: DM_CUSTOM,
+      description:
+        "Custom requests open after the first privacy report.",
+    },
+    {
+      type: "external",
+      label: "About Incogni",
+      url: IN_ABOUT,
+      description:
+        "Incogni is owned by Surfshark.",
+    },
+    {
+      type: "external",
+      label: "Incogni Protect plan",
+      url: IN_PROTECT,
+      description:
+        "For U.S. residents. No insurance for residents of New York and Washington.",
     },
   ],
   metaTitle: "DeleteMe vs Incogni",

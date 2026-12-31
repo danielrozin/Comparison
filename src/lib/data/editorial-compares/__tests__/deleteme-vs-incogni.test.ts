@@ -23,6 +23,10 @@ const SOURCES = [
   "https://help.joindeleteme.com/hc/en-us/articles/8170827356563-How-much-does-DeleteMe-cost",
   "https://incogni.com/pricing",
   "https://support.incogni.com/hc/en-us/articles/26753632381970-Plans-and-prices-of-Incogni-service",
+  "https://help.joindeleteme.com/hc/en-us/articles/8171940305683-What-is-your-refund-policy-for-DeleteMe-subscriptions",
+  "https://joindeleteme.com/blog/new-deleteme-dashboard-custom-removals/",
+  "https://incogni.com/about-us",
+  "https://support.incogni.com/hc/en-us/articles/32595216826898-What-does-Protect-plan-offer-and-how-to-get-it",
 ];
 
 // Live database pages that are not in-repo editorial files.
@@ -103,13 +107,13 @@ describe(QUESTION, () => {
     expect(description.length).toBeLessThanOrEqual(160);
   });
 
-  it("dates the page 19 December 2026 with no future dates", () => {
+  it("dates the page 19 December 2026, updated 31 December, with no future dates", () => {
     expect(page.metadata.publishedAt).toBe("2026-12-19T00:00:00Z");
-    expect(page.metadata.updatedAt).toBe("2026-12-19T00:00:00Z");
-    expect(page.citationStats?.lastResearched).toBe("2026-12-19");
+    expect(page.metadata.updatedAt).toBe("2026-12-31T00:00:00Z");
+    expect(page.citationStats?.lastResearched).toBe("2026-12-31");
     const dates = allDates(page);
     expect(dates.length).toBeGreaterThan(0);
-    expect(dates[dates.length - 1] <= "2026-12-19").toBe(true);
+    expect(dates[dates.length - 1] <= "2026-12-31").toBe(true);
   });
 
   it("lists only the vendors' own sources and matches resources to sources", () => {

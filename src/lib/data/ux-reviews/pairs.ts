@@ -869,4 +869,196 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
     summary:
       "Clarity takes less learning, because you watch recordings and look at heatmaps. Google Analytics asks you to understand events and reports first, and answers a different question: where people come from and how many do what you hoped for. Many sites can use both, since Clarity connects to Google Analytics.",
   },
+  "eset-vs-kaspersky": {
+    databaseProducts: ["eset-internet-security", "kaspersky-internet-security"],
+    summary:
+      "ESET keeps it plain: one menu on the left, and the details beside it. Kaspersky puts a quick scan first and sorts more tools into sections. In the United States only ESET is an option, as Kaspersky can't be sold or updated there. Elsewhere, Kaspersky takes more steps on Android, because its app isn't in Google Play.",
+  },
+  "bitdefender-vs-eset": {
+    databaseProducts: ["bitdefender-total-security", "eset-internet-security"],
+    summary:
+      "Bitdefender leads you more: it sets up its parts one by one, then suggests what to do next. ESET shows a plain menu and leaves the rest to you. ESET names the screen readers its Windows app works with, and we found no such list for Bitdefender's app.",
+  },
+  "bitdefender-vs-kaspersky": {
+    databaseProducts: ["bitdefender-total-security", "kaspersky-internet-security"],
+    summary:
+      "Both open on a Home screen with a scan close at hand. Bitdefender adds tips and has the same four sections on computers and phones. Kaspersky sorts its tools into sections, and your plan decides how much of them you get. In the United States only Bitdefender is an option, as Kaspersky can't be sold or updated there.",
+  },
+  "mcafee-vs-norton": {
+    databaseProducts: ["norton-360", "mcafee-total-protection"],
+    summary:
+      "McAfee holds your hand more: a tour the first time you open it, then a score with a list of what to do. Norton puts more tools in the app, sorted into groups you look through yourself. On the phone they are closer: both check your apps on Android only.",
+  },
+  "avast-vs-mcafee": {
+    databaseProducts: ["avast-one", "mcafee-total-protection"],
+    summary:
+      "Avast One starts free and small, and you switch on or buy further apps one by one. McAfee comes as a paid package, with a tour at the start and a score that tells you what to do next. Avast leaves more choices to you; McAfee makes more of them for you.",
+  },
+  "malwarebytes-vs-norton": {
+    databaseProducts: ["malwarebytes", "norton"],
+    summary:
+      "Malwarebytes has less to look through: a score, a few switches and a Scan button. Norton holds more tools, such as backup and parental control, so there is more to find your way around. With Malwarebytes Free you have to start most scans yourself.",
+  },
+  "bitwarden-vs-dashlane": {
+    databaseProducts: ["bitwarden", "dashlane"],
+    summary:
+      "Bitwarden lets you start for free and stay there, so you can learn it without a deadline. Dashlane gives you 14 days before you have to pay, and a checklist to get through the setup. On a computer, Dashlane works through your browser or a Mac app, while Bitwarden has desktop apps for Windows, Mac and Linux too.",
+    reviewers: {
+      text: "Reviewers on G2 rate Bitwarden higher than Dashlane for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Bitwarden vs Dashlane", url: "https://www.g2.com/compare/bitwarden-vs-dashlane-dashlane" },
+    },
+  },
+  "dashlane-vs-nordpass": {
+    databaseProducts: ["dashlane", "nordpass"],
+    summary:
+      "NordPass has a free plan with no end date, but only one device at a time can stay logged in. Dashlane has no free plan and no device limit once you pay. NordPass asks you to keep two passwords apart, and Dashlane splits its work between a small extension and a fuller web version.",
+    reviewers: {
+      text: "Reviewers on G2 rate Dashlane and the business version of NordPass about level for ease of use and setup, and NordPass higher for administration (August 2026).",
+      source: {
+        name: "G2: Dashlane vs NordPass Business",
+        url: "https://www.g2.com/compare/dashlane-password-manager-vs-nordpass-business",
+      },
+    },
+  },
+  "dashlane-vs-nordvpn": {
+    databaseProducts: ["dashlane", "nordvpn"],
+    summary:
+      "These two do different jobs, so easier isn't the question here. Dashlane asks for more work at the start, when you bring in your logins, and then fills them in as you browse. NordVPN is mostly one button to connect, and it does nothing for your passwords unless you add its password manager.",
+  },
+  "bluehost-vs-siteground": {
+    databaseProducts: ["bluehost", "siteground"],
+    summary:
+      "Bluehost leans on WordPress: a first screen that grades your site, and an AI tool that makes a first version. SiteGround gives each website its own set of tools and lets you restore a daily backup yourself. With Bluehost, some jobs take you into a second panel, cPanel.",
+    reviewers: {
+      text: "G2 says its reviewers are more satisfied with SiteGround than with Bluehost, and that some find Bluehost harder to learn at first (December 2026).",
+      source: { name: "G2: Bluehost vs SiteGround", url: "https://www.g2.com/compare/bluehost-vs-siteground" },
+    },
+  },
+  "godaddy-vs-namecheap": {
+    databaseProducts: ["godaddy-ecosystem", "namecheap"],
+    summary:
+      "For a domain, both work alike: open your list of domains, pick one and change where it points. For hosting, both send you to cPanel, the same separate panel. The bigger difference is help: GoDaddy takes phone calls, while Namecheap answers by chat and email.",
+    reviewers: {
+      text: "Reviewers on G2 mention ease of use most often for GoDaddy, and G2 calls the two nearly level for setup. That comparison covers their domain services only (December 2026).",
+      source: {
+        name: "G2: GoDaddy Domains vs Namecheap Domains",
+        url: "https://www.g2.com/compare/godaddy-godaddy-domains-vs-namecheap-domains",
+      },
+    },
+  },
+  "bluehost-vs-hostinger": {
+    profileFor: { hostinger: "hostinger-hosting" },
+    summary:
+      "Both start with an Add website button and offer to make a first version with AI. Hostinger keeps everything in its own dashboard, with a second menu for each site. Bluehost shows how your site scores first and sends you to cPanel for some jobs. If you like to call for help, only Bluehost offers that, from its Business plan.",
+    reviewers: {
+      text: "G2 says its reviewers praise Hostinger for ease of use and setup, and that beginners find Bluehost harder to learn (October 2026).",
+      source: { name: "G2: Bluehost vs Hostinger", url: "https://www.g2.com/compare/bluehost-vs-hostinger" },
+    },
+  },
+  "godaddy-vs-hostinger": {
+    profileFor: { hostinger: "hostinger-hosting" },
+    summary:
+      "Hostinger puts domains, websites and email in one menu and has its own panel for each site. GoDaddy keeps domains and hosting on separate pages and opens cPanel, which many people know from other hosts. GoDaddy's phone app handles domains, and you can call for help. With Hostinger you chat.",
+  },
+  "hostinger-vs-namecheap": {
+    profileFor: { hostinger: "hostinger-hosting" },
+    summary:
+      "For a domain, Namecheap is the plainer of the two: a list with a Manage button. For a website, Hostinger asks less of you, because it adds WordPress for you while you set up the site. With Namecheap you point the domain, open cPanel and install WordPress from there.",
+    reviewers: {
+      text: "G2 calls the two nearly level for setup, and says reviewers rate Hostinger slightly higher overall (October 2026).",
+      source: { name: "G2: Hostinger vs Namecheap Hosting", url: "https://www.g2.com/compare/hostinger-vs-namecheap-hosting" },
+    },
+  },
+  "hostinger-vs-siteground": {
+    profileFor: { hostinger: "hostinger-hosting" },
+    summary:
+      "Both have a panel of their own instead of cPanel, a guided start and a separate menu for each website. SiteGround lets you pin the tools you use most and has phone support. Hostinger's main menu holds more, because it also lists its other products, and an AI assistant answers your questions first.",
+    reviewers: {
+      text: "Reviewers on G2 rate Hostinger higher than SiteGround for setup and administration (December 2026).",
+      source: { name: "G2: Hostinger vs SiteGround", url: "https://www.g2.com/compare/hostinger-vs-siteground" },
+    },
+  },
+  "cloudflare-vs-hostinger": {
+    profileFor: { hostinger: "hostinger-hosting" },
+    summary:
+      "For the domain alone, Cloudflare asks little of you: search, pay, and look at one page when you want to change something. Hostinger's dashboard has more in it because it also holds your website and email, and it walks you through adding a WordPress site. If you use both, you have two accounts to look after.",
+  },
+  "cloudways-vs-hostinger": {
+    profileFor: { hostinger: "hostinger-hosting" },
+    summary:
+      "Hostinger asks less of you at the start: pick a domain, add WordPress and go. Cloudways first has you choose a cloud company, a server size and a location, and shows servers and sites as separate things, which makes more sense once you run several. On a phone, Cloudways runs in the browser; Hostinger also has an app for customers in the United States.",
+    reviewers: {
+      text: "Reviewers on G2 rate Cloudways slightly higher than Hostinger for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Cloudways vs Hostinger", url: "https://www.g2.com/compare/cloudways-vs-hostinger" },
+    },
+  },
+  "digitalocean-vs-hostinger": {
+    profileFor: { hostinger: "hostinger-vps" },
+    summary:
+      "Creating a server takes one form at both, and both have a console in the browser. Hostinger puts more buttons around the server, such as a Docker manager and backups, and adds an AI helper that runs commands for you. At both, you need to be at ease with typed commands sooner or later.",
+    reviewers: {
+      text: "Reviewers on G2 rate DigitalOcean higher than Hostinger for ease of use, setup and administration. That covers all of Hostinger's products, not only its VPS (November 2026).",
+      source: { name: "G2: DigitalOcean vs Hostinger", url: "https://www.g2.com/compare/digitalocean-vs-hostinger" },
+    },
+  },
+  "hetzner-vs-hostinger": {
+    profileFor: { hostinger: "hostinger-vps" },
+    summary:
+      "Hostinger is the gentler start for a first server: backups are on from day one, common jobs have a button, and an AI helper takes requests in plain words. Hetzner's order form has more technical terms, and after that it expects you to log in and do the work yourself.",
+  },
+  "hostinger-vs-n8n-cloud": {
+    profileFor: { hostinger: "hostinger-vps" },
+    summary:
+      "You build workflows in the same n8n with both, so the difference is the server around it. With n8n Cloud there is none to look after, and you pick the version in a settings page. With Hostinger, n8n comes installed, but you start each update yourself and watch over the server.",
+  },
+  "aura-vs-lifelock": {
+    summary:
+      "Aura gives you more to set up, because alerts, a VPN, antivirus and passwords come together and work in different places. LifeLock's Core, Advanced and Total plans keep to identity protection: you fill in one page of details and then wait for alerts. With both, you prove who you are before the credit features start.",
+  },
+  "aura-vs-incogni": {
+    summary:
+      "Incogni is quicker to grasp: you sign one form, and a dashboard counts the removal requests. Aura asks for more at the start, such as linking bank and card accounts, because removing your data is only one of its jobs. Choose by how much you want to look after in one place.",
+  },
+  "deleteme-vs-incogni": {
+    summary:
+      "Both ask for your details at the start and then work on their own. Incogni shows running counts whenever you look, on the web or in a phone app. DeleteMe works in the rhythm of a report every three months, which goes site by site, and we found no phone app for it.",
+  },
+  "1password-vs-bitwarden": {
+    databaseProducts: ["1password", "bitwarden"],
+    summary:
+      "Both work the same way from day to day: a browser extension offers the right login, and you click it. 1Password asks you to look after one more thing, the Secret Key you need on each new device. Bitwarden lets you learn it for free with no end date, while 1Password gives you 14 days.",
+    reviewers: {
+      text: "Reviewers on G2 rate Bitwarden higher than 1Password for setup and nearly level for ease of use, with 1Password slightly ahead for administration (December 2026).",
+      source: { name: "G2: 1Password vs Bitwarden", url: "https://www.g2.com/compare/1password-vs-bitwarden" },
+    },
+  },
+  "bitwarden-vs-keepass": {
+    databaseProducts: ["bitwarden", "keepass"],
+    summary:
+      "Bitwarden is the easier one if you use more than one device: you log in, and your passwords are there. With KeePass there is no account to make, but you save, copy and back up the password file yourself. On a phone, Bitwarden has its own app, and KeePass relies on apps by other people.",
+    reviewers: {
+      text: "Reviewers on G2 rate Bitwarden higher than KeePass for ease of use, setup and administration (December 2026).",
+      source: { name: "G2: Bitwarden vs KeePass", url: "https://www.g2.com/compare/bitwarden-vs-keepass" },
+    },
+  },
+  "1password-vs-lastpass": {
+    summary:
+      "LastPass has less to keep safe: one master password opens your vault. 1Password also asks for its Secret Key on each new device, so you have to store that key well. LastPass lets you stay on a free plan, but only on computers or only on phones. 1Password has no free plan. You can try a paid plan first with both: 30 days with LastPass and 14 days with 1Password.",
+    reviewers: {
+      text: "Reviewers on G2 rate 1Password higher than LastPass for ease of use and administration, and slightly higher for setup (November 2026).",
+      source: { name: "G2: 1Password vs LastPass", url: "https://www.g2.com/compare/1password-vs-lastpass" },
+    },
+  },
+  "nordvpn-vs-surfshark": {
+    summary:
+      "Both connect with one button and keep their extra security tools in a menu at the side. NordVPN puts a search box and a map in front of you, while Surfshark lists the places under its button. Surfshark has no device limit to keep track of. NordVPN publishes an accessibility statement, and we found none from Surfshark.",
+  },
+  "expressvpn-vs-surfshark": {
+    summary:
+      "ExpressVPN shows less at once: a power button and the chosen location. Surfshark puts its whole list of places on the same screen, next to more security tools. On Windows, ExpressVPN's kill switch is already on, while Surfshark's guide has you switch it on. Surfshark spares you counting devices.",
+  },
+  "protonvpn-vs-surfshark": {
+    summary:
+      "Proton VPN is the easier one to try, because its free plan needs no credit card, but it picks the country for you. Surfshark asks for payment details before its 7-day trial, and lists its places under the connect button for you to choose from. Proton VPN shows a map and connection details, while Surfshark keeps to a button and a list.",
+  },
 };

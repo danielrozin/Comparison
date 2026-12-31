@@ -23,6 +23,10 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["playstation 6 (ps6)", null],
   // Daily build 29 Dec 2026: letter tiles. "Microsoft To Do" and "Todoist" would
   // bring app screenshots; GEICO and USAA head-office photos; Petco and PetSmart storefronts.
+  // Security group 31 Dec 2026: "1Password" and "Kaspersky Internet Security" bring app screenshots.
+  ["1password", null],
+  ["kaspersky", null],
+  ["kaspersky internet security", null],
   ["microsoft to do", null],
   ["todoist", null],
   ["geico", null],
@@ -31,6 +35,8 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["petsmart", null],
 
   // Another subject has the title
+  ["aura", null], // a list of meanings; ours is the identity protection service
+  ["norton", null], // a list of meanings; ours is the security software
   ["amplitude", null], // the height of a wave; ours is the analytics company
   ["clover", null], // the plant; ours is the till
   ["drip", null], // a list of meanings; ours is the email tool

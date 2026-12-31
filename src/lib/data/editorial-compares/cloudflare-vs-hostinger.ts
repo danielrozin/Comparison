@@ -13,15 +13,16 @@ const VERISIGN = "https://investor.verisign.com/news-releases/news-release-detai
 export const CLOUDFLARE_VS_HOSTINGER = buildHostingerPage({
   slug: "cloudflare-vs-hostinger",
   title: "Cloudflare vs Hostinger",
+  updatedAt: "2026-12-31T00:00:00Z",
   shortAnswer:
     "Pick Cloudflare to keep a .com for years: it sells domains at the registry's price, $10.97 a year for .com since November 2026, against $19.99 to renew at Hostinger. Pick Hostinger if you need the website too, because it sells hosting, email and a site builder with the domain. The catch at Cloudflare is that your domain must use Cloudflare's nameservers. Prices as of December 2026.",
   verdict:
-    "Cloudflare is the cheaper home for a domain and Hostinger is the simpler home for a whole website. You can use both: register at Cloudflare and point the DNS records at Hostinger.\n\nPrices as of December 2026, before tax and the $0.20 yearly ICANN fee.",
+    "Cloudflare is the cheaper home for a domain and Hostinger is the simpler home for a whole website. You can use both: register at Cloudflare and point the DNS records at Hostinger.\n\nPrices as of December 2026, before tax and the $0.20 yearly ICANN fee. Hostinger's hosting price is a sale price for the first term.",
   a: {
     id: "cloudflare",
     name: "Cloudflare",
     shortDesc: "Network and security company whose registrar sells domains at cost; .com $10.97 a year plus the ICANN fee.",
-    pros: ["Registry price with no markup", "Same price every year", "Privacy, DNSSEC and DNS included"],
+    pros: ["Registry price with no markup", "No price jump after the first year", "Privacy, DNSSEC and DNS included"],
     cons: ["You must use Cloudflare's nameservers", "Registration fees aren't refundable", "No shared web hosting or mailboxes"],
     bestFor: "Keeping domains for the lowest yearly cost",
   },
@@ -37,11 +38,11 @@ export const CLOUDFLARE_VS_HOSTINGER = buildHostingerPage({
     ["renew", ".com per year after the first term", "Domains", "$10.97", "$19.99"],
     ["first", ".com first year", "Domains", "$10.97", "$0.01 on a 3-year term"],
     ["ns", "Nameservers", "Domains", "Cloudflare's only", "Your choice"],
-    ["hosting", "Website hosting", "Features", "Developer platform, no shared hosting plans", "From $2.99 a month on 48 months"],
+    ["hosting", "Website hosting", "Features", "Developer platform, no shared hosting plans", "From $1.99 a month on 48 months, then $10.99"],
     ["three", ".com for three years", "Domains", "$32.91", "$39.99"],
     ["five", ".com for five years", "Domains", "$54.85", "$79.97"],
     ["privacy", "WHOIS privacy", "Domains", "Included", "Included"],
-    ["dnssec", "DNSSEC", "Domains", "One click, free", "Not compared here"],
+    ["dnssec", "DNSSEC", "Domains", "One click, free", "Supported"],
   ],
   takeaways: [
     "Cloudflare charges the registry's price with no markup. For .com that is $10.97 a year since 1 November 2026.",
@@ -68,7 +69,13 @@ Every domain registered at Cloudflare uses Cloudflare's nameservers. For most ow
 
 ## When you also need a website
 
-Cloudflare has tools for developers, but no shared hosting plan with mailboxes and a control panel. Hostinger sells hosting from $2.99 a month on 48 months, with a domain for the first year, mailboxes for the first year and its AI Builder. If you take the free domain, compare its $19.99 renewal with moving it to Cloudflare later.`,
+Cloudflare has tools for developers, but no shared hosting plan with mailboxes and a control panel. Hostinger sells hosting from $1.99 a month on 48 months ($95.52 up front, then $10.99 a month), with a domain for the first year, mailboxes for the first year and its AI Builder. If you take the free domain, compare its $19.99 renewal with moving it to Cloudflare later.
+
+## Past security incidents
+
+In November 2023 someone used logins left over from an earlier breach at Okta, a supplier, to get into Cloudflare's internal wiki, bug tracker and source code. Cloudflare says no customer data or systems were affected. In August 2025 attackers copied the text of customer support cases from Cloudflare's Salesforce account through Salesloft, a connected tool. Cloudflare says its own services were not compromised, and it replaced 104 Cloudflare API tokens found in those cases.
+
+In August 2019 someone got into a Hostinger server and, through it, a client database covering about 14 million users, with usernames, first names, email and IP addresses, and hashed passwords. Hostinger reset all client passwords and says that it stores no card data and that customers' websites were untouched. In 2026 attackers used flaws nobody knew about in LiteSpeed, its web server software, to take over two of its shared web hosting servers, one in Brazil in September and one in Phoenix in November. Hostinger says the attacker in Phoenix ran code or read credentials on about 400 accounts. It says it restored the affected websites from backups and installed LiteSpeed's fixes on all its shared hosting servers.`,
   picks: [
     "**Pick Cloudflare if** you own several domains or plan to keep one for years.",
     "**Pick Hostinger if** you want the domain, hosting and email in one place.",
@@ -95,7 +102,7 @@ Cloudflare has tools for developers, but no shared hosting plan with mailboxes a
     {
       question: "Does Cloudflare offer web hosting?",
       answer:
-        "Not shared hosting with mailboxes and a control panel. It has a platform for developers to deploy sites and apps. Hostinger sells shared hosting from $2.99 a month on a 48-month plan.",
+        "Not shared hosting with mailboxes and a control panel. It has a platform for developers to deploy sites and apps. Hostinger sells shared hosting from $1.99 a month on a 48-month plan, then $10.99 a month.",
     },
     {
       question: "Is WHOIS privacy free at both?",
@@ -111,7 +118,12 @@ Cloudflare has tools for developers, but no shared hosting plan with mailboxes a
     { name: "Cloudflare: Registrar FAQ", url: CF_FAQ, description: "Cloudflare nameservers required; fees are non-refundable; transfer rules." },
     { name: "Verisign: First quarter 2026 results", url: VERISIGN, description: ".com wholesale fee rises from $10.26 to $10.97 on 1 November 2026." },
     { name: "Hostinger: .com domains", url: HOSTINGER_URLS.com, description: "$0.01 first year on a 3-year term ($39.99), renewal $19.99 a year." },
-    { name: "Hostinger: Web hosting", url: HOSTINGER_URLS.hosting, description: "Premium from $2.99 a month on 48 months, with a domain for the first year." },
+    { name: "Hostinger: Web hosting", url: HOSTINGER_URLS.hosting, description: "Premium from $1.99 a month on 48 months, with a domain for the first year." },
+    { name: "Cloudflare: Thanksgiving 2023 security incident", url: "https://blog.cloudflare.com/thanksgiving-2023-security-incident", description: "What was reached in November 2023 and what Cloudflare did." },
+    { name: "Cloudflare: Salesloft Drift breach", url: "https://blog.cloudflare.com/response-to-salesloft-drift-incident/", description: "Support case text copied in August 2025." },
+    { name: "Hostinger: 2019 security incident", url: "https://www.hostinger.com/blog/security-incident-what-you-need-to-know/", description: "What was accessed in August 2019 and what Hostinger did." },
+    { name: "Hostinger: Phoenix server incident", url: "https://www.hostinger.com/blog/phoenix-server-incident-2026/", description: "What the attacker did in November 2026, how many accounts were affected and what Hostinger did." },
+    { name: "Hostinger: LiteSpeed attack in Brazil", url: "https://www.hostinger.com/blog/litespeed-zero-day-2026/", description: "The attack on one shared hosting server in September 2026." },
   ],
   keyFact: "A .com costs $10.97 a year at Cloudflare and renews at $19.99 at Hostinger.",
   winnerReason: "Cloudflare for the lowest yearly price; Hostinger for a domain, hosting and email together.",

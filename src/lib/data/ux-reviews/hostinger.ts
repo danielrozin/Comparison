@@ -38,7 +38,7 @@ export const HOSTINGER_UX: UxProfile = {
       sources: ["manual", "agentic", "pricing"],
     },
     phone: {
-      text: "The builder opens in the browser on iPhone and Android, where you can edit text, pictures and pages, and publish. Hostinger says precise layout work is harder there. Its own app is on Android, and on iPhone only in the US.",
+      text: "The builder opens in the browser on iPhone and Android, where you can edit text, pictures and pages, and publish. Hostinger says precise layout work is harder there. Its own app, for Android and iPhone, is for customers in the United States.",
       sources: ["phone"],
     },
     accessibility: {

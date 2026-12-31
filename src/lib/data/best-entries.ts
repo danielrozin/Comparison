@@ -457,9 +457,9 @@ Discover's cash-back match in the first year turns the Discover it Miles into th
 
 *Card terms, benefits, and APRs verified against issuer websites on **2026-07-10**. Welcome bonus values calculated using NerdWallet's July 2026 point valuations. Card terms change frequently — confirm details with the issuer before applying. Sources: NerdWallet, CNBC Select, CNN Underscored, Experian, Bankrate (2026). Have a correction? [Email ${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).*`;
 
-const VPN_STREAMING_BODY = `*Analysis. Drafted with AI from each company's own pricing, server and streaming pages, read December 18-21, 2026. Updated December 21, 2026.*
+const VPN_STREAMING_BODY = `*Analysis. Drafted with AI from each company's own pricing, server and streaming pages, read December 18-31, 2026. Updated December 31, 2026.*
 
-For streaming at home, Surfshark is the best value: $2.09 a month on the 2-year plan, unlimited devices for every TV, phone and laptop, and a 7-day free trial. NordVPN has the biggest network of the four (6,823 servers in 150 countries) for $2.99 a month. ExpressVPN is the pick for a VPN on your router, and Proton VPN lists which countries each streaming service works from.
+For streaming at home, Surfshark is the best value: $2.09 a month on the 2-year plan, unlimited devices for every TV, phone and laptop, and a 7-day free trial. NordVPN covers the most countries of the four (150, with more than 6,700 servers) for $2.99 a month. ExpressVPN suits devices that can't run a VPN app, and Proton VPN lists which countries each streaming service works from.
 
 **Disclosure:** we earn a commission if you buy NordVPN or Surfshark through our links. ExpressVPN and Proton VPN pay us nothing. The order below follows price, device limits and streaming-device support, not commission.
 
@@ -468,8 +468,8 @@ For streaming at home, Surfshark is the best value: $2.09 a month on the 2-year 
 | # | VPN | Best for | 2-year plan, per month | Devices at once | Free option |
 |---|-----|----------|------------------------|-----------------|-------------|
 | 1 | **Surfshark** | Value and big households | $2.09 ($56.43 for 27 months) | Unlimited | 7-day trial |
-| 2 | **NordVPN** | Largest network | $2.99 ($80.73 for 27 months) | 10 | None |
-| 3 | **ExpressVPN** | Router and devices without VPN apps | $2.99 ($83.72 for 28 months) | 10 on Basic | None |
+| 2 | **NordVPN** | Most countries | $2.99 ($80.73 for 27 months) | 10 | 7-day trial on Prime plans, some countries |
+| 3 | **ExpressVPN** | Devices without VPN apps | $2.99 ($83.72 for 28 months) | 10 on Basic | 3-day trial in the phone apps |
 | 4 | **Proton VPN** | Clear country list per service | $3.49 ($83.76 for 24 months) | 10 | Free plan, no streaming |
 
 *Table: each company's 2-year prices in December 2026. Tax may apply. All four offer a 30-day money-back guarantee on paid plans.*
@@ -490,17 +490,17 @@ Surfshark lists Netflix, Prime Video, Disney+, BBC iPlayer, HBO Max, Hulu and Cr
 
 ### 2. NordVPN {#nordvpn}
 
-**Best for:** the widest choice of servers. **Price:** $2.99 a month on the 2-year Basic plan, $80.73 for the first 27 months, then $139.08 a year. **Devices:** 10.
+**Best for:** the widest choice of countries. **Price:** $2.99 a month on the 2-year Basic plan, $80.73 for the first 27 months, then $139.08 a year. **Devices:** 10.
 
-NordVPN lists 6,823 servers covering 150 countries, the largest network here, and adds SmartPlay for streaming while you travel. It has apps for Fire TV, Apple TV and Google TV. It covers 10 devices, which suits most homes but not a big family with many TVs.
+NordVPN lists more than 6,700 servers in 150 countries, the most countries here, and adds SmartPlay for streaming while you travel. It has apps for Fire TV, Apple TV and Google TV. It covers 10 devices, which suits most homes but not a big family with many TVs.
 
 *Compare: [NordVPN vs Surfshark](/compare/nordvpn-vs-surfshark) · [Mullvad vs NordVPN](/compare/mullvad-vs-nordvpn)*
 
 ### 3. ExpressVPN {#expressvpn}
 
-**Best for:** covering a TV or console through your router. **Price:** $2.99 a month on Basic for 2 years plus 4 months, $83.72 for the first 28 months, then $99.95 a year. **Devices:** 10 on Basic, 12 on Advanced, 14 on Express Pro.
+**Best for:** a TV or console that can't run a VPN app. **Price:** $2.99 a month on Basic for 2 years plus 4 months, $83.72 for the first 28 months, then $99.95 a year. **Devices:** 10 on Basic, 12 on Advanced, 14 on Express Pro.
 
-ExpressVPN lists Netflix, Disney+, Hulu, Prime Video, BBC iPlayer, Apple TV+ and HBO among the services it supports. Its router app runs on compatible Asus, Linksys and Netgear routers, so every device at home is covered. For a device that can't run a VPN app, MediaStreamer helps with streaming, but ExpressVPN says it is not a VPN and gives no VPN privacy. It lists 227 locations in 126 countries.
+ExpressVPN lists Netflix, Disney+, Hulu, Prime Video, BBC iPlayer, Apple TV+ and HBO among the services it supports. Its app for some Asus, Linksys and Netgear routers no longer gets regular security updates. ExpressVPN now points to Fortify, a GL.iNet router with it built in. For a device that can't run a VPN app, MediaStreamer helps with streaming, but ExpressVPN says it is not a VPN and gives no VPN privacy. It lists 246 locations in 145 countries.
 
 *Compare: [Surfshark vs ExpressVPN](/compare/expressvpn-vs-surfshark)*
 
@@ -508,7 +508,7 @@ ExpressVPN lists Netflix, Disney+, Hulu, Prime Video, BBC iPlayer, Apple TV+ and
 
 **Best for:** knowing which countries a service works from. **Price:** VPN Plus at $3.49 a month on 2 years, $83.76 for the first 24 months. **Devices:** 10.
 
-Proton VPN lists, for each service, the countries it works from: Netflix in about two dozen countries, Hulu from the US only and BBC iPlayer from the UK only. It has the largest server count here at 22,311 in 149 countries. Its free plan covers 1 device but doesn't support streaming, so you need VPN Plus to watch video.
+Proton VPN lists, for each service, the countries it works from: Netflix in about two dozen countries, Hulu from the US only and BBC iPlayer from the UK only. It has the largest server count here: more than 20,000 for VPN Plus, in 149 countries. Its free plan covers 1 device but doesn't support streaming, so you need VPN Plus to watch video.
 
 *Compare: [Surfshark vs Proton VPN](/compare/protonvpn-vs-surfshark)*
 
@@ -521,7 +521,7 @@ All four name Netflix among the services they support. Proton VPN publishes the 
 - **More than 10 screens at home:** Surfshark, the only one here with unlimited devices.
 - **Lowest 2-year price:** Surfshark at $2.09 a month.
 - **Widest choice of countries:** NordVPN, with 150 countries.
-- **A TV or console that can't run a VPN app:** ExpressVPN's router app or MediaStreamer.
+- **A TV or console that can't run a VPN app:** ExpressVPN's MediaStreamer, or a router with a VPN built in.
 - **You want to know in advance which countries work:** Proton VPN's per-service list.
 
 For every VPN we compare, see the [VPN comparison hub](/hub/vpn) and [the best VPN services](/best/vpn-services-2026).`;
@@ -654,7 +654,7 @@ ExpressVPN is the best all-around option for most users: fastest speeds, best st
 
 **Is NordVPN or ExpressVPN better?**
 
-In December 2026 both start at $2.99/mo on their 2-year Basic plans, with 10 devices each. NordVPN lists 6,823 servers in 150 countries and renews at $139.08/yr; ExpressVPN lists 227 locations in 126 countries, renews at $99.95/yr, and has a router app for compatible Asus, Linksys and Netgear routers. Choose NordVPN for the larger network; choose ExpressVPN for router setups.
+In December 2026 both start at $2.99/mo on their 2-year Basic plans, with 10 devices each. NordVPN lists more than 6,700 servers in 150 countries and renews at $139.08/yr. ExpressVPN lists 246 locations in 145 countries and renews at $99.95/yr. Choose NordVPN for a few more countries; choose ExpressVPN for the lower renewal price.
 
 **Are free VPNs safe?**
 
@@ -682,52 +682,52 @@ Passkeys — the FIDO2 standard that replaces passwords with on-device biometric
 
 | # | Manager | Best for | Price | Free tier | Passkey sync |
 |---|---------|----------|-------|-----------|--------------|
-| 1 | **1Password** | Families, teams, best UX | $2.99/mo individual, $4.99/mo families | 14-day trial | Yes |
-| 2 | **Bitwarden** | Best value + open-source trust | Free or $1/mo premium | Yes (unlimited) | Yes (premium) |
-| 3 | **Dashlane** | Best phishing protection + dark web | $4.99/mo | Limited | Yes |
+| 1 | **1Password** | A Secret Key and Travel mode | $47.88/yr individual, $71.88/yr families (5 people) | No, 14-day trial | Yes |
+| 2 | **Bitwarden** | A free plan and open code | Free, or $19.80/yr premium | Yes, unlimited passwords and devices | Yes, free plan too |
+| 3 | **Dashlane** | A VPN and dark web alerts in one plan | $64.99/yr in the US App Store | No, 14-day trial | Yes |
 | 4 | **Keeper** | Best for compliance/enterprise | $4.87/mo | Limited | Yes |
-| 5 | **NordPass** | Simplest UX, best for beginners | $1.49/mo | Yes (1 device) | Yes |
-| 6 | **LastPass** | Only if already locked in | $3/mo | Yes (1 device type) | Partial |
+| 5 | **NordPass** | A free plan with desktop apps | $23.88 for the first year, then $35.88 | Yes, logged in on 1 device at a time | Yes |
+| 6 | **LastPass** | People who already use it | $36/yr | Yes, 1 device type | Yes |
 
 ## How we evaluated them {#methodology}
 
-We scored each password manager on: **security architecture** (encryption standard, zero-knowledge model, third-party audit history), **UX and autofill reliability** (how seamlessly it fills on mobile and desktop browsers), **passkey support** (storage, sync across devices, cross-platform portability), **family and sharing features** (vault sharing, emergency access, family plans), and **value** (free tier usefulness, cost versus features, breach history). We disqualified any product with an unresolved confirmed breach of vault data.
+We compared each maker's own pages on security, passkeys, sharing, plans and price. We haven't tested the apps ourselves. Security incidents are listed under each product, and the order is our own view.
 
 ## The 6 best password managers, ranked {#the-list}
 
 ### 1. 1Password {#1password}
 
-**Best for:** Individuals and families who want the most polished password manager experience available. **Price:** $2.99/mo individual, $4.99/mo families (up to 5 members). **Free tier:** 14-day trial only.
+**Best for:** People who want a Secret Key on top of their password, and Travel Mode. **Price:** $3.99 a month for one person and $5.99 a month for families (5 people), both billed yearly. **Free tier:** none, only a 14-day trial.
 
-**Why it wins:** 1Password has consistently led the category on UX. The browser extensions autofill reliably across edge-case websites that trip up competitors. The Watchtower feature flags reused passwords, weak passwords, and compromised credentials in real time. The Travel Mode feature — which lets you temporarily hide selected vaults when crossing borders — is a genuinely unique security feature no competitor offers. The families plan at $4.99/mo for five members is exceptional value compared to buying five individual plans elsewhere. Passkey sync works across iOS, Android, macOS, and Windows and was among the first to launch passkey import from browsers.
+**Why it wins:** The Watchtower feature flags reused passwords, weak passwords, and compromised credentials in real time. The Travel Mode feature — which lets you temporarily hide selected vaults when crossing borders — is rare among password managers. The families plan costs $71.88 a year for five people. In November 2026, 1Password said an attacker who got into an employee's GitHub account ran code on its live service, and copied source code and account records of some customers, such as names and email addresses. It says vault contents were not accessed. Passkey sync works across iOS, Android, macOS, and Windows.
 
-**Pros:** Best-in-class autofill UX; Travel Mode for border crossings; excellent family plan value; passkey sync; emergency access; Secret Key architecture (encryption key stored only on your device, never on 1Password servers). **Cons:** No meaningful free tier; most expensive single-user plan in the guide; macOS app requires subscription even for local vaults.
+**Pros:** Travel Mode for border crossings; Watchtower warnings; passkey sync; a Secret Key that a new device needs as well as your password. **Cons:** No free plan; no emergency contact who can ask for access; costs more than twice as much as Bitwarden Premium; account records of some customers were copied in November 2026.
 
-**Pricing:** $2.99/mo individual (annual), $4.99/mo families (annual), $7.99/mo Teams Starter (up to 10 users).
+**Pricing:** $47.88 a year for one person, $71.88 a year for families of 5. New customers who pay yearly on 1Password's website pay $2.99 and $4.49 a month for the first 12 months.
 
 *Compare: [1Password vs Bitwarden](/compare/1password-vs-bitwarden) · [1Password vs Dashlane](/compare/1password-vs-dashlane)*
 
 ### 2. Bitwarden {#bitwarden}
 
-**Best for:** Security-conscious users who want an audited, open-source password manager at zero or minimal cost. **Price:** Free (unlimited), $1/mo premium. **Free tier:** Unlimited passwords, unlimited devices — no paywall on core features.
+**Best for:** Security-conscious users who want an audited, open-source password manager at zero or minimal cost. **Price:** Free, or $19.80 a year for Premium. **Free tier:** Unlimited passwords, unlimited devices — no paywall on core features.
 
-**Why it wins:** Bitwarden is the most transparent password manager available — all client and server code is open source, audited annually by independent security firms (most recently Cure53 in 2023), and the self-hosting option means you can run your own vault server if you don't trust Bitwarden's cloud. The free tier is genuinely unlimited: no device cap, no password cap. The $1/mo premium adds TOTP code generation, 1 GB encrypted file storage, advanced 2FA options (hardware key support), and emergency access. For a security-savvy user who wants maximum verifiability at minimum cost, there is no better option.
+**Why it wins:** Bitwarden is the most transparent password manager available — all client and server code is open source, with several outside tests listed for 2025, by Cure53 and ETH Zurich among others, and the self-hosting option means you can run your own vault server if you don't trust Bitwarden's cloud. The free tier is genuinely unlimited: no device cap, no password cap. Premium costs $19.80 a year and adds a built-in authenticator for login codes, 5 GB for files, emergency access and reports on weak, reused and exposed passwords. In April 2026, a harmful copy of Bitwarden's command-line tool, version 2026.4.0, was handed out through npm for about an hour and a half. Bitwarden says it found no evidence that vault data was accessed.
 
-**Pros:** Open source (auditable); unlimited free tier across all devices; $1/mo premium is cheapest paid plan in this guide; self-hosting option; SOC2 certified; strong passkey support on premium. **Cons:** UI is functional but less polished than 1Password or Dashlane; autofill can fail on unusual form implementations; family plan ($3.33/mo) less feature-rich than 1Password families at similar price; passkey sync requires premium.
+**Pros:** Open source (auditable); unlimited free tier across all devices; Premium costs $19.80 a year; self-hosting option; SOC 2 Type 2 and ISO 27001; passkeys on every plan. **Cons:** Most vault reports need Premium; without internet you can read your vault but not change it.
 
-**Pricing:** Free (unlimited), $1/mo premium (annual), $3.33/mo families (6 members, annual).
+**Pricing:** Free, $19.80 a year for Premium, $47.88 a year for Families (up to 6 people), before tax.
 
 *Compare: [Bitwarden vs 1Password](/compare/1password-vs-bitwarden) · [Bitwarden vs NordPass](/compare/bitwarden-vs-nordpass)*
 
 ### 3. Dashlane {#dashlane}
 
-**Best for:** Users who want real-time phishing protection and dark web monitoring built into their password manager. **Price:** $4.99/mo (annual). **Free tier:** Limited (50 passwords, 1 device).
+**Best for:** Users who want real-time phishing protection and dark web monitoring built into their password manager. **Price:** $64.99 a year in the US App Store, billed yearly only. **Free tier:** none since September 16, 2025; there is a 14-day trial without the VPN.
 
-**Why it wins:** Dashlane's differentiation in 2026 is its security layer beyond vault storage. Phishing alerts flag suspicious login page redirects in real time before you enter credentials. Dark web monitoring scans breach databases for your email addresses and alerts you with the specific breach, credential type, and recommended action. The Password Health score gives a single number for your overall credential hygiene, updated dynamically. For users who want a security co-pilot beyond just storing passwords, Dashlane delivers more context than any other option in this guide.
+**Why it wins:** Dashlane's differentiation in 2026 is its security layer beyond vault storage. Phishing alerts flag suspicious login page redirects in real time before you enter credentials. Dark web monitoring scans breach databases for your email addresses and alerts you with the specific breach, credential type, and recommended action. The Password Health score gives a single number for your overall credential hygiene, updated dynamically. In a brute force attack that began on May 31, 2026, the encrypted vaults of fewer than 20 Dashlane personal users were copied. Dashlane says a vault can't be opened without the Master Password, and that it found no evidence that its own systems were affected.
 
-**Pros:** Best real-time phishing protection; dark web monitoring included; clean UX; VPN included on Advanced plan; excellent mobile autofill. **Cons:** Most expensive standard plan here; free tier severely limited (50 passwords, 1 device); VPN included is Hotspot Shield-powered (not a premium VPN); no self-hosting option.
+**Pros:** Phishing alerts; dark web monitoring included; the Hotspot Shield VPN is included with Premium; Friends & Family covers 10 people. **Cons:** No free plan and no monthly billing; costs more than 1Password; encrypted vaults of fewer than 20 personal users were copied in 2026; no Windows app; no emergency contact.
 
-**Pricing:** Free (50 passwords, 1 device), $4.99/mo Premium (annual), $7.49/mo Friends & Family.
+**Pricing:** $64.99 a year for Premium and $97.90 a year for Friends & Family (up to 10 people), in the US App Store.
 
 *Compare: [Dashlane vs 1Password](/compare/1password-vs-dashlane)*
 
@@ -735,9 +735,9 @@ We scored each password manager on: **security architecture** (encryption standa
 
 **Best for:** Users in regulated industries who need a password manager with SOC2 Type 2, FedRAMP, and HIPAA compliance documentation. **Price:** $4.87/mo individual (annual). **Free tier:** Extremely limited.
 
-**Why it wins:** Keeper's business is selling to enterprises that need compliance documentation — SOC2 Type 2, ISO 27001, FedRAMP Authorized, HIPAA Business Associate Agreement. The individual tier inherits the same underlying architecture. BreachWatch (dark web monitoring) is Keeper's consumer differentiator. The Vault-outside-the-Vault zero-knowledge model means even Keeper's own infrastructure cannot access your encrypted vault. For individual users who work in finance, healthcare, or legal and want their personal password manager to match their employer's compliance standards, Keeper is the clearest fit.
+**Why it wins:** Keeper's business is selling to enterprises that need compliance documentation — SOC2 Type 2, ISO 27001, FedRAMP Authorized, HIPAA Business Associate Agreement. The individual tier inherits the same underlying architecture. BreachWatch (dark web monitoring) is Keeper's consumer differentiator. Keeper says it can't read your vault. For individual users who work in finance, healthcare, or legal and want their personal password manager to match their employer's compliance standards, Keeper is the clearest fit.
 
-**Pros:** Best compliance coverage (FedRAMP, HIPAA, SOC2 Type 2); zero-knowledge architecture; BreachWatch dark web monitoring; strong biometric support; secure file storage included. **Cons:** Most expensive family plan in the guide ($10.99/mo); free tier is almost non-functional for daily use; less polished browser extension autofill compared to 1Password; less intuitive UX for non-technical users.
+**Pros:** Best compliance coverage (FedRAMP, HIPAA, SOC2 Type 2); zero-knowledge architecture; BreachWatch dark web monitoring; strong biometric support; secure file storage included. **Cons:** Most expensive family plan in the guide ($10.99/mo); free tier is extremely limited.
 
 **Pricing:** $4.87/mo individual (annual), $10.99/mo families (annual).
 
@@ -745,13 +745,13 @@ We scored each password manager on: **security architecture** (encryption standa
 
 ### 5. NordPass {#nordpass}
 
-**Best for:** Users who want the simplest possible onboarding and day-to-day experience, especially coming from a NordVPN subscription bundle. **Price:** $1.49/mo (annual). **Free tier:** Unlimited passwords, 1 device at a time.
+**Best for:** People who want a free plan with desktop apps, or who already get it with a NordVPN plan. **Price:** $1.99 a month for 1 year ($23.88), then $35.88 a year. **Free tier:** Unlimited passwords, logged in on 1 device at a time.
 
-**Why it wins:** NordPass uses the XChaCha20 encryption algorithm — newer than the AES-256-GCM standard used by most competitors, and considered cryptographically equivalent with marginally better performance on devices without hardware AES acceleration. The UX is cleaner and more minimal than Bitwarden or 1Password. The NordPass + NordVPN bundle significantly lowers the effective cost for users who want both services. The data breach scanner is included free. For a first-time password manager user who finds 1Password complex or Bitwarden too spartan, NordPass offers the gentlest learning curve.
+**Why it wins:** NordPass uses the XChaCha20 encryption algorithm — newer than the AES-256-GCM standard used by most competitors, and considered cryptographically equivalent with marginally better performance on devices without hardware AES acceleration. The NordPass + NordVPN bundle significantly lowers the effective cost for users who want both services. The data breach scanner needs Premium or Family.
 
-**Pros:** Simplest UX in category; XChaCha20 encryption; breach scanner included; very affordable at $1.49/mo; NordVPN bundle pricing; Cure53 security audit. **Cons:** Free tier limited to 1 device at a time (annoying if you use phone + laptop); passkey support launched more recently than competitors; families plan less feature-rich than 1Password at similar price; Nord Security parent company also owns Surfshark (consolidation concern for some).
+**Pros:** Free plan with unlimited passwords; XChaCha20 encryption; breach scanner and Emergency Access on Premium and Family; included in NordVPN's Complete and Prime plans; tested by Cure53 in 2026 (the result isn't in its article). **Cons:** Free tier limited to 1 device at a time (annoying if you use phone + laptop); sharing and breach alerts need a paid plan; advertised prices are for the first term; the code isn't open source; Nord Security parent company also owns Surfshark (consolidation concern for some).
 
-**Pricing:** Free (1 device at a time), $1.49/mo Premium (annual), $2.79/mo Families (6 members, annual).
+**Pricing:** Free (1 device at a time). Premium $23.88 and Family (6 people) $44.28 for the first year, then $35.88 and $71.88 a year.
 
 *Compare: [NordPass vs Bitwarden](/compare/bitwarden-vs-nordpass)*
 
@@ -759,49 +759,49 @@ We scored each password manager on: **security architecture** (encryption standa
 
 **Best for:** Existing users who are locked in and have not yet migrated — and need to evaluate whether to stay. **Price:** $3/mo individual (annual). **Free tier:** Yes, but limited to one device type (mobile or desktop — not both).
 
-**Why we include it with caveats:** LastPass's 2022 breach was severe — attackers stole encrypted vaults, and the company's communications about what was taken were misleading. In 2023 it emerged that customer vault data, including URLs and metadata, was exposed. The encryption protecting vault contents depends on your master password strength — vaults with weak master passwords were cracked. LastPass has since implemented architecture improvements (PBKDF2 iterations increase, new hardware security key requirements), but the trust damage is real and ongoing. If you're already on LastPass and your master password is strong and unique, your vault contents are likely still secure. If you're choosing a new password manager, we recommend any other option on this list.
+**Why we include it with caveats:** LastPass's 2022 breach was severe — an attacker copied customers' vault backups. LastPass says passwords in them were encrypted, but website addresses were not. In December 2025 the UK's data protection office fined its UK company GBP 1.2 million, and said it had no evidence that the hackers decrypted customer passwords. In June 2026, LastPass said an attacker who had broken into its supplier Klue took customers' contact details and support case data from its customer system. It says vaults were not affected.
 
-**Pros:** Familiar to many users; reasonable price; wide platform support; emergency access. **Cons:** 2022 breach with misleading communications; free tier now limited to one device type; lingering trust deficit; slower to ship passkey sync than competitors.
+**Pros:** Familiar to many users; reasonable price; wide platform support; emergency access. **Cons:** The 2022 breach, in which vault backups were copied; contact details and support case data taken through a supplier in June 2026; free plan limited to one device type; no month-to-month billing.
 
-**Pricing:** Free (1 device type), $3/mo Premium (annual), $4/mo Families (6 members, annual).
+**Pricing:** Free (1 device type), $36 a year for Premium, $48 a year for Families (6 people).
 
 ## Decision guide: which password manager should you choose? {#decision-guide}
 
-**Best for most individuals:** **1Password** if budget isn't a concern — the UX is genuinely best-in-class. **Bitwarden** if you want an audited, open-source manager free or nearly free. Both are correct answers depending on what you value more: polish or transparency.
+**Best for most individuals:** **Bitwarden** if you want an open-source manager that is free or nearly free. **1Password** if you will use its Secret Key, Watchtower and Travel Mode.
 
-**Best for families:** **1Password Families** at $4.99/mo for five members. The per-member cost ($1/mo each) is unmatched, and the family sharing, emergency access, and vault organization are designed for multi-user households.
+**Best for families:** Of the plans we have current prices for, **Bitwarden Families** costs the least after the first year: $47.88 a year for up to 6 people. NordPass Family is $44.28 for the first year, then $71.88, for 6. LastPass Families is $48 for 6, 1Password Families $71.88 for 5, and Dashlane Friends & Family $97.90 for up to 10 in the US App Store.
 
 **Best free option:** **Bitwarden** — unlimited passwords, unlimited devices, open source, audited, and no meaningful restrictions on the free tier. ProtonPass (not in this guide) is a credible runner-up if you already use Proton services.
 
 **Best for enterprise or compliance requirements:** **Keeper** — the compliance documentation depth (FedRAMP, HIPAA, SOC2 Type 2) is unmatched by individual-focused products.
 
-**Best for beginners:** **NordPass** — the simplest onboarding, the cleanest UI, and the lowest learning curve of any option in this guide.
+**Best for beginners:** **Bitwarden** or **NordPass**. Both have a free plan with no end date, so you can learn without paying.
 
 ## Frequently asked questions {#faq}
 
 **What is the best password manager in 2026?**
 
-1Password is the best password manager for most people: best-in-class autofill, excellent family plan, and the Secret Key architecture adds a security layer no competitor matches. For users who want open-source auditability at low cost, Bitwarden is the correct answer.
+It depends on what you want to pay for. Bitwarden has a free plan with unlimited passwords and devices, and open code. 1Password costs $47.88 a year and adds a Secret Key and Travel mode. Dashlane adds a VPN and dark web alerts for $64.99 a year in the US App Store.
 
 **Is 1Password or Bitwarden better?**
 
-1Password has better UX, more reliable autofill on edge-case websites, and a more polished mobile experience. Bitwarden is open source, costs $0–$1/mo for full functionality, and is self-hostable. Choose 1Password if you'll pay for polish; choose Bitwarden if you want maximum transparency and zero cost.
+Bitwarden is open source, has a free plan, costs $19.80 a year for Premium and can run on your own server. 1Password has no free plan and costs $47.88 a year, with a Secret Key, Watchtower alerts and Travel mode. Choose Bitwarden for price and open code, and 1Password if you will use what it adds.
 
 **Is LastPass still safe after the 2022 breach?**
 
-If you have a strong, unique master password (16+ characters), your vault contents are likely still encrypted with sufficient protection. However, metadata (URLs of saved sites) was exposed, and LastPass's post-breach communications were misleading. For new users, we recommend any other option in this guide. For existing LastPass users, migrating to 1Password or Bitwarden is straightforward using LastPass's export tool.
+In 2022 an attacker copied LastPass vault backups. LastPass says passwords in them were encrypted, but website addresses were not. It told customers whose master password was weaker than its defaults to consider changing the passwords stored in their vault. In June 2026, LastPass said an attacker who had broken into its supplier Klue took customers' contact details and support case data from its customer system. It says vaults were not affected. For existing LastPass users, migrating to 1Password or Bitwarden is straightforward using LastPass's export tool.
 
 **What's the best free password manager?**
 
-Bitwarden — unlimited passwords, unlimited devices, no paywall on core features, open source, independently audited. The free tier of NordPass (limited to 1 device at a time) and the free tier of Dashlane (50 passwords) are meaningfully inferior.
+Bitwarden's free plan has no limit on passwords or devices. NordPass's free plan also stores unlimited passwords, but keeps you logged in on one device at a time. LastPass's works on one type of device, computers or mobile. 1Password and Dashlane have no free plan.
 
 **Should I use the built-in browser password manager?**
 
-Browser built-ins (Chrome, Safari, Firefox, Edge password managers) are fine for casual use and better than nothing. They lack: cross-browser sync, passkey portability, vault sharing, emergency access, breach monitoring, and encrypted file storage. If you use one browser on one device and don't need sharing or advanced features, a browser manager is acceptable. For anyone who uses multiple browsers, devices, or wants sharing and monitoring, a dedicated manager is worth the switch.
+Browser built-ins (Chrome, Safari, Firefox, Edge password managers) are fine for casual use and better than nothing. A separate manager suits you better if you use several browsers, or want an emergency contact or file storage.
 
 ---
 
-*Pricing verified against each vendor's published pricing page on **2026-07-11**. Security audit reports cited are publicly linked from each vendor's official security or compliance page. Sources: PCMag, Wirecutter/NYT, AV-TEST (2026 reviews), Cure53 audit reports. Have a correction? [Email ${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).*`;
+*1Password and Bitwarden prices were read on their own pricing pages on December 30 and 31, 2026, and LastPass prices on December 9, 2026. NordPass prices were read on its own pages on December 31, 2026. Dashlane prices come from the US App Store. Keeper prices date from July 2026. Have a correction? [Email ${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL}).*`;
 
 const EMAIL_MARKETING_TOOLS_BODY = `Email marketing ROI in 2026 is still one of the highest in digital marketing — estimates from Litmus and HubSpot consistently show $36–$42 returned per dollar spent — but the platform you use to achieve that ROI matters more than it used to. In the past 12 months, the deliverability gap between platforms widened: Google and Yahoo's 2024 sender policy changes (DKIM, SPF, DMARC requirements, 0.1% spam rate threshold) hit poorly configured senders hard, and the platforms best positioned to help — Klaviyo for e-commerce, ActiveCampaign for B2B automation — have pulled further ahead of the mid-tier tools.
 
@@ -1524,7 +1524,7 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
     authorName: "AversusB Editorial Team",
     authorUrl: "/about",
     publishedAt: "2026-07-07",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-31",
     category: "technology",
     bodyMarkdown: VPN_STREAMING_BODY,
     listItems: [
@@ -1536,7 +1536,7 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
     faqs: [
       {
         q: "What is the best VPN for streaming in 2026?",
-        a: "Surfshark is the best value for most homes: $2.09 a month on the 2-year plan with unlimited devices and a 7-day free trial. NordVPN has the largest network (6,823 servers in 150 countries) for $2.99 a month. ExpressVPN is the pick for a VPN on your router.",
+        a: "Surfshark is the best value for most homes: $2.09 a month on the 2-year plan with unlimited devices and a 7-day free trial. NordVPN covers the most countries (150, with more than 6,700 servers) for $2.99 a month. ExpressVPN suits devices that can't run a VPN app.",
       },
       {
         q: "What is the best VPN for Netflix?",
@@ -1552,7 +1552,7 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
       },
       {
         q: "Can I put a VPN on my smart TV?",
-        a: "Surfshark, NordVPN and ExpressVPN have apps for Fire TV, Apple TV and Android or Google TV. For a TV that can't run a VPN app, ExpressVPN's router app covers it through a compatible Asus, Linksys or Netgear router.",
+        a: "Surfshark, NordVPN and ExpressVPN have apps for Fire TV, Apple TV and Android or Google TV. For a TV that can't run a VPN app, use a router with a VPN on it, or ExpressVPN's MediaStreamer, which is not a VPN.",
       },
     ],
   },
@@ -1565,7 +1565,7 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
     authorName: "Daniel Rozin",
     authorUrl: "/authors/daniel-rozin",
     publishedAt: "2026-07-11",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-31",
     category: "technology",
     bodyMarkdown: VPN_SERVICES_BODY,
     listItems: [
@@ -1584,7 +1584,7 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
       },
       {
         q: "Is NordVPN or ExpressVPN better?",
-        a: "In December 2026 both start at $2.99/mo on their 2-year Basic plans, with 10 devices each. NordVPN lists 6,823 servers in 150 countries and renews at $139.08/yr; ExpressVPN lists 227 locations in 126 countries, renews at $99.95/yr, and has a router app for compatible Asus, Linksys and Netgear routers. Choose NordVPN for the larger network; choose ExpressVPN for router setups.",
+        a: "In December 2026 both start at $2.99/mo on their 2-year Basic plans, with 10 devices each. NordVPN lists more than 6,700 servers in 150 countries and renews at $139.08/yr. ExpressVPN lists 246 locations in 145 countries and renews at $99.95/yr. Choose NordVPN for a few more countries; choose ExpressVPN for the lower renewal price.",
       },
       {
         q: "Are free VPNs safe?",
@@ -1604,12 +1604,12 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
     slug: "password-managers-2026",
     title: "Best Password Managers 2026: 6 Top Picks for Security & Ease | aversusb.net",
     description:
-      "Compare the 6 best password managers of 2026 — 1Password, Bitwarden, Dashlane, Keeper, NordPass compared on security, UX, and price. Updated July 2026.",
+      "Compare the 6 best password managers of 2026 — 1Password, Bitwarden, Dashlane, Keeper, NordPass, LastPass compared on security, plans and price. Updated December 2026.",
     h1: "Best Password Managers 2026: 6 Top Picks",
     authorName: "Daniel Rozin",
     authorUrl: "/authors/daniel-rozin",
     publishedAt: "2026-07-11",
-    updatedAt: "2026-07-11",
+    updatedAt: "2026-12-31",
     category: "technology",
     bodyMarkdown: PASSWORD_MANAGERS_BODY,
     listItems: [
@@ -1623,23 +1623,23 @@ export const BEST_CONFIG: Record<string, BestEntry> = {
     faqs: [
       {
         q: "What is the best password manager in 2026?",
-        a: "1Password is the best password manager for most people: best-in-class autofill, excellent family plan, and the Secret Key architecture adds a security layer no competitor matches. For users who want open-source auditability at low cost, Bitwarden is the correct answer.",
+        a: "It depends on what you want to pay for. Bitwarden has a free plan with unlimited passwords and devices, and open code. 1Password costs $47.88 a year and adds a Secret Key and Travel mode. Dashlane adds a VPN and dark web alerts for $64.99 a year in the US App Store.",
       },
       {
         q: "Is 1Password or Bitwarden better?",
-        a: "1Password has better UX, more reliable autofill on edge-case websites, and a more polished mobile experience. Bitwarden is open source, costs $0–$1/mo for full functionality, and is self-hostable. Choose 1Password if you'll pay for polish; choose Bitwarden if you want maximum transparency and zero cost.",
+        a: "Bitwarden is open source, has a free plan, costs $19.80 a year for Premium and can run on your own server. 1Password has no free plan and costs $47.88 a year, with a Secret Key, Watchtower alerts and Travel mode. Choose Bitwarden for price and open code, and 1Password if you will use what it adds.",
       },
       {
         q: "Is LastPass still safe after the 2022 breach?",
-        a: "If you have a strong, unique master password (16+ characters), your vault contents are likely still encrypted with sufficient protection. However, metadata (URLs of saved sites) was exposed, and LastPass's post-breach communications were misleading. For new users, we recommend any other option in this guide.",
+        a: "In 2022 an attacker copied LastPass vault backups. LastPass says passwords in them were encrypted, but website addresses were not. It told customers whose master password was weaker than its defaults to consider changing the passwords stored in their vault. In June 2026, LastPass said an attacker who had broken into its supplier Klue took customers' contact details and support case data from its customer system. It says vaults were not affected.",
       },
       {
         q: "What's the best free password manager?",
-        a: "Bitwarden — unlimited passwords, unlimited devices, no paywall on core features, open source, independently audited. The free tier of NordPass (limited to 1 device at a time) and the free tier of Dashlane (50 passwords) are meaningfully inferior.",
+        a: "Bitwarden's free plan has no limit on passwords or devices. NordPass's free plan also stores unlimited passwords, but keeps you logged in on one device at a time. LastPass's works on one type of device, computers or mobile. 1Password and Dashlane have no free plan.",
       },
       {
         q: "Should I use the built-in browser password manager?",
-        a: "Browser built-ins are fine for casual use and better than nothing. They lack: cross-browser sync, passkey portability, vault sharing, emergency access, breach monitoring, and encrypted file storage. For anyone who uses multiple browsers, devices, or wants sharing and monitoring, a dedicated manager is worth the switch.",
+        a: "Browser built-ins are fine for casual use and better than nothing. A separate manager suits you better if you use several browsers, or want an emergency contact or file storage.",
       },
     ],
   },

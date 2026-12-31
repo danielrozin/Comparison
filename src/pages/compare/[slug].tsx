@@ -367,12 +367,12 @@ const META_OVERRIDES: Record<string, { title: string; description?: string }> = 
   // Dec 11 2026 Semrush (US): "norton vs mcafee" ~2,300/mo at position 9–11 and
   // "hulu live vs youtube tv" ~4,800/mo at 16. The stored Norton/McAfee meta
   // description still quoted the retired 99.7% vs 98.5% detection figures; this
-  // one uses only the AV-TEST result checked in the Nov 2026 fact-fix round.
+  // one uses only AV-TEST's September and October 2026 result, read Dec 31 2026.
   // The YouTube TV/Hulu prices match the repo page, sourced 25 December 2026.
   "mcafee-vs-norton": {
     title: "Norton vs McAfee 2026: Which Antivirus Is Better?",
     description:
-      "Norton and McAfee both scored 18/18 in AV-TEST's March–April 2026 test. Norton wins on identity protection, McAfee on price for unlimited devices.",
+      "Norton and McAfee both scored 18/18 at AV-TEST in September and October 2026. Compare renewal prices, devices, VPN and identity cover side by side.",
   },
   "youtube-tv-vs-hulu-live": {
     title: "Hulu Live TV vs YouTube TV 2026: Which Is Worth It?",

@@ -44,6 +44,8 @@ const REJECTED_ARTICLE_TITLES = new Set([
   "Buying_a_Home",
   // Software with no article of its own: the plain word is a trade, a helper or a list.
   "Aider",
+  // Aura, the identity protection service, has no English article (31 Dec 2026).
+  "Aura",
   "ChatGPT_Images",
   "Drip",
   "Fathom_Analytics",
@@ -168,6 +170,20 @@ const TITLE_BY_SLUG: Record<string, string> = {
   stripe: "Stripe,_Inc.",
   wave: "Wave_Financial",
   zoho: "Zoho_Corporation",
+  // Security, VPN and hosting (31 Dec 2026). "Norton" is a list of meanings, and the
+  // older slugs carry a plan or a former product name that is not the article's title.
+  "avast-one": "Avast",
+  "bitdefender-total-security": "Bitdefender",
+  "eset-internet-security": "ESET",
+  "godaddy-ecosystem": "GoDaddy",
+  kaspersky: "Kaspersky_Lab",
+  "kaspersky-internet-security": "Kaspersky_Lab",
+  "mcafee-total-protection": "McAfee",
+  "n8n-cloud": "N8n",
+  norton: "Norton_(software)",
+  "norton-360": "Norton_(software)",
+  "proton-vpn": "Proton_VPN",
+  protonvpn: "Proton_VPN",
   "keto-diet": "Ketogenic_diet",
   "s-corp": "S_corporation",
   "renting-home": "Renting",
@@ -198,6 +214,7 @@ const TITLE_BY_NAME: Record<string, string> = {
   asana: "Asana,_Inc.",
   jira: "Jira_(software)",
   notion: "Notion_(productivity_software)",
+  norton: "Norton_(software)",
   "china economy": "Economy_of_China",
   "chinese economy": "Economy_of_China",
   "us economy": "Economy_of_the_United_States",
