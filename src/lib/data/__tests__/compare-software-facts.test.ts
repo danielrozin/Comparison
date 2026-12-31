@@ -82,7 +82,8 @@ describe("software facts corrected with the user experience section", () => {
     if (fix.quickAnswerWinnerName === null) expect(out.quickAnswer?.winnerName).toBeNull();
     // Without a stored quick answer the verdict card would crown whoever wins more rows.
     if (fix.quickAnswerWinnerName === null) {
-      expect(applyCompareContentOverride(slug, { ...page, quickAnswer: undefined }).quickAnswer?.winnerName).toBeNull();
+      const unanswered: ComparisonPageData = { ...page, quickAnswer: undefined };
+      expect(applyCompareContentOverride(slug, unanswered).quickAnswer?.winnerName).toBeNull();
     }
     expect(out.citationStats?.lastResearched).toBe(fix.checkedOn);
     expect(out.citationStats?.sourceCount).toBe(new Set(fix.sources?.map((source) => source.url)).size);
