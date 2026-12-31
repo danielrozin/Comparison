@@ -390,7 +390,7 @@ export default async function MondayAlternativesPage() {
               <strong>Software sprints:</strong> Jira (free for 10 people) or Linear (free to 250 issues)
             </li>
             <li>
-              <strong>Time tracking:</strong> stay on Monday.com Pro ($19), which is cheaper than Asana Advanced ($24.99)
+              <strong>Time tracking:</strong> ClickUp Core ($9), or Monday.com Pro ($19) if you stay
             </li>
           </ul>
         </section>

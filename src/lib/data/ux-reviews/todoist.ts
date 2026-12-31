@@ -17,7 +17,7 @@ export const TODOIST_UX: UxProfile = {
     kind: "drawing",
     drawing: "projects-and-sections",
     alt: "Simple drawing of a to-do app with Inbox, Today, Upcoming and a list of projects on the left, and one project's tasks under two headings with small colored flags on the right",
-    caption: "Our drawing of the layout. The real screen is in Todoist's own videos on this page.",
+    caption: "Our drawing of the layout. The real screen is in the videos of Todoist's own getting started guide.",
     credit: {
       name: "Todoist Help: Get started with Todoist",
       url: "https://www.todoist.com/help/todoist/get-started/get-started-with-todoist-OgNNJR",

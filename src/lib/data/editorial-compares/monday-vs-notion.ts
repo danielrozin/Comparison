@@ -23,7 +23,7 @@ export const MONDAY_VS_NOTION = buildMondayClusterPage({
     shortDesc: "Docs, wiki and databases in one workspace, with tasks you set up yourself.",
     pros: [
       "Docs, wiki and tasks live in the same pages",
-      "Plus is $10 a seat billed yearly, with subtasks and dependencies",
+      "Subtasks and dependencies come with every plan",
       "Guests are free",
     ],
     cons: [
@@ -63,14 +63,14 @@ Price won't settle this one. The plans land within $20 a month of each other for
 
 Monday.com hands you a project board. Each row is a task with an owner, a date and a status, and you can view the board as a timeline or Gantt chart from Standard. Automations move work along: 250 actions a month on Standard and 25,000 on Pro.
 
-Notion hands you a page. You can put a task database on it, with subtasks and dependencies from Plus, right beside the brief and the meeting notes. That is better for context, and it takes someone on the team to design it and keep it tidy.
+Notion hands you a page. You can put a task database on it, with subtasks and dependencies, right beside the brief and the meeting notes. That is better for context, and it takes someone on the team to design it and keep it tidy.
 
 ## Plan limits
 
 | | Monday.com | Notion |
 | --- | --- | --- |
 | Free | 2 seats, 3 boards, 3 docs | Block limit, 5 MB per file, 7 days of page history |
-| First paid plan | Basic $9: unlimited items, free viewers, no automations | Plus $10: 5 GB per file, 30 days of history, dependencies |
+| First paid plan | Basic $9: unlimited items, free viewers, no automations | Plus $10: 5 GB per file, 30 days of history, automations |
 | Next plan | Standard $12: timeline, Gantt, calendar, guests, 250 automations a month | Business $20: Notion Agent, meeting notes, 90 days of history |
 | AI | 1,000 to 3,000 credits an account a month, by plan | Full access from Business; trial on Free and Plus |
 
@@ -105,7 +105,7 @@ Other ways to combine docs and tasks: [ClickUp vs Notion](/compare/clickup-vs-no
     ],
     [
       "Can Notion replace Monday.com?",
-      "For simple task lists, yes. Notion Plus has databases with subtasks and dependencies. If you run many projects at once, you will miss Monday.com's ready-made Gantt charts, automations and board templates.",
+      "For simple task lists, yes. Notion's databases have subtasks and dependencies on every plan. If you run many projects at once, you will miss Monday.com's ready-made Gantt charts, automations and board templates.",
     ],
     [
       "Does Monday.com have docs like Notion?",
@@ -117,7 +117,7 @@ Other ways to combine docs and tasks: [ClickUp vs Notion](/compare/clickup-vs-no
     ],
     [
       "Is Notion AI included in the price?",
-      "From the Business plan, $20 a seat a month, which includes Notion Agent and a monthly amount of AI credits. Free and Plus have a limited trial. Monday.com includes AI credits from Basic.",
+      "From the Business plan, $20 a seat a month billed yearly, which includes Notion Agent and a monthly amount of AI credits. Free and Plus have a limited trial. Monday.com includes AI credits from Basic.",
     ],
   ],
   related: [

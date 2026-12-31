@@ -31,6 +31,11 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["petsmart", null],
 
   // Another subject has the title
+  ["basecamp", null], // a mountain camp; ours is the project app
+  ["coda", null], // the end of a piece of music; ours is the document app
+  ["confluence", null], // where two rivers meet; ours is the team wiki
+  ["quip", null], // a witty remark; ours is the document app
+  ["shortcut", null], // a computer shortcut; ours is the issue tracker
   ["asana", null], // yoga poses; ours is the project management app
   ["brick", null], // a building brick; ours is the phone blocker
   ["carnival", `${WIKIMEDIA}/commons/thumb/4/4e/Carnival_Corporation_house_flag.svg/330px-Carnival_Corporation_house_flag.svg.png`], // the festival

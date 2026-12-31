@@ -52,7 +52,7 @@ export const CODA_VS_QUIP: Record<string, CompareContentOverride> = {
       "Coda, now called Superhuman Docs, is the only one of the two a new customer can sign up for. Salesforce is closing Quip, and existing customers can't renew after March 1, 2027.",
     quickAnswerKeyFact:
       "Quip has been closed to new customers since February 17, 2026. Free users lose access on March 31, 2027, and paying customers when their current term ends.",
-    quickAnswerWinnerName: "Coda",
+    quickAnswerWinnerName: null,
     quickAnswerWinnerReason: "Quip no longer accepts new customers and is closing, while Coda is still sold and has a free plan.",
 
     keyDifferences: {

@@ -68,7 +68,7 @@ export const MICROSOFT_PLANNER_UX: UxProfile = {
       name: "Microsoft Support: Basic vs. premium plans",
       url: "https://support.microsoft.com/en-us/planner/compare-microsoft-planner-basic-vs-premium-plans",
     },
-    iosApp: { name: "App Store: Microsoft Planner", url: "https://apps.apple.com/tt/app/microsoft-planner/id1219301037" },
+    iosApp: { name: "App Store: Microsoft Planner", url: "https://apps.apple.com/us/app/microsoft-planner/id1219301037" },
     reports: {
       name: "Microsoft: Accessibility conformance reports",
       url: "https://www.microsoft.com/en-us/accessibility/conformance-reports",

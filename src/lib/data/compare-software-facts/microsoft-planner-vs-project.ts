@@ -14,7 +14,7 @@ const PLANNER_FAQ = "https://support.microsoft.com/en-US/Planner/frequently-aske
 const PLANNER_COMPARE = "https://support.microsoft.com/en-us/planner/compare-microsoft-planner-basic-vs-premium-plans";
 const PLANNER_PREMIUM = "https://support.microsoft.com/en-us/planner/teams/advanced-capabilities-with-premium-plans-in-planner";
 const PLANNER_LIMITS = "https://learn.microsoft.com/en-us/planner/planner-limits";
-const PLANNER_IOS = "https://apps.apple.com/tt/app/microsoft-planner/id1219301037";
+const PLANNER_IOS = "https://apps.apple.com/us/app/microsoft-planner/id1219301037";
 const PROJECT_WEB_RETIRED =
   "https://techcommunity.microsoft.com/blog/plannerblog/transitioning-to-microsoft-planner-and-retiring-microsoft-project-for-the-web/4410149";
 const PROJECT_PRICING = "https://www.microsoft.com/en-us/microsoft-365/project/microsoft-project-enterprise-plans-and-pricing";

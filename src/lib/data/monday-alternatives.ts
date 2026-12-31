@@ -120,7 +120,7 @@ export const MONDAY_ALTERNATIVES: MondayAlternative[] = [
     freeTier: "Yes, with a block limit",
     paidEntry: "Plus $10",
     advantage: "Notes, a wiki and task lists live in the same pages",
-    why: "Notion keeps the brief, the meeting notes and the task list in one place. Plus adds subtasks and dependencies. The difference from Monday.com is that you build the tracker yourself, from a database or a template, and someone has to keep it tidy. Price is close: 10 people pay $100 a month on Notion Plus and $120 on Monday.com Standard.",
+    why: "Notion keeps the brief, the meeting notes and the task list in one place. Its databases have subtasks and dependencies on every plan. The difference from Monday.com is that you build the tracker yourself, from a database or a template, and someone has to keep it tidy. Price is close: 10 people pay $100 a month on Notion Plus and $120 on Monday.com Standard.",
     choose: [
       "You would otherwise pay for a wiki and a task tool",
       "Your task lists are simple and your documents are not",

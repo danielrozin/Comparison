@@ -47,7 +47,7 @@ export const GOOGLE_MEET_VS_MICROSOFT_TEAMS: Record<string, CompareContentOverri
     metaDescription:
       "Google Meet does meetings in the browser. Microsoft Teams adds chat, channels and a calendar. Compare free limits, prices, recording and AI notes.",
     shortAnswer:
-      "Google Meet does one thing, meetings, and on a computer they open in the browser. Microsoft Teams puts meetings beside chats, channels and a calendar. Both have a free plan with meetings of up to 100 people for 60 minutes. Paid plans start at $7 per user a month for Google Workspace and $4 for Teams Essentials, both with a one-year commitment.",
+      "Google Meet does one thing, meetings, and on a computer they open in the browser. Microsoft Teams puts meetings beside chats, channels and a calendar. Both have a free plan with meetings of up to 100 people for 60 minutes. Paid plans start at $7 per user a month for Google Workspace with a one-year commitment, and $4 for Teams Essentials billed yearly.",
     verdict:
       "Choose Google Meet if you mainly need calls, or your team already uses Gmail, Google Calendar and Drive. Choose Microsoft Teams if your organization uses Microsoft 365, wants chat and meetings in one app, or needs recording on the lowest paid plan. Check your current subscription first: Google Workspace includes Meet, and many Microsoft 365 plans include Teams.",
 

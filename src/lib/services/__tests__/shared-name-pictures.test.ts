@@ -29,6 +29,16 @@ describe("names Wikipedia uses for something else", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it.each(["Basecamp", "Coda", "Confluence", "Quip", "Shortcut"])(
+    "shows letters, not the word's other meaning, for %s",
+    async (name) => {
+      const river = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Devprayag.jpg/330px-Devprayag.jpg";
+      const [tool] = await enrichEntitiesWithImages([entity(name.toLowerCase(), name, river)]);
+      expect(tool.imageUrl).toBeNull();
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
   it.each(["steam", "steam-features", "steam-infrastructure"])(
     "replaces the stored geyser on %s",
     async (slug) => {

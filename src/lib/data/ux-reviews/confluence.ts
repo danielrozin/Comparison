@@ -21,7 +21,7 @@ export const CONFLUENCE_UX: UxProfile = {
     videoTitle: "Getting started in Confluence",
     alt: "Simple drawing of a team wiki with a list of spaces and nested pages on the left and one page with a title, text and a comment open on the right",
     caption: "Our drawing of the layout. Press play for the real screen in Atlassian's own introduction to Confluence.",
-    credit: { name: "Video: Atlassian, from its Confluence demo page", url: "https://www.atlassian.com/software/confluence/demo" },
+    credit: { name: "Video: Atlassian on YouTube", url: "https://www.youtube.com/watch?v=kaNPNbAT-as" },
   },
   notes: {
     setup: {
