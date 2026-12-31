@@ -4,7 +4,7 @@ import { listBlogArticles } from "@/lib/services/blog-generator";
 import { isRedirectedBlogSlug } from "@/lib/redirects/blog-redirects";
 import { isNoindexBlogSlug } from "@/lib/redirects/blog-noindex";
 import { findRepoBlogOverride } from "@/lib/data/nba-season-preview-blog";
-import { getReviewCategories, getReviewedEntities } from "@/lib/services/review-service";
+import { latestProductReviewDate, listReviewedProducts } from "@/lib/data/product-reviews";
 import { HUB_CONFIG } from "@/lib/data/hubs";
 import { GUIDE_CONFIG } from "@/lib/data/guides";
 import { BEST_CONFIG } from "@/lib/data/best-entries";
@@ -88,23 +88,15 @@ export default async function sitemap({
     // Derive dynamic-page lastmod from the most recently updated published content.
     // One cheap findFirst per content type — avoids N+1 per-category queries.
     let maxComparisonDate = COMPARISONS_DATE;
-    let maxReviewDate = "2026-06-01";
     try {
       const prisma = getPrisma();
       if (prisma) {
-        const [latestComparison, latestReview] = await Promise.all([
-          prisma.comparison.findFirst({
-            where: canonicalComparisonWhere(),
-            select: { updatedAt: true },
-            orderBy: { updatedAt: "desc" },
-          }),
-          prisma.reviewAggregation.findFirst({
-            select: { lastAggregatedAt: true },
-            orderBy: { lastAggregatedAt: "desc" },
-          }),
-        ]);
+        const latestComparison = await prisma.comparison.findFirst({
+          where: canonicalComparisonWhere(),
+          select: { updatedAt: true },
+          orderBy: { updatedAt: "desc" },
+        });
         if (latestComparison) maxComparisonDate = latestComparison.updatedAt.toISOString();
-        if (latestReview) maxReviewDate = latestReview.lastAggregatedAt.toISOString();
       }
     } catch {
       // fall back to fixed dates
@@ -127,7 +119,7 @@ export default async function sitemap({
       { url: `${SITE_URL}/search`, lastModified: maxComparisonDate, changeFrequency: "weekly", priority: 0.6 },
       { url: `${SITE_URL}/developers`, lastModified: ABOUT_DATE, changeFrequency: "monthly", priority: 0.6 },
       { url: `${SITE_URL}/connectors`, lastModified: "2026-12-29", changeFrequency: "monthly", priority: 0.6 },
-      { url: `${SITE_URL}/reviews`, lastModified: maxReviewDate, changeFrequency: "weekly", priority: 0.7 },
+      { url: `${SITE_URL}/reviews`, lastModified: latestProductReviewDate(), changeFrequency: "weekly", priority: 0.7 },
       { url: `${SITE_URL}/feed`, lastModified: maxComparisonDate, changeFrequency: "daily", priority: 0.3 },
       { url: `${SITE_URL}/changelog`, lastModified: CHANGELOG_DATE, changeFrequency: "weekly", priority: 0.5 },
       { url: `${SITE_URL}/privacy`, lastModified: PRIVACY_MODIFIED, changeFrequency: "yearly", priority: 0.2 },
@@ -470,52 +462,14 @@ export default async function sitemap({
     return [...blogListPage, ...blogArticlePages];
   }
 
-  // ── Sitemap 4: Review pages ──
+  // ── Sitemap 4: Product reviews (in the repo, no database) ──
   if (numId === 4) {
-    let maxReviewDate = "2026-06-01";
-    try {
-      const prisma = getPrisma();
-      if (prisma) {
-        const latest = await prisma.reviewAggregation.findFirst({
-          select: { lastAggregatedAt: true },
-          orderBy: { lastAggregatedAt: "desc" },
-        });
-        if (latest) maxReviewDate = latest.lastAggregatedAt.toISOString();
-      }
-    } catch {
-      // fall back to fixed date
-    }
-
-    let reviewCategoryPages: MetadataRoute.Sitemap = [];
-    try {
-      const reviewCats = await getReviewCategories();
-      reviewCategoryPages = reviewCats.map((cat) => ({
-        url: `${SITE_URL}/reviews/category/${cat.slug}`,
-        lastModified: maxReviewDate,
-        changeFrequency: "weekly" as const,
-        priority: 0.7,
-      }));
-    } catch {
-      // Review categories unavailable — skip
-    }
-
-    let reviewEntityPages: MetadataRoute.Sitemap = [];
-    try {
-      const { entities: reviewedEntities } = await getReviewedEntities({ limit: MAX_URLS_PER_SITEMAP });
-      reviewEntityPages = reviewedEntities.map((entity) => ({
-        url: `${SITE_URL}/reviews/${entity.slug}`,
-        lastModified: entity.reviewAggregation?.lastAggregatedAt
-          ? new Date(entity.reviewAggregation.lastAggregatedAt).toISOString()
-          : maxReviewDate,
-        changeFrequency: "weekly" as const,
-        priority: 0.75,
-        images: [`${SITE_URL}/api/og?title=${encodeURIComponent(entity.name)}&type=review`],
-      }));
-    } catch {
-      // Review entities unavailable — skip
-    }
-
-    return [...reviewCategoryPages, ...reviewEntityPages];
+    return listReviewedProducts().withPage.map(({ review }) => ({
+      url: `${SITE_URL}/reviews/${review.slug}`,
+      lastModified: review.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    }));
   }
 
   return [];

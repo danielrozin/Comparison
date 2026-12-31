@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { LayoutDrawing } from "@/components/comparison/UxLayoutDrawing";
-import { UX_TOPICS, type UxProfile, type UxReview, type UxSource } from "@/lib/data/ux-reviews/types";
+import { hasProductReview } from "@/lib/data/product-reviews/slugs";
+import { UX_TOPICS, type UxDrawingWithVideo, type UxProfile, type UxReview, type UxSource } from "@/lib/data/ux-reviews/types";
 import { trackUxDemoPlay } from "@/lib/utils/analytics";
 
 const LINK = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
@@ -35,28 +37,14 @@ export function UxReviewSection({ review, slug }: { review: UxReview; slug: stri
         </p>
       )}
 
-      {playingProduct?.media.kind === "drawing-video" && (
-        <div
-          ref={focusPlayer}
-          tabIndex={-1}
-          className="relative mt-5 w-full aspect-video scroll-mt-28 overflow-hidden rounded-xl bg-slate-900"
-        >
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${playingProduct.media.youtubeId}?autoplay=1&rel=0`}
-            title={playingProduct.media.videoTitle}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full"
-          />
-        </div>
-      )}
+      {playingProduct?.media.kind === "drawing-video" && <DemoPlayer media={playingProduct.media} />}
 
       <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-6">
         {review.products.map((product) => (
           <ProductLook
             key={product.slug}
             product={product}
+            linkToReview
             onPlay={() => {
               if (playing === product.slug) return;
               setPlaying(product.slug);
@@ -140,7 +128,37 @@ export function UxReviewSection({ review, slug }: { review: UxReview; slug: stri
   );
 }
 
-function ProductLook({ product, onPlay }: { product: UxProfile; onPlay: () => void }) {
+export function DemoPlayer({ media }: { media: UxDrawingWithVideo }) {
+  return (
+    <div
+      ref={focusPlayer}
+      tabIndex={-1}
+      className="relative mt-5 w-full aspect-video scroll-mt-28 overflow-hidden rounded-xl bg-slate-900"
+    >
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${media.youtubeId}?autoplay=1&rel=0`}
+        title={media.videoTitle}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+        className="absolute inset-0 h-full w-full"
+      />
+    </div>
+  );
+}
+
+/** A product's picture or drawing with its caption. Also used on /reviews/{slug}, where it fills the column. */
+export function ProductLook({
+  product,
+  onPlay,
+  linkToReview = false,
+  sizes = "(min-width: 1024px) 470px, 50vw",
+}: {
+  product: UxProfile;
+  onPlay: () => void;
+  linkToReview?: boolean;
+  sizes?: string;
+}) {
   const { media } = product;
   const [failed, setFailed] = useState(false);
 
@@ -163,7 +181,7 @@ function ProductLook({ product, onPlay }: { product: UxProfile; onPlay: () => vo
                 src={media.src}
                 alt={media.alt}
                 fill
-                sizes="(min-width: 1024px) 470px, 50vw"
+                sizes={sizes}
                 className={media.whole ? "object-contain" : "object-cover"}
                 onError={() => setFailed(true)}
               />
@@ -198,6 +216,13 @@ function ProductLook({ product, onPlay }: { product: UxProfile; onPlay: () => vo
         <p className="mt-2 text-xs text-text-secondary leading-relaxed">
           {media.caption} <SourceLink source={media.credit} />
         </p>
+        {linkToReview && hasProductReview(product.slug) && (
+          <p className="mt-2 text-sm">
+            <Link href={`/reviews/${product.slug}`} className={`inline-block py-1 font-medium ${LINK}`}>
+              {product.name} review
+            </Link>
+          </p>
+        )}
       </figcaption>
     </figure>
   );

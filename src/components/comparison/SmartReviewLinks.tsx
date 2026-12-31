@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { AggregationData } from "@/lib/services/review-service";
+import { hasProductReview } from "@/lib/data/product-reviews/slugs";
 import { StarRating } from "@/components/ui/StarRating";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 
@@ -23,7 +24,8 @@ interface SmartReviewLinksProps {
 // here throws React #482 ("async Client Component") on hydration and crashes the
 // whole page. The DB aggregation is fetched in getStaticProps and threaded in.
 export function SmartReviewLinks({ reviews }: SmartReviewLinksProps) {
-  const withReviews = reviews ?? [];
+  // Only products with a page under /reviews can be linked.
+  const withReviews = (reviews ?? []).filter((r) => hasProductReview(r.slug));
 
   if (withReviews.length === 0) return null;
 
