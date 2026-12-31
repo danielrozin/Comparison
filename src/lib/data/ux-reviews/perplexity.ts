@@ -38,7 +38,7 @@ export const PERPLEXITY_UX: UxProfile = {
       sources: ["mobile", "iosVoice", "assets"],
     },
     accessibility: {
-      text: "We found no public accessibility report on Perplexity's site or in its help center. Its own article on AI and accessibility (November 2026) doesn't say how its app works with a screen reader or a keyboard.",
+      text: "We found no public accessibility report on Perplexity's site or in its help center, and its trust center opened for us without its contents. Its own article on AI and accessibility (November 2026) doesn't say how its app works with a screen reader or a keyboard.",
       sources: ["accessibilityArticle"],
     },
   },

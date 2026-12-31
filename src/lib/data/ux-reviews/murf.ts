@@ -29,11 +29,11 @@ export const MURF_UX: UxProfile = {
       sources: ["blocks", "timeline"],
     },
     daily: {
-      text: "You adjust pitch, pauses and speed, and play the result before you export it. The free plan has 10 minutes of voice generation and 10 projects, without commercial rights. Commenting on a project is for Enterprise plans.",
+      text: "You adjust pitch, pauses and speed, and play the result before you export it. The free plan has 10 minutes of voice generation in total and 10 projects, without downloads or commercial rights. Commenting on a project is for Enterprise plans.",
       sources: ["studio", "firstVoiceover", "pricing", "comments"],
     },
     phone: {
-      text: "Murf has a mobile web version, with all the Studio's voices and up to five text boxes of 1,000 characters. For advanced features it sends you to the Studio on a computer. Downloading audio there needs a paid plan.",
+      text: "Murf has a mobile web version, with all the Studio's voices, some of which need a higher plan, and up to five text boxes of 1,000 characters. For advanced features it sends you to the Studio on a computer. Downloading audio there needs a paid plan.",
       sources: ["phone"],
     },
     accessibility: {

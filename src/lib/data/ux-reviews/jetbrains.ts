@@ -20,11 +20,11 @@ export const JETBRAINS_UX: UxProfile = {
     kind: "drawing-video",
     drawing: "ide-tool-windows",
     youtubeId: "MRLYxerW5nI",
-    videoTitle: "What's new in IntelliJ IDEA 2026.3",
+    videoTitle: "JetBrains' video about IntelliJ IDEA 2026.3",
     alt: "Simple drawing of a development program with a project's folders on the left, code in the middle and a panel with results along the bottom",
     caption:
       "Our drawing of the layout. Press play for JetBrains' own video about IntelliJ IDEA, one of the IDEs, from November 2026.",
-    credit: { name: "Video: IntelliJ IDEA on YouTube", url: "https://www.youtube.com/watch?v=MRLYxerW5nI" },
+    credit: { name: "Video: JetBrains, on YouTube", url: "https://www.youtube.com/watch?v=MRLYxerW5nI" },
   },
   notes: {
     setup: {

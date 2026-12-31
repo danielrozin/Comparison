@@ -35,7 +35,7 @@ export const GITHUB_COPILOT_UX: UxProfile = {
       sources: ["agentMode", "plans"],
     },
     phone: {
-      text: "Copilot is part of the GitHub app for iPhone and Android. You can ask about your code there. On paid plans you can also start an agent in the cloud, give it an issue to work on and follow its progress.",
+      text: "Copilot is part of the GitHub app for iPhone and Android. You can ask about your code there. You can also start an agent in the cloud, give it an issue to work on and follow its progress. GitHub's pages disagree on whether the free plan includes this.",
       sources: ["mobileUpdate", "mobileChat", "mobileAgent"],
     },
     accessibility: {

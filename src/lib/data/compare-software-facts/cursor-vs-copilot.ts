@@ -42,7 +42,7 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
         entityAValue:
           "Agents search the project, edit files, run commands and can test an app in a browser. The Agents Window runs many of them side by side, on your computer or in the cloud. Cloud agents need Premium or higher.",
         entityBValue:
-          "In agent mode Copilot decides which files to change, edits them and runs commands, which you approve by default. On paid plans it can also work in the cloud on a GitHub issue and open a pull request.",
+          "In agent mode Copilot decides which files to change, edits them and runs commands, which you approve by default. It can also work in the cloud on a GitHub issue and open a pull request.",
         winner: "tie",
       },
       "Codebase indexing for large repos": {
@@ -75,7 +75,7 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
       },
       "GitHub & PR integration": {
         entityAValue:
-          "Connects to GitHub and GitLab. Its reviewer, Bugbot, comments on problems in pull requests. Bugbot needs Premium or higher.",
+          "Its reviewer, Bugbot, comments on problems in pull requests on GitHub, GitLab, Bitbucket and Azure DevOps. It needs Premium or higher.",
         entityBValue:
           "Part of GitHub itself: it answers questions about a repository, reviews pull requests, takes on issues and opens pull requests, on the website and in the phone app.",
         winner: "b",
@@ -123,7 +123,11 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
         "GitHub Copilot": { valueText: "Business $19, Enterprise $39 per seat a month", valueNumber: 19, winner: true },
       },
       "ide-integration-points": {
-        Cursor: { valueText: "Its own editor, plus a terminal app", valueNumber: null, winner: false },
+        Cursor: {
+          valueText: "Its own editor and a terminal app. On paid plans its agent also runs in JetBrains IDEs.",
+          valueNumber: null,
+          winner: false,
+        },
         "GitHub Copilot": {
           valueText: "VS Code, Visual Studio, JetBrains IDEs, Eclipse, Xcode, Vim and Neovim",
           valueNumber: null,
@@ -168,7 +172,7 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
         "$20/mo is double Copilot Pro, and heavy use can trigger usage-based overage costs":
           "Models from other companies need Premium at $30 a month, plus prepaid credit",
         "Requires switching to a separate editor rather than augmenting your current IDE":
-          "You have to move to a separate editor",
+          "You have to move to its own editor for Tab suggestions and the Agents Window",
         "Younger enterprise footprint than GitHub for the most demanding compliance needs":
           "The name and the plans changed in 2026, so older guides may not match",
       },
@@ -188,7 +192,7 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
         "Premium-model requests are metered on lower tiers, which can constrain heavy agent use":
           "Each plan has a limited allowance of AI credits a month",
         "Less aggressive automatic whole-repo indexing for very large monorepos":
-          "The free plan picks the AI model for you and has no cloud agent",
+          "The free plan picks the AI model for you and has a small allowance",
       },
     },
     faqAnswers: {
@@ -197,7 +201,7 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
       "How much do Cursor and GitHub Copilot cost?":
         "GitHub Copilot is free with limits, then $10 a month for Pro, $39 for Pro+ and $100 for Max. Cursor, now called Grok Build, is free with limits, then $8 a month for Plus, $30 for Premium, $100 for Super and $200 for Ultra. Paying yearly is cheaper: $80 for Plus and $300 for Premium. Plus has no cloud agents and no models from other companies. If you already have an older Cursor plan, such as Pro at $20 a month, it keeps working.",
       "Which works in more editors, Cursor or GitHub Copilot?":
-        "GitHub Copilot. It works inside existing editors, including VS Code, Visual Studio, JetBrains IDEs, Eclipse, Xcode, Vim and Neovim. Cursor, now called Grok Build, is its own editor based on VS Code, with a terminal app beside it.",
+        "GitHub Copilot. It works inside existing editors, including VS Code, Visual Studio, JetBrains IDEs, Eclipse, Xcode, Vim and Neovim. Cursor, now called Grok Build, is its own editor based on VS Code, with a terminal app beside it. On a paid plan, its agent can also be used inside JetBrains IDEs.",
       "What are the Cursor and Copilot team prices?":
         "GitHub Copilot Business costs $19 per seat a month and Copilot Enterprise $39. Grok Build Teams costs $30, $100 or $200 per seat a month, depending on how much usage the seat includes, and is billed monthly. Its Enterprise plan is priced on request. Teams that bought Cursor's older Teams plan at $40 per user a month can stay on it.",
     },
@@ -214,6 +218,10 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
         "The 2026 verdict: choose Cursor, now Grok Build, if you want agents at the center of your work and don't mind a new editor. Choose GitHub Copilot if you use JetBrains, Visual Studio or another editor you want to keep, if your team works on GitHub, or if you want a choice of AI models at a lower price.",
     },
     sources: [
+      {
+        claim: "Grok Build: its agent in JetBrains IDEs, on paid plans",
+        url: "https://docs.grok.com/build/agents-window/integrations/jetbrains",
+      },
       {
         claim: "Cursor: renamed Grok Build on November 30, 2026, with the core app unchanged",
         url: "https://grok.com/news/cursor-is-now-grok-build",
@@ -261,7 +269,7 @@ export const CURSOR_VS_COPILOT: Record<string, CompareContentOverride> = {
         url: "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy",
       },
       {
-        claim: "Grok Build: Bugbot reviews on GitHub and GitLab",
+        claim: "Grok Build: Bugbot reviews on GitHub, GitLab, Bitbucket and Azure DevOps",
         url: "https://docs.grok.com/build/agents-window/help/ai-features/bugbot",
       },
       {

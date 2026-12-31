@@ -97,5 +97,5 @@ export const CURSOR_UX: UxProfile = {
       url: "https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts",
     },
   },
-  checkedOn: "2026-12-30",
+  checkedOn: "2026-12-23",
 };

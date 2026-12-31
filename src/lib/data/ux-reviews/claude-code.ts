@@ -28,7 +28,7 @@ export const CLAUDE_CODE_UX: UxProfile = {
       sources: ["quickstart", "overview"],
     },
     learning: {
-      text: "You write what you want, and it finds the files itself. Permission modes decide what it may do without asking, and Shift+Tab switches between them. In current versions a new session starts in Auto mode, where a background check blocks risky actions instead of asking you.",
+      text: "You write what you want, and it finds the files itself. Permission modes decide what it may do without asking, and Shift+Tab switches between them. In current versions, new sessions in the terminal and VS Code start in Auto mode, where a background check reviews most actions and blocks risky ones instead of asking you.",
       sources: ["quickstart", "howItWorks"],
     },
     daily: {
@@ -36,7 +36,7 @@ export const CLAUDE_CODE_UX: UxProfile = {
       sources: ["howItWorks", "pricing"],
     },
     phone: {
-      text: "In the Claude app for iPhone and Android you can start tasks in the cloud, follow them and answer questions. You can also steer a session on your own computer, which has to stay on. Some commands don't work from the phone.",
+      text: "In the Claude app for iPhone and Android you can start tasks in the cloud, follow them and answer questions. You can also steer a session on your own computer, which has to stay on. Both need a Claude plan, not a pay-by-use account. Some commands don't work from the phone.",
       sources: ["mobile"],
     },
     accessibility: {

@@ -91,7 +91,11 @@ export const CURSOR_VS_JETBRAINS: Record<string, CompareContentOverride> = {
       },
       "free-tier-ai-access": {
         Cursor: { valueText: "Agent, chat and Tab suggestions, with limited usage", valueNumber: null, winner: false },
-        "JetBrains IDEs": { valueText: "AI Free plan with 3 AI credits every 30 days", valueNumber: null, winner: false },
+        "JetBrains IDEs": {
+          valueText: "Junie Lite, JetBrains' own agent, free with a JetBrains account; AI Free plan with 3 credits every 30 days, not in the free PyCharm",
+          valueNumber: null,
+          winner: false,
+        },
       },
       "supported-languages-core-": {
         Cursor: { valueText: "Many, through extensions", valueNumber: null, winner: false },
@@ -161,15 +165,23 @@ export const CURSOR_VS_JETBRAINS: Record<string, CompareContentOverride> = {
       "Is Cursor better than JetBrains for AI coding?":
         "Cursor, now called Grok Build, is built around AI: it has suggestions as you type, a chat, and a window for running several agents. JetBrains IDEs have agents too: since version 2026.3 they come with Air, a panel for agents such as Junie, Codex, Claude Agent and GitHub Copilot. If AI is the main thing you want, Cursor is made for it. If you want agents next to refactoring and code checks made for your language, look at JetBrains.",
       "What's the total cost of ownership for each over a year?":
-        "Both can cost nothing. IntelliJ IDEA and PyCharm have free core features, also for commercial work, and WebStorm, Rider, CLion, RubyMine, RustRover and DataGrip are free for non-commercial use. The other tools need a subscription, and the current price is on JetBrains' own site. Cursor, now called Grok Build, has a free plan with limited usage. Plus costs $80 a year and Premium $300 a year, or $8 and $30 billed monthly.",
+        "Both can cost nothing. IntelliJ IDEA and PyCharm have free core features, also for commercial work, and WebStorm, Rider, CLion, RubyMine, RustRover and DataGrip are free for non-commercial use. The other tools need a subscription, and the current price is on JetBrains' own site. JetBrains raises its prices on February 1, 2027. Cursor, now called Grok Build, has a free plan with limited usage. Plus costs $80 a year and Premium $300 a year, or $8 and $30 billed monthly.",
       "Which is better for Python development?":
         "PyCharm is made for Python, and its core features are free, also for commercial work. Choose it if Python is your main language and you want refactoring and checks made for it. Cursor, now called Grok Build, works with Python through extensions and adds AI agents. It suits you if you switch between languages or want AI to write much of the code.",
       "Can I use JetBrains with AI like Cursor does?":
-        "Yes. Since version 2026.3, JetBrains IDEs come with Air, a panel where you run AI agents such as Junie, Codex, Claude Agent and GitHub Copilot, and review what they changed. A paid JetBrains AI subscription isn't required, because you can use an account or API key from the provider. There is also a free JetBrains AI plan with a small number of credits. In Cursor, now called Grok Build, the AI is part of the editor itself.",
+        "Yes. Since version 2026.3, JetBrains IDEs come with Air, a panel where you run AI agents such as Junie, Codex, Claude Agent and GitHub Copilot, and review what they changed. A paid JetBrains AI subscription isn't required, because you can use an account or API key from the provider. Claude Agent in the Air chat needs a JetBrains AI subscription or an Anthropic API key. JetBrains' own agent, Junie, has a free version called Junie Lite. You can even use Cursor's own agent in a JetBrains IDE, with a paid Grok Build plan. In Cursor, now called Grok Build, the AI is part of the editor itself.",
       "Which has better performance on large codebases?":
         "We found no comparison by the makers, so test both on your own project. They work differently. A JetBrains IDE analyzes the code of the language it is made for. In Cursor, now called Grok Build, the agent finds files with a search index that is built on your computer. The IntelliJ engine is also available as an extension for VS Code, Cursor and similar editors, for Java and Kotlin.",
     },
     sources: [
+      {
+        claim: "Grok Build: its agent in JetBrains IDEs, on paid plans",
+        url: "https://docs.grok.com/build/agents-window/integrations/jetbrains",
+      },
+      {
+        claim: "JetBrains: prices rise on February 1, 2027",
+        url: "https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/",
+      },
       {
         claim: "Cursor: renamed Grok Build on November 30, 2026",
         url: "https://grok.com/news/cursor-is-now-grok-build",

@@ -33,7 +33,7 @@ export const CLAUDE_VS_CURSOR: Record<string, CompareContentOverride> = {
       "Context Window Size": {
         entityAValue: "Up to 1 million tokens, depending on the model",
         entityBValue:
-          "256,000 tokens with its own Grok model on the Plus plan; up to 1 million with some Claude and GPT models, which cost extra",
+          "256,000 tokens with Grok 4.7 on the Plus plan, and there is a 500,000 version. Up to 1 million with some Claude, GPT and Gemini models, which cost extra.",
         winner: "tie",
       },
       "Code Editing Integration": {
@@ -139,7 +139,7 @@ export const CLAUDE_VS_CURSOR: Record<string, CompareContentOverride> = {
         "Supports 40+ programming languages and frameworks":
           "Can use Claude models too, from the Premium plan, with prepaid credit",
         "Specialized for coding—poor fit for writing, research, or non-technical tasks":
-          "Made for code, so writing or research is better done elsewhere",
+          "The editor is made for code; for writing or research you use the Grok assistant that comes with the plan",
         "Smaller context window (128,000 tokens on Pro) compared to Claude":
           "The free and Plus plans have only its own AI models",
         "Steep learning curve for non-programmers; assumes development knowledge":

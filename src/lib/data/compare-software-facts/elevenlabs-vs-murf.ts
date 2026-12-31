@@ -34,7 +34,7 @@ export const ELEVENLABS_VS_MURF: Record<string, CompareContentOverride> = {
     shortAnswer:
       "ElevenLabs and Murf both turn text into speech, and both can put a voice over video. ElevenLabs has more voices and languages, and voice cloning from its cheapest paid plan, at $6 a month. Murf Studio is an editor that works paragraph by paragraph, with a timeline underneath. Its paid plans start at $19 a month billed yearly. Reviewers on G2 rate Murf easier to use.",
     verdict:
-      "Choose ElevenLabs if you want a wide choice of voices and languages, a clone of your own voice, or control over emotion in the reading. Choose Murf if you want a simple editor for explainer videos, training or presentations, with the script split into paragraphs above a timeline. Both have a free plan with about 10 minutes of audio, so try the same script in both.",
+      "Choose ElevenLabs if you want a wide choice of voices and languages, a clone of your own voice, or control over emotion in the reading. Choose Murf if you want a simple editor for explainer videos, training or presentations, with the script split into paragraphs above a timeline. Both have a free plan: about 10 minutes of audio every month on ElevenLabs, and 10 minutes in total on Murf, without downloads.",
     quickAnswerTldr:
       "ElevenLabs suits projects that need many voices or languages, or a cloned voice. Murf suits people who want a simple script editor for voiceovers, and G2 reviewers rate it easier to use.",
     quickAnswerKeyFact:
@@ -70,8 +70,8 @@ export const ELEVENLABS_VS_MURF: Record<string, CompareContentOverride> = {
       },
       "Free Tier Monthly Characters": {
         entityAValue: "10,000 credits a month, about 10 minutes of audio",
-        entityBValue: "10 minutes of voice generation, without commercial rights",
-        winner: "tie",
+        entityBValue: "10 minutes of voice generation in total, without downloads or commercial rights",
+        winner: "a",
       },
       "AI Avatar Support": {
         entityAValue: "Talking avatars with lip sync, on paid plans",
@@ -165,7 +165,7 @@ export const ELEVENLABS_VS_MURF: Record<string, CompareContentOverride> = {
         "Voice cloning lacks advanced emotion and style control compared to ElevenLabs":
           "In Studio, custom voice clones are an add-on to the Enterprise plan",
         "Voice quality, while good, does not match the natural fluency of premium ElevenLabs voices in long-form narration":
-          "The free plan has no commercial rights, and MP3 downloads on its mobile version need a paid plan",
+          "The free plan has no commercial rights and no downloads",
         "Pricing scales quickly for teams requiring multiple concurrent projects":
           "The Creator and Business plans have one editor each; sharing and comments need Enterprise",
       },
@@ -176,7 +176,7 @@ export const ELEVENLABS_VS_MURF: Record<string, CompareContentOverride> = {
       "Can I use these platforms for video marketing?":
         "Yes, both. In Murf Studio you import a video or images and line them up with the voice on a timeline. ElevenLabs has video projects in its Studio, with captions, music and several screen shapes, and it can also make talking avatars on paid plans. The free plan of Murf has no commercial rights, and ElevenLabs lists a commercial license from its Starter plan, so use a paid plan for business videos.",
       "Which has better voice cloning?":
-        "ElevenLabs makes it easier to get. Instant cloning needs less than two minutes of audio and starts with the Starter plan, at $6 a month. Professional cloning, which needs longer recordings, starts with the Creator plan, at $22 a month. In Murf Studio, custom voice clones are an add-on to the Enterprise plan, which is priced on request. Murf also has a page on instant clones from short recordings, which names no plan.",
+        "ElevenLabs makes it easier to get. Instant cloning needs less than two minutes of audio and starts with the Starter plan, at $6 a month. Professional cloning, which needs longer recordings, starts with the Creator plan, at $22 a month. In Murf Studio, custom voice clones are an add-on to the Enterprise plan, which is priced on request.",
       "Do both platforms work with my current tools?":
         "Both can export audio files, which you can use in any video or audio editor. Both also have an API, if you want to add voices to your own product. If you prefer to finish in one place, both have a Studio with a timeline for voice, images, music and video.",
       "Which is cheaper for a team?":
@@ -194,7 +194,7 @@ export const ELEVENLABS_VS_MURF: Record<string, CompareContentOverride> = {
       { claim: "Murf: timeline with voice, image and video, and music tracks", url: MURF_TIMELINE },
       { claim: "Murf: blocks, one for each paragraph", url: MURF_BLOCKS },
       { claim: "Murf: comments on Enterprise plans", url: MURF_COMMENTS },
-      { claim: "Murf: instant and professional voice cloning, without plan names", url: "https://murf.ai/voice-cloning" },
+      { claim: "Murf: professional voice cloning, through its sales team", url: "https://murf.ai/voice-cloning" },
       { claim: "Murf: a voice copies your recorded delivery", url: MURF_DELIVERY },
       { claim: "Murf: MP3 download on the mobile version for paid plans", url: MURF_MOBILE },
       { claim: "G2 reviewers: Murf higher for ease of use, setup and administration (November 2026)", url: G2 },

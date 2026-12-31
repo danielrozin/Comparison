@@ -54,7 +54,7 @@ export const CLAUDE_VS_PERPLEXITY: Record<string, CompareContentOverride> = {
       },
       "Code Execution Environment": {
         entityAValue: "Runs code to analyze data and make files, on every plan",
-        entityBValue: "Makes documents, spreadsheets, presentations and HTML apps on paid plans",
+        entityBValue: "Perplexity Computer writes code and builds apps, on paid plans",
         winner: "a",
       },
       "Citation & Source Tracking": {
@@ -94,7 +94,7 @@ export const CLAUDE_VS_PERPLEXITY: Record<string, CompareContentOverride> = {
       "code-execution": {
         "Claude (by Anthropic)": { valueText: "Runs code to analyze data and make files, on every plan", valueNumber: null, winner: true },
         "Perplexity AI": {
-          valueText: "Makes documents, spreadsheets, presentations and HTML apps on paid plans",
+          valueText: "Perplexity Computer writes code and builds apps, on paid plans",
           valueNumber: null,
           winner: false,
         },
@@ -161,7 +161,7 @@ export const CLAUDE_VS_PERPLEXITY: Record<string, CompareContentOverride> = {
         "Copilot mode provides interactive refinement of searches and questions":
           "Follow-up questions stay in the same session, and projects group sessions by topic",
         "Smaller 127,000-token context window limits handling of very long documents":
-          "Its help pages don't say how long a document it can take in at once",
+          "With a long file, it picks out the most important parts instead of reading all of it",
         "Less sophisticated at complex abstract reasoning compared to Claude":
           "The free plan has three Pro Searches a day and one Research query a month",
         "No developer API available for enterprise applications":
@@ -172,16 +172,24 @@ export const CLAUDE_VS_PERPLEXITY: Record<string, CompareContentOverride> = {
       "Which AI is better for research and fact-checking?":
         "Perplexity is built for it. It searches the internet for your question, and each answer has numbered links to the original sources, so you can check them. Claude can also search the web and links to its sources when it does. For either one, open the source before you rely on an answer.",
       "Which is better for software development?":
-        "Claude fits it better. It runs code in the chat on every plan, and the Pro plan includes Claude Code, its coding tool. Perplexity can make small HTML apps on paid plans, but its main job is answering questions with sources. Both have an API that developers can build on, and both charge for it by use.",
+        "Claude fits it better. It runs code in the chat on every plan, and the Pro plan includes Claude Code, its coding tool. Perplexity Computer, on the paid plans, can also write code and build apps. Both have an API that developers can build on, and both charge for it by use.",
       "Can either AI access current information?":
         "Yes, both can. Perplexity searches the internet to answer, also on the free plan. Claude can search the web on the free plan too, and shows links to its sources when it does. In a company account, an administrator may have turned Claude's web search off.",
       "What's the cost difference between Claude and Perplexity?":
-        "There is none on the Pro plans: both cost $20 a month, or $17 a month billed yearly. For heavier use, Claude Max costs $100 a month and Perplexity Max $200 a month, or $167 billed yearly. Both have a free plan. Perplexity's has practically unlimited basic searches, three Pro Searches a day and one Research query a month. Claude's has a usage limit for each five-hour window and each week.",
+        "There is none on the Pro plans: both cost $20 a month, or $17 a month billed yearly. For heavier use, Claude has Max at $100 a month and Ultra at $200, and Perplexity has Max at $200 a month, or $167 billed yearly. Both have a free plan. Perplexity's has practically unlimited basic searches, three Pro Searches a day and one Research query a month. Claude's has a usage limit for each five-hour window and each week.",
       "Which can handle longer documents or books?":
-        "Claude is the safer choice, because its limit is published. Anthropic lists a context window of up to 1 million tokens, depending on the model. The context window is how much text it can work with at once. We found no such figure for Perplexity's app in its help pages. Free accounts of both limit how much you can upload or use.",
+        "Claude is the safer choice, because its limit is published. Anthropic lists a context window of up to 1 million tokens, depending on the model. The context window is how much text it can work with at once. With a long file, Perplexity picks out the most important parts instead of reading all of it. Free accounts of both limit how much you can upload or use.",
     },
     sources: [
-      { claim: "Claude: Pro $20 a month or $17 billed yearly, Max $100; what the free plan includes and how its limits work; Claude Code in Pro", url: CLAUDE_PRICING },
+      {
+        claim: "Perplexity: how it reads long files",
+        url: "https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads",
+      },
+      {
+        claim: "Perplexity Computer: writes code and builds apps, on paid plans",
+        url: "https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer",
+      },
+      { claim: "Claude: Pro $20 a month or $17 billed yearly, Max $100, Ultra $200; what the free plan includes and how its limits work; Claude Code in Pro", url: CLAUDE_PRICING },
       { claim: "Claude: web search with citations, also on free accounts, and administrators' setting", url: CLAUDE_SEARCH },
       { claim: "Claude: code execution, and Word, Excel, PowerPoint and PDF files on every plan", url: CLAUDE_FILES },
       { claim: "Claude: context window of up to 1 million tokens, depending on the model", url: CLAUDE_CONTEXT },

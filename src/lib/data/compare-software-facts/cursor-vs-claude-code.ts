@@ -48,7 +48,7 @@ export const CURSOR_VS_CLAUDE_CODE: Record<string, CompareContentOverride> = {
       },
       "Rate limits": {
         entityAValue: "Each paid plan has a weekly pool of usage for its own models, shared with the Grok apps.",
-        entityBValue: "Pro and Max have limits for every five hours and every week. Ultra has a weekly limit only.",
+        entityBValue: "Pro and Max have limits for every five hours and every week. Ultra has a weekly limit, and no five-hour limit for verified accounts.",
         winner: "tie",
       },
       "Codebase context handling": {
@@ -97,7 +97,11 @@ export const CURSOR_VS_CLAUDE_CODE: Record<string, CompareContentOverride> = {
     },
     attributes: {
       "ide-integration-points": {
-        Cursor: { valueText: "Its own editor, plus a terminal app", valueNumber: null, winner: false },
+        Cursor: {
+          valueText: "Its own editor and a terminal app. On paid plans its agent also runs in JetBrains IDEs, and from Premium you can follow agents in the cloud on your phone.",
+          valueNumber: null,
+          winner: false,
+        },
         "Claude Code": { valueText: "Terminal, VS Code, JetBrains IDEs, desktop app and web", valueNumber: null, winner: true },
       },
       "model-flexibility": {
@@ -129,7 +133,7 @@ export const CURSOR_VS_CLAUDE_CODE: Record<string, CompareContentOverride> = {
         "Claude Code": {
           valueText: "Claude Team $20 per seat a month billed yearly, $25 billed monthly",
           valueNumber: 25,
-          winner: true,
+          winner: false,
         },
       },
     },
@@ -154,7 +158,7 @@ export const CURSOR_VS_CLAUDE_CODE: Record<string, CompareContentOverride> = {
         "Visual diffs make reviewing and accepting AI changes easy":
           "The Agents Window shows what each agent changed, so you can review it",
         "Workspace indexing with @-mentions for files, symbols, and docs":
-          "You can point to files and folders with @, or let the agent find them",
+          "Free plan, and paid plans from $8 a month",
         "Not designed for headless or scripted automation":
           "The cheapest paid plan, Plus, has no cloud agents, no automations and only its own models",
         "Fast-request quotas can be exhausted on heavy Pro usage":
@@ -172,7 +176,7 @@ export const CURSOR_VS_CLAUDE_CODE: Record<string, CompareContentOverride> = {
         "Composes cleanly with shell pipelines, MCP servers, and hooks":
           "Connects to other tools through MCP, and hooks run your own commands around its actions",
         "Backed directly by Anthropic's latest Claude models":
-          "Made by Anthropic, the company behind the Claude models it uses",
+          "You can interrupt or correct it at any point",
         "Steeper learning curve for developers not comfortable in the terminal":
           "Takes getting used to if you don't work in a terminal, though there is a desktop app",
         "Anthropic models only — no GPT or Gemini option": "Claude models only, no GPT or Gemini",
@@ -205,6 +209,14 @@ export const CURSOR_VS_CLAUDE_CODE: Record<string, CompareContentOverride> = {
         "The 2026 verdict: choose Cursor, now Grok Build, if you still write much of the code yourself and want agents in the same app. Choose Claude Code if you mostly want to hand over tasks and check the results. Grok Build has a free plan to try first, and Claude Code needs a paid plan or a pay-by-use account.",
     },
     sources: [
+      {
+        claim: "Grok Build: phone app for following agents in the cloud, from Premium",
+        url: "https://docs.grok.com/build/agents-window/help/ai-features/mobile-app",
+      },
+      {
+        claim: "Grok Build: its agent in JetBrains IDEs, on paid plans",
+        url: "https://docs.grok.com/build/agents-window/integrations/jetbrains",
+      },
       {
         claim: "Cursor: renamed Grok Build on November 30, 2026, and the terminal app",
         url: "https://grok.com/news/cursor-is-now-grok-build",

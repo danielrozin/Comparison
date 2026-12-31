@@ -25,11 +25,11 @@ export const CLAUDE_UX: UxProfile = {
   },
   notes: {
     setup: {
-      text: "Log in with Google, Apple or a link sent to your email. Every new user has to confirm a phone number by text message. Then type a request, and attach documents if Claude needs them.",
+      text: "Log in with Google, a link sent to your email or, on the web and iPhone, Apple. Every new user has to confirm a phone number by text message. Then type a request, and attach documents if Claude needs them.",
       sources: ["login", "phoneNumber", "getStarted"],
     },
     learning: {
-      text: "A plus menu holds extras such as web search, research and connectors to other services. When Claude makes something you'd show to someone, such as a document, it opens as an artifact in its own window beside the chat.",
+      text: "A plus menu holds extras such as web search, connectors to other services and, on paid plans, research. When Claude makes something you'd show to someone, such as a document, it opens as an artifact in its own window beside the chat.",
       sources: ["getStarted", "artifacts"],
     },
     daily: {

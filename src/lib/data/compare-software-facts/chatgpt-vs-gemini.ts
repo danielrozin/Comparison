@@ -32,16 +32,16 @@ export const CHATGPT_VS_GEMINI: Record<string, CompareContentOverride> = {
     shortAnswer:
       "ChatGPT is OpenAI's assistant and Gemini is Google's. Both have a free plan, can use the web and make images. The main paid plans cost almost the same: ChatGPT Plus is $20 a month and Google AI Pro is $19.99 a month. On those plans Gemini has the larger context window, which is how much text it can work with at once. ChatGPT's free plan has unlimited text chats, subject to rules against abuse.",
     verdict:
-      "Choose ChatGPT if you mostly chat in text and want a free plan without a set number of messages, or if you want to connect services such as Google Drive, GitHub or Slack. Choose Gemini if you work with very long documents or video files, or already use Google storage, since its paid plans add storage for Gmail, Drive and Photos. Try the same few tasks in both free plans before you pay.",
+      "Choose ChatGPT if you mostly chat in text and want a free plan without a set number of messages, or if you like to keep related chats, files and instructions together in a project. Choose Gemini if you work with very long documents, want to ask about a video without a paid plan, or already use Google storage, since its paid plans add storage for Gmail, Drive and Photos. Try the same few tasks in both free plans before you pay.",
     quickAnswerTldr:
-      "ChatGPT suits people who mostly chat in text and want a free plan without a set number of messages. Gemini suits people with long documents or videos, or who already use Google storage.",
+      "ChatGPT suits people who mostly chat in text and want a free plan without a set number of messages. Gemini suits people with very long documents, or who already use Google storage.",
     quickAnswerKeyFact:
       "ChatGPT Plus costs $20 a month and Google AI Pro $19.99 a month. The context window, or how much text it can work with at once, is 1 million tokens on Google AI Pro. ChatGPT Plus lists 54K tokens with Instant and 256K with reasoning.",
-    quickAnswerWinnerReason: "It depends on your work: text chats and connected services, or long documents and Google storage.",
+    quickAnswerWinnerReason: "It depends on your work: everyday text chats, or very long documents and Google storage.",
     quickAnswerWinnerName: null,
     keyDifferences: {
       "Native Multimodal Support": {
-        entityAValue: "Text, images, documents and voice, plus voice with live video",
+        entityAValue: "Text, images, documents and voice, plus voice with live video. Audio and video files on paid plans.",
         entityBValue: "Text, images, documents, audio and video files, plus live voice",
         winner: "tie",
       },
@@ -87,7 +87,7 @@ export const CHATGPT_VS_GEMINI: Record<string, CompareContentOverride> = {
         "Gemini (3.0 Pro)": { valueText: "Makes images and music on every plan, and video on paid plans", valueNumber: null, winner: false },
       },
       "native-multimodal-input-types": {
-        "ChatGPT (GPT-5.2)": { valueText: "Text, images, documents, voice and voice with live video", valueNumber: null, winner: false },
+        "ChatGPT (GPT-5.2)": { valueText: "Text, images, documents and voice, plus voice with live video; video files up to 512 MB on Plus, Pro, Business and Enterprise", valueNumber: null, winner: false },
         "Gemini (3.0 Pro)": {
           valueText: "Up to 10 files per prompt, including video up to 2 GB (5 minutes in total, 1 hour on Google AI Pro and Ultra)",
           valueNumber: null,
@@ -98,11 +98,11 @@ export const CHATGPT_VS_GEMINI: Record<string, CompareContentOverride> = {
     entityText: {
       "ChatGPT (GPT-5.2)": {
         shortDesc: "OpenAI's AI assistant for the web, computers and phones, with a free plan and paid plans from $8 a month.",
-        bestFor: "People who mostly chat in text, write, study or want to connect work services to one assistant",
+        bestFor: "People who mostly chat in text, write or study, and want related chats and files kept together",
       },
       "Gemini (3.0 Pro)": {
         shortDesc: "Google's AI assistant for the web, computers and phones, with a free plan and paid plans from $4.99 a month.",
-        bestFor: "People who work with long documents or video files, and people who already use Google storage",
+        bestFor: "People who work with very long documents, and people who already use Google storage",
       },
     },
     prosCons: {
@@ -116,7 +116,7 @@ export const CHATGPT_VS_GEMINI: Record<string, CompareContentOverride> = {
         "Mature API ecosystem with 15,000+ third-party integrations":
           "Plugins connect services such as Google Drive, GitHub and Slack",
         "Advanced reasoning chains for complex multi-step problems":
-          "Rated slightly easier to use and set up than Gemini by G2 reviewers",
+          "Rated slightly easier to use, set up and manage than Gemini by G2 reviewers",
         "Context window 8x smaller than Gemini (128K vs 1M tokens)":
           "Smaller context window than Google AI Pro: 54K tokens with Instant and 256K with reasoning on Plus",
         "No native audio or video processing—requires preprocessing":
@@ -133,7 +133,7 @@ export const CHATGPT_VS_GEMINI: Record<string, CompareContentOverride> = {
           "Makes images and music on every plan, including the free one",
         "0.075 USD per 1M input tokens—100x cheaper than ChatGPT":
           "Its cheapest paid plan, Google AI Plus, costs $4.99 a month",
-        "0.8 second average latency—33% faster inference": "Connects to more than 40 apps",
+        "0.8 second average latency—33% faster inference": "Connects to more than 40 apps, most of them only in English in the US",
         "December 2024 training data—8 months more current":
           "Google AI Pro includes 5 TB of storage for Gmail, Drive and Photos",
         "91.8% mathematical reasoning (1.4% lower than ChatGPT on MATH)":
@@ -152,19 +152,27 @@ export const CHATGPT_VS_GEMINI: Record<string, CompareContentOverride> = {
       {
         question: "What are the limits of the free plans of ChatGPT and Gemini?",
         answer:
-          "ChatGPT's free plan has unlimited text chats, subject to rules against abuse, but limits file uploads, image creation, voice chats and deep research. Gemini's free plan has standard limits that depend on how complex your requests are, the features you use and the length of the chat. Making videos in Gemini needs a paid plan.",
+          "ChatGPT's free plan has unlimited text chats, subject to rules against abuse, but limits file uploads, image creation, voice chats and deep research. Gemini's free plan has standard limits that depend on how complex your requests are, the features you use and the length of the chat. The limit refreshes every five hours, until you reach a weekly limit. Making videos in Gemini needs a paid plan.",
       },
       {
         question: "Can ChatGPT and Gemini work with video?",
         answer:
-          "Gemini takes video files of up to 2 GB each, five minutes in total, or one hour with Google AI Pro or Ultra. ChatGPT has voice with video, so you can talk about what you're seeing. We found no OpenAI page that says whether ChatGPT also takes video files.",
+          "Gemini takes video files of up to 2 GB each, five minutes in total, or one hour with Google AI Pro or Ultra. ChatGPT takes MP4 and WebM files of up to 512 MB on its Plus, Pro, Business and Enterprise plans, when you use its tools for longer tasks. It also has voice with video, so you can talk about what you're seeing.",
       },
     ],
     faqAnswers: {
       "Which AI is better, ChatGPT or Gemini?":
-        "Neither is better for everyone. ChatGPT's free plan has unlimited text chats, subject to rules against abuse. Gemini has a larger context window on its $19.99 plan than ChatGPT has on its $20 plan, and its help lists video files as well as documents. Reviewers on G2 rate ChatGPT slightly higher for ease of use and setup.",
+        "Neither is better for everyone. ChatGPT's free plan has unlimited text chats, subject to rules against abuse. Gemini has a larger context window on its $19.99 plan than ChatGPT has on its $20 plan, and it takes short video files without a paid plan. Reviewers on G2 rate ChatGPT slightly higher for ease of use, setup and administration.",
     },
     sources: [
+      {
+        claim: "ChatGPT: audio files on paid plans",
+        url: "https://help.openai.com/articles/8555545",
+      },
+      {
+        claim: "ChatGPT: MP4 and WebM files of up to 512 MB on Plus, Pro, Business and Enterprise",
+        url: "https://help.openai.com/en/articles/20001708",
+      },
       { claim: "ChatGPT: Go $8, Plus $20 and Pro from $100 a month", url: CHATGPT_PLANS },
       { claim: "ChatGPT: unlimited text chats and limited uploads, images, voice and deep research on the free plan; context windows by plan", url: CHATGPT_LIMITS },
       { claim: "ChatGPT: web search, images and file questions on the free plan", url: CHATGPT_FREE },

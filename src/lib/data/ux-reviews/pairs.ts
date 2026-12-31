@@ -316,12 +316,16 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "chatgpt-vs-copilot": {
     databaseProducts: ["chatgpt", "microsoft-copilot"],
     summary:
-      "ChatGPT is one place to chat, with projects that keep related chats and files together. Copilot asks you to choose between Chat and Cowork, and on paid Microsoft 365 plans it also sits inside Word, Excel, PowerPoint and Outlook, so it will feel closer if you already work there.",
+      "ChatGPT is one place to chat, with projects that keep related chats and files together. It has an add-in for Word, Excel and PowerPoint that you install. Copilot has Chat, and on some plans Cowork for longer jobs, and on paid Microsoft 365 plans it is built into Word, Excel, PowerPoint and Outlook, so it will feel closer if you already work there.",
   },
   "claude-vs-perplexity": {
     databaseProducts: ["claude-by-anthropic", "perplexity-ai"],
     summary:
       "Perplexity works like a search page: you ask, and each answer comes with numbered links to its sources. Claude is a chat that opens longer results in a window beside it, so there is a little more to learn if you mainly want to look things up.",
+    reviewers: {
+      text: "Reviewers on G2 rate Claude slightly higher than Perplexity for ease of use and higher for administration, and the two level for setup (December 2026).",
+      source: { name: "G2: Claude vs Perplexity", url: "https://www.g2.com/compare/claude-vs-perplexity" },
+    },
   },
   "elevenlabs-vs-murf": {
     databaseProducts: ["elevenlabs-cloning", "murf"],
@@ -335,7 +339,7 @@ export const UX_PAIRS: Readonly<Record<string, UxPair>> = {
   "cursor-vs-copilot": {
     databaseProducts: ["cursor", "github-copilot"],
     summary:
-      "GitHub Copilot is added to the editor you already use, so there is less to change at the start. Cursor, now Grok Build, asks you to move to its own editor, which will feel familiar if you know VS Code, and adds a separate window for running AI agents.",
+      "GitHub Copilot is added to the editor you already use, so there is less to change at the start. Cursor, now Grok Build, is mainly an editor of its own, which will feel familiar if you know VS Code, and adds a separate window for running AI agents.",
     reviewers: {
       text: "Reviewers on G2 rate GitHub Copilot slightly higher than Cursor (listed there as Grok Build) for ease of use and higher for administration, and the two level for setup (December 2026).",
       source: { name: "G2: GitHub Copilot vs Grok Build, formerly Cursor", url: "https://www.g2.com/compare/github-copilot-vs-grok-build-formerly-cursor" },

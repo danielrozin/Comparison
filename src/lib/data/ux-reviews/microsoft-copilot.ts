@@ -28,8 +28,8 @@ export const MICROSOFT_COPILOT_UX: UxProfile = {
       sources: ["start", "difference"],
     },
     learning: {
-      text: "You start on Home, with one box for your request. Chat is for quick answers and drafts, and Cowork is for longer jobs with several steps. What you see depends on your plan and on whether you sign in with a work or a personal account.",
-      sources: ["app", "start"],
+      text: "You start on Home, with one box for your request. Chat is for quick answers and drafts. Cowork is for longer jobs with several steps, and on a personal account it needs Microsoft 365 Premium or Pro.",
+      sources: ["app", "changes"],
     },
     daily: {
       text: "You ask in the app, or inside Word, Excel, PowerPoint, Outlook and OneNote with a Microsoft 365 plan for individuals. There, only the subscription owner gets Copilot in the desktop apps, and use is limited. Microsoft gives no fixed numbers for the limits.",
@@ -56,6 +56,10 @@ export const MICROSOFT_COPILOT_UX: UxProfile = {
     app: {
       name: "Microsoft Support: Get started with the Microsoft Copilot app",
       url: "https://support.microsoft.com/en-us/microsoft-365-copilot/what-is-microsoft-copilot-app",
+    },
+    changes: {
+      name: "Microsoft Support: Changes to the Microsoft Copilot app",
+      url: "https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app",
     },
     limits: {
       name: "Microsoft Support: AI usage in Microsoft 365 plans for individuals",

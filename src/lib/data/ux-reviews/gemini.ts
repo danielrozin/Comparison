@@ -30,7 +30,7 @@ export const GEMINI_UX: UxProfile = {
       sources: ["use", "sourceLinks"],
     },
     daily: {
-      text: "You can edit a question to get a new answer, and add files or images. How soon you reach your limit depends on how complex your requests are, the features you use and the length of the chat. Making videos needs a paid plan.",
+      text: "You can edit a question to get a new answer, and add files or images. How soon you reach your limit depends on how complex your requests are, the features you use and the length of the chat. It refreshes every five hours, until you reach a weekly limit. Making videos needs a paid plan.",
       sources: ["use", "limits"],
     },
     phone: {

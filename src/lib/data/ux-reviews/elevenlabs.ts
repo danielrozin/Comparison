@@ -41,7 +41,7 @@ export const ELEVENLABS_UX: UxProfile = {
       sources: ["phone"],
     },
     accessibility: {
-      text: "We found no public accessibility report for the website or app in ElevenLabs' help pages or on its trust center.",
+      text: "We found no public accessibility report for the website or app in ElevenLabs' help pages. Its trust center opened for us without its list of documents, so we can't rule out that it holds one.",
       sources: ["trust"],
     },
   },
@@ -65,5 +65,5 @@ export const ELEVENLABS_UX: UxProfile = {
     },
     trust: { name: "ElevenLabs: Trust center", url: "https://compliance.elevenlabs.io/" },
   },
-  checkedOn: "2026-12-30",
+  checkedOn: "2026-11-30",
 };

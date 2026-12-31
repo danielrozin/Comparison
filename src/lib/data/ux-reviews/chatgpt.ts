@@ -3,8 +3,8 @@ import type { UxProfile } from "./types";
 /**
  * OpenAI's brand page (openai.com/brand, copy of 30 December 2026) offers no
  * pictures of ChatGPT for publication, and asks partners for separate permission to
- * show its interface. So this uses our own drawing plus OpenAI's own video. The help center
- * (help.openai.com) refuses our reader, so the notes rest on chatgpt.com,
+ * show its interface. So this uses our own drawing plus OpenAI's own video. Much of the help
+ * center (help.openai.com) didn't open for our reader, so the notes rest on chatgpt.com,
  * learn.chatgpt.com and OpenAI's trust portal. In December 2026 the separate Chat
  * and Work tabs became one.
  */
@@ -36,7 +36,7 @@ export const CHATGPT_UX: UxProfile = {
       sources: ["getStarted", "pricing"],
     },
     phone: {
-      text: "iPhone and Android. You can chat and hand over tasks on the go. The tools for longer jobs, such as making slides, are rolling out on phones for Plus, Pro and Business plans.",
+      text: "iPhone and Android. You can chat, talk and make images on the go. Handing over longer tasks needs a Plus, Pro, Business or Enterprise plan.",
       sources: ["download", "chatAndWork"],
     },
     accessibility: {
