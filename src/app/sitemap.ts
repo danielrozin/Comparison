@@ -20,6 +20,7 @@ import { LAST_UPDATED as PASSWORD_MANAGER_LAST_UPDATED } from "@/app/password-ma
 import { isRedirectedBestSlug } from "@/lib/redirects/best-redirects";
 import { hasHandBuiltAlternatives } from "@/lib/seo/hand-built-alternatives";
 import { isThinCompareNoindex } from "@/lib/seo/thin-compare-noindex";
+import { IDLE_ALTERNATIVES_NOINDEX } from "@/lib/seo/alternatives-noindex.generated";
 import { PRIVACY_MODIFIED, COOKIE_POLICY_MODIFIED, PARTNERSHIPS_MODIFIED } from "@/lib/seo/content-dates";
 
 function repoOverrideUpdatedAt(slug: string): string | undefined {
@@ -394,7 +395,10 @@ export default async function sitemap({
         images: [`${SITE_URL}/api/og?title=${encodeURIComponent(e.name)}&type=entity`],
       }));
 
-      const alternativesPages: MetadataRoute.Sitemap = entities.filter((e) => !hasHandBuiltAlternatives(e.slug)).map((e) => ({
+      // Noindexed idle alternatives pages stay out of the sitemap (see the generated list).
+      const alternativesPages: MetadataRoute.Sitemap = entities
+        .filter((e) => !hasHandBuiltAlternatives(e.slug) && !IDLE_ALTERNATIVES_NOINDEX.has(e.slug))
+        .map((e) => ({
         url: `${SITE_URL}/alternatives/${e.slug}`,
         lastModified: e.updatedAt,
         changeFrequency: "weekly" as const,
