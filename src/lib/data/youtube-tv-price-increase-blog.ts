@@ -13,6 +13,8 @@
  * - Rival prices from streaming-shared.ts: Hulu + Live TV $99.99; DIRECTV Entertainment $94.99 and
  *   Choice $99.99 plus fees; Fubo Core $88.99 plus a $12.99 to $16.99 regional sports fee where it
  *   applies (directv.com/tv-plans, fubo.tv/welcome/plans and /welcome/channels, read Dec 27-28).
+ * Refreshed 1 January 2027: Sling added (sling.com/service and plan pages, read Jan 1): Orange and
+ * Blue from $45.99, Orange & Blue from $60.99; the only rival that clearly costs less.
  * No affiliate links.
  */
 
@@ -46,11 +48,11 @@ export const YOUTUBE_TV_PRICE_FAQS = [
   {
     question: "What's the cheapest alternative to YouTube TV?",
     answer:
-      `For a full lineup, Fubo Core is ${P.fuboCore}, $1 less, though a regional sports fee of $12.99 to $16.99 applies in some areas. YouTube TV's own Entertainment plan, at $54.99, saves more if you don't need sports.`,
+      `Sling. Orange & Blue starts at ${P.slingOrangeBlue} a month, $29 less, and Orange or Blue alone at ${P.slingOrange}, though Sling has fewer local channels and 50 hours of DVR unless you pay $5 more. YouTube TV's own Entertainment plan, at $54.99, keeps your local channels.`,
   },
 ];
 
-const CONTENT = `**Updated December 28, 2026.** YouTube TV's main plan is now **${P.youtubeTv}** a month, up $7 from $82.99. If you're already a member, the new price starts with your first bill dated **January 6, 2027** or later. The smaller genre plans didn't go up, and they're the cheapest way to pay less.
+const CONTENT = `**Updated January 1, 2027.** YouTube TV's main plan is now **${P.youtubeTv}** a month, up $7 from $82.99. If you're already a member, the new price starts with your first bill dated **January 6, 2027** or later. The smaller genre plans didn't go up, and they're the cheapest way to pay less.
 
 ## What changes and when
 
@@ -87,14 +89,16 @@ The Sports plan saves $25 a month. It has 30+ channels instead of 100+, so look 
 | Fubo Core | ${P.fuboCore}, plus $12.99 to $16.99 regional sports fee in some areas | Local NBA, NHL and MLB games |
 | DIRECTV Entertainment | ${P.directvEntertainment}, plus taxes and fees | Regional sports from Choice at ${P.directvChoice} |
 | Hulu + Live TV | ${P.huluLive} | Disney+, Hulu and ESPN Select included |
+| Sling Orange & Blue | From ${P.slingOrangeBlue} | $29 less; Orange alone from ${P.slingOrange} |
 
-*Table: U.S. monthly prices, December 2026. Sources: [Fubo](${SRC.fuboPlans.url}), [DIRECTV](${SRC.directvPlans.url}), [Disney+](https://www.disneyplus.com/welcome/hulu-live-tv).*
+*Table: U.S. monthly prices, December 2026 and January 2027. Sources: [Fubo](${SRC.fuboPlans.url}), [DIRECTV](${SRC.directvPlans.url}), [Disney+](https://www.disneyplus.com/welcome/hulu-live-tv), [Sling](${SRC.slingService.url}).*
 
-None of them is clearly cheaper once fees are counted. Switching makes sense for the channels, not the price:
+Only Sling clearly costs less. The others make sense for their channels, not the price:
 
 - **[YouTube TV vs Fubo](/compare/youtube-tv-vs-fubo):** Fubo carries regional sports networks but doesn't list TNT, TBS or CNN.
 - **[YouTube TV vs DIRECTV](/compare/youtube-tv-vs-directv):** DIRECTV needs its $99.99 Choice package for the NFL Network, which YouTube TV includes.
 - **[YouTube TV vs Hulu + Live TV](/compare/youtube-tv-vs-hulu-live):** worth it if you'd pay for Disney+ and Hulu anyway.
+- **[YouTube TV vs Sling](/compare/youtube-tv-vs-sling):** $348 a year less, but local channels only on Blue in select markets, and one screen on Orange.
 
 ## What to do before January 6
 
@@ -114,14 +118,14 @@ export const YOUTUBE_TV_PRICE_ARTICLE: BlogArticle = {
     `YouTube TV is now ${P.youtubeTv} a month, up $7, and existing members pay it from January 6, 2027. What it costs you, the cheaper plans and the alternatives.`,
   content: CONTENT,
   category: "entertainment",
-  tags: ["YouTube TV", "live TV streaming", "price increase", "Fubo", "DIRECTV", "Hulu + Live TV"],
+  tags: ["YouTube TV", "live TV streaming", "price increase", "Fubo", "DIRECTV", "Hulu + Live TV", "Sling"],
   metaTitle: "YouTube TV Price Increase: What Changes January 6",
   metaDescription:
     `YouTube TV goes from $82.99 to ${P.youtubeTv} a month; existing members pay it from January 6, 2027. Cheaper genre plans and how Fubo, DIRECTV and Hulu compare.`,
-  relatedComparisonSlugs: ["youtube-tv-vs-fubo", "youtube-tv-vs-directv", "youtube-tv-vs-hulu-live"],
+  relatedComparisonSlugs: ["youtube-tv-vs-fubo", "youtube-tv-vs-directv", "youtube-tv-vs-hulu-live", "youtube-tv-vs-sling"],
   status: "published",
   publishedAt: PUBLISHED_AT,
   createdAt: PUBLISHED_AT,
-  updatedAt: PUBLISHED_AT,
+  updatedAt: "2027-01-01T00:00:00Z",
   viewCount: 0,
 };

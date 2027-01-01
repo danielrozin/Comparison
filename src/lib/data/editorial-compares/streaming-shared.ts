@@ -42,6 +42,13 @@ export const P = {
   fuboCore: "$88.99",
   fuboUltra: "$98.99",
   fuboLatino: "$19.99",
+  // Sling, read 1 January 2027 (sling.com/service and its plan pages). Orange, Blue and the
+  // combined plan carry "from" or "starting at" on Sling's own pages.
+  slingOrange: "$45.99",
+  slingBlue: "$45.99",
+  slingOrangeBlue: "$60.99",
+  slingSelect: "$19.99",
+  slingEssentials: "$24.99",
 } as const;
 
 export const STREAMING_UPDATED = "2026-12-26T00:00:00Z";
@@ -95,6 +102,11 @@ export const SRC = {
   directvStream: { name: "DIRECTV: streaming TV", url: "https://www.directv.com/stream/", description: "Unlimited cloud DVR on every streaming plan, recordings kept 9 months, and no DIRECTV device required." },
   fuboPlans: { name: "Fubo: plans and prices", url: "https://www.fubo.tv/welcome/plans", description: "Core, Ultra and Latino prices, channel counts, first-month discount, screens and cloud DVR." },
   fuboChannels: { name: "Fubo: channels and the regional sports fee", url: "https://www.fubo.tv/welcome/channels", description: "Local networks by plan, and a regional sports fee of $12.99 to $16.99 a month where it applies." },
+  slingService: { name: "Sling: plans and prices", url: "https://www.sling.com/service", description: "Select, Essentials, Orange, Blue and combined plans with prices, and local channels in select markets." },
+  slingOrange: { name: "Sling: Sling Orange", url: "https://www.sling.com/plans/sling-orange", description: "30+ channels with ESPN, TNT, TBS and CNN, one stream, no local channels, 50 hours of DVR." },
+  slingBlue: { name: "Sling: Sling Blue", url: "https://www.sling.com/plans/sling-blue", description: "40+ channels with FOX News, USA and Bravo, three streams, FOX, ABC and NBC in select markets." },
+  slingOrangeBlue: { name: "Sling: Sling Orange & Blue", url: "https://www.sling.com/plans/sling-orange-and-blue", description: "50 channels, up to four streams split between the two, 50 hours of DVR." },
+  slingDvr: { name: "Sling: cloud DVR", url: "https://www.sling.com/service/dvr", description: "Up to 50 hours free, unlimited hours for $5 a month." },
   fuboPlanList: { name: "Fubo Help Center: plans and add-ons", url: "https://support.fubo.tv/hc/en-us/articles/46958827468301-What-Plans-and-Add-ons-does-Fubo-Have", description: "Pro, Core, Elite and Ultra plans, regional NBA, NHL and MLB games, unlimited DVR." },
 } satisfies Record<string, Source>;
 

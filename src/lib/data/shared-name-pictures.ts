@@ -19,6 +19,12 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["directv", null],
   ["fubo", null],
   ["youtube tv", null],
+  // Daily build 1 Jan 2027: "Sling TV" and "Grok" share names with other things (a sling, a
+  // word from a novel); the two special operations units get tiles so no photo of people is used.
+  ["sling tv", null],
+  ["grok", null],
+  ["army rangers (75th ranger regiment)", null],
+  ["green berets (u.s. army special forces command)", null],
   // Not announced: any picture would be a render or a different console
   ["playstation 6 (ps6)", null],
   // Daily build 29 Dec 2026: letter tiles. "Microsoft To Do" and "Todoist" would

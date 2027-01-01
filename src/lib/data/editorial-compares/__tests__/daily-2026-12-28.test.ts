@@ -101,7 +101,7 @@ describe("Daily build (Dec 28 2026)", () => {
     const hub = HUB_CONFIG["streaming-services"];
     expect(hub.comparisonSlugs).toEqual(expect.arrayContaining(["youtube-tv-vs-directv", "youtube-tv-vs-fubo"]));
     const block = hub.lineupBlocks?.find((b) => b.id === "youtube-tv-price-2027");
-    expect(block?.links.map((l) => l.slug)).toEqual(["youtube-tv-vs-directv", "youtube-tv-vs-fubo", "youtube-tv-vs-hulu-live"]);
+    expect(block?.links.map((l) => l.slug)).toEqual(["youtube-tv-vs-directv", "youtube-tv-vs-fubo", "youtube-tv-vs-hulu-live", "youtube-tv-vs-sling"]);
     expect(block?.articles?.map((a) => a.href)).toContain(`/blog/${YOUTUBE_TV_PRICE_BLOG_SLUG}`);
   });
 
