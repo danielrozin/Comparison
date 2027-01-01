@@ -242,6 +242,20 @@ import { YOUTUBE_TV_VS_FUBO } from "./youtube-tv-vs-fubo";
 import { YOUTUBE_TV_VS_SLING } from "./youtube-tv-vs-sling";
 import { CHATGPT_VS_GROK } from "./chatgpt-vs-grok";
 import { SUBARU_OUTBACK_VS_TOYOTA_RAV4 } from "./subaru-outback-vs-toyota-rav4";
+import { MAGNESIUM_CITRATE_VS_MAGNESIUM_GLYCINATE } from "./magnesium-citrate-vs-magnesium-glycinate";
+import { CREATINE_HCL_VS_CREATINE_MONOHYDRATE } from "./creatine-hcl-vs-creatine-monohydrate";
+import { VITAMIN_C_VS_VITAMIN_D } from "./vitamin-c-vs-vitamin-d";
+import { VITAMIN_D2_VS_VITAMIN_D3 } from "./vitamin-d2-vs-vitamin-d3";
+import { TOYOTA_CAMRY_VS_TOYOTA_COROLLA } from "./toyota-camry-vs-toyota-corolla";
+import { HONDA_ACCORD_VS_HONDA_CIVIC } from "./honda-accord-vs-honda-civic";
+import { HONDA_ODYSSEY_VS_TOYOTA_SIENNA } from "./honda-odyssey-vs-toyota-sienna";
+import { HONDA_PILOT_VS_TOYOTA_HIGHLANDER } from "./honda-pilot-vs-toyota-highlander";
+import { HERMES_VS_LOUIS_VUITTON } from "./hermes-vs-louis-vuitton";
+import { GUCCI_VS_LOUIS_VUITTON } from "./gucci-vs-louis-vuitton";
+import { CHANEL_VS_HERMES } from "./chanel-vs-hermes";
+import { US_VS_EU_GDP } from "./us-vs-eu-gdp";
+import { INDIA_VS_JAPAN_ECONOMY } from "./india-vs-japan-economy";
+import { NOMINAL_GDP_VS_REAL_GDP } from "./nominal-gdp-vs-real-gdp";
 import { ARMY_RANGERS_VS_GREEN_BERETS } from "./army-rangers-vs-green-berets";
 import { PS6_VS_XBOX_SERIES_X } from "./ps6-vs-xbox-series-x";
 import { MICROSOFT_TO_DO_VS_TODOIST } from "./microsoft-to-do-vs-todoist";
@@ -516,6 +530,21 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [YOUTUBE_TV_VS_SLING.slug]: YOUTUBE_TV_VS_SLING,
   [CHATGPT_VS_GROK.slug]: CHATGPT_VS_GROK,
   [SUBARU_OUTBACK_VS_TOYOTA_RAV4.slug]: SUBARU_OUTBACK_VS_TOYOTA_RAV4,
+  // Four-field wave, 1 Jan 2027: supplements, cars, luxury brands, country economies
+  [MAGNESIUM_CITRATE_VS_MAGNESIUM_GLYCINATE.slug]: MAGNESIUM_CITRATE_VS_MAGNESIUM_GLYCINATE,
+  [CREATINE_HCL_VS_CREATINE_MONOHYDRATE.slug]: CREATINE_HCL_VS_CREATINE_MONOHYDRATE,
+  [VITAMIN_C_VS_VITAMIN_D.slug]: VITAMIN_C_VS_VITAMIN_D,
+  [VITAMIN_D2_VS_VITAMIN_D3.slug]: VITAMIN_D2_VS_VITAMIN_D3,
+  [TOYOTA_CAMRY_VS_TOYOTA_COROLLA.slug]: TOYOTA_CAMRY_VS_TOYOTA_COROLLA,
+  [HONDA_ACCORD_VS_HONDA_CIVIC.slug]: HONDA_ACCORD_VS_HONDA_CIVIC,
+  [HONDA_ODYSSEY_VS_TOYOTA_SIENNA.slug]: HONDA_ODYSSEY_VS_TOYOTA_SIENNA,
+  [HONDA_PILOT_VS_TOYOTA_HIGHLANDER.slug]: HONDA_PILOT_VS_TOYOTA_HIGHLANDER,
+  [HERMES_VS_LOUIS_VUITTON.slug]: HERMES_VS_LOUIS_VUITTON,
+  [GUCCI_VS_LOUIS_VUITTON.slug]: GUCCI_VS_LOUIS_VUITTON,
+  [CHANEL_VS_HERMES.slug]: CHANEL_VS_HERMES,
+  [US_VS_EU_GDP.slug]: US_VS_EU_GDP,
+  [INDIA_VS_JAPAN_ECONOMY.slug]: INDIA_VS_JAPAN_ECONOMY,
+  [NOMINAL_GDP_VS_REAL_GDP.slug]: NOMINAL_GDP_VS_REAL_GDP,
   [ARMY_RANGERS_VS_GREEN_BERETS.slug]: ARMY_RANGERS_VS_GREEN_BERETS,
   [PS6_VS_XBOX_SERIES_X.slug]: PS6_VS_XBOX_SERIES_X,
   [MICROSOFT_TO_DO_VS_TODOIST.slug]: MICROSOFT_TO_DO_VS_TODOIST,
@@ -535,6 +564,42 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
  * that page's FAQs or scorecard.
  */
 const EDITORIAL_INBOUND_RELATED: Record<string, ComparisonPageData["relatedComparisons"]> = {
+  // Four-field wave, 1 Jan 2027: links in from live database pages
+  "honda-accord-vs-toyota-camry": [
+    { slug: "honda-accord-vs-honda-civic", title: "Honda Accord vs Honda Civic", category: "automotive" },
+    { slug: "toyota-camry-vs-toyota-corolla", title: "Toyota Camry vs Toyota Corolla", category: "automotive" },
+  ],
+  "honda-vs-toyota": [
+    { slug: "honda-odyssey-vs-toyota-sienna", title: "Honda Odyssey vs Toyota Sienna", category: "automotive" },
+    { slug: "honda-pilot-vs-toyota-highlander", title: "Honda Pilot vs Toyota Highlander", category: "automotive" },
+  ],
+  "toyota-rav4-vs-honda-cr-v": [
+    { slug: "honda-pilot-vs-toyota-highlander", title: "Honda Pilot vs Toyota Highlander", category: "automotive" },
+  ],
+  "honda-accord-vs-nissan-altima": [
+    { slug: "honda-accord-vs-honda-civic", title: "Honda Accord vs Honda Civic", category: "automotive" },
+  ],
+  "us-vs-china-gdp": [
+    { slug: "us-vs-eu-gdp", title: "US vs EU GDP", category: "countries" },
+    { slug: "nominal-gdp-vs-real-gdp", title: "Nominal GDP vs Real GDP", category: "economy" },
+  ],
+  "usa-vs-china-vs-india-gdp-2026": [
+    { slug: "india-vs-japan-economy", title: "India vs Japan Economy", category: "countries" },
+    { slug: "us-vs-eu-gdp", title: "US vs EU GDP", category: "countries" },
+  ],
+  "india-vs-china": [
+    { slug: "india-vs-japan-economy", title: "India vs Japan Economy", category: "countries" },
+  ],
+  "japan-economy-vs-us": [
+    { slug: "india-vs-japan-economy", title: "India vs Japan Economy", category: "countries" },
+  ],
+  "germany-vs-united-states": [
+    { slug: "us-vs-eu-gdp", title: "US vs EU GDP", category: "countries" },
+  ],
+  "magnesium-glycinate-vs-magnesium-l-threonate": [
+    { slug: "magnesium-citrate-vs-magnesium-glycinate", title: "Magnesium Citrate vs Magnesium Glycinate", category: "health" },
+    { slug: "vitamin-d2-vs-vitamin-d3", title: "Vitamin D2 vs Vitamin D3", category: "health" },
+  ],
   "patagonia-vs-rei": [
     {
       slug: "carhartt-vs-dickies",

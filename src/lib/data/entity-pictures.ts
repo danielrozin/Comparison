@@ -47,6 +47,14 @@ const ENTITY_PICTURES: ReadonlyMap<string, string> = new Map([
   // Coffee (27 Dec 2026): the cups the database page showed.
   ["flat-white", "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Flat_white_coffee_with_pretty_feather_pattern.jpg/330px-Flat_white_coffee_with_pretty_feather_pattern.jpg"],
   ["latte", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Caffe_Latte_at_Pulse_Cafe.jpg/330px-Caffe_Latte_at_Pulse_Cafe.jpg"],
+
+  // Cars, luxury brands and countries (1 Jan 2027): the pictures the live database pages show.
+  ["toyota-camry", "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-08-27%29_01.jpg/330px-2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-08-27%29_01.jpg"],
+  ["honda-accord", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/2023_Honda_Accord_LX%2C_front_left%2C_07-13-2023.jpg/330px-2023_Honda_Accord_LX%2C_front_left%2C_07-13-2023.jpg"],
+  ["gucci", `${WIKIMEDIA}/commons/thumb/7/72/Gucci_NYC_Flagship_%2848064046878%29.jpg/330px-Gucci_NYC_Flagship_%2848064046878%29.jpg`],
+  ["louis-vuitton", `${WIKIMEDIA}/commons/thumb/7/70/Gecina_-101_champs_elysees.jpg/330px-Gecina_-101_champs_elysees.jpg`],
+  ["united-states", `${WIKIMEDIA}/commons/thumb/9/96/Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg/330px-Flag_of_the_United_States_%28DDD-F-416E_specifications%29.svg.png`],
+  ["india", `${WIKIMEDIA}/en/thumb/4/41/Flag_of_India.svg/330px-Flag_of_India.svg.png`],
 ]);
 
 export function getEntityPicture(slug: string): string | null {
