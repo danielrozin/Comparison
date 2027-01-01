@@ -698,6 +698,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "apple-tv-plus-vs-disney-plus",
       "youtube-tv-vs-hulu-live",
       "youtube-tv-vs-directv",
+      "youtube-tv-vs-sling",
       "youtube-tv-vs-fubo",
     ],
     lineupBlocks: [
@@ -731,7 +732,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
         heading: "YouTube TV's price rise: what else to consider",
         intro:
           "YouTube TV went from $82.99 to $89.99 a month. Existing members pay the new price on bills dated January 6, 2027 or later. How it compares with the other live TV services.",
-        updated: "2026-12-28",
+        updated: "2027-01-01",
         links: [
           {
             slug: "youtube-tv-vs-directv",
@@ -748,6 +749,11 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
             label: "YouTube TV vs Hulu + Live TV",
             note: "$89.99 against $99.99 with Disney+, Hulu and ESPN Select.",
           },
+          {
+            slug: "youtube-tv-vs-sling",
+            label: "YouTube TV vs Sling",
+            note: "Sling Orange & Blue from $60.99, $29 less, with fewer local channels and 50 hours of DVR.",
+          },
         ],
         articles: [
           {
@@ -760,6 +766,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
           { label: "YouTube TV Help: December 2026 price change", url: "https://support.google.com/youtubetv/answer/9285852" },
           { label: "DIRECTV: TV plans and prices", url: "https://www.directv.com/tv-plans/" },
           { label: "Fubo: plans and prices", url: "https://www.fubo.tv/welcome/plans" },
+          { label: "Sling: plans and prices", url: "https://www.sling.com/service" },
         ],
       },
       {

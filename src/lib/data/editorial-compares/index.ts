@@ -239,6 +239,10 @@ import { IPHONE_DUO_VS_IPHONE_18_PRO_MAX } from "./iphone-duo-vs-iphone-18-pro-m
 import { YOUTUBE_TV_VS_HULU_LIVE } from "./youtube-tv-vs-hulu-live";
 import { YOUTUBE_TV_VS_DIRECTV } from "./youtube-tv-vs-directv";
 import { YOUTUBE_TV_VS_FUBO } from "./youtube-tv-vs-fubo";
+import { YOUTUBE_TV_VS_SLING } from "./youtube-tv-vs-sling";
+import { CHATGPT_VS_GROK } from "./chatgpt-vs-grok";
+import { SUBARU_OUTBACK_VS_TOYOTA_RAV4 } from "./subaru-outback-vs-toyota-rav4";
+import { ARMY_RANGERS_VS_GREEN_BERETS } from "./army-rangers-vs-green-berets";
 import { PS6_VS_XBOX_SERIES_X } from "./ps6-vs-xbox-series-x";
 import { MICROSOFT_TO_DO_VS_TODOIST } from "./microsoft-to-do-vs-todoist";
 import { GEICO_VS_USAA } from "./geico-vs-usaa";
@@ -509,6 +513,10 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [YOUTUBE_TV_VS_HULU_LIVE.slug]: YOUTUBE_TV_VS_HULU_LIVE,
   [YOUTUBE_TV_VS_DIRECTV.slug]: YOUTUBE_TV_VS_DIRECTV,
   [YOUTUBE_TV_VS_FUBO.slug]: YOUTUBE_TV_VS_FUBO,
+  [YOUTUBE_TV_VS_SLING.slug]: YOUTUBE_TV_VS_SLING,
+  [CHATGPT_VS_GROK.slug]: CHATGPT_VS_GROK,
+  [SUBARU_OUTBACK_VS_TOYOTA_RAV4.slug]: SUBARU_OUTBACK_VS_TOYOTA_RAV4,
+  [ARMY_RANGERS_VS_GREEN_BERETS.slug]: ARMY_RANGERS_VS_GREEN_BERETS,
   [PS6_VS_XBOX_SERIES_X.slug]: PS6_VS_XBOX_SERIES_X,
   [MICROSOFT_TO_DO_VS_TODOIST.slug]: MICROSOFT_TO_DO_VS_TODOIST,
   [GEICO_VS_USAA.slug]: GEICO_VS_USAA,
