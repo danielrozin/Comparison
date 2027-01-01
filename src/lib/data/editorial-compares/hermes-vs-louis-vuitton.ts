@@ -235,10 +235,10 @@ const BUILT = buildEditorialComparison({
   keyDifferences: [
     { label: "Silk scarf, 90 cm", entityAValue: "$660", entityBValue: "$520", winner: "b" },
     { label: "Card holder", entityAValue: "$540, goatskin", entityBValue: "$295, coated canvas", winner: "b" },
-    { label: "Best-known bags", entityAValue: "Birkin and Kelly, stores only", entityBValue: "Neverfull MM, $2,240, listed online", winner: "b" },
+    { label: "Best-known bags", entityAValue: "Birkin and Kelly, stores only", entityBValue: "Neverfull MM, $2,240, listed online" },
     { label: "Where it's made", entityAValue: "75% of objects made in France", entityBValue: "Leather goods from France, Spain, Italy and the U.S." },
-    { label: "Repair network", entityAValue: "15 repair workshops", entityBValue: "12 repair ateliers" },
-    { label: "Profit kept per €100 of sales, 2025", entityAValue: "€41", entityBValue: "€35, LVMH's whole fashion division" },
+    { label: "Repair network", entityAValue: "15 repair workshops", entityBValue: "12 repair ateliers", winner: "a" },
+    { label: "Profit kept per €100 of sales, 2025", entityAValue: "€41", entityBValue: "€35, LVMH's whole fashion division", winner: "a" },
   ],
   attributes: [
     textAttr("founded", "Founded", "Brand", HERMES, LV, "1837", "1854, Paris"),

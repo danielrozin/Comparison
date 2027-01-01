@@ -157,7 +157,7 @@ const BUILT = buildEditorialComparison({
     {
       id: D2,
       slug: D2,
-      name: "Vitamin D2 (Ergocalciferol)",
+      name: "D2 Ergocalciferol",
       shortDesc: "The form of vitamin D made from yeast and found in mushrooms. Also sold as a 50,000 IU prescription capsule.",
       imageUrl: null,
       entityType: "product",
@@ -169,7 +169,7 @@ const BUILT = buildEditorialComparison({
     {
       id: D3,
       slug: D3,
-      name: "Vitamin D3 (Cholecalciferol)",
+      name: "D3 Cholecalciferol",
       shortDesc: "The form your skin makes in sunlight, also found in fish and egg. Most supplements of it start from lanolin.",
       imageUrl: null,
       entityType: "product",

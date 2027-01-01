@@ -146,7 +146,7 @@ Recent growth is not close. In July to September 2026, India's real GDP was 7.9%
 
 India's first estimate for the fiscal year that ends in March 2027 is due on January 7, 2027. Expect new headlines then, and look at which year and which exchange rate they use.
 
-For more on both countries, see [India vs China](/compare/india-vs-china), [China economy vs Japan](/compare/china-economy-vs-japan) and [Japan economy vs US](/compare/japan-economy-vs-us). The difference between current prices and real growth is explained in [nominal GDP vs real GDP](/compare/nominal-gdp-vs-real-gdp). See [more country economies side by side](/hub/economies).`;
+For other large economies, see [US vs EU GDP](/compare/us-vs-eu-gdp) and [US vs China GDP](/compare/us-vs-china-gdp). The difference between current prices and real growth is explained in [nominal GDP vs real GDP](/compare/nominal-gdp-vs-real-gdp). See [more country economies side by side](/hub/economies).`;
 
 const BUILT = buildEditorialComparison({
   slug: "india-vs-japan-economy",
@@ -185,7 +185,7 @@ const BUILT = buildEditorialComparison({
   ],
   keyDifferences: [
     { label: "Nominal GDP, 2026 estimate", entityAValue: "$4.06 trillion", entityBValue: "$4.34 trillion", winner: "b" },
-    { label: "Nominal GDP, 2027 forecast", entityAValue: "$4.52 trillion", entityBValue: "$4.47 trillion", winner: "a" },
+    { label: "Nominal GDP, 2027 forecast", entityAValue: "$4.52 trillion", entityBValue: "$4.47 trillion", winner: "tie" },
     { label: "GDP at PPP, 2026 estimate", entityAValue: "$19.19 trillion", entityBValue: "$7.32 trillion", winner: "a" },
     { label: "GDP per person, 2026", entityAValue: "$2,750", entityBValue: "$35,400", winner: "b" },
     { label: "Real growth, 2026 estimate", entityAValue: "7.0%", entityBValue: "0.7%", winner: "a" },
@@ -238,9 +238,8 @@ const BUILT = buildEditorialComparison({
   ],
   relatedComparisons: [
     { slug: "india-vs-china", title: "India vs China", category: "countries" },
-    { slug: "china-economy-vs-japan", title: "China Economy vs Japan", category: "countries" },
-    { slug: "japan-economy-vs-us", title: "Japan Economy vs US", category: "countries" },
-    { slug: "usa-vs-china-vs-india-gdp-2026", title: "USA vs China vs India GDP 2026", category: "countries" },
+    { slug: "us-vs-eu-gdp", title: "US vs EU GDP", category: "countries" },
+    { slug: "us-vs-china-gdp", title: "US vs China GDP", category: "countries" },
     { slug: "nominal-gdp-vs-real-gdp", title: "Nominal GDP vs Real GDP", category: "economy" },
   ],
   expertAnalysis: EXPERT_ANALYSIS,

@@ -3,6 +3,9 @@ import { expectRoo224Page, readerText } from "./roo224-page-checks";
 import { appendEditorialRelatedLinks, getEditorialComparison, isEditorialCompareSlug } from "../index";
 import { HUB_CONFIG } from "@/lib/data/hubs";
 import { THIN_COMPARE_NOINDEX_SLUGS } from "@/lib/seo/thin-compare-noindex";
+import { getSharedNamePicture } from "@/lib/data/shared-name-pictures";
+import { getVideoMetadata } from "@/lib/services/video-service";
+import { entityInitials } from "@/lib/utils/entity-initials";
 import type { ComparisonPageData } from "@/types";
 
 /** Four-field wave, 1 January 2027: supplements, cars, luxury brands and country economies. */
@@ -87,7 +90,7 @@ describe("Four-field wave (Jan 1 2027)", () => {
   });
 
   it("opens three hubs and links their pages to them", () => {
-    const hubs: [string, number][] = [["supplements", 5], ["cars", 10], ["economies", 7]];
+    const hubs: [string, number][] = [["supplements", 4], ["cars", 10], ["economies", 4]];
     for (const [slug, min] of hubs) {
       const hub = HUB_CONFIG[slug];
       expect(hub.slug).toBe(slug);
@@ -97,6 +100,23 @@ describe("Four-field wave (Jan 1 2027)", () => {
       expect(own.length).toBeGreaterThanOrEqual(3);
       for (const c of own) expect(getEditorialComparison(c.slug)!.expertAnalysis).toContain("/hub/" + slug);
     }
+  });
+
+  it("never lets the score box name the side the verdict passes over", () => {
+    const lead = (slug: string) => {
+      const diffs = getEditorialComparison(slug)!.keyDifferences;
+      return diffs.filter((d) => d.winner === "a").length - diffs.filter((d) => d.winner === "b").length;
+    };
+    for (const slug of ["hermes-vs-louis-vuitton", "chanel-vs-hermes", "toyota-camry-vs-toyota-corolla", "vitamin-c-vs-vitamin-d", "india-vs-japan-economy"]) {
+      expect([slug, lead(slug)]).toEqual([slug, 0]);
+    }
+  });
+
+  it("shows no wrong picture, no twin letter tiles and no outdated video", () => {
+    expect(getSharedNamePicture("Honda Odyssey")).toBeNull();
+    const [d2, d3] = getEditorialComparison("vitamin-d2-vs-vitamin-d3")!.entities;
+    expect(entityInitials(d2.name)).not.toBe(entityInitials(d3.name));
+    expect(getVideoMetadata("gucci-vs-louis-vuitton")).toBeNull();
   });
 
   it("links in from a live page, only to pages that exist", () => {

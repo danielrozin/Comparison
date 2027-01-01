@@ -284,7 +284,7 @@ const BUILT = buildEditorialComparison({
     sources: SOURCES.map(({ name, url }) => ({ name, url })),
   },
   resources: SOURCES.map(({ name, url, description }) => ({ type: "external" as const, label: name, url, description })),
-  metaTitle: "Honda Pilot vs Toyota Highlander (2027)",
+  metaTitle: "Honda Pilot vs Toyota Highlander",
 });
 
 BUILT.metadata.metaDescription =

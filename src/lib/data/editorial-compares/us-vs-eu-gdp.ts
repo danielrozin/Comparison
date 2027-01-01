@@ -179,7 +179,7 @@ const BUILT = buildEditorialComparison({
     { label: "GDP, PPP, 2025", entityAValue: "$30.77 trillion", entityBValue: "$29.67 trillion", winner: "a" },
     { label: "GDP per person, current dollars", entityAValue: "$90,027", entityBValue: "$47,178", winner: "a" },
     { label: "GDP per person, PPP", entityAValue: "$90,027", entityBValue: "$65,634", winner: "a" },
-    { label: "Population, 2025", entityAValue: "341.8 million", entityBValue: "452.0 million", winner: "b" },
+    { label: "Population, 2025", entityAValue: "341.8 million", entityBValue: "452.0 million", winner: "tie" },
     { label: "Real growth, 2016 to 2025", entityAValue: "About 27%", entityBValue: "About 17%", winner: "a" },
   ],
   attributes: [

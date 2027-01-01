@@ -22,6 +22,7 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   // Daily build 1 Jan 2027: "Sling TV" and "Grok" share names with other things (a sling, a
   // word from a novel); the two special operations units get tiles so no photo of people is used.
   // Four-field wave 1 Jan 2027: ideas and powders, where a looked-up picture would say nothing.
+  ["honda odyssey", null], // an off-road buggy of the 1980s; ours is the minivan
   ["nominal gdp", null],
   ["real gdp", null],
   ["creatine hcl", null],
@@ -30,8 +31,8 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["magnesium glycinate", null],
   ["vitamin c", null],
   ["vitamin d", null],
-  ["vitamin d2 (ergocalciferol)", null],
-  ["vitamin d3 (cholecalciferol)", null],
+  ["d2 ergocalciferol", null],
+  ["d3 cholecalciferol", null],
   ["sling tv", null],
   ["grok", null],
   ["army rangers (75th ranger regiment)", null],

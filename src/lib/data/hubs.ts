@@ -1089,7 +1089,6 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "creatine-hcl-vs-creatine-monohydrate",
       "vitamin-c-vs-vitamin-d",
       "vitamin-d2-vs-vitamin-d3",
-      "magnesium-glycinate-vs-magnesium-l-threonate",
     ],
     faqs: [
       {
@@ -1149,7 +1148,7 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     slug: "economies",
     title: "Country Economies Compared: GDP, PPP and Growth (2027)",
     description:
-      "US, EU, China, India, Japan and Germany compared on GDP in dollars, GDP at local prices and GDP per person, from the IMF, World Bank and statistics offices.",
+      "US, EU, China, India and Japan compared on GDP in dollars, GDP at local prices and GDP per person, from the IMF, World Bank and statistics offices.",
     h1: "Country Economies Compared",
     intro:
       "Ask who has the bigger economy and you can get two right answers. In 2025 the US was $9.44 trillion ahead of the EU in current dollars, and only $1.10 trillion ahead once price levels are taken out. Japan is still bigger than India in dollars, while India is 2.6 times larger at purchasing power parity. These comparisons give both figures, name the year and the source, and say which one to use for what.",
@@ -1158,9 +1157,6 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "india-vs-japan-economy",
       "nominal-gdp-vs-real-gdp",
       "us-vs-china-gdp",
-      "usa-vs-china-vs-india-gdp-2026",
-      "china-economy-vs-japan",
-      "japan-economy-vs-us",
     ],
     faqs: [
       {

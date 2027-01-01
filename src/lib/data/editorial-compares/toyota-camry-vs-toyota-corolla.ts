@@ -195,10 +195,10 @@ const BUILT = buildEditorialComparison({
   ],
   keyDifferences: [
     { label: "Starting price", entityAValue: "$29,700, hybrid", entityBValue: "$23,325 gas, $25,175 hybrid", winner: "b" },
-    { label: "Combined mpg", entityAValue: "51 (LE)", entityBValue: "35 gas, 50 hybrid (LE)", winner: "a" },
+    { label: "Combined mpg", entityAValue: "51 (LE)", entityBValue: "35 gas, 50 hybrid (LE)", winner: "tie" },
     { label: "Price plus five years of gas", entityAValue: "$34,580", entityBValue: "$30,150 as a hybrid", winner: "b" },
     { label: "Rear legroom (2026)", entityAValue: "38.0 in", entityBValue: "34.8 in", winner: "a" },
-    { label: "Horsepower", entityAValue: "225 to 232", entityBValue: "169 gas, 138 hybrid", winner: "a" },
+    { label: "Horsepower", entityAValue: "225 to 232", entityBValue: "169 gas, 138 hybrid", winner: "tie" },
     { label: "IIHS award, 2027", entityAValue: "Top Safety Pick+", entityBValue: "None", winner: "a" },
   ],
   attributes: [

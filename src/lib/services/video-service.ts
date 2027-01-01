@@ -32,13 +32,16 @@ interface UploadLog {
 
 const log = videoUploads as UploadLog;
 
+/** Videos that repeat figures or claims their page has since dropped. Remove a slug when a new cut is uploaded. */
+const OUTDATED_VIDEO_SLUGS: ReadonlySet<string> = new Set(["gucci-vs-louis-vuitton"]);
+
 /**
  * Get the YouTube video ID for a comparison slug.
  * Returns the most recent successful upload for that slug.
  */
 export function getYouTubeVideoId(slug: string): string | null {
   const uploads = log.uploads
-    .filter((u) => u.slug === slug && u.youtubeVideoId)
+    .filter((u) => u.slug === slug && u.youtubeVideoId && !OUTDATED_VIDEO_SLUGS.has(u.slug))
     .sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime());
 
   return uploads[0]?.youtubeVideoId || null;
@@ -49,7 +52,7 @@ export function getYouTubeVideoId(slug: string): string | null {
  */
 export function getVideoMetadata(slug: string): VideoUpload | null {
   const uploads = log.uploads
-    .filter((u) => u.slug === slug && u.youtubeVideoId)
+    .filter((u) => u.slug === slug && u.youtubeVideoId && !OUTDATED_VIDEO_SLUGS.has(u.slug))
     .sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime());
 
   return uploads[0] || null;

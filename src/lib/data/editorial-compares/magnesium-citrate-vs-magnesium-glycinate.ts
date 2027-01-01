@@ -133,7 +133,7 @@ Talk to a doctor or pharmacist before you start if you:
 - **Pick glycinate if** citrate has given you loose stools, or you prefer a form that isn't used as a laxative.
 - **Pick neither for now if** you have kidney disease and haven't asked your doctor.
 
-See also [Magnesium Glycinate vs Magnesium L-Threonate](/compare/magnesium-glycinate-vs-magnesium-l-threonate), [Vitamin D2 vs Vitamin D3](/compare/vitamin-d2-vs-vitamin-d3) and [Creatine HCl vs Creatine Monohydrate](/compare/creatine-hcl-vs-creatine-monohydrate). Browse [the other supplement comparisons](/hub/supplements).`;
+See also [Vitamin C vs Vitamin D](/compare/vitamin-c-vs-vitamin-d), [Vitamin D2 vs Vitamin D3](/compare/vitamin-d2-vs-vitamin-d3) and [Creatine HCl vs Creatine Monohydrate](/compare/creatine-hcl-vs-creatine-monohydrate). Browse [the other supplement comparisons](/hub/supplements).`;
 
 const BUILT = buildEditorialComparison({
   slug: "magnesium-citrate-vs-magnesium-glycinate",
@@ -223,7 +223,6 @@ const BUILT = buildEditorialComparison({
     },
   ],
   relatedComparisons: [
-    { slug: "magnesium-glycinate-vs-magnesium-l-threonate", title: "Magnesium Glycinate vs Magnesium L-Threonate", category: "health" },
     { slug: "vitamin-d2-vs-vitamin-d3", title: "Vitamin D2 vs Vitamin D3", category: "health" },
     { slug: "vitamin-c-vs-vitamin-d", title: "Vitamin C vs Vitamin D", category: "health" },
     { slug: "creatine-hcl-vs-creatine-monohydrate", title: "Creatine HCl vs Creatine Monohydrate", category: "health" },

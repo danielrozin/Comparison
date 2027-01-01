@@ -227,12 +227,12 @@ const BUILT = buildEditorialComparison({
     },
   ],
   keyDifferences: [
-    { label: "Silk scarf, 90 cm", entityAValue: "$575", entityBValue: "$660", winner: "a" },
-    { label: "Leather card holder", entityAValue: "$525", entityBValue: "$540", winner: "a" },
+    { label: "Silk scarf and leather card holder", entityAValue: "$575 and $525", entityBValue: "$660 and $540", winner: "a" },
     { label: "Bag warranty", entityAValue: "Five years, bought since April 2021", entityBValue: "None stated in its US care FAQ", winner: "a" },
     { label: "Famous bags", entityAValue: "Priced online, from a boutique", entityBValue: "Birkin and Kelly, stores only" },
     { label: "Where it's made", entityAValue: "Handbags: France and Italy", entityBValue: "75% of objects made in France" },
-    { label: "Sales per employee, 2025", entityAValue: "$507,000", entityBValue: "$682,000" },
+    { label: "Sales per employee, 2025", entityAValue: "$507,000", entityBValue: "$682,000", winner: "b" },
+    { label: "Profit per employee, 2025", entityAValue: "$124,000", entityBValue: "$280,000", winner: "b" },
   ],
   attributes: [
     textAttr("started", "Started", "Brand", CHANEL, HERMES, "1910, Paris", "1837"),

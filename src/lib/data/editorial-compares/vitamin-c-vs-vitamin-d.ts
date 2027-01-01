@@ -165,11 +165,11 @@ const BUILT = buildEditorialComparison({
   ],
   keyDifferences: [
     { label: "Main job", entityAValue: "Collagen, antioxidant, iron absorption", entityBValue: "Calcium absorption, bone", winner: "tie" },
-    { label: "Ease of getting it from food", entityAValue: "About one orange", entityBValue: "About five cups of fortified milk", winner: "a" },
-    { label: "Other source", entityAValue: "None, the body can't make it", entityBValue: "Skin makes it in sunlight", winner: "b" },
-    { label: "U.S. shortfall", entityAValue: "Most people get enough", entityBValue: "5% at risk of deficiency, 18% of inadequacy", winner: "a" },
+    { label: "Ease of getting it from food", entityAValue: "About one orange", entityBValue: "About five cups of fortified milk", winner: "tie" },
+    { label: "Other source", entityAValue: "None, the body can't make it", entityBValue: "Skin makes it in sunlight", winner: "tie" },
+    { label: "U.S. shortfall", entityAValue: "Most people get enough", entityBValue: "5% at risk of deficiency, 18% of inadequacy", winner: "tie" },
     { label: "Upper limit, adults", entityAValue: "2,000 mg a day", entityBValue: "100 mcg (4,000 IU) a day", winner: "tie" },
-    { label: "Colds", entityAValue: "Shortened 8% in adults with daily use", entityBValue: "No claim by ODS", winner: "a" },
+    { label: "Colds", entityAValue: "Shortened 8% in adults with daily use", entityBValue: "No claim by ODS", winner: "tie" },
   ],
   attributes: [
     textAttr("rda", "Recommended daily amount, adults", "Needs", C, D, "90 mg men, 75 mg women", "15 mcg (600 IU), 20 mcg (800 IU) over 70"),
