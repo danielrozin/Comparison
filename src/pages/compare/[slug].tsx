@@ -71,6 +71,7 @@ import { AuthorByline } from "@/components/comparison/AuthorByline";
 import { CompareRedditFooterLink } from "@/components/community/CompareRedditFooterLink";
 import { ExpertAnalysis } from "@/components/comparison/ExpertAnalysis";
 import { ImplementationNote } from "@/components/comparison/ImplementationNote";
+import { OwnProductNote } from "@/components/comparison/OwnProductNote";
 import { VerdictCard } from "@/components/comparison/VerdictCard";
 import { VerdictPickButton } from "@/components/comparison/VerdictPickButton";
 import { VpnDealBox } from "@/components/comparison/VpnDealBox";
@@ -1479,6 +1480,7 @@ export default function ComparisonPage(props: Props) {
           )}
 
           <ImplementationNote slug={comparison.slug} />
+          <OwnProductNote slug={comparison.slug} />
 
           <FactCheckSources entry={getFactCheck("compare", comparison.slug)} />
 
@@ -1778,6 +1780,7 @@ function MultiEntityLayout({
           )}
 
           <ImplementationNote slug={comparison.slug} />
+          <OwnProductNote slug={comparison.slug} />
 
           <FactCheckSources entry={getFactCheck("compare", comparison.slug)} />
 
