@@ -1074,4 +1074,104 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
     ],
     categoryAnchor: null,
   },
+
+  // Four-field wave, 1 Jan 2027. Every figure below is on the linked comparison, with its source.
+  supplements: {
+    slug: "supplements",
+    title: "Supplement Comparisons: Forms, Evidence and Safety (2027)",
+    description:
+      "Magnesium, creatine and vitamin forms compared from NIH, FDA and published trials: how much you really get, what the studies found and who should ask first.",
+    h1: "Supplement Comparisons",
+    intro:
+      "Two bottles can carry the same number on the front and hold different amounts of what you want. 500 mg of pure magnesium citrate has 81 mg of magnesium, and 500 mg of magnesium glycinate has 70 mg. These comparisons work out what each form really contains, say how strong the human evidence is, and name who should talk to a doctor or pharmacist first. They use government and medical sources only, and none of them tells you how much to take.",
+    comparisonSlugs: [
+      "magnesium-citrate-vs-magnesium-glycinate",
+      "creatine-hcl-vs-creatine-monohydrate",
+      "vitamin-c-vs-vitamin-d",
+      "vitamin-d2-vs-vitamin-d3",
+    ],
+    faqs: [
+      {
+        q: "Does a dearer supplement form work better?",
+        a: "Not always. A 2025 trial in 31 athletes gave 5 g a day of creatine HCl or creatine monohydrate for eight weeks and found similar strength effects. The authors called claims that HCl is superior unfounded.",
+      },
+      {
+        q: "What should I read first on a supplement label?",
+        a: "The Supplement Facts panel. The FDA tells makers to list the weight of the mineral itself, not the weight of the compound that carries it, so two products can be compared on that line.",
+      },
+      {
+        q: "Should I ask a doctor before taking a supplement?",
+        a: "Yes if you have kidney disease, are pregnant or breastfeeding, take regular medicines or were told you have a deficiency. Magnesium, for example, can interfere with some antibiotics and bone medicines. A pharmacist can look at your list in a few minutes.",
+      },
+    ],
+    categoryAnchor: "health",
+  },
+
+  cars: {
+    slug: "cars",
+    title: "Car Comparisons: Price Plus Five Years of Gas (2027)",
+    description:
+      "Popular cars and SUVs compared on price, EPA or maker mpg, five years of gas, space and crash tests. Camry, Corolla, Accord, Civic, Sienna, Pilot and more.",
+    h1: "Car Comparisons",
+    intro:
+      "The cheapest car on the sticker is often not the cheapest to own. We add five years of gas to the price, at 15,000 miles a year and the national average for regular ($3.318 a gallon on December 28, 2026). On that sum a Corolla Hybrid beats the gas Corolla, and a Toyota Sienna beats a Honda Odyssey by $4,880. Each comparison then covers space, towing and crash tests, from the makers, NHTSA and IIHS.",
+    comparisonSlugs: [
+      "toyota-camry-vs-toyota-corolla",
+      "honda-accord-vs-honda-civic",
+      "honda-odyssey-vs-toyota-sienna",
+      "honda-pilot-vs-toyota-highlander",
+      "honda-accord-vs-toyota-camry",
+      "toyota-rav4-vs-honda-cr-v",
+      "subaru-outback-vs-toyota-rav4",
+      "mazda-cx-5-vs-toyota-rav4",
+      "nissan-frontier-vs-toyota-tacoma",
+      "model-3-vs-tesla-model-y",
+    ],
+    faqs: [
+      {
+        q: "How long does a hybrid take to pay for itself?",
+        a: "It depends on the price gap. At $3.318 a gallon and 15,000 miles a year, the Corolla Hybrid pays back its extra $1,850 in about 4.3 years and the Accord LX Hybrid in about 4.4 years. Drive half as far and it takes twice as long.",
+      },
+      {
+        q: "Is a minivan cheaper than a three-row SUV?",
+        a: "Often, per seat. A 2027 Toyota Sienna LE costs $5,363 for each of its eight seats, and a 2027 Honda Pilot Sport with all-wheel drive $5,587. The Sienna also uses far less gas, at an estimated 37 mpg against 21.",
+      },
+      {
+        q: "Are prices here before or after delivery?",
+        a: "Before. Makers add a delivery or handling fee, such as $1,295 on the 2027 Accord and $1,595 on the 2027 Odyssey.",
+      },
+    ],
+    categoryAnchor: "automotive",
+  },
+
+  economies: {
+    slug: "economies",
+    title: "Country Economies Compared: GDP, PPP and Growth (2027)",
+    description:
+      "US, EU, China, India and Japan compared on GDP in dollars, GDP at local prices and GDP per person, from the IMF, World Bank and statistics offices.",
+    h1: "Country Economies Compared",
+    intro:
+      "Ask who has the bigger economy and you can get two right answers. In 2025 the US was $9.44 trillion ahead of the EU in current dollars, and only $1.10 trillion ahead once price levels are taken out. Japan is still bigger than India in dollars, while India is 2.6 times larger at purchasing power parity. These comparisons give both figures, name the year and the source, and say which one to use for what.",
+    comparisonSlugs: [
+      "us-vs-eu-gdp",
+      "india-vs-japan-economy",
+      "nominal-gdp-vs-real-gdp",
+      "us-vs-china-gdp",
+    ],
+    faqs: [
+      {
+        q: "Has India's economy passed Japan's?",
+        a: "Not in dollars. The IMF's October 2026 estimate for 2026 is $4.34 trillion for Japan and $4.06 trillion for India, and it forecasts that India moves ahead in 2027. At purchasing power parity India has been ahead since 2009.",
+      },
+      {
+        q: "What is the difference between nominal GDP and GDP at PPP?",
+        a: "Nominal GDP converts a country's output at market exchange rates. PPP converts it at the rate that makes the same basket of goods cost the same everywhere, so it shows how much is produced rather than what it is worth abroad.",
+      },
+      {
+        q: "Which GDP figure should I use for growth?",
+        a: "Real GDP, which takes inflation out. Of the $1,480 billion rise in US nominal GDP in 2025, 46% was more output and 54% was higher prices.",
+      },
+    ],
+    categoryAnchor: "economy",
+  },
 };
