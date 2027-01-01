@@ -4,6 +4,7 @@
  */
 
 import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from "@/lib/utils/constants";
+import { breadcrumbSchemaItems, categoryLevels, comparisonBreadcrumbLevels } from "@/lib/seo/breadcrumb-trail";
 import { isHumanReviewedSlug } from "@/lib/editorial/human-reviewed";
 import { CANONICAL_COMPARISON_COUNT_FALLBACK } from "@/lib/db/canonical-comparisons";
 import { resolveEntityWikipediaUrl } from "@/lib/services/wikipedia-url";
@@ -1036,11 +1037,14 @@ export function comparisonPageSchema(
       // Category hub back-reference — strengthens internal hierarchy signal for AI crawlers
       // and Google's topic cluster detection. Lets Perplexity/ChatGPT navigate from
       // individual comparisons up to the full category collection.
-      ...(comparison.category
-        ? [{ "@type": "CollectionPage", "@id": `${SITE_URL}/category/${comparison.category}#collectionpage`,
-            name: `${comparison.category.charAt(0).toUpperCase() + comparison.category.slice(1)} Comparisons`,
-            url: `${SITE_URL}/category/${comparison.category}` }]
-        : []),
+      // Dec 2026: the closest real hub (the sub-page when one fits), not the
+      // raw stored value, which is not always a page (/category/gaming).
+      ...categoryLevels(comparison.category, comparison).slice(-1).map((hub) => ({
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}${hub.path}#collectionpage`,
+        name: `${hub.name} Comparisons`,
+        url: `${SITE_URL}${hub.path}`,
+      })),
     ],
     inLanguage: "en-US",
     creativeWorkStatus: "Published",
@@ -1592,18 +1596,14 @@ export function comparisonPageSchema(
     });
   }
 
-  // 5. BreadcrumbList — always 3 levels: Home → Category (or "Comparisons") → Title
-  // Ensures rich BreadcrumbList rich results even when comparison.category is null.
-  const categoryDisplayName = comparison.category
-    ? comparison.category.charAt(0).toUpperCase() + comparison.category.slice(1)
-    : null;
-  const breadcrumbs = [
-    { name: "Home", url: SITE_URL },
-    ...(categoryDisplayName
-      ? [{ name: categoryDisplayName, url: `${SITE_URL}/category/${comparison.category}` }]
-      : [{ name: "Comparisons", url: `${SITE_URL}/trending` }]),
+  // 5. BreadcrumbList — the same levels as the visible bar (<Breadcrumbs>):
+  // Home → category → its sub-page when one fits → title. A comparison with
+  // no category page gets "Comparisons" (/compare), so there are always 3+.
+  const breadcrumbs = breadcrumbSchemaItems(
+    SITE_URL,
+    comparisonBreadcrumbLevels(comparison.category, comparison),
     { name: comparison.title, url },
-  ];
+  );
   schemas.push(breadcrumbSchema(breadcrumbs, `${url}#breadcrumbs`));
 
   // 5. Dataset for structured comparison data (enriched with citation stats)
@@ -2261,16 +2261,11 @@ function buildMultiEntityGraph(
     locationCreated: { "@type": "Country", name: "United States" },
   };
 
-  const multiCategoryDisplay = comparison.category
-    ? comparison.category.charAt(0).toUpperCase() + comparison.category.slice(1)
-    : null;
-  const breadcrumbs = [
-    { name: "Home", url: SITE_URL },
-    ...(multiCategoryDisplay
-      ? [{ name: multiCategoryDisplay, url: `${SITE_URL}/category/${comparison.category}` }]
-      : [{ name: "Comparisons", url: `${SITE_URL}/trending` }]),
+  const breadcrumbs = breadcrumbSchemaItems(
+    SITE_URL,
+    comparisonBreadcrumbLevels(comparison.category, comparison),
     { name: comparison.title, url },
-  ];
+  );
   const breadcrumbList = {
     "@type": "BreadcrumbList",
     "@id": `${url}#breadcrumbs`,
@@ -3155,6 +3150,13 @@ export function profilePageSchema(entity: {
   alternativesLive?: boolean;
   /** The entity row's stored updatedAt (the sitemap's lastmod for this page). Left out when unknown. */
   updatedAt?: string;
+  /**
+   * The page's breadcrumb, as the visible bar shows it (Home first, the entity
+   * last). Dec 2026: the page also emitted its own BreadcrumbList with
+   * different levels, so Google saw two trails. Defaults to the old
+   * Home > Comparisons > entity for other callers.
+   */
+  breadcrumbs?: { name: string; url: string }[];
 }) {
   const url = `${SITE_URL}/entity/${entity.slug}`;
   const schemaType = entitySchemaType(entity.entityType);
@@ -3338,11 +3340,18 @@ export function profilePageSchema(entity: {
     breadcrumb: {
       "@type": "BreadcrumbList",
       "@id": `${url}#breadcrumbs`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: { "@type": "WebPage", "@id": SITE_URL, url: SITE_URL, name: "Home" } },
-        { "@type": "ListItem", position: 2, name: "Comparisons", item: { "@type": "WebPage", "@id": `${SITE_URL}/compare`, url: `${SITE_URL}/compare`, name: "Comparisons" } },
-        { "@type": "ListItem", position: 3, name: entity.name, item: { "@type": "WebPage", "@id": url, url, name: entity.name } },
-      ],
+      itemListElement: (
+        entity.breadcrumbs ?? [
+          { name: "Home", url: SITE_URL },
+          { name: "Comparisons", url: `${SITE_URL}/compare` },
+          { name: entity.name, url },
+        ]
+      ).map((crumb, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: crumb.name,
+        item: { "@type": "WebPage", "@id": crumb.url, url: crumb.url, name: crumb.name },
+      })),
     },
     mainEntity,
     ...(entity.comparisonCount && entity.comparisonCount > 0 && {

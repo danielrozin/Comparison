@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -5,7 +6,8 @@ import { PartnerLinksBox } from "@/components/affiliate/PartnerLinksBox";
 import { partnerLinksForNames } from "@/lib/affiliate/programs";
 import { SITE_URL, SITE_NAME, CATEGORIES } from "@/lib/utils/constants";
 import { getComparisonsForEntity } from "@/lib/services/comparison-service";
-import { breadcrumbSchema, profilePageSchema, faqSchema } from "@/lib/seo/schema";
+import { profilePageSchema, faqSchema } from "@/lib/seo/schema";
+import { breadcrumbSchemaItems, categoryLevels } from "@/lib/seo/breadcrumb-trail";
 import { EntityCompareSearch } from "@/components/ui/EntityCompareSearch";
 import { ENTITY_CONTENT, ENTITY_LEDE, entityIntroFallback } from "@/lib/data/entity-content";
 import { humanizeEntityName } from "@/lib/utils/humanize";
@@ -246,25 +248,29 @@ export default async function EntityPage({ params }: PageProps) {
     ? (CATEGORY_TO_ENTITY_TYPE[primaryCategory] ?? "product")
     : "product";
 
-  // Breadcrumb items — always 3 levels: Home → Category (or Entity Profiles) → Entity
-  const breadcrumbItems = [
-    { name: "Home", url: SITE_URL },
-    categoryDef
-      ? { name: categoryDef.name, url: `${SITE_URL}/category/${categoryDef.slug}` }
-      : { name: "Entity Profiles", url: `${SITE_URL}/entity` },
-    { name, url: `${SITE_URL}/entity/${slug}` },
-  ];
+  // Breadcrumb: Home → category → its sub-page when one fits (Software →
+  // Productivity & PM) → entity, or Home → Entity Profiles → entity. The bar
+  // below renders the same levels (breadcrumb-trail.ts, Dec 2026).
+  const categoryCrumbs = categoryLevels(primaryCategory, { title: name, slug });
+  const crumbLevels = categoryCrumbs.length
+    ? categoryCrumbs
+    : [{ name: "Entity Profiles", path: "/entity" }];
+  const breadcrumbItems = breadcrumbSchemaItems(SITE_URL, crumbLevels, {
+    name,
+    url: `${SITE_URL}/entity/${slug}`,
+  });
 
   // Wrap in @graph — raw JSON arrays are invalid JSON-LD; Google and AI crawlers
   // require either a single node or { "@context", "@graph": [...] }.
   const hasCuratedFaqs = !!entityContent?.faqs?.length;
   const faqNodeId = `${SITE_URL}/entity/${slug}#faq`;
   const entityGraphItems: Record<string, unknown>[] = [
-    breadcrumbSchema(breadcrumbItems),
     {
       ...profilePageSchema({
         name,
         slug,
+        // One BreadcrumbList, inside the ProfilePage, matching the bar.
+        breadcrumbs: breadcrumbItems,
         shortDesc: entityContent?.description?.slice(0, 200) ?? null,
         entityType: inferredEntityType,
         imageUrl: null,
@@ -394,20 +400,20 @@ export default async function EntityPage({ params }: PageProps) {
                   <span className="sr-only sm:not-sr-only">Home</span>
                 </Link>
               </li>
-              {categoryDef && (
-                <>
+              {crumbLevels.map((level) => (
+                <Fragment key={level.path}>
                   <li aria-hidden="true">
                     <svg className="w-3 h-3 text-primary-400/60 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
                   </li>
                   <li>
-                    <Link href={`/category/${categoryDef.slug}`} className="hover:text-white transition-colors">
-                      {categoryDef.name}
+                    <Link href={level.path} className="hover:text-white transition-colors">
+                      {level.name}
                     </Link>
                   </li>
-                </>
-              )}
+                </Fragment>
+              ))}
               <li aria-hidden="true">
                 <svg className="w-3 h-3 text-primary-400/60 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />

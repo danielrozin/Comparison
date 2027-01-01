@@ -80,8 +80,15 @@ describe("unknown /category paths", () => {
       path.resolve(process.cwd(), "src/pages/compare/[slug].tsx"),
       "utf8",
     );
-    expect(breadcrumb).toContain("categoryPagePath");
+    // Dec 2026: the live-generated page renders the shared bar, whose levels
+    // come from categoryPagePath() via breadcrumb-trail.ts.
+    expect(breadcrumb).toContain("<Breadcrumbs");
     expect(breadcrumb).not.toContain("`/category/${comparison.category}`");
+    const shared = readFileSync(
+      path.resolve(process.cwd(), "src/lib/seo/breadcrumb-trail.ts"),
+      "utf8",
+    );
+    expect(shared).toContain("categoryPagePath(category)");
     expect(compare).toContain("categoryPagePath");
     expect(compare).not.toContain("meta.articleSection.toLowerCase().replace");
   });
