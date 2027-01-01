@@ -33,6 +33,10 @@ describe("CookieConsentBanner compact phone bar (ROO-81)", () => {
 
     const bar = document.querySelector('[data-cookie-bar="compact"]') as HTMLElement;
     expect(bar.className).toContain("md:hidden");
+    // C4: the bar sits above the 56px mobile bottom menu, not on top of it.
+    const dialog = screen.getByRole("dialog", { name: "Cookie consent" });
+    expect(dialog.className).toContain("bottom-[calc(3.5rem+env(safe-area-inset-bottom))]");
+    expect(dialog.className).toContain("md:bottom-0");
     // h-16 is 64px, under the ~80px phone target. Safe-area padding sits outside it.
     expect(bar.querySelector(".h-16")).toBeTruthy();
 

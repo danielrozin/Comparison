@@ -1,7 +1,9 @@
-"use client";
-
-import { useRef } from "react";
-import { useCountUp } from "@/lib/hooks/useCountUp";
+/**
+ * Home stats. Dec 2026 (C4): the numbers render as they are, in the server
+ * HTML. The old count-up started at 0, so crawlers, AI readers and slow
+ * phones saw "0+ Comparisons, 0 Categories, 0/7, 0%". The made-up "24/7
+ * Available" card is gone.
+ */
 
 interface StatItem {
   value: number;
@@ -12,23 +14,15 @@ interface StatItem {
 }
 
 function StatCard({ stat }: { stat: StatItem }) {
-  const liRef = useRef<HTMLLIElement>(null);
-  const { value } = useCountUp(stat.value, 1400, liRef);
-  const finalText = `${stat.value.toLocaleString()}${stat.suffix ?? ""} ${stat.label}`;
-
   return (
-    <li
-      ref={liRef}
-      aria-label={finalText}
-      className="bg-white rounded-2xl p-5 shadow-sm border border-border hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center text-center"
-    >
+    <li className="bg-white rounded-2xl p-5 shadow-sm border border-border hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center text-center">
       <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shadow-sm mb-3`}>
         {stat.icon}
       </div>
-      <div className="text-2xl font-black text-text tabular-nums" aria-hidden="true">
-        {value.toLocaleString()}{stat.suffix ?? ""}
+      <div className="text-2xl font-black text-text tabular-nums">
+        {stat.value.toLocaleString("en-US")}{stat.suffix ?? ""}
       </div>
-      <div className="text-xs text-text-secondary mt-1 font-medium" aria-hidden="true">{stat.label}</div>
+      <div className="text-xs text-text-secondary mt-1 font-medium">{stat.label}</div>
     </li>
   );
 }
@@ -42,7 +36,6 @@ export function AnimatedStats({ totalCount, categoryCount }: AnimatedStatsProps)
   const stats: StatItem[] = [
     {
       value: totalCount,
-      suffix: "+",
       label: "Comparisons",
       gradient: "from-indigo-500 to-purple-600",
       icon: (
@@ -62,17 +55,6 @@ export function AnimatedStats({ totalCount, categoryCount }: AnimatedStatsProps)
       ),
     },
     {
-      value: 24,
-      suffix: "/7",
-      label: "Available",
-      gradient: "from-amber-500 to-orange-600",
-      icon: (
-        <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-        </svg>
-      ),
-    },
-    {
       value: 100,
       suffix: "%",
       label: "Free",
@@ -86,7 +68,7 @@ export function AnimatedStats({ totalCount, categoryCount }: AnimatedStatsProps)
   ];
 
   return (
-    <ul role="list" aria-label="Site statistics" className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 list-none">
+    <ul role="list" aria-label="Site statistics" className="grid grid-cols-3 gap-3 sm:gap-6 list-none">
       {stats.map((stat) => (
         <StatCard key={stat.label} stat={stat} />
       ))}
