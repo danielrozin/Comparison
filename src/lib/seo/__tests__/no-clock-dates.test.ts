@@ -34,6 +34,7 @@ const FILES = [
   "src/app/tools/roi-calculator/page.tsx",
   "src/app/tools/loan-payoff-calculator/page.tsx",
   "src/app/tools/days-between-dates/page.tsx",
+  "src/app/tools/age-calculator/page.tsx",
 ];
 
 const read = (f: string) => readFileSync(path.resolve(process.cwd(), f), "utf8");

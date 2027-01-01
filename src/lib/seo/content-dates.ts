@@ -56,6 +56,7 @@ export const ABOUT_PAGES_MODIFIED = "2026-07-11";
 /** Partnerships: real numbers and placement prices (#595). */
 export const PARTNERSHIPS_MODIFIED = "2026-12-12";
 /** Calculator tools and the tools index. */
-export const TOOLS_MODIFIED = "2026-07-12";
+// Dec 27 2026: loan payoff, days between dates and ROI fixes; /tools lists the calculators.
+export const TOOLS_MODIFIED = "2026-12-27";
 /** Studies index page. */
 export const STUDIES_MODIFIED = "2026-07-11";

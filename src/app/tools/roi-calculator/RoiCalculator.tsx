@@ -76,7 +76,7 @@ export function RoiCalculator() {
           </div>
           <div>
             <label className="block text-sm font-semibold text-text mb-1.5" htmlFor="final">
-              Final Value (or Net Gain)
+              Final Value
             </label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary font-medium">$</span>

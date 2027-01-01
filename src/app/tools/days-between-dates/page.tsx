@@ -249,20 +249,22 @@ export default async function DaysBetweenDatesPage() {
           </dl>
         </section>
 
-        {/* Related links */}
-        <aside className="p-6 bg-surface-alt rounded-xl border border-border">
-          <h2 className="text-lg font-bold text-text mb-4">Related Comparisons</h2>
-          <ul className="grid sm:grid-cols-2 gap-3">
-            {relatedLinks.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href} className="flex items-center gap-2 text-primary-600 hover:text-primary-700 text-sm font-medium group">
-                  <span className="text-primary-400 group-hover:translate-x-0.5 transition-transform">→</span>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
+        {/* Related links: hidden when every target has been retired (Dec 2026: an empty box showed) */}
+        {relatedLinks.length > 0 && (
+          <aside className="p-6 bg-surface-alt rounded-xl border border-border">
+            <h2 className="text-lg font-bold text-text mb-4">Related Comparisons</h2>
+            <ul className="grid sm:grid-cols-2 gap-3">
+              {relatedLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className="flex items-center gap-2 text-primary-600 hover:text-primary-700 text-sm font-medium group">
+                    <span className="text-primary-400 group-hover:translate-x-0.5 transition-transform">→</span>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
       </div>
     </>
   );

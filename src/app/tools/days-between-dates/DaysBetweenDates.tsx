@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { calculateAge, parseIsoDate } from "@/lib/tools/age";
 
 interface Result {
   totalDays: number;
@@ -29,6 +30,7 @@ function countWorkdays(start: Date, end: Date): number {
 }
 
 function calcDiff(startStr: string, endStr: string): Result | null {
+  if (!parseIsoDate(startStr) || !parseIsoDate(endStr)) return null;
   const start = new Date(startStr + "T00:00:00");
   const end = new Date(endStr + "T00:00:00");
   if (isNaN(start.getTime()) || isNaN(end.getTime())) return null;
@@ -40,16 +42,12 @@ function calcDiff(startStr: string, endStr: string): Result | null {
   const weeks = Math.floor(totalDays / 7);
   const remainingDays = totalDays % 7;
 
-  // Calendar years/months/days
-  let y = e.getFullYear() - s.getFullYear();
-  let m = e.getMonth() - s.getMonth();
-  let d = e.getDate() - s.getDate();
-  if (d < 0) {
-    m -= 1;
-    const prevMonth = new Date(e.getFullYear(), e.getMonth(), 0);
-    d += prevMonth.getDate();
-  }
-  if (m < 0) { y -= 1; m += 12; }
+  // Calendar years/months/days, counted forward from the earlier date. The old
+  // borrow-a-month sum gave "1 month, -2 days" for Jan 31 to Mar 1 (Dec 2026).
+  const [earlier, later] = start <= end ? [startStr, endStr] : [endStr, startStr];
+  const breakdown = calculateAge(parseIsoDate(earlier)!, parseIsoDate(later)!);
+  if (!breakdown) return null;
+  const { years: y, months: m, days: d } = breakdown;
 
   const workdays = countWorkdays(s, e);
   const hours = totalDays * 24;
