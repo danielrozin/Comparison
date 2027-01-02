@@ -240,6 +240,11 @@ import { YOUTUBE_TV_VS_HULU_LIVE } from "./youtube-tv-vs-hulu-live";
 import { YOUTUBE_TV_VS_DIRECTV } from "./youtube-tv-vs-directv";
 import { YOUTUBE_TV_VS_FUBO } from "./youtube-tv-vs-fubo";
 import { YOUTUBE_TV_VS_SLING } from "./youtube-tv-vs-sling";
+import { TURBOTAX_VS_HR_BLOCK } from "./turbotax-vs-hr-block";
+import { GITHUB_ACTIONS_VS_TRAVIS_CI } from "./github-actions-vs-travis-ci";
+import { JAPAN_ECONOMY_VS_US } from "./japan-economy-vs-us";
+import { CHINA_ECONOMY_VS_JAPAN } from "./china-economy-vs-japan";
+import { USA_VS_CHINA_VS_INDIA_GDP } from "./usa-vs-china-vs-india-gdp-2026";
 import { CHATGPT_VS_GROK } from "./chatgpt-vs-grok";
 import { SUBARU_OUTBACK_VS_TOYOTA_RAV4 } from "./subaru-outback-vs-toyota-rav4";
 import { MAGNESIUM_CITRATE_VS_MAGNESIUM_GLYCINATE } from "./magnesium-citrate-vs-magnesium-glycinate";
@@ -528,6 +533,11 @@ const EDITORIAL_COMPARES: Record<string, EditorialComparison> = {
   [YOUTUBE_TV_VS_DIRECTV.slug]: YOUTUBE_TV_VS_DIRECTV,
   [YOUTUBE_TV_VS_FUBO.slug]: YOUTUBE_TV_VS_FUBO,
   [YOUTUBE_TV_VS_SLING.slug]: YOUTUBE_TV_VS_SLING,
+  [TURBOTAX_VS_HR_BLOCK.slug]: TURBOTAX_VS_HR_BLOCK,
+  [GITHUB_ACTIONS_VS_TRAVIS_CI.slug]: GITHUB_ACTIONS_VS_TRAVIS_CI,
+  [JAPAN_ECONOMY_VS_US.slug]: JAPAN_ECONOMY_VS_US,
+  [CHINA_ECONOMY_VS_JAPAN.slug]: CHINA_ECONOMY_VS_JAPAN,
+  [USA_VS_CHINA_VS_INDIA_GDP.slug]: USA_VS_CHINA_VS_INDIA_GDP,
   [CHATGPT_VS_GROK.slug]: CHATGPT_VS_GROK,
   [SUBARU_OUTBACK_VS_TOYOTA_RAV4.slug]: SUBARU_OUTBACK_VS_TOYOTA_RAV4,
   // Four-field wave, 1 Jan 2027: supplements, cars, luxury brands, country economies
