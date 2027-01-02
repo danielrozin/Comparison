@@ -11,6 +11,7 @@ import type { BlogArticle } from "@/lib/services/blog-generator";
 import { VERIZON_PRICE_ARTICLE } from "@/lib/data/verizon-price-increase-blog";
 import { HBO_PARAMOUNT_BUNDLE_ARTICLE } from "@/lib/data/hbo-max-paramount-plus-bundle-blog";
 import { GROK_5_BETA_ARTICLE } from "@/lib/data/grok-5-beta-blog";
+import { FILE_TAXES_FREE_ARTICLE } from "@/lib/data/file-taxes-free-blog";
 import { IMAX_DOLBY_ARTICLE, IMAX_DOLBY_BLOG_SLUG } from "@/lib/data/imax-dolby-blog";
 import { IPHONE_DUO_ARTICLE } from "@/lib/data/iphone-duo-blog";
 import { CASHIERS_CHECK_ARTICLE, CASHIERS_CHECK_BLOG_SLUG } from "@/lib/data/cashiers-check-blog";
@@ -193,6 +194,7 @@ export const NBA_SEASON_PREVIEW_ARTICLE: BlogArticle = {
 
 const REPO_BLOG_ARTICLES: readonly BlogArticle[] = [
   NBA_SEASON_PREVIEW_ARTICLE,
+  FILE_TAXES_FREE_ARTICLE,
   GROK_5_BETA_ARTICLE,
   HBO_PARAMOUNT_BUNDLE_ARTICLE,
   VERIZON_PRICE_ARTICLE,

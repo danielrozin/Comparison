@@ -1157,6 +1157,9 @@ export const HUB_CONFIG: Record<string, HubEntry> = {
       "india-vs-japan-economy",
       "nominal-gdp-vs-real-gdp",
       "us-vs-china-gdp",
+      "usa-vs-china-vs-india-gdp-2026",
+      "japan-economy-vs-us",
+      "china-economy-vs-japan",
     ],
     faqs: [
       {

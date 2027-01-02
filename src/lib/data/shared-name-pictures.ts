@@ -34,6 +34,9 @@ const SHARED_NAME_PICTURES: ReadonlyMap<string, string | null> = new Map([
   ["d2 ergocalciferol", null],
   ["d3 cholecalciferol", null],
   ["sling tv", null],
+  // Daily build 2 Jan 2027: letter tiles, so no office or storefront photo stands in for the software.
+  ["turbotax", null],
+  ["h&r block", null],
   ["grok", null],
   ["army rangers (75th ranger regiment)", null],
   ["green berets (u.s. army special forces command)", null],

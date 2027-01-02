@@ -138,7 +138,7 @@ The IRS published the 2027 figures on [November 5, 2026](${IRS_2027}). They can 
 
 ## Where to go next
 
-Ready to file for 2026? See [FreeTaxUSA vs TurboTax](/blog/freetaxusa-vs-turbotax). Saving for a child? See [Trump Account vs 529](/compare/trump-account-vs-529). For cash you won't need for a while, see [HYSA vs CD](/compare/hysa-vs-cd).
+Ready to file for 2026? See [TurboTax vs H&R Block](/compare/turbotax-vs-hr-block) and [FreeTaxUSA vs TurboTax](/blog/freetaxusa-vs-turbotax). Saving for a child? See [Trump Account vs 529](/compare/trump-account-vs-529). For cash you won't need for a while, see [HYSA vs CD](/compare/hysa-vs-cd).
 
 This is general information and not tax advice.`;
 
